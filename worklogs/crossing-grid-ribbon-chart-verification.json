@@ -1,0 +1,1436 @@
+{
+  "checks": [
+    {
+      "q": 4,
+      "seed": 119,
+      "mode": "noncrossing",
+      "raw_tetrahedra": 128,
+      "subdivided_tetrahedra": 256,
+      "vertices": 64,
+      "midpoint_vertices": 40,
+      "row_genera": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "column_genera": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "old_a_link_genera": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "old_b_link_genera": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "row_surfaces": [
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 3
+        }
+      ],
+      "column_surfaces": [
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 3
+        }
+      ],
+      "all_token_and_midpoint_links_spheres": true,
+      "target_degrees": [
+        4,
+        6,
+        6
+      ],
+      "midpoint_degrees_per_token": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "parallel_token_target_edges": 24,
+      "exact_face_cycle_components": true,
+      "exact_two_cone_faces": true,
+      "native_planar_comparison": true,
+      "sphere": true
+    },
+    {
+      "q": 4,
+      "seed": 0,
+      "mode": "one-crossing-row",
+      "raw_tetrahedra": 128,
+      "subdivided_tetrahedra": 256,
+      "vertices": 62,
+      "midpoint_vertices": 38,
+      "row_genera": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "column_genera": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "old_a_link_genera": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "old_b_link_genera": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "row_surfaces": [
+        {
+          "vertices": 11,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 1,
+          "midpoint_vertices": 3,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 1
+        }
+      ],
+      "column_surfaces": [
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 13,
+          "edges": 28,
+          "triangles": 16,
+          "boundary_edges": 8,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 1
+        }
+      ],
+      "all_token_and_midpoint_links_spheres": true,
+      "target_degrees": [
+        4,
+        6,
+        6
+      ],
+      "midpoint_degrees_per_token": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "parallel_token_target_edges": 28,
+      "exact_face_cycle_components": true,
+      "exact_two_cone_faces": true,
+      "native_planar_comparison": false,
+      "sphere": false
+    },
+    {
+      "q": 5,
+      "seed": 0,
+      "mode": "maximum-all-lines",
+      "raw_tetrahedra": 200,
+      "subdivided_tetrahedra": 400,
+      "vertices": 55,
+      "midpoint_vertices": 20,
+      "row_genera": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "column_genera": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "old_a_link_genera": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "old_b_link_genera": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "row_surfaces": [
+        {
+          "vertices": 12,
+          "edges": 35,
+          "triangles": 20,
+          "boundary_edges": 10,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 2,
+          "permutation_cycles": 1,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 12,
+          "edges": 35,
+          "triangles": 20,
+          "boundary_edges": 10,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 2,
+          "permutation_cycles": 1,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 12,
+          "edges": 35,
+          "triangles": 20,
+          "boundary_edges": 10,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 2,
+          "permutation_cycles": 1,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 12,
+          "edges": 35,
+          "triangles": 20,
+          "boundary_edges": 10,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 2,
+          "permutation_cycles": 1,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 12,
+          "edges": 35,
+          "triangles": 20,
+          "boundary_edges": 10,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 2,
+          "permutation_cycles": 1,
+          "shifted_inverse_cycles": 1
+        }
+      ],
+      "column_surfaces": [
+        {
+          "vertices": 12,
+          "edges": 35,
+          "triangles": 20,
+          "boundary_edges": 10,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 2,
+          "permutation_cycles": 1,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 12,
+          "edges": 35,
+          "triangles": 20,
+          "boundary_edges": 10,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 2,
+          "permutation_cycles": 1,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 12,
+          "edges": 35,
+          "triangles": 20,
+          "boundary_edges": 10,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 2,
+          "permutation_cycles": 1,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 12,
+          "edges": 35,
+          "triangles": 20,
+          "boundary_edges": 10,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 2,
+          "permutation_cycles": 1,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 12,
+          "edges": 35,
+          "triangles": 20,
+          "boundary_edges": 10,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 2,
+          "permutation_cycles": 1,
+          "shifted_inverse_cycles": 1
+        }
+      ],
+      "all_token_and_midpoint_links_spheres": true,
+      "target_degrees": [
+        4,
+        6,
+        6
+      ],
+      "midpoint_degrees_per_token": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "parallel_token_target_edges": 0,
+      "exact_face_cycle_components": true,
+      "exact_two_cone_faces": true,
+      "native_planar_comparison": false,
+      "sphere": false
+    },
+    {
+      "q": 7,
+      "seed": 883,
+      "mode": "noncrossing",
+      "raw_tetrahedra": 392,
+      "subdivided_tetrahedra": 784,
+      "vertices": 175,
+      "midpoint_vertices": 112,
+      "row_genera": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "column_genera": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "old_a_link_genera": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "old_b_link_genera": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "row_surfaces": [
+        {
+          "vertices": 22,
+          "edges": 49,
+          "triangles": 28,
+          "boundary_edges": 14,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 8,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 5
+        },
+        {
+          "vertices": 22,
+          "edges": 49,
+          "triangles": 28,
+          "boundary_edges": 14,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 8,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 22,
+          "edges": 49,
+          "triangles": 28,
+          "boundary_edges": 14,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 8,
+          "permutation_cycles": 5,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 22,
+          "edges": 49,
+          "triangles": 28,
+          "boundary_edges": 14,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 8,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 22,
+          "edges": 49,
+          "triangles": 28,
+          "boundary_edges": 14,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 8,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 22,
+          "edges": 49,
+          "triangles": 28,
+          "boundary_edges": 14,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 8,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 5
+        },
+        {
+          "vertices": 22,
+          "edges": 49,
+          "triangles": 28,
+          "boundary_edges": 14,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 8,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 4
+        }
+      ],
+      "column_surfaces": [
+        {
+          "vertices": 22,
+          "edges": 49,
+          "triangles": 28,
+          "boundary_edges": 14,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 8,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 5
+        },
+        {
+          "vertices": 22,
+          "edges": 49,
+          "triangles": 28,
+          "boundary_edges": 14,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 8,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 22,
+          "edges": 49,
+          "triangles": 28,
+          "boundary_edges": 14,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 8,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 5
+        },
+        {
+          "vertices": 22,
+          "edges": 49,
+          "triangles": 28,
+          "boundary_edges": 14,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 8,
+          "permutation_cycles": 5,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 22,
+          "edges": 49,
+          "triangles": 28,
+          "boundary_edges": 14,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 8,
+          "permutation_cycles": 5,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 22,
+          "edges": 49,
+          "triangles": 28,
+          "boundary_edges": 14,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 8,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 22,
+          "edges": 49,
+          "triangles": 28,
+          "boundary_edges": 14,
+          "boundary_components": 1,
+          "genus": 0,
+          "midpoint_vertices": 8,
+          "permutation_cycles": 5,
+          "shifted_inverse_cycles": 3
+        }
+      ],
+      "all_token_and_midpoint_links_spheres": true,
+      "target_degrees": [
+        4,
+        6,
+        6
+      ],
+      "midpoint_degrees_per_token": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "parallel_token_target_edges": 63,
+      "exact_face_cycle_components": true,
+      "exact_two_cone_faces": true,
+      "native_planar_comparison": true,
+      "sphere": true
+    },
+    {
+      "q": 8,
+      "seed": 442,
+      "mode": "random",
+      "raw_tetrahedra": 512,
+      "subdivided_tetrahedra": 1024,
+      "vertices": 168,
+      "midpoint_vertices": 88,
+      "row_genera": [
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1
+      ],
+      "column_genera": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "old_a_link_genera": [
+        3,
+        3,
+        2,
+        3,
+        4,
+        3,
+        3,
+        3
+      ],
+      "old_b_link_genera": [
+        5,
+        5,
+        4,
+        4,
+        4,
+        3,
+        3,
+        4
+      ],
+      "row_surfaces": [
+        {
+          "vertices": 21,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 1,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 23,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 1,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 5,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 23,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 1,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 5,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 21,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 21,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 23,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 1,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 21,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 1,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 23,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 1,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 5
+        }
+      ],
+      "column_surfaces": [
+        {
+          "vertices": 19,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 3,
+          "midpoint_vertices": 3,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 21,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 21,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 21,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 21,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 23,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 1,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 21,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 21,
+          "edges": 56,
+          "triangles": 32,
+          "boundary_edges": 16,
+          "boundary_components": 1,
+          "genus": 2,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 1,
+          "shifted_inverse_cycles": 4
+        }
+      ],
+      "all_token_and_midpoint_links_spheres": true,
+      "target_degrees": [
+        4,
+        6,
+        6
+      ],
+      "midpoint_degrees_per_token": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "parallel_token_target_edges": 32,
+      "exact_face_cycle_components": true,
+      "exact_two_cone_faces": true,
+      "native_planar_comparison": false,
+      "sphere": false
+    },
+    {
+      "q": 16,
+      "seed": 661,
+      "mode": "random",
+      "raw_tetrahedra": 2048,
+      "subdivided_tetrahedra": 4096,
+      "vertices": 502,
+      "midpoint_vertices": 214,
+      "row_genera": [
+        5,
+        5,
+        7,
+        5,
+        5,
+        5,
+        6,
+        4,
+        5,
+        5,
+        5,
+        6,
+        7,
+        4,
+        5,
+        6
+      ],
+      "column_genera": [
+        6,
+        6,
+        5,
+        5,
+        4,
+        5,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5,
+        6,
+        4,
+        5,
+        5
+      ],
+      "old_a_link_genera": [
+        11,
+        10,
+        12,
+        12,
+        10,
+        10,
+        11,
+        10,
+        9,
+        10,
+        10,
+        11,
+        13,
+        11,
+        9,
+        11
+      ],
+      "old_b_link_genera": [
+        11,
+        12,
+        11,
+        10,
+        9,
+        9,
+        10,
+        10,
+        10,
+        9,
+        9,
+        10,
+        11,
+        10,
+        9,
+        10
+      ],
+      "row_surfaces": [
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 35,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 7,
+          "midpoint_vertices": 3,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 1
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 5,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 5,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 37,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 6,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 41,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 4,
+          "midpoint_vertices": 9,
+          "permutation_cycles": 5,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 5,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 5
+        },
+        {
+          "vertices": 37,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 6,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 35,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 7,
+          "midpoint_vertices": 3,
+          "permutation_cycles": 1,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 41,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 4,
+          "midpoint_vertices": 9,
+          "permutation_cycles": 5,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 5
+        },
+        {
+          "vertices": 37,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 6,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 2
+        }
+      ],
+      "column_surfaces": [
+        {
+          "vertices": 37,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 6,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 37,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 6,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 41,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 4,
+          "midpoint_vertices": 9,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 6
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 2,
+          "shifted_inverse_cycles": 5
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 5,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 41,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 4,
+          "midpoint_vertices": 9,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 5
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 4,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 37,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 6,
+          "midpoint_vertices": 5,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 2
+        },
+        {
+          "vertices": 41,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 4,
+          "midpoint_vertices": 9,
+          "permutation_cycles": 6,
+          "shifted_inverse_cycles": 3
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 4
+        },
+        {
+          "vertices": 39,
+          "edges": 112,
+          "triangles": 64,
+          "boundary_edges": 32,
+          "boundary_components": 1,
+          "genus": 5,
+          "midpoint_vertices": 7,
+          "permutation_cycles": 3,
+          "shifted_inverse_cycles": 4
+        }
+      ],
+      "all_token_and_midpoint_links_spheres": true,
+      "target_degrees": [
+        4,
+        6,
+        6
+      ],
+      "midpoint_degrees_per_token": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "parallel_token_target_edges": 61,
+      "exact_face_cycle_components": true,
+      "exact_two_cone_faces": true,
+      "native_planar_comparison": false,
+      "sphere": false
+    }
+  ],
+  "maximal_genus_calibration": [
+    {
+      "q": 3,
+      "permutations_examined": 6,
+      "permutation_full_cycles": 2,
+      "both_full_cycles": 1,
+      "maximum_genus": 1,
+      "formula_count": 1,
+      "hook_sum": "3/2",
+      "genus_counts": {
+        "0": 5,
+        "1": 1
+      }
+    },
+    {
+      "q": 5,
+      "permutations_examined": 120,
+      "permutation_full_cycles": 24,
+      "both_full_cycles": 8,
+      "maximum_genus": 2,
+      "formula_count": 8,
+      "hook_sum": "5/3",
+      "genus_counts": {
+        "0": 42,
+        "1": 70,
+        "2": 8
+      }
+    },
+    {
+      "q": 7,
+      "permutations_examined": 5040,
+      "permutation_full_cycles": 720,
+      "both_full_cycles": 180,
+      "maximum_genus": 3,
+      "formula_count": 180,
+      "hook_sum": "7/4",
+      "genus_counts": {
+        "0": 429,
+        "1": 2310,
+        "2": 2121,
+        "3": 180
+      }
+    },
+    {
+      "q": 9,
+      "permutations_examined": 362880,
+      "permutation_full_cycles": 40320,
+      "both_full_cycles": 8064,
+      "maximum_genus": 4,
+      "formula_count": 8064,
+      "hook_sum": "9/5",
+      "genus_counts": {
+        "0": 4862,
+        "1": 60060,
+        "2": 174174,
+        "3": 115720,
+        "4": 8064
+      }
+    }
+  ]
+}

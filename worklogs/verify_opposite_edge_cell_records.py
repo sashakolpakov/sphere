@@ -1,5 +1,6 @@
 """Decode independent reads at opposite edges without construction labels."""
 from collections import defaultdict
+from math import comb
 import json
 import random
 
@@ -57,10 +58,13 @@ def cycle_order(graph, vertices):
 
 def decode(t):
     graph = defaultdict(set)
+    incident = defaultdict(list)
     for edge in t.edges():
         a, b = (edge.vertex(i).index() for i in (0, 1))
         graph[a].add(b)
         graph[b].add(a)
+        incident[a].append((b, edge.degree()))
+        incident[b].append((a, edge.degree()))
     old = {v for v in graph if len(graph[v]) > 6}
     start = min(old)
     one = {start}
@@ -71,14 +75,16 @@ def decode(t):
         todo.extend(new)
     two = old-one
     cycles = [cycle_order(graph, part) for part in (one, two)]
+    positions = [{z: i for i, z in enumerate(order)} for order in cycles]
     records = set()
     for v in set(graph)-old:
         data = []
-        for order in cycles:
-            neighbours = [i for i, z in enumerate(order) if z in graph[v]]
-            assert len(neighbours) == 3
-            p, = (i for i in neighbours if (i+1) % len(order) in neighbours)
-            target, = set(neighbours)-{p, (p+1) % len(order)}
+        for position in positions:
+            edges = [(position[z], degree) for z, degree in incident[v] if z in position]
+            target, = [i for i, degree in edges if degree == 2]
+            anchors = [i for i, degree in edges if degree >= 3]
+            assert len(edges) == 3 and len(anchors) == 2 and anchors[0] != anchors[1]
+            p, = (i for i in anchors if (i+1) % len(position) in anchors)
             data += [p, target]
         records.add(tuple(data))
     assert len(records) == len(graph)-len(old)
@@ -131,5 +137,60 @@ def trial(q, seed):
                 sphere=True, both_records_recovered_from_isosig=True)
 
 
+def sample_row(q, rng):
+    """Sample a uniform noncrossing matching in alternating site/token order."""
+    catalan = [comb(2*n, n)//(n+1) for n in range(q+1)]
+    pairs = {}
+
+    def match(start, n):
+        if n == 0:
+            return
+        weights = [catalan[k]*catalan[n-1-k] for k in range(n)]
+        k, = rng.choices(range(n), weights=weights)
+        end = start + 2*k + 1
+        tip, site = (start, end) if start % 2 else (end, start)
+        pairs[tip//2] = site//2
+        match(start+1, k)
+        match(end+1, n-1-k)
+
+    match(0, q)
+    assert len(set(pairs.values())) == len(pairs) == q
+    return pairs
+
+
+def dense_trial(q, seed):
+    rng = random.Random(seed)
+    rows = [sample_row(q, rng) for _ in range(q)]
+    columns = [sample_row(q, rng) for _ in range(q)]
+    # Exercise parallel cores in both readings at every cell of these lines.
+    rows[0] = dict(enumerate(range(q)))
+    columns[0] = {i: (i+1) % q for i in range(q)}
+    cells = [(i, j) for i in range(q) for j in range(q)]
+    t, refs = subdivided_join(q, set(cells))
+    ids = {s: t.tetrahedron(a).vertex(b).index() for s, (a, b) in refs.items()}
+    moves = []
+    records = set()
+    parallel = 0
+    for i, j in cells:
+        a, b = columns[j][i], rows[i][j]
+        tip = 2*q+i*q+j
+        moves.append(((i, (i+1) % q), tip, q+b))
+        moves.append(((q+j, q+(j+1) % q), tip, a))
+        records.add((i, a, j, b))
+        parallel += int(b in (j, (j+1) % q)) + int(a in (i, (i+1) % q))
+    rng.shuffle(moves)
+    for axis, x, y in moves:
+        pillow(t, ids, axis, x, y)
+    assert t.size() == 8*q*q and t.isSphere()
+    anon = R.Triangulation3.fromIsoSig(t.isoSig())
+    cycles, read = decode(anon)
+    assert len(cycles[0]) == len(cycles[1]) == q
+    assert canonical(read, q) == canonical(records, q)
+    return dict(cycle_size=q, occupied_cells=len(cells), tetrahedra=t.size(),
+                new_edges_parallel_to_anchors=parallel, sphere=True,
+                both_dense_permutations_recovered_from_isosig=True)
+
+
 if __name__ == '__main__':
-    print(json.dumps([trial(12, 711), trial(24, 921)], indent=2))
+    print(json.dumps([trial(12, 711), trial(24, 921),
+                      dense_trial(7, 483), dense_trial(9, 744)], indent=2))

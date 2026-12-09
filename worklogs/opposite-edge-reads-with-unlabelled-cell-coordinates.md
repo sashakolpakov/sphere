@@ -10,6 +10,8 @@ For each row chord make the native 0→2 move between its two indicated faces. I
 
 ## Unmarked inverse
 
+The [physical-edge decoder](dense-catalan-rows-and-their-affine-schreier-actions.md) removes every target-separation condition in this section. It uses physical multiplicity and degree. The following simpler proof uses just the underlying simple graph for the separated sector.
+
 In each alphabet require the selected target to be neither cell endpoint nor a cyclic neighbour of either. Each token then has six distinct neighbours, three in each alphabet. Every original site has at least q+2 distinct original neighbours. Simple degree greater than six identifies exactly the original vertices. Their induced simple graph remains the join of the original cycles. Its complement has two connected components, one per cycle, since the complement of a cycle of length q≥5 is connected. Both alphabets and cyclic orders are recovered up to independent dihedral actions and interchange.
 
 Of the three neighbours of a token in either factor, exactly two are consecutive on the recovered cycle. They give the input coordinate; the remaining neighbour gives the output. This recovers D and all four entries (i,j,l,k) from the unmarked sphere. Each sphere represents at most 2(2q)² indexed tables. The inverse has no scheduling or token-labelling factor. For ordinary simplicial outputs one barycentric subdivision costs 24 tetrahedra per original tetrahedron. Forgetting the dimension colours costs at most an exponential factor; the four distinct true corners in every original tetrahedron give a regular simplicial cell structure.
@@ -35,6 +37,8 @@ The translations act regularly, so these are transitive degree-q² actions. The 
     ((q/4)!)^(4q) / q²
 
 actual subgroup conjugacy classes of the single group G. Its logarithm is q² log q−O(q²). Different integers q need no comparison of labels. The cell decoder recovers each candidate p after an axis naming and choice of cyclic registrations, at most 8q² possibilities. The unrestricted subgroup count is therefore available before the geometric estimate. The missing estimate is the number of those actions admitting the cheap sphere realization, not a count of labelled histories. Most formal tables are not covered by the noncrossing theorem.
+
+In fact no fully occupied quarter-opposite row has a direct noncrossing perfect matching on its original circle. Every noncrossing perfect matching of a circle has an adjacent matched pair, and the opposite-quarter requirement excludes every such pair. General dense rows do have direct sphere realizations in the full Catalan sector by the physical-edge decoder. The [crossing chart](crossing-row-singularities-and-open-book-fillings.md) calculates the exact cost in link genus outside it.
 
 ## A marked sphere realization for every action at O(q² log q) cost
 
