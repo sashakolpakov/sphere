@@ -126,6 +126,101 @@ def star_split_by_pillows(t, ports, who):
     return w
 
 
+def archive_edge_star(t, u, w):
+    """Replace the parameter (Uw)*cycle by U*polygon + w*polygon.
+
+    Every old boundary face map is copied, including pairings between
+    two boundary occurrences of the removed star itself.
+    """
+    axis = pick_edge(t, point(t, *u), point(t, *w))
+    edge = ed(t, *axis)
+    first = edge.embedding(0)
+    i = first.simplex().index()
+    u_corner = next(j for j in range(4) if point(t, i, j) == point(t, *u))
+    w_corner = next(j for j in range(4) if point(t, i, j) == point(t, *w))
+    a, b = [j for j in range(4) if j not in (u_corner, w_corner)]
+    cycle = []
+    while True:
+        cycle.append((i, (u_corner, w_corner, a, b)))
+        tet = t.tetrahedron(i)
+        perm = tet.adjacentGluing(a)
+        i = tet.adjacentTetrahedron(a).index()
+        u_corner, w_corner, a, b = perm[u_corner], perm[w_corner], perm[b], perm[a]
+        if i == cycle[0][0]:
+            assert (u_corner, w_corner, a, b) == cycle[0][1]
+            break
+    n = len(cycle)
+    assert n == edge.degree() and n >= 3
+    removed = {i for i, frame in cycle}
+    assert len(removed) == n
+    out = R.Triangulation3()
+    survivors = {}
+    for tet in t.tetrahedra():
+        if tet.index() not in removed:
+            survivors[tet.index()] = out.size()
+            out.newTetrahedron()
+    triangles = [(0, j, j+1) for j in range(1, n-1)]
+    new = {}
+    for side in (0, 1):
+        for j, tri in enumerate(triangles):
+            new[side, j] = out.size()
+            out.newTetrahedron()
+    # The two cones share their actual polygon disks.
+    for j in range(len(triangles)):
+        attach(out, (new[0, j], 0), (new[1, j], 0), range(4))
+    occurrences = defaultdict(list)
+    for j, tri in enumerate(triangles):
+        for pos in range(3):
+            endpoints = tuple(sorted(tri[h] for h in range(3) if h != pos))
+            occurrences[endpoints].append((j, pos+1))
+    for endpoints, incident in occurrences.items():
+        if len(incident) == 2:
+            (j, f), (k, g) = incident
+            for side in (0, 1):
+                perm = {0: 0, f: g}
+                for endpoint in endpoints:
+                    perm[triangles[j].index(endpoint)+1] = triangles[k].index(endpoint)+1
+                attach(out, (new[side, j], f), (new[side, k], g),
+                       [perm[x] for x in range(4)])
+    boundary = {}
+    for p, (old, frame) in enumerate(cycle):
+        endpoints = tuple(sorted((p, (p+1) % n)))
+        ((j, facet),) = occurrences[endpoints]
+        for side in (0, 1):
+            old_facet = frame[1-side]
+            perm = {frame[side]: 0, old_facet: facet,
+                    frame[2]: triangles[j].index(p)+1,
+                    frame[3]: triangles[j].index((p+1) % n)+1}
+            boundary[old, old_facet] = (new[side, j], facet, perm)
+
+    def mapped(old, facet):
+        if old in survivors:
+            return survivors[old], facet, dict(enumerate(range(4)))
+        return boundary.get((old, facet))
+
+    for tet in t.tetrahedra():
+        old = tet.index()
+        for facet in range(4):
+            target = tet.adjacentTetrahedron(facet).index()
+            perm = tet.adjacentGluing(facet)
+            other_facet = perm[facet]
+            if (old, facet) > (target, other_facet):
+                continue
+            left, right = mapped(old, facet), mapped(target, other_facet)
+            if left is None:
+                assert right is None
+                continue
+            assert right is not None
+            i, f, a_map = left
+            j, g, b_map = right
+            inverse = {value: key for key, value in a_map.items()}
+            attach(out, (i, f), (j, g),
+                   [b_map[perm[inverse[x]]] for x in range(4)])
+    assert out.isValid() and out.isSphere()
+    assert out.size() == t.size() + n-4
+    return out, (new[0, 0], 0), (new[1, 0], 0), survivors
+
+
 def fixture(lengths, clone=False):
     """lengths gives numbers of virgin slots on each q-to-g and g-to-q arc."""
     r = len(lengths)
@@ -198,7 +293,7 @@ def fixture(lengths, clone=False):
                 doubled_ring=(not clone))
 
 
-def tethered_write(r, successor=False, factorized=False):
+def tethered_write(r, successor=False, factorized=False, archive=False):
     """Retain actual short/long b identity edges, paying r working K rails."""
     names = ['q']
     for i in range(r-1):
@@ -285,6 +380,23 @@ def tethered_write(r, successor=False, factorized=False):
                       tetrahedra=t.size(), factorized=factorized,
                       successor_U_K_rails=r, successor_U_z_rails=r,
                       successor_receipt_K_rails=r, successor_receipt_z_rails=1)
+        if archive:
+            before = t.size()
+            t, next_u, archived_w, remap = archive_edge_star(t, v, next_w)
+            ports = {name: (remap[i], a, b) for name, (i, a, b) in ports.items()}
+            old_w = remap[w[0]], w[1]
+            for name in selected:
+                getface(t, ports[name], old_w)
+            for i in range(r):
+                getface(t, ports[f'a{i}'], archived_w)
+                getface(t, ports[f'l{i}'], next_u)
+                getface(t, ports[f'r{i}'], next_u)
+            ends = {point(t, *next_u), point(t, *archived_w)}
+            assert not any({edge.vertex(j).index() for j in (0, 1)} == ends
+                           for edge in t.edges())
+            assert t.size() == before + 2*r-4
+            result.update(archived=True, tetrahedra=t.size(),
+                          archive_extra=2*r-4, write_plus_archive=4*r-4)
     return result
 
 
@@ -296,4 +408,5 @@ if __name__ == '__main__':
     checks += [tethered_write(r) for r in (2, 3, 4)]
     checks += [tethered_write(r, successor=True) for r in (2, 3, 4)]
     checks += [tethered_write(r, successor=True, factorized=True) for r in (2, 3, 4)]
+    checks += [tethered_write(r, successor=True, archive=True) for r in (2, 3, 4)]
     print(json.dumps(checks, indent=2))

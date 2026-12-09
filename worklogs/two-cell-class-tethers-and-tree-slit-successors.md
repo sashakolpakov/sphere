@@ -55,6 +55,9 @@ There is a precise scope limit. While every receipt has one common Kw
 direction and all identity edges are these K pillows, the whole decoded
 receipt--class incidence graph is a minor of lk(K). Contract each class
 tree and the slot-to-class edges in that sphere. Such records are planar.
+Here the common Kb radial invariant puts every source attachment in
+the same link-connected class tree. An arbitrary true-vertex identity
+tree without this germ condition would not justify the minor claim.
 The successor below changes this hypothesis by giving one receipt many
 distinct physical Kw directions. Symmetrically, a pillow at zv gives a
 class edge with no K corner and exchanges the roles of the two radial
@@ -137,7 +140,8 @@ on each side of every selected contact. The native 0-to-2 factorization
 is also run independently of the simultaneous boundary-component
 pairing implementation. Both implementations preserve S^3, the old
 receipt faces and identity edges, and produce the stated physical
-direction inventory. All fifteen local fixtures pass.
+direction inventory. The archival tests below bring the total to
+eighteen passing local fixtures.
 
 ## Private needles make the requested contacts a forest
 
@@ -207,3 +211,52 @@ The exact four-cell preparation is likewise asserted for the checked
 all-distinct register, not for an arbitrary self-adjacent triangular
 face. The local face-star and physical helper count were independently
 checked by the receipts agent; no extra native run is claimed here.
+
+## Archiving a tree receipt as a uniformly backed polygon
+
+The tree write has a further relative replacement. Let its tree have
+s >= 2 edges and let w be its fresh receipt. There is one physical Uw
+edge. All 2s new cap tetrahedra contain that edge, and they are its
+entire parameter star (Uw)*C_(2s). The cyclic link has one edge for
+every side of the tree boundary walk. Its distinct polygon corners
+are occurrences; their true ambient names can repeat. In the working
+U link these are the distinct sector copies of the tree vertices, so
+their rim is a simple 2s-cycle there.
+
+Choose any triangulation D of this polygon using its boundary vertices.
+Replace the edge-star bipyramid by U*D union_D w*D. Both parameter
+balls have the same boundary U*C_(2s) union w*C_(2s). Use precisely
+the old boundary face maps, including the pairings of w-side rim
+faces with other w-side rim faces. Thus the replacement descends
+through every old ambient boundary identification. It is a relative
+PL ball replacement even with repeated true names on the polygon.
+
+Every old receipt face w*e is on the w-side rim, so its actual
+identification with the selected physical edge e is retained. All
+preexisting cells and faces outside the cap star retain their maps.
+In particular, a private-needle helper mKz and every earlier DATA
+face survive. No Uw edge remains. The new working region is literally
+the polygon D, every triangle of which has the ACTUAL opposite core w:
+the U cone and the w cone are glued along that very triangle.
+
+There are 2(2s-2) new tetrahedra in place of 2s cap tetrahedra. Combined
+with the tree write, the surplus is therefore 4s-4. For s=1, fill
+the two-edge polygon with a private interior vertex and two triangles
+instead; the same argument gives a fixed four-tetrahedron surplus.
+
+For any other triangulation D' of the same polygon, replace the two
+cones on D by the two cones on D', retaining every rim face map.
+The tetrahedron count is unchanged and all rim DATA faces persist.
+This does not authorize merging adjacent regions across a protected
+helper or DATA face, or erasing their boundary registration.
+
+The native archive verifier rebuilds the complement, walks the actual
+Uw edge link, fans its 2s-gon, and copies every old boundary gluing and
+corner permutation. It retains the cap boundary's self-pairings. For
+s=2,3,4 the archive recognizes S^3, has no Uw edge, preserves the new
+selected-slot faces and tested old receipts, and has the exact stated
+size. These are the final three fixtures of the linked verifier.
+Routing independently checked the relative-ball proof and cone backing.
+The aggregate number of regions and interfaces crossed by later
+requests still requires a bound; no such bound follows from this move
+alone.
