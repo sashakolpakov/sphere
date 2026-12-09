@@ -14,7 +14,7 @@ This allows trees chosen for cheap access in the full working link without payin
 
 ## Explicit lower bound from permutations of one generator
 
-Use 2n sites in alternating cyclic order a_0,b_0,a_1,b_1,... . For a permutation π on n letters, request the n pairs {a_i,b_{π(i)}}. At each write take a shortest actual working-link path between the two sets of endpoint directions. Write L(π) for the sum of these lengths in the successive actual links of a chosen schedule, including the changes from any second stars. One may minimize over schedules and tie choices. The initial sphere has 8n cells, and the second stars together cost at most 4n. Thus every permutation produces a sphere of size at most 12n+2L(π).
+For n≥3, use 2n sites in alternating cyclic order a_0,b_0,a_1,b_1,... . For a permutation π on n letters, request the n pairs {a_i,b_{π(i)}}. At each write take a shortest actual working-link path between the two sets of endpoint directions. Write L(π) for the sum of these lengths in the successive actual links of a chosen schedule, including the changes from any second stars. One may minimize over schedules and tie choices. The initial sphere has 8n cells, and the second stars together cost at most 4n. Thus every permutation produces a sphere of size at most 12n+2L(π).
 
 If X permutations admit L(π)≤L and M=12n+2L, then the number of unmarked sphere types with at most M tetrahedra is at least
 
@@ -34,7 +34,7 @@ Only faces through p corresponding to selected tree edges are opened. With no V 
 
 For the permutation bound one may minimize L over choices of eligible poles as well as schedules, taking each distance in the actual link with the V direction forbidden. The cell count and the 16nM fibre bound stay the same.
 
-For an explicit lookup in a second chart, suppose a p-link star has one non-site centre h and distinct true site leaves Q. A slit of that star costs 2|Q| and produces w. In lk(w) the folded copy of the original star still has one h direction with all those spokes; the direction to p is also adjacent to all the leaves. A subquery S⊆Q now costs 2|S| by slitting at w on the h-spokes to S. None of its selected w-h-site faces contains p. Hence the entire p-link, including its one w direction with spokes to all of Q, remains intact. The new receipt at w has exact source set S. In using this as an antichain construction, an auxiliary neighbourhood Q must contain a desired member so it disappears under the minimal-set decoder. The h direction in lk(w) may split on this subquery, so repetition still needs an access analysis.
+For an explicit lookup in a second chart, suppose a p-link star has one non-site centre h different from V and distinct true site leaves Q. A slit of that star costs 2|Q| and produces w. In lk(w) the folded copy of the original star still has one h direction with all those spokes; the direction to p is also adjacent to all the leaves. A subquery S⊆Q now costs 2|S| by slitting at w on the h-spokes to S. None of its selected w-h-site faces contains p. Hence the entire p-link, including its one w direction with spokes to all of Q, remains intact. The new receipt at w has exact source set S. In using this as an antichain construction, an auxiliary neighbourhood Q must contain a desired member so it disappears under the minimal-set decoder. The h direction in lk(w) may split on this subquery, so repetition still needs an access analysis.
 
 ## Ordinary simplicial triangulations
 
