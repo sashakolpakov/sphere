@@ -1,0 +1,560 @@
+{
+  "all_dihedral_orbits": 65346,
+  "all_labelled_station_matchings": 2027025,
+  "all_negative_graph_mass_checks_passed": true,
+  "burnside_fixed_point_table": [
+    {
+      "all_fixed_matchings": 2027025,
+      "kind": "rotation",
+      "negative_fixed_matchings": 6208,
+      "offset": 0,
+      "station_cycle_multiplicities": {
+        "1": 16
+      },
+      "supported_fixed_matchings": 2020817
+    },
+    {
+      "all_fixed_matchings": 1,
+      "kind": "rotation",
+      "negative_fixed_matchings": 0,
+      "offset": 1,
+      "station_cycle_multiplicities": {
+        "16": 1
+      },
+      "supported_fixed_matchings": 1
+    },
+    {
+      "all_fixed_matchings": 9,
+      "kind": "rotation",
+      "negative_fixed_matchings": 0,
+      "offset": 2,
+      "station_cycle_multiplicities": {
+        "8": 2
+      },
+      "supported_fixed_matchings": 9
+    },
+    {
+      "all_fixed_matchings": 1,
+      "kind": "rotation",
+      "negative_fixed_matchings": 0,
+      "offset": 3,
+      "station_cycle_multiplicities": {
+        "16": 1
+      },
+      "supported_fixed_matchings": 1
+    },
+    {
+      "all_fixed_matchings": 73,
+      "kind": "rotation",
+      "negative_fixed_matchings": 8,
+      "offset": 4,
+      "station_cycle_multiplicities": {
+        "4": 4
+      },
+      "supported_fixed_matchings": 65
+    },
+    {
+      "all_fixed_matchings": 1,
+      "kind": "rotation",
+      "negative_fixed_matchings": 0,
+      "offset": 5,
+      "station_cycle_multiplicities": {
+        "16": 1
+      },
+      "supported_fixed_matchings": 1
+    },
+    {
+      "all_fixed_matchings": 9,
+      "kind": "rotation",
+      "negative_fixed_matchings": 0,
+      "offset": 6,
+      "station_cycle_multiplicities": {
+        "8": 2
+      },
+      "supported_fixed_matchings": 9
+    },
+    {
+      "all_fixed_matchings": 1,
+      "kind": "rotation",
+      "negative_fixed_matchings": 0,
+      "offset": 7,
+      "station_cycle_multiplicities": {
+        "16": 1
+      },
+      "supported_fixed_matchings": 1
+    },
+    {
+      "all_fixed_matchings": 5937,
+      "kind": "rotation",
+      "negative_fixed_matchings": 352,
+      "offset": 8,
+      "station_cycle_multiplicities": {
+        "2": 8
+      },
+      "supported_fixed_matchings": 5585
+    },
+    {
+      "all_fixed_matchings": 1,
+      "kind": "rotation",
+      "negative_fixed_matchings": 0,
+      "offset": 9,
+      "station_cycle_multiplicities": {
+        "16": 1
+      },
+      "supported_fixed_matchings": 1
+    },
+    {
+      "all_fixed_matchings": 9,
+      "kind": "rotation",
+      "negative_fixed_matchings": 0,
+      "offset": 10,
+      "station_cycle_multiplicities": {
+        "8": 2
+      },
+      "supported_fixed_matchings": 9
+    },
+    {
+      "all_fixed_matchings": 1,
+      "kind": "rotation",
+      "negative_fixed_matchings": 0,
+      "offset": 11,
+      "station_cycle_multiplicities": {
+        "16": 1
+      },
+      "supported_fixed_matchings": 1
+    },
+    {
+      "all_fixed_matchings": 73,
+      "kind": "rotation",
+      "negative_fixed_matchings": 8,
+      "offset": 12,
+      "station_cycle_multiplicities": {
+        "4": 4
+      },
+      "supported_fixed_matchings": 65
+    },
+    {
+      "all_fixed_matchings": 1,
+      "kind": "rotation",
+      "negative_fixed_matchings": 0,
+      "offset": 13,
+      "station_cycle_multiplicities": {
+        "16": 1
+      },
+      "supported_fixed_matchings": 1
+    },
+    {
+      "all_fixed_matchings": 9,
+      "kind": "rotation",
+      "negative_fixed_matchings": 0,
+      "offset": 14,
+      "station_cycle_multiplicities": {
+        "8": 2
+      },
+      "supported_fixed_matchings": 9
+    },
+    {
+      "all_fixed_matchings": 1,
+      "kind": "rotation",
+      "negative_fixed_matchings": 0,
+      "offset": 15,
+      "station_cycle_multiplicities": {
+        "16": 1
+      },
+      "supported_fixed_matchings": 1
+    },
+    {
+      "all_fixed_matchings": 1303,
+      "kind": "reflection",
+      "negative_fixed_matchings": 94,
+      "offset": 0,
+      "station_cycle_multiplicities": {
+        "1": 2,
+        "2": 7
+      },
+      "supported_fixed_matchings": 1209
+    },
+    {
+      "all_fixed_matchings": 5937,
+      "kind": "reflection",
+      "negative_fixed_matchings": 56,
+      "offset": 1,
+      "station_cycle_multiplicities": {
+        "2": 8
+      },
+      "supported_fixed_matchings": 5881
+    },
+    {
+      "all_fixed_matchings": 1303,
+      "kind": "reflection",
+      "negative_fixed_matchings": 94,
+      "offset": 2,
+      "station_cycle_multiplicities": {
+        "1": 2,
+        "2": 7
+      },
+      "supported_fixed_matchings": 1209
+    },
+    {
+      "all_fixed_matchings": 5937,
+      "kind": "reflection",
+      "negative_fixed_matchings": 56,
+      "offset": 3,
+      "station_cycle_multiplicities": {
+        "2": 8
+      },
+      "supported_fixed_matchings": 5881
+    },
+    {
+      "all_fixed_matchings": 1303,
+      "kind": "reflection",
+      "negative_fixed_matchings": 94,
+      "offset": 4,
+      "station_cycle_multiplicities": {
+        "1": 2,
+        "2": 7
+      },
+      "supported_fixed_matchings": 1209
+    },
+    {
+      "all_fixed_matchings": 5937,
+      "kind": "reflection",
+      "negative_fixed_matchings": 56,
+      "offset": 5,
+      "station_cycle_multiplicities": {
+        "2": 8
+      },
+      "supported_fixed_matchings": 5881
+    },
+    {
+      "all_fixed_matchings": 1303,
+      "kind": "reflection",
+      "negative_fixed_matchings": 94,
+      "offset": 6,
+      "station_cycle_multiplicities": {
+        "1": 2,
+        "2": 7
+      },
+      "supported_fixed_matchings": 1209
+    },
+    {
+      "all_fixed_matchings": 5937,
+      "kind": "reflection",
+      "negative_fixed_matchings": 56,
+      "offset": 7,
+      "station_cycle_multiplicities": {
+        "2": 8
+      },
+      "supported_fixed_matchings": 5881
+    },
+    {
+      "all_fixed_matchings": 1303,
+      "kind": "reflection",
+      "negative_fixed_matchings": 94,
+      "offset": 8,
+      "station_cycle_multiplicities": {
+        "1": 2,
+        "2": 7
+      },
+      "supported_fixed_matchings": 1209
+    },
+    {
+      "all_fixed_matchings": 5937,
+      "kind": "reflection",
+      "negative_fixed_matchings": 56,
+      "offset": 9,
+      "station_cycle_multiplicities": {
+        "2": 8
+      },
+      "supported_fixed_matchings": 5881
+    },
+    {
+      "all_fixed_matchings": 1303,
+      "kind": "reflection",
+      "negative_fixed_matchings": 94,
+      "offset": 10,
+      "station_cycle_multiplicities": {
+        "1": 2,
+        "2": 7
+      },
+      "supported_fixed_matchings": 1209
+    },
+    {
+      "all_fixed_matchings": 5937,
+      "kind": "reflection",
+      "negative_fixed_matchings": 56,
+      "offset": 11,
+      "station_cycle_multiplicities": {
+        "2": 8
+      },
+      "supported_fixed_matchings": 5881
+    },
+    {
+      "all_fixed_matchings": 1303,
+      "kind": "reflection",
+      "negative_fixed_matchings": 94,
+      "offset": 12,
+      "station_cycle_multiplicities": {
+        "1": 2,
+        "2": 7
+      },
+      "supported_fixed_matchings": 1209
+    },
+    {
+      "all_fixed_matchings": 5937,
+      "kind": "reflection",
+      "negative_fixed_matchings": 56,
+      "offset": 13,
+      "station_cycle_multiplicities": {
+        "2": 8
+      },
+      "supported_fixed_matchings": 5881
+    },
+    {
+      "all_fixed_matchings": 1303,
+      "kind": "reflection",
+      "negative_fixed_matchings": 94,
+      "offset": 14,
+      "station_cycle_multiplicities": {
+        "1": 2,
+        "2": 7
+      },
+      "supported_fixed_matchings": 1209
+    },
+    {
+      "all_fixed_matchings": 5937,
+      "kind": "reflection",
+      "negative_fixed_matchings": 56,
+      "offset": 15,
+      "station_cycle_multiplicities": {
+        "2": 8
+      },
+      "supported_fixed_matchings": 5881
+    }
+  ],
+  "checkpoints_sha256": "e5b9517f281682e18e1dc0cf0ba0d51e4ec5fb35a9a804c7dabebd06e21ad4ce",
+  "dihedral_group_order": 32,
+  "enumerated_negative_transition_systems": 124659,
+  "input_support_status_counts": {
+    "exhausted": 19,
+    "supported": 1616
+  },
+  "negative_burnside_check_passed": true,
+  "negative_dihedral_orbits": 243,
+  "negative_graph_checks": [
+    {
+      "connected_euler_transitions": 384,
+      "dihedral_orbits": 1,
+      "orbit_size_histogram": {
+        "16": 1
+      },
+      "orbit_size_sum": 16,
+      "pairing": 114,
+      "stored_matching_mass": 16
+    },
+    {
+      "connected_euler_transitions": 384,
+      "dihedral_orbits": 1,
+      "orbit_size_histogram": {
+        "32": 1
+      },
+      "orbit_size_sum": 32,
+      "pairing": 264,
+      "stored_matching_mass": 32
+    },
+    {
+      "connected_euler_transitions": 384,
+      "dihedral_orbits": 1,
+      "orbit_size_histogram": {
+        "16": 1
+      },
+      "orbit_size_sum": 16,
+      "pairing": 654,
+      "stored_matching_mass": 16
+    },
+    {
+      "connected_euler_transitions": 512,
+      "dihedral_orbits": 4,
+      "orbit_size_histogram": {
+        "32": 4
+      },
+      "orbit_size_sum": 128,
+      "pairing": 798,
+      "stored_matching_mass": 128
+    },
+    {
+      "connected_euler_transitions": 384,
+      "dihedral_orbits": 2,
+      "orbit_size_histogram": {
+        "8": 1,
+        "16": 1
+      },
+      "orbit_size_sum": 24,
+      "pairing": 818,
+      "stored_matching_mass": 24
+    },
+    {
+      "connected_euler_transitions": 512,
+      "dihedral_orbits": 3,
+      "orbit_size_histogram": {
+        "16": 2,
+        "32": 1
+      },
+      "orbit_size_sum": 64,
+      "pairing": 1083,
+      "stored_matching_mass": 64
+    },
+    {
+      "connected_euler_transitions": 576,
+      "dihedral_orbits": 1,
+      "orbit_size_histogram": {
+        "32": 1
+      },
+      "orbit_size_sum": 32,
+      "pairing": 1160,
+      "stored_matching_mass": 32
+    },
+    {
+      "connected_euler_transitions": 640,
+      "dihedral_orbits": 2,
+      "orbit_size_histogram": {
+        "4": 1,
+        "16": 1
+      },
+      "orbit_size_sum": 20,
+      "pairing": 1274,
+      "stored_matching_mass": 20
+    },
+    {
+      "connected_euler_transitions": 640,
+      "dihedral_orbits": 4,
+      "orbit_size_histogram": {
+        "8": 3,
+        "16": 1
+      },
+      "orbit_size_sum": 40,
+      "pairing": 1310,
+      "stored_matching_mass": 40
+    },
+    {
+      "connected_euler_transitions": 704,
+      "dihedral_orbits": 4,
+      "orbit_size_histogram": {
+        "4": 1,
+        "8": 1,
+        "16": 2
+      },
+      "orbit_size_sum": 44,
+      "pairing": 1346,
+      "stored_matching_mass": 44
+    },
+    {
+      "connected_euler_transitions": 704,
+      "dihedral_orbits": 8,
+      "orbit_size_histogram": {
+        "16": 5,
+        "32": 3
+      },
+      "orbit_size_sum": 176,
+      "pairing": 1357,
+      "stored_matching_mass": 176
+    },
+    {
+      "connected_euler_transitions": 576,
+      "dihedral_orbits": 1,
+      "orbit_size_histogram": {
+        "16": 1
+      },
+      "orbit_size_sum": 16,
+      "pairing": 1370,
+      "stored_matching_mass": 16
+    },
+    {
+      "connected_euler_transitions": 768,
+      "dihedral_orbits": 3,
+      "orbit_size_histogram": {
+        "16": 2,
+        "32": 1
+      },
+      "orbit_size_sum": 64,
+      "pairing": 1383,
+      "stored_matching_mass": 64
+    },
+    {
+      "connected_euler_transitions": 1968,
+      "dihedral_orbits": 21,
+      "orbit_size_histogram": {
+        "16": 1,
+        "32": 20
+      },
+      "orbit_size_sum": 656,
+      "pairing": 1477,
+      "stored_matching_mass": 656
+    },
+    {
+      "connected_euler_transitions": 1968,
+      "dihedral_orbits": 22,
+      "orbit_size_histogram": {
+        "16": 3,
+        "32": 19
+      },
+      "orbit_size_sum": 656,
+      "pairing": 1501,
+      "stored_matching_mass": 656
+    },
+    {
+      "connected_euler_transitions": 2016,
+      "dihedral_orbits": 21,
+      "orbit_size_histogram": {
+        "8": 1,
+        "16": 9,
+        "32": 11
+      },
+      "orbit_size_sum": 504,
+      "pairing": 1536,
+      "stored_matching_mass": 504
+    },
+    {
+      "connected_euler_transitions": 2272,
+      "dihedral_orbits": 80,
+      "orbit_size_histogram": {
+        "16": 18,
+        "32": 62
+      },
+      "orbit_size_sum": 2272,
+      "pairing": 1551,
+      "stored_matching_mass": 2272
+    },
+    {
+      "connected_euler_transitions": 2720,
+      "dihedral_orbits": 57,
+      "orbit_size_histogram": {
+        "8": 2,
+        "16": 26,
+        "32": 29
+      },
+      "orbit_size_sum": 1360,
+      "pairing": 1624,
+      "stored_matching_mass": 1360
+    },
+    {
+      "connected_euler_transitions": 3168,
+      "dihedral_orbits": 7,
+      "orbit_size_histogram": {
+        "8": 3,
+        "16": 4
+      },
+      "orbit_size_sum": 88,
+      "pairing": 1634,
+      "stored_matching_mass": 88
+    }
+  ],
+  "negative_labelled_station_matchings": 6208,
+  "original_tetrahedra": 8,
+  "pairings_sha256": "b6c7df3ab08ac74efb212fa1339437444379366fc9f8f55c32240fb1d394706d",
+  "scope": "Exact dihedral orbits of Euler matching diagrams using the completed support census. Only negative supports' local transitions are enumerated; no face-gluing search or manifold recognition.",
+  "seconds": 1.0251544998027384,
+  "sphere_supported_dihedral_orbits": 65103,
+  "stations": 16,
+  "supported_labelled_station_matchings": 2020817
+}
