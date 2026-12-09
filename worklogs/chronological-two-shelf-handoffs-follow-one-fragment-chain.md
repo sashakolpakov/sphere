@@ -99,3 +99,6 @@ several compatible physical radials, revisiting an old site, or routing
 through a multi-shelf network. Those are distinct constructive targets.
 The all-grid initializer `C_q*C_q`, in particular, has extensive initial
 cross-incidence and is outside this result.
+
+Independent review by the words agent checked the physical return
+substitution and the endpoint-elimination count under these hypotheses.
