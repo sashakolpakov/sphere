@@ -11,7 +11,8 @@ is exhausted.
 ## The relative region and its allowed recharting
 
 Let R be a connected, triangulated, genus-zero surface with h boundary
-components. The working tetrahedra and their backing tetrahedra must be
+components, embedded in the actual working link lk(U). The working
+tetrahedra and their backing tetrahedra must be
 the actual two parameter cones
 
     U*R union_R z*R.
@@ -22,7 +23,10 @@ occurrences are allowed to have inherited identifications, including
 identifications between two backing boundary faces. This is a
 parameter-complex assertion, not an inference from equal true names of
 the backing tips. The cones need not form an embedded ball when R has
-holes.
+holes. No arbitrary U-side boundary aliases are allowed: the embedded
+working-link chart is what makes different hole boundaries physically
+disjoint. The generated charts below retain this property; their
+additional self-pairings are on the backing side.
 
 There is no protected data in the interior of this parameter region.
 The marked slot edges, their helper faces, and all previous receipt
@@ -165,3 +169,8 @@ and the change h to h-r+1. That check explicitly distinguishes this
 parameter-complex replacement from a claim that the two cones form an
 embedded ball, and retains the requirement that the ports belong to
 actual different boundary components.
+
+The words agent independently checked the repeated R' chart and exact
+8r-8 cost, and identified the working-link embedding hypothesis made
+explicit above. An abstract surface with arbitrarily aliased U-side
+boundaries would not suffice.

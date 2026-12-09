@@ -62,15 +62,16 @@ def subset_split(t, ports, who):
     return centre, donors
 
 
-def occurrence_split(t, ports, who):
+def occurrence_split(t, ports, who, face_frames=None):
     """Cap any connected cut graph, using actual boundary radial components.
 
     Unlike subset_split, the two radial pairings need not coincide.  The
     caller must prove that its cut graph is a tree or parallel-arc graph.
     """
     cuts = []
-    for port in ports:
-        i, f, abc = getface(t, port, who)
+    selected_faces = face_frames if face_frames is not None else [
+        getface(t, port, who) for port in ports]
+    for i, f, abc in selected_faces:
         order = (*abc, f)
         perm = t.tetrahedron(i).adjacentGluing(f)
         cuts.append([((i, f), order),
@@ -126,7 +127,7 @@ def star_split_by_pillows(t, ports, who):
     return w
 
 
-def archive_edge_star(t, u, w):
+def archive_edge_star(t, u, w, diagonal_ends=None, private_info=None):
     """Replace the parameter (Uw)*cycle by U*polygon + w*polygon.
 
     Every old boundary face map is copied, including pairings between
@@ -159,12 +160,34 @@ def archive_edge_star(t, u, w):
         if tet.index() not in removed:
             survivors[tet.index()] = out.size()
             out.newTetrahedron()
-    triangles = [(0, j, j+1) for j in range(1, n-1)]
+    if diagonal_ends is None:
+        triangles = [(0, j, j+1) for j in range(1, n-1)]
+    else:
+        radial_ids = [ed(t, *ref).index() for ref in diagonal_ends]
+        positions = []
+        for radial in radial_ids:
+            hits = [j for j, (old, frame) in enumerate(cycle)
+                    if ed(t, old, frame[0], frame[2]).index() == radial]
+            assert len(hits) == 1
+            positions.append(hits[0])
+        p, q = positions
+        assert p != q
+        triangles = []
+        for centre, start, end in ((n, p, q), (n+1, q, p)):
+            arc = [start]
+            while arc[-1] != end:
+                arc.append((arc[-1]+1) % n)
+            triangles += [(centre, arc[j], arc[j+1]) for j in range(len(arc)-1)]
+            triangles.append((centre, end, start))
     new = {}
     for side in (0, 1):
         for j, tri in enumerate(triangles):
             new[side, j] = out.size()
             out.newTetrahedron()
+    if diagonal_ends is not None and private_info is not None:
+        for name, vertex in (('a', n), ('b', n+1)):
+            j = next(j for j, tri in enumerate(triangles) if vertex in tri)
+            private_info[name] = (new[1, j], triangles[j].index(vertex)+1)
     # The two cones share their actual polygon disks.
     for j in range(len(triangles)):
         attach(out, (new[0, j], 0), (new[1, j], 0), range(4))
@@ -217,7 +240,7 @@ def archive_edge_star(t, u, w):
             attach(out, (i, f), (j, g),
                    [b_map[perm[inverse[x]]] for x in range(4)])
     assert out.isValid() and out.isSphere()
-    assert out.size() == t.size() + n-4
+    assert out.size() == t.size() + (n-4 if diagonal_ends is None else n+4)
     return out, (new[0, 0], 0), (new[1, 0], 0), survivors
 
 
