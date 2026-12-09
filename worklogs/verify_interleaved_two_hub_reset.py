@@ -1,8 +1,8 @@
 """Occurrence audit for the simultaneous interleaved U/b register reset.
 
 This is a local move audit, not a gluing census.  It checks arbitrary-arity
-subset splits, both legal switch forests, and the single-radial stellar
-copy variant.  The latter deliberately fails the full-register test.
+subset splits, both legal switch forests, the single-radial stellar copy,
+retained class-edge tethers, and the nonparallel tree-slit successor.
 """
 import json
 import sys
@@ -16,7 +16,7 @@ except AttributeError:
     sys.modules['regina'] = R
 
 from verify_nested_pair_register_reset import (
-    attach, ed, faces, getface, hub_at, mate, point, rails, ring, transfer,
+    attach, ed, faces, getface, hub_at, mate, new_pair, point, rails, ring, transfer,
 )
 from verify_stellar_router_pooling import State, pick_edge
 
@@ -60,6 +60,70 @@ def subset_split(t, ports, who):
     centre = cap_by_port[0][0], 3
     donors = [(cap_by_donor[d][0], 2) for d in donor_ids]
     return centre, donors
+
+
+def occurrence_split(t, ports, who):
+    """Cap any connected cut graph, using actual boundary radial components.
+
+    Unlike subset_split, the two radial pairings need not coincide.  The
+    caller must prove that its cut graph is a tree or parallel-arc graph.
+    """
+    cuts = []
+    for port in ports:
+        i, f, abc = getface(t, port, who)
+        order = (*abc, f)
+        perm = t.tetrahedron(i).adjacentGluing(f)
+        cuts.append([((i, f), order),
+                     (mate(t, (i, f)), tuple(perm[j] for j in order))])
+    for pair in cuts:
+        i, f = pair[0][0]
+        t.tetrahedron(i).unjoin(f)
+    # Freeze all keys before attaching anything.  These are physical edge
+    # components of the CUT complex, not endpoint-name pairs.
+    keyed = [[(loc, order,
+               ed(t, loc[0], order[0], order[2]).index(),
+               ed(t, loc[0], order[1], order[2]).index())
+              for loc, order in pair] for pair in cuts]
+    ku, zu = defaultdict(list), defaultdict(list)
+    cap_pairs = []
+    for pair in keyed:
+        caps = []
+        for (i, f), order, k_key, z_key in pair:
+            j = t.size()
+            t.newTetrahedron()
+            attach(t, (j, 3), (i, f), order)
+            caps.append(j)
+            ku[k_key].append(j)
+            zu[z_key].append(j)
+        cap_pairs.append(caps)
+    for one, two in cap_pairs:
+        attach(t, (one, 2), (two, 2), range(4))
+    for facet, groups in ((1, ku), (0, zu)):
+        for pair in groups.values():
+            assert len(pair) == 2
+            attach(t, (pair[0], facet), (pair[1], facet), range(4))
+    centres = {(j, 3) for pair in cap_pairs for j in pair}
+    assert len({point(t, *x) for x in centres}) == 1
+    assert t.isValid() and t.isSphere()
+    return cap_pairs[0][0], 3
+
+
+def star_split_by_pillows(t, ports, who):
+    """Independent factorization for distinct K leaves and one z centre."""
+    w = occurrence_split(t, ports[:1], who)
+    for port in ports[1:]:
+        i, f, (k, z, u) = getface(t, port, who)
+        axis = ed(t, i, z, u)
+        target = t.tetrahedron(i).triangle(f).index()
+        candidates = faces(t, axis, point(t, *w))
+        assert len(candidates) == 1
+        j, g, _ = candidates[0]
+        centre = t.tetrahedron(j).triangle(g).index()
+        corners = {e.simplex().triangle(e.vertices()[3]).index(): ix
+                   for ix, e in enumerate(axis.embeddings())}
+        assert t.zeroTwoMove(axis, corners[target], corners[centre])
+        assert t.isValid() and t.isSphere()
+    return w
 
 
 def fixture(lengths, clone=False):
@@ -134,9 +198,102 @@ def fixture(lengths, clone=False):
                 doubled_ring=(not clone))
 
 
+def tethered_write(r, successor=False, factorized=False):
+    """Retain actual short/long b identity edges, paying r working K rails."""
+    names = ['q']
+    for i in range(r-1):
+        names += [f'l{i}', f'a{i}', f'r{i}', f'd{i}', f'p{i}', f'e{i}']
+    names += [f'l{r-1}', f'a{r-1}', f'r{r-1}']
+    ports = {name: (2*i+1, 0, 1) for i, name in enumerate(names)}
+    t = ring(len(names))
+    selected = ['q'] + [f'p{i}' for i in range(r-1)]
+    w, donors = subset_split(t, [ports[x] for x in selected], (0, 2))
+    working_b = (0, 3)
+    bridges = []
+    for i in range(r-1):
+        # Old donor references can already name the same merged vertex.
+        distinct = list({point(t, *ref): ref for ref in donors}.values())
+        guards = [ports[f'd{i}'], ports[f'e{i}']]
+        old_u = [hub_at(t, g, distinct) for g in guards]
+        assert point(t, *old_u[0]) != point(t, *old_u[1])
+        v, banks = subset_split(t, guards, working_b)
+        outer = hub_at(t, ports['q'], banks)
+        inner = next(b for b in banks if point(t, *b) != point(t, *outer))
+        # Both selected faces use the common physical Kv edge.  The
+        # resulting b_inner--b_outer edge is opposite Kv in the new cells.
+        axis = t.edge(rails(t, guards[0], v)[0])
+        bridges.append(new_pair(t, axis, inner, outer))
+        for guard, u in zip(guards, old_u):
+            transfer(t, guard, v, u)
+        working_b = outer
+
+    untouched = [ports[f'a{i}'] for i in range(r)]
+    u_rails = [rails(t, p, v) for p in untouched]
+    b_rails = [rails(t, p, working_b) for p in untouched]
+    assert len({a for a, b in u_rails}) == r
+    assert len({b for a, b in u_rails}) == 1
+    assert len(set(b_rails)) == 1
+    edges = [(point(t, i, a), point(t, i, b)) for i, a, b in bridges]
+    vertices = {x for edge in edges for x in edge}
+    assert len(vertices) == r and all(a != b for a, b in edges)
+    seen = {next(iter(vertices))}
+    while True:
+        expanded = seen | {b for a, b in edges if a in seen} | {
+            a for a, b in edges if b in seen}
+        if expanded == seen:
+            break
+        seen = expanded
+    assert seen == vertices and len(edges) == len(vertices)-1
+    for name in selected:
+        getface(t, ports[name], w)
+        axis = ed(t, *ports[name])
+        assert sum(bool(faces(t, axis, b)) for b in vertices) == 1
+    assert t.isValid() and t.isSphere()
+    assert t.size() == 2*len(names) + 8*r-6
+    result = dict(arity=r, tethered=True, tetrahedra=t.size(),
+                  added_tetrahedra=8*r-6, retained_identity_edges=len(edges),
+                  live_U_K_rails=r, live_U_z_rails=1, live_b_rails=1)
+    if successor:
+        old_vertices = t.countVertices()
+        splitter = star_split_by_pillows if factorized else occurrence_split
+        next_w = splitter(t, untouched, v)
+        assert t.countVertices() == old_vertices+1
+        assert point(t, *next_w) != point(t, *v)
+        # The same actual old U corners stay together; no separate sector
+        # U vertices are introduced by a tree cut.
+        assert len({point(t, *ref) for ref in donors}) == 1
+        receipt_rails = [rails(t, p, next_w) for p in untouched]
+        assert len({a for a, b in receipt_rails}) == r
+        assert len({b for a, b in receipt_rails}) == 1
+        endpoints = {point(t, *v), point(t, *next_w)}
+        assert sum({edge.vertex(j).index() for j in (0, 1)} == endpoints
+                   for edge in t.edges()) == 1
+        remaining = [ports[f'{side}{i}'] for i in range(r) for side in ('l', 'r')]
+        live = [rails(t, p, v) for p in remaining]
+        assert len({a for a, b in live}) == r
+        assert len({b for a, b in live}) == r
+        # Every old K bank has two sides after its chosen leaf edge is cut.
+        for i in range(r):
+            left, right = (rails(t, ports[f'{side}{i}'], v) for side in ('l', 'r'))
+            assert left[0] == right[0] and left[1] != right[1]
+        assert len({rails(t, p, working_b) for p in remaining}) == 1
+        assert [(point(t, i, a), point(t, i, b)) for i, a, b in bridges] == edges
+        for name in selected:
+            getface(t, ports[name], w)
+        assert t.size() == 2*len(names) + 10*r-6
+        result.update(tree_successor=True, successor_added=2*r,
+                      tetrahedra=t.size(), factorized=factorized,
+                      successor_U_K_rails=r, successor_U_z_rails=r,
+                      successor_receipt_K_rails=r, successor_receipt_z_rails=1)
+    return result
+
+
 if __name__ == '__main__':
     profiles = [[(1, 2), (2, 1)],
                 [(1, 1), (2, 3), (3, 1)],
                 [(1, 2), (2, 1), (1, 3), (2, 2)]]
-    print(json.dumps([fixture(p, clone) for p in profiles for clone in (False, True)],
-                     indent=2))
+    checks = [fixture(p, clone) for p in profiles for clone in (False, True)]
+    checks += [tethered_write(r) for r in (2, 3, 4)]
+    checks += [tethered_write(r, successor=True) for r in (2, 3, 4)]
+    checks += [tethered_write(r, successor=True, factorized=True) for r in (2, 3, 4)]
+    print(json.dumps(checks, indent=2))
