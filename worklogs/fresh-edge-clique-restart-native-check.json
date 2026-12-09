@@ -1,0 +1,62 @@
+[
+  {
+    "q": 8,
+    "seed": 0,
+    "seed_type": "cliques",
+    "policy": "uniform",
+    "slack": 0,
+    "fraction": 0,
+    "one_pole": false,
+    "native": true,
+    "restart": true,
+    "runs": 9,
+    "writes": 64,
+    "maximum_fresh_edges": 64,
+    "stopped_no_extension": false,
+    "initial_tetrahedra": 106,
+    "tetrahedra": 234,
+    "branch_histogram": {
+      "0": 8,
+      "1": 3,
+      "2": 10,
+      "3": 8,
+      "4": 6,
+      "5": 9,
+      "6": 5,
+      "7": 4,
+      "8": 3,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "15": 1,
+      "16": 1
+    },
+    "max_extensions": 16,
+    "sampler_information_nats": 111.73139647099916,
+    "information_per_write": 1.7458030698593618,
+    "restart_choices": [
+      203,
+      169,
+      132,
+      100,
+      90,
+      97,
+      11,
+      7
+    ],
+    "order_gauge_nats": 12.801827480081467,
+    "information_minus_order_gauge": 98.92956899091769,
+    "carrier_counts": {
+      "helper": 13,
+      "within": 36,
+      "cross": 14
+    },
+    "outside_helper_phases": {
+      "0": 50,
+      "1": 10,
+      "2": 4
+    },
+    "max_selected_axis_degree": 18,
+    "seconds": 24.5415
+  }
+]
