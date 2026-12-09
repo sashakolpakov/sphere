@@ -1,0 +1,35 @@
+{
+  "8": {
+    "sphere_observations": 17,
+    "distinct_sphere_signatures": 17,
+    "signatures": [
+      "iLALAPcbccfeeghhtajacbgkg",
+      "iLALLQcbcbdhfgghaefbaoccv",
+      "iLALLQcbcbeffhhhaefctvvvv",
+      "iLALLQcbcbffhgghmabtqangc",
+      "iLALLQcccbehfghhiicrafojo",
+      "iLALLQcccbehgfhhdlfbanncc",
+      "iLAvAQcaccfeghghjcjacgjbc",
+      "iLLAAPccbdeffhghabbaabgfo",
+      "iLLALQccedehfgghpajajvkok",
+      "iLLAPPcaecdefhghbaohkcico",
+      "iLLAzQcbedegfhhhaagadglad",
+      "iLLAzQccdeeffghhtfamaocac",
+      "iLLLMQcaefdgfghhbadokkoxc",
+      "iLLLMQcbedfhgfghalbuogcgb",
+      "iLLLPQcccghgffghawpajffbv",
+      "iLLMAPcadcffeghhbaokfvogc",
+      "iLLPLQcaceffhhghbsigvtxww"
+    ],
+    "recheck": "Regina isSphere from saved isoSig; all passed"
+  },
+  "10": {
+    "sphere_observations": 2,
+    "distinct_sphere_signatures": 2,
+    "signatures": [
+      "kLALALMkaccdefgiijjbgfcgabppwv",
+      "kLLAMvQkcdecfghjiijakavdaohofj"
+    ],
+    "recheck": "Regina isSphere from saved isoSig; all passed"
+  }
+}

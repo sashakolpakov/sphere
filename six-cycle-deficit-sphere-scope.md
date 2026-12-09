@@ -1,0 +1,40 @@
+# Linear six-cycle deficit in planar graphs and in the cutoff-eight sphere encoding
+
+For a connected graph $G$ and any field $K$, write $r_6(G;K)$ for the codimension of the span of its simple cycles of length at most six in $H_1(G;K)$. The count $C^n(r+1)^r$ for $r_6\le r$ gives an exponential upper bound when $r=O(n/\log(n+1))$. Two constructions show where this criterion applies. Cubic planar graphs can have linear $r_6$ even when their faces normally generate at cutoff seven and they are terminal under the four- and five-edge-cut reductions. Moreover, the actual $44n$-vertex graph constructed from a sphere triangulation has linear $r_6$ before any reductions. [Six-cycle counting theorem](six-cycle-basis-count.md) · [Cutoff-eight sphere encoding](short-cycle-core-reduction.md#the-cutoff-eight-sphere-encoding)
+
+## Separated flips with prescribed deficit
+
+Subdivide each face of the icosahedron into $k^2$ equilateral unit triangles. Its plane dual is an $n=20k^2$ vertex cubic fullerene. For $k\ge2$ its twelve pentagons are pairwise nonadjacent. Kardoš and Škrekovski's Corollary 1 and Theorem 2 therefore give cyclic edge-connectivity five, with every cyclic five-edge cut isolating a pentagon. Equivalently, for every simple primal polygon of length at most five, one side has no interior primal vertex, or consists of the five-spoke star of a single interior vertex. Indeed the dual subgraph on the triangles of a triangulated polygonal disk is connected and has cycle rank equal to the number of interior primal vertices, by Euler's formula. The dual edges crossing the polygon form a bond. [Kardoš–Škrekovski, §4](https://users.fmf.uni-lj.si/skreko/Old/MyPapers/01031.pdf#page=8)
+
+Choose $s$ primal edges in flat triangular-grid patches. Require each edge to be at graph distance at least twenty from the boundary of its original icosahedral face and from the other chosen edges. There are $\Theta(k^2)$ eligible edges for large $k$, and each choice excludes only a bounded number of others. Thus $s=\Theta(n)$ is possible. Flip each chosen edge to the other diagonal of its two incident triangles. This is the dual description of the Stone–Wales move. Each flip lowers the degrees of the old endpoints from six to five and raises the degrees of the opposite vertices from six to seven. All other degrees are unchanged. The resulting simplicial sphere therefore has simple cubic planar dual $G$ with exactly $2s$ heptagons and all other faces pentagons or hexagons. Its facial disks normally generate $\pi_1(G)$ at cutoff seven.
+
+The cyclic-cut conclusion persists after these flips. A primal polygon made entirely of old edges encloses the same vertices on both sides. A simple primal polygon using a new diagonal and having length $j\le5$ lies within its one flat grid patch and uses no other new diagonal. Its bounded disk there has Euclidean perimeter at most $j-1+\sqrt3$. Every triangle has area $\sqrt3/4$, including both triangles incident to the new diagonal. Two or more interior vertices would require at least $j+2$ triangles by Euler's formula. For $j=3,4,5$ the planar isoperimetric inequality gives
+$$
+  \operatorname{area}\le\frac{(j-1+\sqrt3)^2}{4\pi}
+     < (j+2)\frac{\sqrt3}{4}.
+$$
+Hence one side has at most one interior vertex. If it has one, the minimum primal degree five forces $j=5$ and a five-spoke star. This argument also applies to the one-vertex side of an old polygon. Since a bond in a plane graph is dual to a simple polygon, all cyclic bonds have size at least five, and every cyclic bond of size five isolates a pentagon. This also suffices for arbitrary edge cuts of size at most five separating cycles. Such a cut contains a bond separating two specified cyclic components, by contracting components and cutting a spanning tree of their adjacency graph. Equality of sizes forces the original cut to be this bond.
+
+Every dual cycle of length at most six is facial. A chordless nonfacial cycle of length $j$ contains vertices on both sides. Choose the side with at most $\lfloor j/2\rfloor$ edges joining the cycle to its interior. When $j\le6$, each interior component is a tree by cyclic five-edge-connectivity, and a tree on $u$ vertices in a cubic graph has $u+2$ edges to its complement. For $j\le4$ the budget of at most two edges is impossible. Since a shortest cycle is chordless and all facial lengths are at least five, the girth is at least five. Now a cycle of length five or six cannot have a chord, since its two resulting cycles would have combined length at most eight. If nonfacial, the budget of at most three edges would allow only one interior vertex. Its three distinct neighbours on the boundary cycle include two at distance at most two along that cycle. This makes a cycle of length at most four, a contradiction.
+
+For $s\ge1$ the nonheptagonal faces are a proper subset of the faces. Their boundaries are independent over every field, since the only dependence among all facial boundaries is the sphere's fundamental class. They span the entire space generated by cycles of length at most six. Therefore
+$$
+ r_6(G;K)=(\#\text{faces}-1)-(\#\text{faces}-2s)=2s-1 .
+$$
+In particular $r_6$ can grow linearly on the cyclically five-edge-connected cutoff-seven class with only trivial cyclic five-edge cuts. This family establishes the size of the deficit; its construction supplies no superexponential count.
+
+## The value forced by the sphere encoding before reductions
+
+Let $H$ be the $44n$-vertex cubic graph from a closed triangulation with $n$ tetrahedra and $v$ primal vertices, in the simplicial or first-barycentric setting of the construction. Collapse each tetrahedron, facet and polygon block to a vertex, giving the simple graph $X$ of comparable dual cells. Between any incident pair of blocks there is exactly one joining edge. All external ports inside a tetrahedron block are distinct. Distinct ports inside a polygon block are at distance at least two, since every port there is adjacent only to the two intervening vertices of its boundary cycle. In a facet block the two tetrahedron ports are at distance two. [Block definitions](short-cycle-core-reduction.md#the-cutoff-eight-sphere-encoding) · [Polygon ports and incidence counts](cubic-local-cover-sphere-graphs.md)
+
+A simple cycle traversing $j>0$ joining edges projects to a cyclically nonbacktracking closed trail of length $j$ in $X$; a second traversal of any joining edge would repeat that edge in the original cycle. Thus $j\ge3$.
+
+* For $j=3$ the three cells form a flag. Inside the tetrahedron and facet blocks the two required distances sum to at least two. A distinguished tetrahedral incidence has local distance one and uses the far facet port at distance two. Any other incidence in that flag has tetrahedral distance at least two. The polygon contributes at least two further steps, giving length at least seven.
+* For $j=4$, at least two block visits are outside the facet type. If a polygon is visited, the two visits cost at least three internal steps in total. Otherwise the visits alternate between facets and tetrahedra, and the two traversals of facet blocks already cost four internal steps.
+* For $j\ge5$, consecutive block visits cannot both be to facets. Each of at least $\lceil j/2\rceil$ non-facet visits costs at least one internal step.
+
+Consequently every cycle of length at most six stays within a single block and maps to zero in $H_1(X;K)$. The contraction surjects on $H_1$, since each connected block supplies paths between any required ports. There are $16n$ incidences in $X$, from $4n$ tetrahedron–facet, $6n$ tetrahedron–edge and $6n$ facet–edge incidences. There are $3n+e$ blocks, where $e=n+v$ is the number of primal edges by Euler characteristic zero. Thus
+$$
+ r_6(H;K)\ \ge\ \dim H_1(X;K)=12n-v+1.
+$$
+Since every primal vertex occurs at some tetrahedron corner, $v\le4n$. The inequality is linear for every input, including each sphere whose $H$ is normally generated at cutoff eight. It concerns the encoding before the subsequent graph reductions.

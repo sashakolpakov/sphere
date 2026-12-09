@@ -1,0 +1,275 @@
+[
+  {
+    "N": 1,
+    "total_outcomes": 9,
+    "all_orientable_face_table_types": 4,
+    "closed_valid_outcomes": 9,
+    "sphere_outcomes": 5,
+    "sphere_types": 2,
+    "sphere_probability": "5/9",
+    "spheres": [
+      {
+        "isosig": "bkaagb",
+        "occurrences": 1,
+        "euler_transition_systems": 2,
+        "automorphisms": 8
+      },
+      {
+        "isosig": "bkaagj",
+        "occurrences": 4,
+        "euler_transition_systems": 2,
+        "automorphisms": 2
+      }
+    ]
+  },
+  {
+    "N": 2,
+    "total_outcomes": 486,
+    "all_orientable_face_table_types": 35,
+    "closed_valid_outcomes": 146,
+    "sphere_outcomes": 53,
+    "sphere_types": 6,
+    "sphere_probability": "53/486",
+    "spheres": [
+      {
+        "isosig": "cMcabbgag",
+        "occurrences": 4,
+        "euler_transition_systems": 4,
+        "automorphisms": 8
+      },
+      {
+        "isosig": "cMcabbgdv",
+        "occurrences": 8,
+        "euler_transition_systems": 4,
+        "automorphisms": 4
+      },
+      {
+        "isosig": "cMcabbgig",
+        "occurrences": 16,
+        "euler_transition_systems": 4,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "cMcabbgqs",
+        "occurrences": 16,
+        "euler_transition_systems": 4,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "cMcabbgqv",
+        "occurrences": 8,
+        "euler_transition_systems": 4,
+        "automorphisms": 4
+      },
+      {
+        "isosig": "cPcbbbaaa",
+        "occurrences": 1,
+        "euler_transition_systems": 6,
+        "automorphisms": 48
+      }
+    ]
+  },
+  {
+    "N": 3,
+    "total_outcomes": 43740,
+    "all_orientable_face_table_types": 454,
+    "closed_valid_outcomes": 4516,
+    "sphere_outcomes": 2064,
+    "sphere_types": 32,
+    "sphere_probability": "172/3645",
+    "spheres": [
+      {
+        "isosig": "dLQabccbcbv",
+        "occurrences": 48,
+        "euler_transition_systems": 8,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQabccbcgo",
+        "occurrences": 48,
+        "euler_transition_systems": 8,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQabccbcjb",
+        "occurrences": 48,
+        "euler_transition_systems": 8,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQabccbckv",
+        "occurrences": 48,
+        "euler_transition_systems": 8,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQabccbcon",
+        "occurrences": 48,
+        "euler_transition_systems": 8,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQabccbcss",
+        "occurrences": 48,
+        "euler_transition_systems": 8,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQabccbcsv",
+        "occurrences": 16,
+        "euler_transition_systems": 8,
+        "automorphisms": 6
+      },
+      {
+        "isosig": "dLQabccbjrb",
+        "occurrences": 48,
+        "euler_transition_systems": 8,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQacbcbgbb",
+        "occurrences": 8,
+        "euler_transition_systems": 8,
+        "automorphisms": 12
+      },
+      {
+        "isosig": "dLQacccbcbv",
+        "occurrences": 72,
+        "euler_transition_systems": 12,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQacccbcwc",
+        "occurrences": 144,
+        "euler_transition_systems": 12,
+        "automorphisms": 1
+      },
+      {
+        "isosig": "dLQacccbggg",
+        "occurrences": 36,
+        "euler_transition_systems": 12,
+        "automorphisms": 4
+      },
+      {
+        "isosig": "dLQacccbjjj",
+        "occurrences": 72,
+        "euler_transition_systems": 12,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQacccbnns",
+        "occurrences": 72,
+        "euler_transition_systems": 12,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQacccbrfr",
+        "occurrences": 144,
+        "euler_transition_systems": 12,
+        "automorphisms": 1
+      },
+      {
+        "isosig": "dLQacccjggg",
+        "occurrences": 72,
+        "euler_transition_systems": 12,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQbcbcaafn",
+        "occurrences": 48,
+        "euler_transition_systems": 8,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQbcbcaafo",
+        "occurrences": 12,
+        "euler_transition_systems": 8,
+        "automorphisms": 8
+      },
+      {
+        "isosig": "dLQbcbcaefs",
+        "occurrences": 96,
+        "euler_transition_systems": 8,
+        "automorphisms": 1
+      },
+      {
+        "isosig": "dLQbcbcaefv",
+        "occurrences": 48,
+        "euler_transition_systems": 8,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQbcbcahfv",
+        "occurrences": 48,
+        "euler_transition_systems": 8,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQbcbcahks",
+        "occurrences": 48,
+        "euler_transition_systems": 8,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQbcbcahkw",
+        "occurrences": 48,
+        "euler_transition_systems": 8,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQbcbcahrv",
+        "occurrences": 48,
+        "euler_transition_systems": 8,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQbcbcaifo",
+        "occurrences": 96,
+        "euler_transition_systems": 8,
+        "automorphisms": 1
+      },
+      {
+        "isosig": "dLQbcbcdecv",
+        "occurrences": 96,
+        "euler_transition_systems": 8,
+        "automorphisms": 1
+      },
+      {
+        "isosig": "dLQbcbchxcb",
+        "occurrences": 24,
+        "euler_transition_systems": 8,
+        "automorphisms": 4
+      },
+      {
+        "isosig": "dLQbcbchxcj",
+        "occurrences": 48,
+        "euler_transition_systems": 8,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQbcccaacj",
+        "occurrences": 96,
+        "euler_transition_systems": 16,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQbcccaacr",
+        "occurrences": 96,
+        "euler_transition_systems": 16,
+        "automorphisms": 2
+      },
+      {
+        "isosig": "dLQbcccaacv",
+        "occurrences": 48,
+        "euler_transition_systems": 16,
+        "automorphisms": 4
+      },
+      {
+        "isosig": "dLQbcccaigs",
+        "occurrences": 192,
+        "euler_transition_systems": 16,
+        "automorphisms": 1
+      }
+    ]
+  }
+]

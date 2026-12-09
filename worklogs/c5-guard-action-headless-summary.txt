@@ -1,0 +1,8 @@
+Created the [verifier](/Users/sasha/Research/tetrahedral-enumeration/worklogs/verify_c5_guard_action.py) and [rigorous report](/Users/sasha/Research/tetrahedral-enumeration/worklogs/c5-guard-action-headless-result.md). The verifier passes.
+
+- First write: valid 60-face seam and reflection, including both +4 refinements.
+- Old `mt` lune and original `hp/hr` orders survive.
+- Unused guards split into separate master banks.
+- Cross-interval second write fails: its source dummy face is absent, and its fresh target `ur` lacks a guard connection to the source’s distinct `ur` master.
+
+The report gives the symbolic single-write interval rule and explicitly limits the failed-reset conclusion.

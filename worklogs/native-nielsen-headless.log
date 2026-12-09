@@ -1,0 +1,759 @@
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/sasha/Research/tetrahedral-enumeration
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a24e02-5651-72a1-8e4c-9b10e5797a45
+--------
+user
+Work in /Users/sasha/Research/tetrahedral-enumeration. Do not change root project files. Write a substantive result to worklogs/native-nielsen-headless-result.md.
+
+Research target: a superexponential lower bound for uncoloured S^3 triangulations, allowing any unbounded gain per tetrahedron. We have an exact subgroup dictionary in Gamma=A4*_{C3}S3. Do not pursue upper bounds or censuses. The user specifically wants conjugacy classes of subgroups, permutation actions and Stallings graphs, with expansion methods if useful.
+
+Read native-primitive-sphere-actions.md, the first portions of proper-colour-return-quotients.md and worklogs/permutation-expander-sphere-sector.md. The rank-three free subgroup F has index24 in Gamma; a transitive triple (sigma1,sigma2,sigma3) on q black vertices gives a complete Stallings graph, hence 2q tetrahedra. Six two-colour cycles give actual native return relators in the index-q stabilizer H. Sphere means the full normal closure is H. Natural monodromy A_q/S_q can already be forced with o(q) extra sheets; that alone proves no counting gain.
+
+Investigate a precise missing bridge: can any NONTRIVIAL Nielsen/Andrews-Curtis/product-replacement operation on the triple preserve the full return quotient on a rich sphere class at the SAME q? General Aut(F3) changes the six peripheral word classes, so do not assume preservation. Simultaneous conjugation is only relabelling. Out(Gamma) is finite S3 and provides no enrichment. We want actual endpoint actions, not long-walk encodings charged per step.
+
+Try to find an explicit exact quotient-preserving transformation or a concrete obstruction for the most plausible Nielsen move. Distinguish normal generation inside H from generation of the finite monodromy image. Use algebraic presentation proofs; a small symbolic test is allowed only to resolve a concrete proof issue, not a census. Remain focused; no new geometric gadget families. Record what is proved, what is conjectural, and whether a transformation gives new conjugacy classes with bounded inverse fibres. If no route emerges, report the precise obstruction rather than a literature essay. Do not spawn further headless processes.
+
+codex
+I’ll read the subgroup and return-relator setup, then test a concrete Nielsen move at the presentation level. I’ll write the result to the requested worklog without changing root project files.
+
+exec
+/bin/zsh -lc "pwd; rg --files -g 'AGENTS.md' -g '*native-primitive*' -g '*proper-colour*' -g '*permutation-expander*'" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+/Users/sasha/Research/tetrahedral-enumeration
+proper-colour-return-quotients.md
+native-primitive-sphere-actions.md
+worklogs/permutation-expander-sphere-sector.md
+
+exec
+/bin/zsh -lc "cat native-primitive-sphere-actions.md; sed -n '1,240p' proper-colour-return-quotients.md; cat worklogs/permutation-expander-sphere-sector.md" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+# Forcing natural monodromy on sphere Stallings graphs
+
+Let \(C_n\) count sphere crystallizations on \(n\) black and \(n\) white vertices, with the four edge colours and the two parts distinguished, up to isomorphism. A crystallization has a connected three-colour graph after deleting each individual colour. Let \(C_n^A,C_n^S\) count those whose permutation group on the black vertices is respectively the natural \(A_n,S_n\). For every sufficiently large \(n\) there is an input-independent prime \(M_n=n+o(n)\) for which
+\[
+ C_n\le 4M_n^2 C_{M_n}^A,\qquad C_n\le 4M_n^2 C_{M_n}^S .
+\]
+In each target one can require a power of the specified \(01\) return permutation to be a single prime cycle. In particular all three counts have the same limsup of \(n^{-1}\log(1+C_n)\), and likewise with \(n\log n\) in the denominator. This compares growth rates at the coloured index. The [dipole reduction](positive-dipole-descendants.md) transfers the exponential upper-bound question for all uncoloured spheres to this class at linear cost.
+
+## The subgroup and the anchored operation
+
+Write \(t_i\) for the involution crossing a face of colour \(i\) in the four-face-switch group \(U=C_2^{*4}\). Its even subgroup \(F=U\cap\Gamma\) is free on \(t_jt_0\), \(1\le j\le3\), and has index 24 in the original \(\Gamma=A_4*_{C_3}S_3\). It is the flag stabilizer of the oriented two-tetrahedron sphere with four named vertices. On black vertices use right-action permutations \(\sigma_j=t_jt_0\). A transitive degree-\(n\) triple is the complete three-letter Stallings graph of a subgroup \(H\le F\), up to \(F\)-conjugacy before rooting. Restoring the colour-zero matching recovers its four-coloured graph. The six types of two-colour circuits give all lifted edge meridians of the two-tetrahedron parent, hence the actual native parabolic first returns up to conjugacy and inverse. Their normal closure **inside \(H\)** has quotient the fundamental group after vertex truncation. A sphere input therefore satisfies \(H=R_H\), has planar three-colour residues and has native flag index \(24n\). [Original four-switch decomposition](reflection-doubling-sphere-lower.md#an-explicit-system-of-schreier-generators) · [Six actual returns](proper-colour-return-quotients.md)
+
+At a black vertex \(v\), choose \(i\in\{1,2,3\}\). Cut the two edges of colours \(0,i\) at \(v\). Add a white vertex \(w\) joined to \(v\) in colours \(0,i\), and a black vertex \(q\) joined to \(w\) in the other two colours. In colours \(0,i\) respectively join \(q\) to the two former white neighbours of \(v\). This is a proper two-dipole even if the former neighbours coincide. The \(0,i\) cycle through \(v\) becomes its old copy with \(q\) in place of \(v\), together with the \(0,i\) bigon \(v,w\); in particular the two fresh vertices are in distinct complementary residues. This dipole preserves the represented PL manifold. It also preserves connectedness of every three-colour residue: on dropping an external colour the old remaining cut edge is replaced by a three-edge path, and on dropping an internal colour the other internal edge connects \(w,q\), restoring both old connections through \(v\). Thus the actual normal-generation and planarity conditions persist. [Proper dipole definition and move theorem](https://msp.org/pjm/1982/100-1/pjm-v100-n1-p06-s.pdf)
+
+In \(\sigma_i\) replace the occurrence of \(v\) by \(q\) and make \(v\) fixed. In each \(\sigma_j\) with \(j\ne i\) insert \(q\) immediately before \(v\) in its current cycle. These formulas follow by crossing colour \(j\), then colour zero, including when the old cycle was a singleton. At the same marked black \(v\) the inverse is deterministic: find \(w\) in colour zero, find \(q\) across either known internal colour, and cancel that dipole. No sheet names are needed.
+
+Let \(s\in\mathbb F_2^3\) record the signs of the three permutations and \(v_i\) the vector with ones at the two coordinates other than \(i\). The move adds \(v_i\). For a crystallization \(s\) has even weight. Indeed, writing \(c_{ij}\) for the bicoloured cycle counts, the four plane three-colour graphs give \(c_{ij}+c_{ik}+c_{jk}=n+2\) for each triple. These imply equality of opposite counts and \(c_{01}+c_{02}+c_{03}=n+2\). The sign sum is \(3n-(n+2)\equiv0\pmod2\).
+
+## A large prime cycle with a linear inverse bound
+
+Fix the desired final sign vector \(u=0\) for \(A\), or any fixed nonzero even vector for \(S\). At a single anchor do at most one preparatory move to set \(s=u+v_1\); all nonzero even vectors are among the \(v_i\). Denote the resulting size by \(n'=n\) or \(n+1\), and take the first prime \(p>n'\). Make one move with external colours \(0,1\), then \(p-1\) with external colours \(0,2\). The first move creates a singleton at the anchor in \(\sigma_1\). The later moves turn it into a \(p\)-cycle. The other \(\sigma_1\) cycles are the entire preparatory cycle list. The output size is \(m=n'+p\le3(n+1)\) by Bertrand's postulate, and its sign vector is \(u\) for \(n\ge3\).
+
+A power of \(\sigma_1\) isolates the \(p\)-cycle since all other lengths are smaller than \(p\). As \(p>m/2\), the transitive action is primitive: a \(p\)-cycle moving blocks nontrivially would move at least \(p\) whole blocks, and one fixing each block would need \(p\) points in a single block. Both are impossible for a nontrivial block system. It fixes \(n'\ge3\) points. Jordan's theorem now puts \(A_m\) in the image, and \(u\) decides between \(A_m\) and \(S_m\). For each output \(p\) is intrinsic as the unique cycle length exceeding \(m/2\). Record the anchor and one of four preparations (including none). Undoing all moves now recovers the input, giving at most \(4m\) unbased inputs per output. [Jordan's prime-cycle theorem, Jones, Theorem 1.1](https://arxiv.org/pdf/1209.5169#page=1)
+
+## Forcing the group with a sublinear number of added sheets
+
+Take \(M=M_n\) to be the first prime above \(n+4n^{2/3}\). The prime number theorem gives \(M/n\to1\). With \(h\) preparatory moves and an odd auxiliary prime \(q\), plan to make \(k=M-n-h-(q-1)\) moves with external colours \(0,1\), followed by \(q-1\) with external colours \(0,2\), always at the same anchor. The net sign before preparation would be \(s+(M-n)v_1\). A preparatory move \(0,i\) changes this prediction by \(v_i+v_1\), accounting for the padding move it replaces. For \(i=2,3\) these two changes form a basis of the even-weight subspace. Hence a subset of at most two preparations, made in increasing order, gives the prescribed final sign \(u\) independently of \(q\).
+
+After preparing, choose a prime \(q\in[n^{2/3},2n^{2/3}]\) dividing no current \(\sigma_1\) cycle length. For sufficiently large \(n\) each such length is at most \(n+2\) and cannot have two prime divisors in the interval. At most \((n+2)/n^{2/3}\) primes are excluded, whereas the interval contains \(\asymp n^{2/3}/\log n\) primes. Now \(k\ge1\). Padding adds \(k\) singletons to the cycle list, one currently at \(v\); the final moves enlarge this one to length \(q\). A power isolates that cycle with at least three fixed points. The prime degree \(M\) implies primitivity for every transitive action, so Jordan and the signs again give the prescribed natural group. Recording \(v,q\) and the subset of the two preparations uses at most \(4M^2\) choices for fixed \(n\): \(k\) is then determined and the moves undo literally. If the input size is also forgotten, recording it costs at most one further factor of \(M\). This proves the displayed inequalities. [Prime number theorem](https://encyclopediaofmath.org/wiki/Distribution_of_prime_numbers)
+
+All the bounds above are for unbased coloured graphs. A natural \(A_m\) or \(S_m\) here has trivial centralizer in its natural action, so each unbased output gives exactly \(m\) actual point stabilizers in \(F\), or exactly \(m!\) labelled triples. Each such point stabilizer is free and is an actual subgroup of \(\Gamma\); forgetting all flags gives at most \(24m\) actual subgroups per \(\Gamma\)-conjugacy class. The construction forces the global permutation group while transferring the number of distinct inputs with polynomial loss. It leaves the growth rate of the original sphere class open.
+# All proper subsets of the six colour returns
+
+Let $M$ be a connected orientable four-coloured manifold triangulation on $2n$ tetrahedra, rooted at a positive tetrahedron. Its bipartite dual graph $Y$ has four perfect matchings. For $ij\in E(K_4)$ let $c_{ij}$ count its alternating $ij$ circles, and for three distinct colours let $v_{ijk}$ count its $ijk$ components. For $S\subseteq E(K_4)$ define $Y_S$ by attaching the return disk along **every** circle of each type $ij\in S$, and put $G_S=\pi_1Y_S$. In the one-trivial-square subgroup model the six types are the six distinct differences. Counting a repeated word as a seventh or eighth distinct test would duplicate its disk relations. The full $G_{E(K_4)}$ is $\pi_1M$. [One-square dictionary](even-cubic-sphere-subgroups.md) · [Six-return spine](coloured-return-pairing-count.md)
+
+**Every proper $G_S$ is a free group or a closed orientable surface group. Its isomorphism type is determined by the ten integers $(c_{ij},v_{ijk})$.** The exceptional pattern that can give a positive-genus closed surface is four retained types forming a four-cycle in $K_4$. Thus these ten numbers determine all 63 proper-subset homomorphism counts, their reciprocals and every function of these scalar data, simultaneously for every finite target. The same conclusion holds for epimorphism counts.
+
+The Euler characteristic of the closed three-manifold gives $2n=\sum_{ij}c_{ij}-\sum_{ijk}v_{ijk}$, so the ten counts also determine the size in the formulas below.
+
+## Groups for the proper subsets
+
+Suppose two opposite types are both missing, say $01$ and $23$. The other four types form the cycle with cyclic colour order $0,2,1,3$. The complex $Y$ with the four corresponding disk families is a closed connected orientable surface: give the four incident colours at a positive vertex this cyclic order, and give the negative vertices its reverse. Its ribbon faces are exactly the four sets of alternating circles. Its genus $u$ satisfies
+$$
+ 2-2u=-2n+c_{02}+c_{12}+c_{13}+c_{03}.
+$$
+If all four types are retained this proves the surface assertion. Otherwise at least one of its disks is omitted; removing these open cells gives the fundamental group of the surface punctured once in each omitted disk. This follows by replacing each omitted open disk by a missing small disk around its centre, and then retracting the intervening annulus onto its original boundary. The group is free of rank $1+2n-\sum_{ij\in S}c_{ij}$.
+
+For every other proper mask, choose an omitted type $k\ell$. The opposite type $ij$ is retained. Split the complex into its $ijk$ and $ij\ell$ pieces, including each retained face in those pieces. Every component of either three-colour piece is a vertex link sphere filled at some or all of its faces: before any faces were omitted it was exactly that closed spherical cell structure. Keeping only the appropriate disks gives either the whole sphere or a complex homotopy equivalent to that sphere with a positive number of punctures as above. A triple component is fully filled exactly when all three of its two-colour types are retained, since it has at least one face of each type. The two pieces meet along the disjoint $ij$ circles **with their disks included**, hence along contractible components. Joining connected components along these disks gives a free product of their fundamental groups and the free group of their incidence graph. Their second homology is the direct sum of the fully filled sphere contributions by Mayer–Vietoris. All first homology therefore comes from a free group, of rank
+$$
+ 1+2n-\sum_{ij\in S}c_{ij}
+  +\sum_{\{i,j,k\}:\ E(\{i,j,k\})\subseteq S}v_{ijk},
+$$
+using $\chi(Y_S)=-2n+\sum_{ij\in S}c_{ij}$. This covers every proper subset without assumptions on the lengths of its alternating circles or on transitivity of individual triple restrictions.
+
+## One common profile at linear size
+
+For each $N$ there is a single $n=O(N)$ and ten numerical invariants into which every connected closed orientable generalized triangulation with at most $N$ tetrahedra can be encoded, preserving its underlying manifold with at most $e^{O(N)}$ inverse ambiguity.
+
+First subdivide twice to obtain an honest triangulation with $t\le L=24^2N$ tetrahedra and $v\le4L$ vertices. Sum with an honest triangulated sphere by excising an open tetrahedron from each summand and matching their boundaries. A sphere with $t_0$ tetrahedra and $v_0$ vertices increments $(t,v)$ by $(t_0-2,v_0-4)$. The boundary of the 4-simplex gives $(3,1)$. Use copies to raise every input to $v_*=4L$ vertices and some $t_*\le13L$. There are two simplicial 3-spheres on eight vertices with 16 and 17 tetrahedra. Use the boundary of the four-dimensional cross-polytope, then do one $2\to3$ move on two adjacent facets. Their opposite vertices form an antipodal pair, so the new diagonal is absent. Put $m=13L$. Append exactly $m$ such sphere balls, using the larger type $m-t_*$ times. Their increments are $(14,4)$ and $(15,4)$; every output now has $T=15m$ and $V=v_*+4m$.
+
+All substitutions may be nested inside the first excised tetrahedron, always choosing the next site in its replacement ball. Only the original outer interface and old side need marking. A fixed alphabet on the final simplices recovers the old exterior, to which one restores the excised tetrahedron. Each original barycentric subdivision is inverted using rank colours, or with at most 24 initial chart choices. The final simplex marks permit at most $e^{O(N)}$ possible inputs per unmarked output. Choosing a positive root cannot decrease the number of distinct outputs.
+
+For any padded simplicial triangulation the final barycentric subdivision gives $2n=24T$. Its six circle counts and four triple counts in lexicographic order are
+$$
+ (4T,6T,6T,4T,6T,2(T+V)),\qquad (T,2T,T+V,V).
+$$
+An $ij$ circle records one incident pair of old faces of the complementary ranks; a triple component is one old face of the omitted rank. The cycles have width two (nonconsecutive deleted ranks) or three (deleted ranks $01$ or $12$), except position $23$ whose widths are the old edge degrees. Here width is cycle length on the $n$ positive sheets, half the alternating polygon perimeter. This follows by listing flags in the rank-two interval or around the old edge. In particular all six permutations are fixed-point-free. [Subdivision, marks and inversion](bounded-edge-retriangulation.md)
+
+## Counting consequence and scope
+
+These common profiles retain the full exponential sphere-count question: an exponential bound on the sphere inputs at the specified profile for each $N$ would bound all sphere triangulations through $N$ by $e^{O(N)}$. Conversely the general sphere bound would bound each profile, since it lies at size $O(N)$ and colourings, orientation and rooting cost at most exponentially. The same reasoning works if both sides are restricted to integral homology spheres. For all sufficiently large $N$ the profile contains distinct topologies even after that restriction, for example the Poincaré homology sphere and $S^3$.
+
+Before integral-homology conditioning the very same profile also contains at least $\exp(cN\log N)$ nonspherical actual subgroups for all large $N$. To see this without any assertion about growth of homology spheres, fix an honest triangulation with $t_0$ tetrahedra of $\#^2(S^1\times S^2)$ and put $d=\lfloor N/t_0\rfloor$. Its group $F_2$ has at least $d!$ actual index-$d$ subgroups (one generator is a full cycle and the other permutation is arbitrary, dividing by the $(d-1)!$ nonroot labels). Their connected lifted triangulations have $dt_0$ tetrahedra and fundamental group free of rank $1+d$. Forgetting the cover has at most exponential ambiguity: simplexwise maps back to the fixed triangulation and a based lift require finitely many labels per simplex and at most $O(d)$ choices of a sheet. Apply the common-profile encoding. Its further exponential ambiguity leaves the claimed lower bound. Rooted colour-ordered outputs are actual one-square subgroups.
+
+Thus a sphere majorant depending only on these standalone proper-quotient group types, or any scalar functions of their finite-target counts, must assign its sphere weight to this entire profile. It cannot have an exponential aggregate over all coloured manifold inputs. On the integral-homology-conditioned ensemble this gives indistinguishability and full counting equivalence at one profile; no factorial lower bound for integral homology spheres is being used. The result does not determine the diagrams of quotient homomorphisms, or the joint lift constraints when the **same** representation is required to satisfy words drawn from different masks. Their union may contain all six types and then retains the global group.
+# Permuting one bank of exposed tetrahedron faces
+
+Let \(S_N\) count uncoloured sphere triangulations of size \(N\), and put \(n=N+1\). There are fixed families of face pairings parametrized by \(\mathfrak S_n\) such that, if \(M_N\) is the maximum number of sphere-producing permutations in one family, then
+\[
+                          C^{-N}M_N\le S_N\le C^N M_N .
+\]
+The sphere predicate in these coordinates is normal generation of a fixed free group by an explicit list of cyclic words. A direct constructive target is a set of sphere permutations rich in single transpositions in the very same framed ball. If \(d_i(\pi)\) counts the partners available at position \(i\) within that set, an average \(\sum_i\log(1+d_i)=\omega(n)\) suffices. [Fixed-bank switch entropy](permutation-sphere-switch-entropy.md)
+
+## A rooted tree with two banks
+
+Open a connected oriented table along every face pairing outside a dual spanning tree. The result is a stacked ball of \(N\) tetrahedra with \(2n\) boundary triangles. Root and frame one tetrahedron. Tree traversal, with children ordered by face slot, gives canonical addresses to every tetrahedron and exposed face. There are at most \(C^N\) rooted trees with these bounded port assignments and affine internal face maps. There are at most \(2^{2n}\) ways to split the exposed faces into two banks of size \(n\); list each bank by its canonical addresses. Frame each triangle compatibly with its boundary orientation. The frames and one fixed orientation-reversing reference triangle map determine all pairings
+\[
+                   L_i\longleftrightarrow R_{\pi(i)}
+                   \qquad (\pi\in\mathfrak S_n).
+\]
+Every completed oriented table occurs by choosing one side of each cut pair for the left bank and adjusting the opposite frames to give its face twists. Both finite factors of \(\Gamma=A_4*_{C_3}S_3\) act freely on the resulting flags, and transitivity follows from the tree.
+
+For a fixed framed ball and banks, a completed uncoloured table has at most \(C^N\) preimages. Choose its orientation, a root tetrahedron and frame, the subset of its \(2N\) dual edges forming the tree, and the bank and finite frame marks. Reopening gives the addressed ball and the right partner of every left face. This proves the lower inequality. Summing over the exponentially many choices of ball, banks and frames proves the upper inequality.
+
+The left translation \(\pi\mapsto g\pi\) moves the right partners and preserves the framed tree. This is a free transitive action on the marked parameter set. On forgetting the marks, the quotient has the fibre bound just proved; an individual translation need not define a map on unmarked classes. All endpoints have exactly \(N\) tetrahedra.
+
+## Exact relators and a test for a move
+
+Contract the dual tree. The outgoing crossings at \(L_i\) give a common free basis \(x_1,\ldots,x_n\) for the flag stabilizer \(H_\pi\cong F_n\) of each completion. On the \(6n\) individual sides of the exposed triangles form two matchings. The first, \(\alpha\), pairs the two incident triangle sides at each edge of the stacked ball's boundary sphere. Every edge of a stacked ball lies in its boundary, by induction on its terminal tetrahedron. The second, \(\beta_\pi\), consists of the three pairs of sides prescribed at each paired face. A component of \(\alpha\cup\beta_\pi\) is one complete edge return. Traverse it in either direction, writing \(x_i\) when crossing a \(\beta_\pi\)-edge from \(L_i\) to its right partner and \(x_i^{-1}\) on a reverse crossing. A step of \(\alpha\) goes around the edge inside the opened ball using only tree crossings. Thus the resulting cyclic words \(W_\pi\) have total raw length \(3n\) and give exactly
+\[
+                        Q_\pi=F_n/\langle\!\langle W_\pi\rangle\!\rangle .
+\]
+In the native notation \(Q_\pi=H_\pi/D_\pi\), where \(D_\pi\) is the normal closure in \(H_\pi\) of its based first returns of \(p=b^{-1}t\). This quotient is the fundamental group of the vertex-truncated manifold. If it vanishes, Poincaré–Lefschetz duality over \(\mathbb F_2\) makes the first homology of its boundary zero. The vertex links are spheres; capping gives a simply connected closed orientable 3-manifold, hence \(S^3\). Conversely a sphere completion has trivial \(Q_\pi\). [Native action and truncation proof](../sphere-subgroup-upper-bound.md)
+
+For a move changing partners on \(b\) left slots, delete the corresponding \(3b\) matching edges of \(\beta_\pi\). The remaining cycles give common relators, and the \(3b\) paths between the exposed endpoints carry fixed words. A path may consist of one \(\alpha\)-edge. Reconnection joins the same path ends in triples according to the actual affine face maps. Reading the reclosed circuits gives all remaining relators, at most \(3b\) of them. For example, if the old state is spherical and the new normal closure contains the images of all old relators under one automorphism of \(F_n\), the new state is spherical. Containment certificates are products of conjugates of the new relators. Stallings folding can verify membership in the ordinary groups generated by supplied conjugates. Failure for one such finite list leaves normal-closure membership open.
+
+## A quantitative return criterion
+
+One certified transposition comes from an embedded disk of two triangular faces. Suppose that two exposed matched pairs complete to triangles \(uvm,uvt\) with four distinct true vertices, meeting exactly in their common edge. Switch the face partners along the two sides of that disk, preserving \(u,v\) pointwise. At \(uv\) this splits its old return into two returns, each crossing precisely one of the two new face bridges. The old dual graph with the two crossings cut and the untouched edge relations attached has trivial fundamental group in a sphere: it is the spine of the complement of a regular neighbourhood of the disk and of separate vertex balls. Hence the two new one-bridge returns kill both new generators. The full group remains trivial, while the opposite vertices \(m,t\) merge. Reversing at the resulting two-face bigon restores the old chart. In a fixed bank this contributes to \(d_i\) only when the new face pairs still cross the two banks and both prescribed affine maps give the required hinge identification. A bank adapted to one switch does not certify these conditions for later switches.
+
+Let \(P\) be the lazy random walk of a symmetric generating set acting by left translation on \(G=\mathfrak S_n\), or on \(G=\mathfrak A_n\) within one parity coset. Use a family for which the operator norm on mean-zero functions is at most \(\lambda<1\) uniformly in \(n\). Bounded-size generators with this property exist. [Kassabov, *Symmetric Groups and Expander Graphs*](https://arxiv.org/abs/math/0505624)
+
+Let \(U\) be any nonempty subset whose completions satisfy \(D_\pi=H_\pi\). Use uniform probability on \(G\), set \(\mu=|U|/|G|\), and start uniformly in \(U\). The probability of an endpoint in \(U\) after \(k\) steps satisfies
+\[
+ q_k=\langle 1_U,P^k1_U\rangle/\mu
+       \le \mu+(1-\mu)\lambda^k .
+\]
+Indeed \(1_U-\mu\) has squared norm \(\mu(1-\mu)\). Intermediate states may be arbitrary face pairings. Hence any certified bound \(q_k\ge\lambda^k+\eta_N\) yields
+\[
+ S_N\ \ge\ C^{-N}|G|\,\eta_N/(1-\lambda^k).
+\]
+For example, it suffices to obtain this retention with \(\eta_N\ge\exp[-a n\log n]\) for a fixed \(a<1\) on an unbounded sequence of sizes. More generally it suffices that \(\log(|G|\eta_N/(1-\lambda^k))/N\) be unbounded above. The estimate that remains to be proved concerns returns to the full normal-generation event. The spectral gap bounds the error term in the displayed inequality.
+
+## Ambient automorphisms give at most six classes
+
+Simultaneous conjugation of the flag permutations renames the flags. Even precomposition by all automorphisms of \(\Gamma\) moves a subgroup conjugacy class to at most six classes. In the Bass–Serre tree the two maximal finite subgroup types are \(A=A_4\) and \(S=S_3\), the full vertex stabilizers. For their common \(C=C_3\), its fixed subtree consists of the vertex of type \(S\) and its two edges to vertices of type \(A\): \(C\) is normal in \(S\) and self-normalizing in \(A\). Thus an automorphism sends the vertex groups to vertices of their respective types incident to one edge. After an inner automorphism it preserves \(A,S,C\).
+
+Compatible restrictions form \(N_{\mathrm{Aut}(A)}(C)\times_{\mathrm{Aut}(C)}\mathrm{Aut}(S)\), and each pair extends over the amalgam. The two factors both have order six: \(\mathrm{Aut}(A_4)=S_4\) and its normalizer of \(C\) permutes the three letters in the support, while \(\mathrm{Aut}(S_3)=S_3\). Both maps onto \(\mathrm{Aut}(C)=C_2\) are surjective. Of the 18 compatible pairs the inner ones form the diagonal order-three group, since the simultaneous stabilizer of the endpoints of the standard tree edge is \(C\). The quotient is \(C_3\rtimes C_2\cong S_3\): common inversion reverses the residual order-three factor.
+
+codex
+There is a concrete obstruction: the Nielsen move \((\sigma_1,\sigma_2,\sigma_3)\mapsto(\sigma_1\sigma_2,\sigma_2,\sigma_3)\) sends an infinite family of sphere actions to actions with nontrivial surface-group return quotients, at the same degree. The finite monodromy group stays unchanged. I’m checking the explicit presentations and the implications for subgroup conjugacy and inverse fibres.
+
+exec
+/bin/zsh -lc 'ls -la worklogs; for p in /AGENTS.md /Users/AGENTS.md /Users/sasha/AGENTS.md /Users/sasha/Research/AGENTS.md /Users/sasha/Research/tetrahedral-enumeration/AGENTS.md /Users/sasha/Research/tetrahedral-enumeration/worklogs/AGENTS.md; do if test -f "$p"; then cat "$p"; fi; done' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+total 4840
+drwxr-xr-x   53 sasha  staff     1696 Dec  6 19:58 .
+drwxr-xr-x  537 sasha  staff    17184 Dec  6 17:20 ..
+-rw-r--r--    1 sasha  staff     2693 Dec  6 16:52 arbitrary-tangle-headless-prompt.txt
+-rw-r--r--    1 sasha  staff     3623 Dec  6 16:53 arbitrary-tangle-headless-result.md
+-rw-r--r--    1 sasha  staff  1078896 Dec  6 16:53 arbitrary-tangle-headless.log
+-rw-r--r--    1 sasha  staff     3292 Dec  6 18:51 batched-incidence-headless-prompt.txt
+-rw-r--r--    1 sasha  staff    11683 Dec  6 18:54 batched-incidence-headless-result.md
+-rw-r--r--    1 sasha  staff    51248 Dec  6 18:54 batched-incidence-headless.log
+-rw-r--r--    1 sasha  staff     4465 Dec  6 17:49 branched-iteration-headless-prompt.txt
+-rw-r--r--    1 sasha  staff     5232 Dec  6 17:52 branched-iteration-headless-result.md
+-rw-r--r--    1 sasha  staff    94037 Dec  6 17:52 branched-iteration-headless.log
+-rw-r--r--    1 sasha  staff    10780 Dec  6 18:27 branched-reset-candidate.md
+-rw-r--r--    1 sasha  staff     3588 Dec  6 19:37 c5-guard-action-headless-prompt.txt
+-rw-r--r--    1 sasha  staff    13256 Dec  6 19:43 c5-guard-action-headless-result.md
+-rw-r--r--    1 sasha  staff      694 Dec  6 19:44 c5-guard-action-headless-summary.txt
+-rw-r--r--    1 sasha  staff    90223 Dec  6 19:44 c5-guard-action-headless.log
+-rw-r--r--    1 sasha  staff     4375 Dec  6 19:03 fixed-sheet-pair-headless-prompt.txt
+-rw-r--r--    1 sasha  staff     5771 Dec  6 19:07 fixed-sheet-pair-headless-result.md
+-rw-r--r--    1 sasha  staff   112830 Dec  6 19:07 fixed-sheet-pair-headless.log
+-rw-r--r--    1 sasha  staff     2730 Dec  6 18:42 flexible-port-headless-prompt.txt
+-rw-r--r--    1 sasha  staff     8268 Dec  6 18:44 flexible-port-headless-result.md
+-rw-r--r--    1 sasha  staff    38908 Dec  6 18:44 flexible-port-headless.log
+-rw-r--r--    1 sasha  staff     2532 Dec  6 16:42 horizontal-strip-headless-prompt.txt
+-rw-r--r--    1 sasha  staff     4630 Dec  6 16:43 horizontal-strip-headless-result.md
+-rw-r--r--    1 sasha  staff    51752 Dec  6 16:43 horizontal-strip-headless.log
+-rw-r--r--    1 sasha  staff     4629 Dec  6 19:44 mother-group-permutation-coordinates.md
+-rw-r--r--    1 sasha  staff     2184 Dec  6 19:58 native-nielsen-headless-prompt.txt
+-rw-r--r--    1 sasha  staff        0 Dec  6 19:58 native-nielsen-headless-summary.txt
+-rw-r--r--    1 sasha  staff    29719 Dec  6 19:59 native-nielsen-headless.log
+-rw-r--r--    1 sasha  staff     2522 Dec  6 16:59 noncollapsible-routing-headless-prompt.txt
+-rw-r--r--    1 sasha  staff     4805 Dec  6 17:02 noncollapsible-routing-headless-result.md
+-rw-r--r--    1 sasha  staff   255240 Dec  6 17:02 noncollapsible-routing-headless.log
+-rw-r--r--    1 sasha  staff     2803 Dec  6 17:25 octahedral-enrichment-headless-prompt.txt
+-rw-r--r--    1 sasha  staff     5356 Dec  6 17:29 octahedral-enrichment-headless-result.md
+-rw-r--r--    1 sasha  staff    42061 Dec  6 17:29 octahedral-enrichment-headless.log
+-rw-r--r--    1 sasha  staff     9038 Dec  6 19:48 permutation-expander-sphere-sector.md
+-rw-r--r--    1 sasha  staff     5205 Dec  6 19:49 permutation-sphere-switch-entropy.md
+-rw-r--r--    1 sasha  staff     7392 Dec  6 19:56 pole-ring-permutation-actions.md
+-rw-r--r--    1 sasha  staff     2629 Dec  6 17:32 protected-cap-headless-prompt.txt
+-rw-r--r--    1 sasha  staff     8005 Dec  6 17:33 protected-cap-headless-result.md
+-rw-r--r--    1 sasha  staff    34941 Dec  6 17:33 protected-cap-headless.log
+-rw-r--r--    1 sasha  staff     3841 Dec  6 19:25 r12-registration-headless-prompt.txt
+-rw-r--r--    1 sasha  staff     3492 Dec  6 19:34 r12-registration-headless-result.md
+-rw-r--r--    1 sasha  staff    48616 Dec  6 19:28 r12-registration-headless.log
+-rw-r--r--    1 sasha  staff     2143 Dec  6 18:15 reusable-enrichment-headless-prompt.txt
+-rw-r--r--    1 sasha  staff     5864 Dec  6 18:29 reusable-enrichment-headless-result.md
+-rw-r--r--    1 sasha  staff   173747 Dec  6 18:29 reusable-enrichment-headless.log
+-rw-r--r--    1 sasha  staff     5600 Dec  6 19:35 station-gap-guard-disks.md
+-rw-r--r--    1 sasha  staff    17838 Dec  6 19:35 two-fan-interval-reversal.md
+-rw-r--r--    1 sasha  staff    13120 Dec  6 19:27 unordered-batches-and-prefix-headers.md
+-rw-r--r--    1 sasha  staff    10815 Dec  6 18:41 variable-degree-theta-telescope.md
+-rw-r--r--    1 sasha  staff    20241 Dec  6 19:42 verify_c5_guard_action.py
+-rw-r--r--    1 sasha  staff     4658 Dec  6 19:27 verify_r12_registration.py
+
+codex
+I also found an exact preservation rule on a restricted class: \((a,a,b)\mapsto(1,a,b)\) preserves the full return quotient for every transitive pair \((a,b)\). In both presentations, the duplicate-colour relations reduce the quotient to the same two-generator Stallings complex. This can give a new sphere subgroup conjugacy class at the same size, with a unique inverse on coloured classes; I have not found an unbounded counting gain from it.
+
+apply patch
+patch: completed
+/Users/sasha/Research/tetrahedral-enumeration/worklogs/native-nielsen-headless-result.md
+diff --git a/worklogs/native-nielsen-headless-result.md b/worklogs/native-nielsen-headless-result.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..1fca76230e200527fd55f70d1226e6275e6136a4
+--- /dev/null
++++ b/worklogs/native-nielsen-headless-result.md
+@@ -0,0 +1,178 @@
++# Same-degree Nielsen operations and the full native return quotient
++
++## Result
++
++There is an exact, nontrivial restricted preservation rule:
++
++\[
++                 (a,a,b)\longmapsto(1,a,b).
++\tag{1}
++\]
++
++It is the Nielsen operation \(x\mapsto xy^{-1}\), evaluated on the triple, and preserves the **full** return quotient for every transitive pair \((a,b)\). The proof is a direct identification of presentations, not an argument about the finite monodromy image. On its sphere locus it preserves the number \(2q\) of tetrahedra. It is bijective between the indicated loci of unlabelled coloured actions and can produce distinct \(\Gamma\)-conjugacy classes.
++
++However, the unrestricted elementary move
++
++\[
++                  T:(a,b,c)\longmapsto(ab,b,c)
++\tag{2}
++\]
++
++does **not** preserve the sphere event or even the full return quotient. For every odd \(q\ge3\), with \(s\) a \(q\)-cycle,
++
++\[
++ Q(s,s,1)=1,\qquad
++ Q(s^2,s,1)\cong\pi_1(\Sigma_{(q-1)/2}).
++\tag{3}
++\]
++
++The first action is a sphere crystallization. Both triples generate exactly the same transitive cyclic permutation group. At \(q=3\), the second quotient is explicitly \(\mathbb Z^2\). This is a failure of normal generation inside the stabilizer, despite preservation of the monodromy image and its generating property.
++
++More sharply, the entire \(q\)-endpoint orbit of \((s,s,1)\) under powers of \(T\) has exactly two sphere endpoints when \(q>1\). Thus even this elementary product-replacement orbit cannot be regarded as a sphere-preserving walk. Rule (1) supplies a genuine restricted bridge, but no unbounded enrichment or superexponential sphere lower bound is established here.
++
++## The presentation being compared
++
++Use \(F=F(x,y,z)\), with \(x=t_1t_0\), \(y=t_2t_0\), \(z=t_3t_0\), and right permutation actions. Let \(X_\rho\) be the complete Stallings graph on the \(q\) black vertices. Each vertex has an outgoing edge of each of the three labels. Its based fundamental group is the index-\(q\) subgroup \(H_\rho\), of rank \(2q+1\).
++
++After contracting the colour-zero matching, the six peripheral conjugacy classes can be represented by
++
++\[
++             \mathcal P=\{x,y,z,xy^{-1},xz^{-1},yz^{-1}\}.
++\]
++
++For each \(w\in\mathcal P\), attach one disk along each first-return cycle of \(w\) in \(X_\rho\). If a cycle has length \(\ell\) and a path \(u\) connects the base vertex to its starting vertex, its based relation is \(uw^\ell u^{-1}\in H_\rho\). Choices of starting vertex and connecting paths only conjugate or invert the relations. Write
++
++\[
++ Q(\rho)=H_\rho/R_\rho,
++ \qquad R_\rho=\langle\!\langle\text{all these based returns}\rangle\!\rangle_{H_\rho}.
++\]
++
++This is the actual full native return quotient in the supplied dictionary. No proper-subset surrogate is used below.
++
++For \(\alpha\in\operatorname{Aut}(F)\), let \(\rho'=\rho\circ\alpha\). Then \(H_{\rho'}=\alpha^{-1}(H_\rho)\). Under the isomorphism \(\alpha:H_{\rho'}\to H_\rho\), the new return subgroup becomes the normal closure of the first returns of **\(\alpha(\mathcal P)\)** in the old action. Thus the relevant exact test is
++
++\[
++ \langle\!\langle\operatorname{Ret}_{\rho}(\alpha(\mathcal P))\rangle\!\rangle_{H_\rho}
++ \stackrel{?}{=}
++ \langle\!\langle\operatorname{Ret}_{\rho}(\mathcal P)\rangle\!\rangle_{H_\rho}.
++\tag{4}
++\]
++
++Abstract quotient isomorphism could also be proved by another identification; equality (4) is the test for the canonical one. For \(T\), \(\alpha(x)=xy\), \(\alpha(y)=y\), \(\alpha(z)=z\), and
++
++\[
++ \alpha(\mathcal P)=\{xy,y,z,x,xyz^{-1},yz^{-1}\}.
++\]
++
++In particular, \(xy^{-1}\) and \(xz^{-1}\) have been replaced. A Nielsen change of ambient free basis has not merely changed the written basis of the same peripheral presentation.
++
++## Exact preservation on the duplicate-colour locus
++
++Let \(\langle a,b\rangle\) act transitively. Compare
++
++\[
++                  \rho=(a,a,b),\qquad \rho'=(1,a,b).
++\]
++
++In \(X_\rho\), the \(x\)-edge and \(y\)-edge from each vertex have the same endpoint. Every \(xy^{-1}\) return is consequently a bigon. Its relation identifies those two oriented edges. Eliminating the \(x\)-edges with these relations leaves the two-letter graph with \(y\)-action \(a\) and \(z\)-action \(b\). The remaining disk relations are:
++
++* the \(y\)-cycles, twice if their duplicate \(x\)-cycles are retained;
++* the \(z\)-cycles;
++* the \(yz^{-1}\)-cycles, twice if their duplicate \(xz^{-1}\)-cycles are retained.
++
++Duplicate relators have no effect on the quotient.
++
++In \(X_{\rho'}\), every \(x\)-edge is a loop and its one-step \(x\) return kills it. Eliminating these loops leaves exactly the same two-letter graph. The \(xy^{-1}\) returns become the inverse \(y\)-cycle relations; the \(xz^{-1}\) returns become the inverse \(z\)-cycle relations. The other three families are the \(y,z,yz^{-1}\) families just described. The two presentations therefore give a specified isomorphism
++
++\[
++ Q(a,a,b)\cong Q(1,a,b)
++ \cong \pi_1 X(a,b)/\langle\!\langle
++       \text{all }y,z,yz^{-1}\text{ returns}
++                              \rangle\!\rangle.
++\tag{5}
++\]
++
++These eliminations can be made after choosing any common spanning tree in the surviving two-letter graph, so they are ordinary presentation/Tietze eliminations in the respective stabilizers.
++
++For clarity, this common quotient is a surface group. Restore the contracted zero matching: one obtains the connected bipartite three-coloured graph with matchings \(1,a,b\), filled along all its two-colour circles. Give positive and negative vertices opposite cyclic colour orders. This is a closed orientable surface: each vertex has a circular link, and each edge borders two disks. If \(c(u)\) denotes the number of cycles, including fixed points, its genus satisfies
++
++\[
++             2-2g=c(a)+c(b)+c(ab^{-1})-q.
++\tag{6}
++\]
++
++The surface identification is also a presentation proof: after the zero matching contracts, its edge and face presentation is exactly the last presentation in (5).
++
++Thus (1) preserves every quotient on this locus, not just the trivial quotient. Its sphere locus is precisely the planar locus \(g=0\). The three-colour residues involving both duplicate matchings and one other matching are planar component by component: a component of size \(m\) has two equal matchings and one cyclic matching, with \(m+2\) bicoloured circles. The other residues are copies of the surface in (6). Consequently, when \(g=0\), both four-coloured graphs have spherical vertex links, and (5) gives trivial fundamental group. They are closed orientable simply connected 3-manifolds, hence spheres. This verifies the manifold condition directly, in addition to full normal generation.
++
++This is a substantial parameterized class: any transitive pair whose associated three-coloured surface is planar is allowed. There is no claimed counting richness sufficient for the research target. The identity depends on the duplicate matching and does not extend by the same proof to arbitrary triples.
++
++## An explicit obstruction to the unrestricted move
++
++Set \(\rho=(s,s,1)\), with \(s=(0\ 1\ \cdots\ q-1)\). Killing the \(z\)-loops and identifying the parallel \(x,y\)-edges reduces its full presentation to a single directed \(q\)-cycle with a disk attached. Therefore \(Q(\rho)=1\). Every three-colour residue is connected and planar: its three bicoloured counts are \(q,1,1\). The input is indeed a sphere crystallization with four vertices.
++
++The new action is \(T\rho=(s^2,s,1)\). Again the \(z\)-loops are killed. Its \(xz^{-1}\) and \(yz^{-1}\) returns then duplicate the \(x\)- and \(y\)-cycle relations. What remains is the surface presentation for matchings \(1,s^2,s\). For odd \(q\), all of \(s^2,s,s^2s^{-1}\) are \(q\)-cycles. Equation (6) gives genus \((q-1)/2\), proving (3).
++
++Here is the explicit small presentation, requiring no search. At \(q=3\), write \(a_i\) for the \(x\)-edge \(i\to i+2\), and \(b_i\) for the \(y\)-edge \(i\to i+1\), with subscripts modulo three. Contract \(b_0,b_1\); the \(y\)-cycle relation kills \(b_2\). The \(x\)-cycle follows indices \(0,2,1\), while the \(xy^{-1}\)-cycle follows \(0,1,2\). Hence
++
++\[
++ Q(s^2,s,1)=
++ \langle a_0,a_1,a_2\mid a_0a_2a_1, a_0a_1a_2\rangle.
++\]
++
++Eliminate \(a_2=a_1^{-1}a_0^{-1}\) using the second relation. The first becomes \(a_0a_1^{-1}a_0^{-1}a_1\). Thus
++
++\[
++                         Q(s^2,s,1)\cong\mathbb Z^2.
++\]
++
++In particular the new return subgroup is proper already after abelianization. There cannot be an Andrews–Curtis or Tietze certificate identifying the full old and new normal closures under any stabilizer isomorphism: the quotients are not isomorphic.
++
++The output has positive-genus vertex links. This does not weaken the counterexample: staying in the native sphere sector requires preventing exactly this failure. The example does not assert failure on every possible specially constrained manifold-to-manifold Nielsen domain.
++
++## All endpoints of this single Nielsen orbit
++
++For any integer \(k\),
++
++\[
++                       T^k\rho=(s^{k+1},s,1).
++\]
++
++There are exactly \(q\) such endpoints even after simultaneous conjugation: a conjugacy between two endpoints must centralize the second coordinate \(s\), and hence cannot change the first power of \(s\). Their full quotients are surface groups of genus
++
++\[
++ g_k=\frac{q+1-\gcd(q,k+1)-\gcd(q,k)}2,
++\tag{7}
++\]
++
++where \(\gcd(q,0)=q\). If neither \(k\) nor \(k+1\) is divisible by \(q\), both gcds are proper divisors, each at most \(q/2\); their sum is smaller than \(q+1\). If either is divisible by \(q\), the other gcd is one. Thus
++
++\[
++ Q(T^k\rho)=1
++ \quad\Longleftrightarrow\quad
++ k\equiv0\text{ or }-1\pmod q.
++\]
++
++Those two endpoints are \((s,s,1)\) and \((1,s,1)\), exactly the pair supplied by (1). All endpoints have the same monodromy image \(C_q\). The argument works for even as well as odd \(q>1\); the odd assumption was only used to simplify (3).
++
++## Conjugacy classes, inverse fibres, and the counting gap
++
++Every fixed Nielsen automorphism gives a bijection on transitive labelled triples and commutes with simultaneous conjugation. It therefore gives a bijection on \(F\)-conjugacy classes of index-\(q\) subgroups. In particular (1), restricted to its source and target loci, has inverse \((1,a,b)\mapsto(a,a,b)\) and inverse fibre exactly one on coloured unbased classes. This is not a simultaneous relabelling.
++
++It need not descend to a function on \(\Gamma\)-conjugacy classes without choosing a coloured representative. Nevertheless the inverse ambiguity is bounded. For a fixed subgroup \(H\le F\), the subgroups in its \(\Gamma\)-conjugacy class that lie in \(F\) occupy at most \([\Gamma:F]=24\) different \(F\)-conjugacy classes. Indeed, write a conjugating element as \(fr\), using 24 left coset representatives \(r\) and \(f\in F\); its conjugate is \(F\)-conjugate to \(rHr^{-1}\). Consequently, choosing one admissible representative per source \(\Gamma\)-class gives at most 24 source classes per target class under this injective map on \(F\)-classes.
++
++The example above shows actual new uncoloured endpoints: \((s,s,1)\) has four triangulation vertices, whereas \((1,s,1)\) has \(q+3\). For the latter, the residue on the three identity matchings has \(q\) components and each other three-colour residue is connected. For \(q>1\) these cannot be the same uncoloured triangulation or \(\Gamma\)-conjugacy class. Both have \(2q\) tetrahedra.
++
++Bounded inverse fibres for **one** operation only transfer existing counts. An enrichment requires a large set of distinct certified sphere endpoints per input, with controlled collisions after forgetting the input and operation parameter. Long words in Nielsen generators do not supply such a set merely by being distinct words. The exact orbit computation (7) demonstrates the distinction at fixed degree: its many distinct endpoints yield just two spheres.
++
++Likewise, an Andrews–Curtis operation on the return relators inside a fixed \(H\) preserves their normal closure but leaves the action unchanged unless one separately realizes the altered relations as all six actual return families of another degree-\(q\) action. Formula (4) is the missing realization test. Product replacement preserves the generated finite permutation group; (3) proves that this is insufficient even when the image itself is unchanged. Forcing natural \(A_q/S_q\) monodromy with extra sheets does not supply a realization or retention proof at the original degree.
++
++An expansion argument would need certified retention of the full normal-generation event in its **endpoint** space. Neither preservation of the finite image nor a spectral gap for a larger product-replacement space proves that retention. No such estimate is obtained here.
++
++## Status
++
++**Proved:** the exact restricted quotient-preserving Nielsen transformation (1); preservation of spheres on its planar locus; injectivity on \(F\)-conjugacy classes and constant inverse ambiguity on chosen \(\Gamma\)-representatives; examples of distinct uncoloured sphere endpoints; and the explicit unrestricted obstruction (3), strengthened to the complete endpoint criterion (7).
++
++**Unresolved:** a same-degree transformation system on a sphere class that yields an unbounded logarithmic gain per tetrahedron after endpoint collisions. No assertion that all possible Nielsen-based mechanisms fail is justified. The obstruction is precise: the peripheral first-return normal closure is not invariant under an elementary Nielsen transvection, and the duplicate-colour identity only repairs this on its specified locus. There is no superexponential lower bound from the present result.
++
++Inputs used: [native primitive sphere actions](../native-primitive-sphere-actions.md), the presentation and proper-mask discussion in [proper colour return quotients](../proper-colour-return-quotients.md), and [permutation expander sphere sector](permutation-expander-sphere-sector.md). All calculations above are direct presentation arguments; no census, symbolic enumeration, geometric gadget family, or additional process was used.
+
+apply patch
+patch: completed
+/Users/sasha/Research/tetrahedral-enumeration/worklogs/native-nielsen-headless-result.md
+diff --git a/worklogs/native-nielsen-headless-result.md b/worklogs/native-nielsen-headless-result.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..0dfdde8e8592c5a6fc9f320bdaa4423eaa02a8bb
+--- /dev/null
++++ b/worklogs/native-nielsen-headless-result.md
+@@ -0,0 +1,178 @@
++# Same-degree Nielsen operations and the full native return quotient
++
++## Result
++
++There is an exact, nontrivial restricted preservation rule:
++
++\[
++                 (a,a,b)\longmapsto(1,a,b).
++\tag{1}
++\]
++
++It is the Nielsen operation \(x\mapsto xy^{-1}\), evaluated on the triple, and preserves the **full** return quotient for every transitive pair \((a,b)\). The proof is a direct identification of presentations, not an argument about the finite monodromy image. On its sphere locus it preserves the number \(2q\) of tetrahedra. It is bijective between the indicated loci of unlabelled coloured actions and can produce distinct \(\Gamma\)-conjugacy classes.
++
++However, the unrestricted elementary move
++
++\[
++                  T:(a,b,c)\longmapsto(ab,b,c)
++\tag{2}
++\]
++
++does **not** preserve the sphere event or even the full return quotient. For every odd \(q\ge3\), with \(s\) a \(q\)-cycle,
++
++\[
++ Q(s,s,1)=1,\qquad
++ Q(s^2,s,1)\cong\pi_1(\Sigma_{(q-1)/2}).
++\tag{3}
++\]
++
++The first action is a sphere crystallization. Both triples generate exactly the same transitive cyclic permutation group. At \(q=3\), the second quotient is explicitly \(\mathbb Z^2\). This is a failure of normal generation inside the stabilizer, despite preservation of the monodromy image and its generating property.
++
++More sharply, the entire \(q\)-endpoint orbit of \((s,s,1)\) under powers of \(T\) has exactly two sphere endpoints when \(q>1\). Thus even this elementary product-replacement orbit cannot be regarded as a sphere-preserving walk. Rule (1) supplies a genuine restricted bridge, but no unbounded enrichment or superexponential sphere lower bound is established here.
++
++## The presentation being compared
++
++Use \(F=F(x,y,z)\), with \(x=t_1t_0\), \(y=t_2t_0\), \(z=t_3t_0\), and right permutation actions. Let \(X_\rho\) be the complete Stallings graph on the \(q\) black vertices. Each vertex has an outgoing edge of each of the three labels. Its based fundamental group is the index-\(q\) subgroup \(H_\rho\), of rank \(2q+1\).
++
++After contracting the colour-zero matching, the six peripheral conjugacy classes can be represented by
++
++\[
++             \mathcal P=\{x,y,z,xy^{-1},xz^{-1},yz^{-1}\}.
++\]
++
++For each \(w\in\mathcal P\), attach one disk along each first-return cycle of \(w\) in \(X_\rho\). If a cycle has length \(\ell\) and a path \(u\) connects the base vertex to its starting vertex, its based relation is \(uw^\ell u^{-1}\in H_\rho\). Choices of starting vertex and connecting paths only conjugate or invert the relations. Write
++
++\[
++ Q(\rho)=H_\rho/R_\rho,
++ \qquad R_\rho=\langle\!\langle\text{all these based returns}\rangle\!\rangle_{H_\rho}.
++\]
++
++This is the actual full native return quotient in the supplied dictionary. No proper-subset surrogate is used below.
++
++For \(\alpha\in\operatorname{Aut}(F)\), let \(\rho'=\rho\circ\alpha\). Then \(H_{\rho'}=\alpha^{-1}(H_\rho)\). Under the isomorphism \(\alpha:H_{\rho'}\to H_\rho\), the new return subgroup becomes the normal closure of the first returns of **\(\alpha(\mathcal P)\)** in the old action. Thus the relevant exact test is
++
++\[
++ \langle\!\langle\operatorname{Ret}_{\rho}(\alpha(\mathcal P))\rangle\!\rangle_{H_\rho}
++ \stackrel{?}{=}
++ \langle\!\langle\operatorname{Ret}_{\rho}(\mathcal P)\rangle\!\rangle_{H_\rho}.
++\tag{4}
++\]
++
++Abstract quotient isomorphism could also be proved by another identification; equality (4) is the test for the canonical one. For \(T\), \(\alpha(x)=xy\), \(\alpha(y)=y\), \(\alpha(z)=z\), and
++
++\[
++ \alpha(\mathcal P)=\{xy,y,z,x,xyz^{-1},yz^{-1}\}.
++\]
++
++In particular, \(xy^{-1}\) and \(xz^{-1}\) have been replaced. A Nielsen change of ambient free basis has not merely changed the written basis of the same peripheral presentation.
++
++## Exact preservation on the duplicate-colour locus
++
++Let \(\langle a,b\rangle\) act transitively. Compare
++
++\[
++                  \rho=(a,a,b),\qquad \rho'=(1,a,b).
++\]
++
++In \(X_\rho\), the \(x\)-edge and \(y\)-edge from each vertex have the same endpoint. Every \(xy^{-1}\) return is consequently a bigon. Its relation identifies those two oriented edges. Eliminating the \(x\)-edges with these relations leaves the two-letter graph with \(y\)-action \(a\) and \(z\)-action \(b\). The remaining disk relations are:
++
++* the \(y\)-cycles, twice if their duplicate \(x\)-cycles are retained;
++* the \(z\)-cycles;
++* the \(yz^{-1}\)-cycles, twice if their duplicate \(xz^{-1}\)-cycles are retained.
++
++Duplicate relators have no effect on the quotient.
++
++In \(X_{\rho'}\), every \(x\)-edge is a loop and its one-step \(x\) return kills it. Eliminating these loops leaves exactly the same two-letter graph. The \(xy^{-1}\) returns become the inverse \(y\)-cycle relations; the \(xz^{-1}\) returns become the inverse \(z\)-cycle relations. The other three families are the \(y,z,yz^{-1}\) families just described. The two presentations therefore give a specified isomorphism
++
++\[
++ Q(a,a,b)\cong Q(1,a,b)
++ \cong \pi_1 X(a,b)/\langle\!\langle
++       \text{all }y,z,yz^{-1}\text{ returns}
++                              \rangle\!\rangle.
++\tag{5}
++\]
++
++These eliminations can be made after choosing any common spanning tree in the surviving two-letter graph, so they are ordinary presentation/Tietze eliminations in the respective stabilizers.
++
++For clarity, this common quotient is a surface group. Restore the contracted zero matching: one obtains the connected bipartite three-coloured graph with matchings \(1,a,b\), filled along all its two-colour circles. Give positive and negative vertices opposite cyclic colour orders. This is a closed orientable surface: each vertex has a circular link, and each edge borders two disks. If \(c(u)\) denotes the number of cycles, including fixed points, its genus satisfies
++
++\[
++             2-2g=c(a)+c(b)+c(ab^{-1})-q.
++\tag{6}
++\]
++
++The surface identification is also a presentation proof: after the zero matching contracts, its edge and face presentation is exactly the last presentation in (5).
++
++Thus (1) preserves every quotient on this locus, not just the trivial quotient. Its sphere locus is precisely the planar locus \(g=0\). The three-colour residues involving both duplicate matchings and one other matching are planar component by component: a component of size \(m\) has two equal matchings and one cyclic matching, with \(m+2\) bicoloured circles. The other residues are copies of the surface in (6). Consequently, when \(g=0\), both four-coloured graphs have spherical vertex links, and (5) gives trivial fundamental group. They are closed orientable simply connected 3-manifolds, hence spheres. This verifies the manifold condition directly, in addition to full normal generation.
++
++This is a substantial parameterized class: any transitive pair whose associated three-coloured surface is planar is allowed. There is no claimed counting richness sufficient for the research target. The identity depends on the duplicate matching and does not extend by the same proof to arbitrary triples.
++
++## An explicit obstruction to the unrestricted move
++
++Set \(\rho=(s,s,1)\), with \(s=(0\ 1\ \cdots\ q-1)\). Killing the \(z\)-loops and identifying the parallel \(x,y\)-edges reduces its full presentation to a single directed \(q\)-cycle with a disk attached. Therefore \(Q(\rho)=1\). Every three-colour residue is connected and planar: its three bicoloured counts are \(q,1,1\). The input is indeed a sphere crystallization with four vertices.
++
++The new action is \(T\rho=(s^2,s,1)\). Again the \(z\)-loops are killed. Its \(xz^{-1}\) and \(yz^{-1}\) returns then duplicate the \(x\)- and \(y\)-cycle relations. What remains is the surface presentation for matchings \(1,s^2,s\). For odd \(q\), all of \(s^2,s,s^2s^{-1}\) are \(q\)-cycles. Equation (6) gives genus \((q-1)/2\), proving (3).
++
++Here is the explicit small presentation, requiring no search. At \(q=3\), write \(a_i\) for the \(x\)-edge \(i\to i+2\), and \(b_i\) for the \(y\)-edge \(i\to i+1\), with subscripts modulo three. Contract \(b_0,b_1\); the \(y\)-cycle relation kills \(b_2\). The \(x\)-cycle follows indices \(0,2,1\), while the \(xy^{-1}\)-cycle follows \(0,1,2\). Hence
++
++\[
++ Q(s^2,s,1)=
++ \langle a_0,a_1,a_2\mid a_0a_2a_1, a_0a_1a_2\rangle.
++\]
++
++Eliminate \(a_2=a_1^{-1}a_0^{-1}\) using the second relation. The first becomes \(a_0a_1^{-1}a_0^{-1}a_1\). Thus
++
++\[
++                         Q(s^2,s,1)\cong\mathbb Z^2.
++\]
++
++In particular the new return subgroup is proper already after abelianization. There cannot be an Andrews–Curtis or Tietze certificate identifying the full old and new normal closures under any stabilizer isomorphism: the quotients are not isomorphic.
++
++The output has positive-genus vertex links. This does not weaken the counterexample: staying in the native sphere sector requires preventing exactly this failure. The example does not assert failure on every possible specially constrained manifold-to-manifold Nielsen domain.
++
++## All endpoints of this single Nielsen orbit
++
++For any integer \(k\),
++
++\[
++                       T^k\rho=(s^{k+1},s,1).
++\]
++
++There are exactly \(q\) such endpoints even after simultaneous conjugation: a conjugacy between two endpoints must centralize the second coordinate \(s\), and hence cannot change the first power of \(s\). Their full quotients are surface groups of genus
++
++\[
++ g_k=\frac{q+1-\gcd(q,k+1)-\gcd(q,k)}2,
++\tag{7}
++\]
++
++where \(\gcd(q,0)=q\). If neither \(k\) nor \(k+1\) is divisible by \(q\), both gcds are proper divisors, each at most \(q/2\); their sum is smaller than \(q+1\). If either is divisible by \(q\), the other gcd is one. Thus
++
++\[
++ Q(T^k\rho)=1
++ \quad\Longleftrightarrow\quad
++ k\equiv0\text{ or }-1\pmod q.
++\]
++
++Those two endpoints are \((s,s,1)\) and \((1,s,1)\), exactly the pair supplied by (1). All endpoints have the same monodromy image \(C_q\). The argument works for even as well as odd \(q>1\); the odd assumption was only used to simplify (3).
++
++## Conjugacy classes, inverse fibres, and the counting gap
++
++Every fixed Nielsen automorphism gives a bijection on transitive labelled triples and commutes with simultaneous conjugation. It therefore gives a bijection on \(F\)-conjugacy classes of index-\(q\) subgroups. In particular (1), restricted to its source and target loci, has inverse \((1,a,b)\mapsto(a,a,b)\) and inverse fibre exactly one on coloured unbased classes. This is not a simultaneous relabelling.
++
++It need not descend to a function on \(\Gamma\)-conjugacy classes without choosing a coloured representative. Nevertheless the inverse ambiguity is bounded. For a fixed subgroup \(H\le F\), the subgroups in its \(\Gamma\)-conjugacy class that lie in \(F\) occupy at most \([\Gamma:F]=24\) different \(F\)-conjugacy classes. Indeed, write a conjugating element as \(fr\), using 24 representatives \(r\) for \(F\backslash\Gamma\) and \(f\in F\); its conjugate is \(F\)-conjugate to \(rHr^{-1}\). Consequently, choosing one admissible representative per source \(\Gamma\)-class gives at most 24 source classes per target class under this injective map on \(F\)-classes.
++
++The example above shows actual new uncoloured endpoints: \((s,s,1)\) has four triangulation vertices, whereas \((1,s,1)\) has \(q+3\). For the latter, the residue on the three identity matchings has \(q\) components and each other three-colour residue is connected. For \(q>1\) these cannot be the same uncoloured triangulation or \(\Gamma\)-conjugacy class. Both have \(2q\) tetrahedra.
++
++Bounded inverse fibres for **one** operation only transfer existing counts. An enrichment requires a large set of distinct certified sphere endpoints per input, with controlled collisions after forgetting the input and operation parameter. Long words in Nielsen generators do not supply such a set merely by being distinct words. The exact orbit computation (7) demonstrates the distinction at fixed degree: its many distinct endpoints yield just two spheres.
++
++Likewise, an Andrews–Curtis operation on the return relators inside a fixed \(H\) preserves their normal closure but leaves the action unchanged unless one separately realizes the altered relations as all six actual return families of another degree-\(q\) action. Formula (4) is the missing realization test. Product replacement preserves the generated finite permutation group; (3) proves that this is insufficient even when the image itself is unchanged. Forcing natural \(A_q/S_q\) monodromy with extra sheets does not supply a realization or retention proof at the original degree.
++
++An expansion argument would need certified retention of the full normal-generation event in its **endpoint** space. Neither preservation of the finite image nor a spectral gap for a larger product-replacement space proves that retention. No such estimate is obtained here.
++
++## Status
++
++**Proved:** the exact restricted quotient-preserving Nielsen transformation (1); preservation of spheres on its planar locus; injectivity on \(F\)-conjugacy classes and constant inverse ambiguity on chosen \(\Gamma\)-representatives; examples of distinct uncoloured sphere endpoints; and the explicit unrestricted obstruction (3), strengthened to the complete endpoint criterion (7).
++
++**Unresolved:** a same-degree transformation system on a sphere class that yields an unbounded logarithmic gain per tetrahedron after endpoint collisions. No assertion that all possible Nielsen-based mechanisms fail is justified. The obstruction is precise: the peripheral first-return normal closure is not invariant under an elementary Nielsen transvection, and the duplicate-colour identity only repairs this on its specified locus. There is no superexponential lower bound from the present result.
++
++Inputs used: [native primitive sphere actions](../native-primitive-sphere-actions.md), the presentation and proper-mask discussion in [proper colour return quotients](../proper-colour-return-quotients.md), and [permutation expander sphere sector](permutation-expander-sphere-sector.md). All calculations above are direct presentation arguments; no census, symbolic enumeration, geometric gadget family, or additional process was used.
+
+exec
+/bin/zsh -lc 'wc -w worklogs/native-nielsen-headless-result.md; git diff --name-only; git status --short -- worklogs/native-nielsen-headless-result.md' in /Users/sasha/Research/tetrahedral-enumeration
+ exited 128 in 0ms:
+    1854 worklogs/native-nielsen-headless-result.md
+warning: Not a git repository. Use --no-index to compare two paths outside a working tree
+usage: git diff --no-index [<options>] <path> <path> [<pathspec>...]
+
+Diff output format options
+    -p, --patch           generate patch
+    -s, --no-patch        suppress diff output
+    -u                    generate patch
+    -U, --unified[=<n>]   generate diffs with <n> lines context
+    -W, --[no-]function-context
+                          generate diffs with <n> lines context
+    --raw                 generate the diff in raw format
+    --patch-with-raw      synonym for '-p --raw'
+    --patch-with-stat     synonym for '-p --stat'
+    --numstat             machine friendly --stat
+    --shortstat           output only the last line of --stat
+    -X, --dirstat[=<param1>,<param2>...]
+                          output the distribution of relative amount of changes for each sub-directory
+    --cumulative          synonym for --dirstat=cumulative
+    --dirstat-by-file[=<param1>,<param2>...]
+                          synonym for --dirstat=files,<param1>,<param2>...
+    --check               warn if changes introduce conflict markers or whitespace errors
+    --summary             condensed summary such as creations, renames and mode changes
+    --name-only           show only names of changed files
+    --name-status         show only names and status of changed files
+    --stat[=<width>[,<name-width>[,<count>]]]
+                          generate diffstat
+    --stat-width <width>  generate diffstat with a given width
+    --stat-name-width <width>
+                          generate diffstat with a given name width
+    --stat-graph-width <width>
+                          generate diffstat with a given graph width
+    --stat-count <count>  generate diffstat with limited lines
+    --[no-]compact-summary
+                          generate compact summary in diffstat
+    --binary              output a binary diff that can be applied
+    --[no-]full-index     show full pre- and post-image object names on the "index" lines
+    --[no-]color[=<when>] show colored diff
+    --ws-error-highlight <kind>
+                          highlight whitespace errors in the 'context', 'old' or 'new' lines in the diff
+    -z                    do not munge pathnames and use NULs as output field terminators in --raw or --numstat
+    --[no-]abbrev[=<n>]   use <n> digits to display object names
+    --src-prefix <prefix> show the given source prefix instead of "a/"
+    --dst-prefix <prefix> show the given destination prefix instead of "b/"
+    --line-prefix <prefix>
+                          prepend an additional prefix to every line of output
+    --no-prefix           do not show any source or destination prefix
+    --default-prefix      use default prefixes a/ and b/
+    --inter-hunk-context <n>
+                          show context between diff hunks up to the specified number of lines
+    --output-indicator-new <char>
+                          specify the character to indicate a new line instead of '+'
+    --output-indicator-old <char>
+                          specify the character to indicate an old line instead of '-'
+    --output-indicator-context <char>
+                          specify the character to indicate a context instead of ' '
+
+Diff rename options
+    -B, --break-rewrites[=<n>[/<m>]]
+                          break complete rewrite changes into pairs of delete and create
+    -M, --find-renames[=<n>]
+                          detect renames
+    -D, --irreversible-delete
+                          omit the preimage for deletes
+    -C, --find-copies[=<n>]
+                          detect copies
+    --[no-]find-copies-harder
+                          use unmodified files as source to find copies
+    --no-renames          disable rename detection
+    --[no-]rename-empty   use empty blobs as rename source
+    --[no-]follow         continue listing the history of a file beyond renames
+    -l <n>                prevent rename/copy detection if the number of rename/copy targets exceeds given limit
+
+Diff algorithm options
+    --minimal             produce the smallest possible diff
+    -w, --ignore-all-space
+                          ignore whitespace when comparing lines
+    -b, --ignore-space-change
+                          ignore changes in amount of whitespace
+    --ignore-space-at-eol ignore changes in whitespace at EOL
+    --ignore-cr-at-eol    ignore carrier-return at the end of line
+    --ignore-blank-lines  ignore changes whose lines are all blank
+    -I, --[no-]ignore-matching-lines <regex>
+                          ignore changes whose all lines match <regex>
+    --[no-]indent-heuristic
+                          heuristic to shift diff hunk boundaries for easy reading
+    --patience            generate diff using the "patience diff" algorithm
+    --histogram           generate diff using the "histogram diff" algorithm
+    --diff-algorithm <algorithm>
+                          choose a diff algorithm
+    --anchored <text>     generate diff using the "anchored diff" algorithm
+    --word-diff[=<mode>]  show word diff, using <mode> to delimit changed words
+    --word-diff-regex <regex>
+                          use <regex> to decide what a word is
+    --color-words[=<regex>]
+                          equivalent to --word-diff=color --word-diff-regex=<regex>
+    --[no-]color-moved[=<mode>]
+                          moved lines of code are colored differently
+    --[no-]color-moved-ws <mode>
+                          how white spaces are ignored in --color-moved
+
+Other diff options
+    --[no-]relative[=<prefix>]
+                          when run from subdir, exclude changes outside and show relative paths
+    -a, --[no-]text       treat all files as text
+    -R                    swap two inputs, reverse the diff
+    --[no-]exit-code      exit with 1 if there were differences, 0 otherwise
+    --[no-]quiet          disable all output of the program
+    --[no-]ext-diff       allow an external diff helper to be executed
+    --[no-]textconv       run external text conversion filters when comparing binary files
+    --ignore-submodules[=<when>]
+                          ignore changes to submodules in the diff generation
+    --submodule[=<format>]
+                          specify how differences in submodules are shown
+    --ita-invisible-in-index
+                          hide 'git add -N' entries from the index
+    --ita-visible-in-index
+                          treat 'git add -N' entries as real in the index
+    -S <string>           look for differences that change the number of occurrences of the specified string
+    -G <regex>            look for differences that change the number of occurrences of the specified regex
+    --pickaxe-all         show all changes in the changeset with -S or -G
+    --pickaxe-regex       treat <string> in -S as extended POSIX regular expression
+    -O <file>             control the order in which files appear in the output
+    --rotate-to <path>    show the change in the specified path first
+    --skip-to <path>      skip the output to the specified path
+    --find-object <object-id>
+                          look for differences that change the number of occurrences of the specified object
+    --diff-filter [(A|C|D|M|R|T|U|X|B)...[*]]
+                          select files by diff type
+    --max-depth <depth>   maximum tree depth to recurse
+    --output <file>       output to a specific file
+
+fatal: not a git repository (or any of the parent directories): .git
+
+codex
+Wrote [the substantive result](worklogs/native-nielsen-headless-result.md).
+
+- Proved exact quotient preservation for \((a,a,b)\mapsto(1,a,b)\), with bounded inverse fibres and genuinely distinct sphere endpoints.
+- Proved the unrestricted Nielsen move fails: \((s,s,1)\mapsto(s^2,s,1)\) changes the trivial return quotient into a positive-genus surface group for odd \(q\ge3\).
+- Identified the remaining counting gap; no superexponential lower bound follows.
+
+Root project files were unchanged.
+tokens used
+27,613
+Wrote [the substantive result](worklogs/native-nielsen-headless-result.md).
+
+- Proved exact quotient preservation for \((a,a,b)\mapsto(1,a,b)\), with bounded inverse fibres and genuinely distinct sphere endpoints.
+- Proved the unrestricted Nielsen move fails: \((s,s,1)\mapsto(s^2,s,1)\) changes the trivial return quotient into a positive-genus surface group for odd \(q\ge3\).
+- Identified the remaining counting gap; no superexponential lower bound follows.
+
+Root project files were unchanged.

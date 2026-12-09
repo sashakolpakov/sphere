@@ -1,0 +1,5 @@
+Wrote [the result](worklogs/proper-immersion-realization-result.md).
+
+Proved that a leafless tree-of-digons native map cannot send its digons to conjugates of a target graph fundamental-cycle basis: native images traverse every target edge three times, whereas that basis traverses each non-tree edge once.
+
+Also recorded an exact permutation-normalization test, necessary bridge-padding bounds, and conditional endpoint accounting. The missing native padding construction and recovery proof are explicit; no superexponential sphere family is claimed.

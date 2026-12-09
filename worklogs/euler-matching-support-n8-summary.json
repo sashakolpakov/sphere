@@ -1,0 +1,20 @@
+{
+  "N": 8,
+  "regina": "7.4",
+  "complete": true,
+  "canonical_pairings": 1635,
+  "completed": 1635,
+  "supported_pairings": 1616,
+  "exhausted_pairings": 19,
+  "matching_mass": 2027025,
+  "completed_matching_mass": 2027025,
+  "supported_matching_mass": 2020817,
+  "q_lower": "2020817/2027025",
+  "q_upper": "2020817/2027025",
+  "q_exact": "2020817/2027025",
+  "q_decimal": 0.9969373836040503,
+  "callbacks": 317684,
+  "recognition_calls": 317684,
+  "completed_search_seconds": 2515.7506484282203,
+  "scope": "Support only: stop at first sphere; exhaust each negative."
+}

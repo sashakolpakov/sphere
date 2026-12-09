@@ -1,0 +1,48 @@
+{
+  "exact_checks": [
+    {
+      "n": 1,
+      "complete": true,
+      "aggregate_check": true,
+      "old_sphere_triple_check": true
+    },
+    {
+      "n": 2,
+      "complete": true,
+      "aggregate_check": true,
+      "old_sphere_triple_check": true
+    },
+    {
+      "n": 3,
+      "complete": true,
+      "aggregate_check": true,
+      "old_sphere_triple_check": true
+    },
+    {
+      "n": 4,
+      "complete": true,
+      "aggregate_check": true,
+      "old_sphere_triple_check": true
+    },
+    {
+      "n": 5,
+      "complete": true,
+      "aggregate_check": true,
+      "old_sphere_triple_check": true
+    },
+    {
+      "n": 6,
+      "complete": true,
+      "aggregate_check": true,
+      "old_sphere_triple_check": true
+    },
+    {
+      "n": 7,
+      "complete": true,
+      "aggregate_check": true,
+      "old_sphere_triple_check": false
+    }
+  ],
+  "sample_signature_checks": true,
+  "status": "passed"
+}

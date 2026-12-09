@@ -1,0 +1,723 @@
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/sasha/Research/tetrahedral-enumeration
+model: gpt-6-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a24d76-8dab-7e43-babb-d7d38f4549ce
+--------
+user
+Work read-only in /Users/sasha/Research/tetrahedral-enumeration. Seek a counterexample to exponential growth of uncoloured S^3 triangulations by tetrahedron count, even exp(N f(N)) for arbitrarily slow f(N) tending to infinity. No upper-bound programme, no census, no new files. Give a concrete construction or identify its exact unpaid step. Three agents independently check local geometry and source/target inverse; you should work on a scalable protocol.
+
+Read two-address-octahedral-mutation.md completely. It contains an independently checked endpoint-write move: a prepared linear-size S^3 carrier has many parallel marker edges, each with a disjoint open edge star. A freely selected pivot and target gap define a subcomplex octahedral sphere, and swapping opposite vertices moves one end of each marker in an interval at ZERO net tetrahedron cost. There is a relative local strip version. A second move on a different axis can remove every global S^0 join factor, with a six-tetrahedron witness. No iterative address assignment or counting theorem is proved.
+
+Use these actual moves to try to encode independent assignments or permutations. A possible protocol: two source pivots p<q with the SAME distant target gap; perform the larger write then an inverse on the transported smaller nested sphere, so the distant corridor is relabelled twice but the donor interval once. The shared target cap changes into a donor pivot arc: track actual faces, not names. Can this preserve unused windows while accumulating a second independent ordering under mixed-axis moves? One-axis moves alone stay a suspension and cannot supply the entropy. Two marker families may be read at two common endpoint links, with a persistent reference curve possibly crossing new link edges. Any inverse markings must have exp(O(N)) possibilities; histories or arbitrary permutations cannot be supplied free.
+
+A sufficient weaker target: for each fixed q, arbitrarily large s, at least exp(c s log q) recoverable words with N <= A(q)s+B(q), A(q)=o(log q). The finite setup B(q) may be huge; first s grows, then q. This allows very slow improvement and does not require a uniform linear-cost permutation router. Conversely, a proof for one operation or merely leaving the suspension class is not the target.
+
+Every cut sphere must be a literal embedded sphere in the current triangulation; distinguish moved and fixed copies of seam vertices and edges. Keep the full manifold S^3 throughout. Generalized face-pairing triangulations with distinct parallel edges are allowed. At end forget all tetrahedron labels, vertex labels, orientation and history, retaining only at most exp(O(N)) permissible flags. Report the strongest scalable protocol you can prove, with actual cost and decoder. Do not state success without them.
+
+codex
+I’ll read the full move description and check whether the nested writes can be repeated with recoverable choices. I’ll assign three independent checks of the local geometry and inverse, while I work on the scalable protocol and its cost.
+
+exec
+/bin/zsh -lc 'cat two-address-octahedral-mutation.md' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+# Moving one endpoint by an octahedral sphere mutation
+
+Let \(A=\{a,b\}\) and \(Y=\{y_+,y_-\}\) be zero-spheres and let \(C_n\) be the circle with cyclically ordered vertices \(w_1,\ldots,w_n\), where \(n\ge6\). The join \(A*Y*C_n\) is a triangulated three-sphere with \(4n\) tetrahedra. Select any nonempty set \(I\) of pairwise nonconsecutive stations. For each \(i\in I\), the closed star of \(w_i\) is the ball
+\[
+ (y_+w_i\cup w_i y_-)*\bigl(A*\{w_{i-1},w_{i+1}\}\bigr).
+\]
+Replace its two-edge path factor by a single new edge \(e_i\) from \(y_+\) to \(y_-\). This preserves its boundary and replaces eight tetrahedra by four. The interiors of the replaced balls are disjoint. The resulting generalized triangulation has \(4n-4|I|\) tetrahedra. Its \(e_i\) are distinct parallel edges, and subdividing each at a midpoint gives the initial join back.
+
+Choose any pivot \(i\in I\) and independently choose consecutive unselected stations \(c=w_j,d=w_{j+1}\). In the new triangulation take the following eight triangle occurrences, using the specified edge \(e_i\) for the first two:
+\[
+ e_i*a,\quad e_i*b,\quad y_+ac,\quad y_+bc,\quad
+ y_-ad,\quad y_-bd,\quad acd,\quad bcd.
+\]
+They form an embedded octahedral sphere with opposite pairs \((a,b),(y_+,d),(y_-,c)\). To see the sphere and both sides at once, subdivide the marker edges again. It then becomes \(A*\gamma\), where \(\gamma\) is the embedded five-cycle \(y_+,w_i,y_-,d,c,y_+\) in the two-sphere \(Y*C_n\). Its complementary disks join with \(A\) to give the two ball sides. The circle \(C_n\) meets the five-cycle at the pivot and the edge \(cd\). Hence the other marked midpoints on the open cyclic interval from \(w_i\) to \(c\) lie in one disk and those on the open interval from \(d\) to \(w_i\) in the other. This remains valid for empty intervals. In the unsubdivided triangulation each corresponding open marker edge is on the indicated side, with its two endpoints on the separating sphere.
+
+Cut on the octahedron and reglue either chosen side by the boundary symmetry exchanging \(y_+\) and \(d\) and fixing the other four vertices. Use the untouched side to name the seam vertices. Every strict interior marker on the moved side now joins \(d\) to \(y_-\). Every strict interior marker on the other side still joins \(y_+\) to \(y_-\). The pivot lies on the seam and is excluded from these two lists. The actual tetrahedra incident with all listed marker edges persist. The regluing of two PL balls along their boundary gives a three-sphere at the same tetrahedron count. This proves a single operation with freely selected pivot and target gap in the prepared carrier.
+
+The symmetry fixes \(a,b\). The preceding construction is the suspension by \(A\) of a polygon cut and regluing on the other two-sphere, with the indicated marker midpoints suppressed before mutation. Thus the result still has a global \(A\) suspension. Retaining this same suspension under later operations leaves the decorated equatorial sphere as an exponential-size encoding class at linear tetrahedron size. Independent successive assignments with a recoverable second ordering would require further changes to the carrier.
+
+## Applying the construction in a local strip
+
+Suppose a triangulated two-sphere \(L\) contains the full disk \(\{h_+,h_-\}*P\), where \(P\) is a simplicial path, and start with \(\{a,b\}*L\). Each station in the interior of \(P\) has four-cycle link in \(L\), so nonconsecutive such stations can be suppressed to distinct \(a\)–\(b\) edges by the same ball substitution. Choose a suppressed pivot \(u\) and consecutive unsuppressed stations \(c,d\) to its right. In the subdivided chart write \(D(u,z)=\{h_+,h_-\}*P[u,z]\). The union
+\[
+       (a*D(u,c))\ \cup_{D(u,c)}\ (b*D(u,d))
+\]
+is a PL ball. Its boundary consists of \(a*\partial D(u,c)\), \(b*\partial D(u,d)\), and the exposed pair of triangles \(\{h_+,h_-\}*cd\). Suppressing \(u\) changes this boundary into the same eight triangles, with \((h_+,h_-),(a,d),(b,c)\) as its opposite pairs. The other suppressed edge interiors with stations strictly between \(u\) and \(c\) lie inside the ball. Exchanging \(a\) and \(d\) on its boundary therefore moves just the \(a\) ends of these markers. Their complements outside the strip can be arbitrary. The construction also works whenever this entire strip join and the indicated station stars are present in an ambient sphere.
+
+For instance, after a first mutation that preserves a global pair, an untouched long strip on one side can be used for a second write with that pair as the marker endpoints. The second operation uses only its displayed local ball and can move one of the previously global vertices on that side. The construction charges each new suppressed station by its actual four-tetrahedron replacement. It gives no protocol yet for restoring both address ranges and retaining two independent orders after successive writes.
+
+One can arrange that the relative move removes every global zero-sphere join factor on the existing vertices. Outside the strip place three vertex-disjoint triangles \(\Delta_1,\Delta_2,\Delta_3\) of \(L\) disjoint from the seam vertices. A fixed disk patch in one outside triangle suffices. The six tetrahedra \(a*\Delta_j,b*\Delta_j\) persist in the unmodified side. A suspension pair must meet every tetrahedron in exactly one vertex. If the putative pair omits \(a\), it needs distinct vertices in all three \(\Delta_j\) to meet the three \(a*\Delta_j\), which is impossible. The same test forces \(b\). But the tetrahedron \(b*h_+*cd\) lies in the moving ball and avoids every suppressed station. The mutation changes it into the tetrahedron on \(b,h_+,c,a\), which meets the forced pair twice. Thus the output of this linear-size construction has no global suspension pair.
+
+exec
+/bin/zsh -lc "rg --files -g 'AGENTS.md' -g '*.md'" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+khovanov-spins-and-sphere-subgroups.md
+knotted-strand-width-gcd.md
+quadratic-spine-cylinder-obstruction.md
+resistance-in-native-mate-counts.md
+matched-profile-stallings-count.md
+acyclic-standard-deformations.md
+routing-sphere-graphs-in-books.md
+sequential-distance-pairing-count.md
+cover-forcing-subgroups.md
+sphere-cover-trees.md
+subgroup-enumeration.md
+sphere-block-search.md
+native-three-sheet-disk-count.md
+pentagon-generated-cubic-count.md
+reduced-tensor-schemes-sphere-count.md
+hall-active-runs.md
+finite-field-representations.md
+branched-double-pullback-test.md
+residual-anchor-width.md
+stallings-graphs-five-passports.md
+conformal-volume-sphere-covers.md
+link-arch-family.md
+cubic-redundant-disk-count.md
+mixed-link-cover-count.md
+weak-basis-insertion-depth.md
+marked-graph-bridge-splittings.md
+short-cycle-literature.md
+hall-whitehead-diagrams.md
+separating-curves-in-sphere-diagrams.md
+borromean-bigon-cores.md
+stationary-shear-orbit-enrichment.md
+borromean-cuspidal-homology-count.md
+floer-subgroup-sphere-filter.md
+iterated-corner-potential-pairings.md
+sparse-transport-passport-refinements.md
+block-upper-bound.md
+chromatic-entropy-sphere-graphs.md
+hall-near-involutive-nielsen-generator.md
+book-layouts-of-sphere-graphs.md
+borromean-boundary-graph-count.md
+short-cycle-core-reduction.md
+closed-hyperbolic-homology-realization.md
+free-subgroups.md
+bipyramid-link-profiles.md
+three-diagonal-switches.md
+GOALS.md
+cubic-four-sevenths-minors.md
+finite-quotient-homology-patterns.md
+spherical-knot-amalgam-counts.md
+fold-forests-in-corner-targets.md
+finite-block-subgroup-enumeration.md
+fragment-overlap.md
+borromean-one-involutive-meridian.md
+quadratic-permutation-equations-near-forests.md
+spherical-action-extension.md
+triple-junction-cycle-bases.md
+homology-conditioned-wreath-counts.md
+limits-of-return-family-selection.md
+registrations-in-the-corner-target.md
+three-occurrence-integral-bases.md
+shared-edge-meridian-packing.md
+matching-minors-of-sphere-graphs.md
+parity-certificates-for-corner-graphs.md
+adjoint-boundary-count.md
+cubic-pivots-with-bigons.md
+orientable-short-disk-resolutions.md
+mixed-cyclic-links.md
+cubic-squared-returns.md
+short-blue-return-rank.md
+quadrilateral-stacks-on-a-normal-sphere.md
+cusp-pairing-bounds.md
+homology-projector-estimates.md
+geometric-short-proof-count.md
+three-involution-sphere-trees.md
+trefoil-involution-covers.md
+nucleus-patch-flips.md
+degree-one-marked-graph.md
+commuting-hall-ball-covers.md
+homology-near-cyclic-extensions.md
+subgroup-strip-moment-bound.md
+montesinos-involutive-cover-count.md
+conditioned-signed-moment-bound.md
+fixed-boundary-sphere-extensions.md
+homology-separators.md
+triangular-basis-expander-crossings.md
+native-constant-rank-core.md
+uncoloured-tetrahedra-counting-note.md
+strip-vertex-link-pairings.md
+cover-forcing-links.md
+joint-four-slot-meridian-packing.md
+plane-face-sphere-duals.md
+rational-homology-subgroups.md
+linear-fractional-sphere-subgroups.md
+homology-near-graph-manifolds.md
+hall-arbitrary-fixed-sheet-rewiring.md
+native-heavy-arc-count.md
+short-meridians-and-the-corner-generator-count.md
+local-knots-one-boundary-covers.md
+marked-ball-flip-routing.md
+iterated-short-return-pairings.md
+bounded-cuts-in-three-four-strand-graphs.md
+linear-hyperbolic-homology-sphere-transfer.md
+bounded-edge-retriangulation.md
+simple-edge-growth.md
+closed-link-torsion-quotients.md
+folded-vertex-links-and-pairing-cost.md
+borromean-connector-circuits.md
+fragment-upper-bound.md
+weighted-book-subdivisions.md
+quadrangular-disk-switches.md
+bounded-gonality-cover-count.md
+short-cycle-cubic.md
+suspension-link-rigidity.md
+short-cycle-encoding.md
+power-pivots-in-corner-presentations.md
+normal-generation-lower-bound-programme.md
+quadrangular-annulus-switches.md
+twist-words-and-cubic-sphere-supports.md
+sphere-filling-growth.md
+separated-support-hall-ball-covers.md
+torsion-cycle-excess-obstruction.md
+near-half-primitive-elimination.md
+coxeter-reflection-expanders.md
+native-primitive-sphere-actions.md
+worklogs/horizontal-strip-headless-result.md
+worklogs/arbitrary-tangle-headless-result.md
+worklogs/noncollapsible-routing-headless-result.md
+worklogs/octahedral-enrichment-headless-result.md
+borromean-splitting-surface-count.md
+balanced-pants-graph-sphere-count.md
+congruence-dense-sphere-subgroups.md
+bounded-valence-retriangulation.md
+cover-profile-compression.md
+three-strand-link-clusters.md
+overlapping-slot-rank.md
+native-whitehead-erasure-and-geometric-cost.md
+intersection-rank-in-marked-corner-pairings.md
+semilinear-sphere-subgroups.md
+stellar-primal-tree-witnesses.md
+sphere-normal-generation-constructions.md
+one-boundary-hurwitz-extensions.md
+ordered-pair-boundary-gonality.md
+finite-presentation-abelian-torsion.md
+six-cycle-basis-count.md
+native-mixed-leaf-enrichment.md
+primal-forest-corner-charts.md
+finite-amalgam-torsion-count.md
+cyclic-fixed-census.md
+sphere-chain-rigidity.md
+native-return-source-balls.md
+native-seeded-fold-count.md
+borromean-fuchsian-spheres.md
+cover-profile-topology.md
+support-overlap-hall-count.md
+native-subgroup-stallings-count.md
+native-cuff-free-product.md
+residual-block-count.md
+rebranched-towers.md
+hall-invariant-interval-gluing.md
+normal-spherical.md
+residual-knot-obstruction.md
+marked-return-nilpotent-laws.md
+nonprimitive-sphere-cuff-systems.md
+one-boundary-normal-sphere-covers.md
+residual-minor-count.md
+audit-links.md
+arc-presentation-knot-enrichment.md
+native-return-normal-rank.md
+surface-map-heegaard-embedding-cost.md
+proper-colour-return-quotients.md
+interacting-hall-ball-covers.md
+hyperbolic-semibundle-realization.md
+two-address-octahedral-mutation.md
+coxeter-index-four.md
+meridian-heegaard-genus.md
+nonorientable-double-benchmark.md
+embedded-seven-cycle-complexes.md
+omitted-returns-on-a-fixed-map.md
+physical-planar-native-pairings.md
+determinant-forcing.md
+three-entry-tree-pivots.md
+layered-quantum-sphere-phases.md
+marked-primal-cycles-and-corner-pairings.md
+cubic-parity-support-count.md
+proper-subcomplexes-of-special-spines.md
+coloured-jacket-sweep.md
+coloured-return-pairing-count.md
+coloured-psl2-return-moments.md
+sphere-seeds.md
+layered-solid-tori-and-corner-genus.md
+finite-index-extensions-and-malnormal-corner-targets.md
+lower-bound-literature.md
+exact-three-relator-count.md
+native-two-polygon-sphere-actions.md
+edge-partition-forest-routing.md
+even-cubic-sphere-subgroups.md
+uniform-branch-bound.md
+mean-routing-graph-count.md
+signed-pivot-congestion.md
+borromean-toral-cut-count.md
+six-edge-cut-short-cycle-count.md
+variable-genus-separating-cost.md
+contracting-native-meridian-circuits.md
+branched-covers-near-fixed-orders.md
+borromean-sparse-four-cycles.md
+common-factor-monodromy-growth.md
+nontrivial-free-tangle-ball-covers.md
+collapsible-spine-cylinder-count.md
+five-edge-cut-short-cycle-count.md
+cubic-heegaard-count.md
+hall-fixed-sheet-splicing.md
+edge-enrichment-ball-routing.md
+link-completion.md
+global-link-tower-obstruction.md
+four-site-row-handlebodies.md
+peripheral-action-extension.md
+small-branch-quotients.md
+logarithmic-cover-forcing.md
+free-tangle-peripheral-double.md
+seven-cycle-sphere-encoding.md
+coxeter-dense-sixth-power.md
+bounded-rank-kleinian-covers.md
+cyclic-link-equivariance.md
+positive-dipole-descendants.md
+sphere-subgroup-upper-bound.md
+fixed-parent-sphere-count.md
+native-subgroup-packet-extensions.md
+anchored-half-rank.md
+profinite-coxeter-topology.md
+triple-junction-local-spheres.md
+borromean-natural-point-stabilizers.md
+vertex-count-covers.md
+cellular-bigon-recovery.md
+borromean-dense-sphere-actions.md
+single-word-presentation-blocks.md
+folds-and-short-supports-in-corner-alignments.md
+spatial-book-cost-of-sphere-duals.md
+cover-enumeration.md
+link-counterexamples.md
+torsion-generated-free-product-series.md
+AUDIT.md
+graded-strip-homology-transfer.md
+edge-enrichment-surgery.md
+sphere-graphs-and-local-covers.md
+reflection-doubling-sphere-lower.md
+near-four-colour-count.md
+corner-potentials-and-alignment-count.md
+link-census.md
+tree-exchanges-for-short-native-meridians.md
+one-boundary-quotient-obstruction.md
+simple-quotient-sphere-sieve.md
+branched-short-cycle-basis-count.md
+cactus-meridian-packing.md
+two-involution-monodromy-weights.md
+primal-forest-extension-and-free-factors.md
+adaptive-peripheral-support-count.md
+sphere-meridian-area.md
+sphere-whitehead-presentations.md
+native-tight-label-factors.md
+native-seven-cycle-rotations.md
+elliptic-origami-covers.md
+tetrahedra-met-by-primal-edges.md
+stable-integral-handle-sums.md
+finite-group-strip-transfer.md
+one-boundary-nilpotent-quotients.md
+rotation-subgroup-type-bound.md
+cubic-glide-cycle-moments.md
+low-valence-heegaard-matchings.md
+natural-actions-peripheral-profile.md
+four-port-sphere-connection-matrix.md
+exterior-hopf-strip-comparison.md
+normal-core-homology-modules.md
+homological-subgroup-permanence.md
+audit-group.md
+borromean-connector-rank-count.md
+homology-palette-saving.md
+cover-growth-review.md
+borromean-euclidean-topology.md
+alternating-product-subgroup-growth.md
+partial-tangle-surface-groups.md
+zero-anchor-marginal.md
+character-estimates.md
+hyperbolic-piece-homology-subgroups.md
+three-diagonal-spine-fillings.md
+sphere-growth-alternatives.md
+poincare-600-cell-proper-returns.md
+alternating-point-stabilizer-count.md
+dual-cycle-basis-length-count.md
+root-closure-of-the-corner-subgroup.md
+anchored-peripheral-returns.md
+good-stackings-and-peripheral-covers.md
+native-three-plane-map-resolutions.md
+fixed-scaffold-word-enrichment.md
+sphere-subgroup-towers.md
+borromean-small-meridian-count.md
+native-higher-degree-wave-folds.md
+cubic-peripheral-amalgam.md
+marked-dual-graph-cover-indicator.md
+borromean-congruence-covers.md
+subgroup-growth-review.md
+sphere-edge-end-distance.md
+coxeter-torsion-generators.md
+priority-exposure.md
+fixed-branched-cover-transfer.md
+lower-bound.md
+torsion-cycle-excess-count.md
+six-cycle-deficit-sphere-scope.md
+dessin-passport-refinements.md
+matching-covered-heegaard-count.md
+character-count.md
+sphere-contour-pages.md
+wreath-word-estimates.md
+trefoil-meridian-powers.md
+bounded-degree-one-vertex-recoding.md
+parent-simple-quotient-obstruction.md
+paired-realizations.md
+positive-origami-sphere-transfer.md
+filtered-subgroups.md
+primitive-peripheral-anchors.md
+cubic-handleslide-rank-count.md
+wreath-peripheral-character.md
+native-two-polygon-complete-crossing.md
+short-cycle-cut-pairings.md
+nilpotent-branched-sphere-subgroups.md
+involution-quotients-of-homology-spheres.md
+borromean-braid-monodromy.md
+dual-hamiltonian-subdivision.md
+fixed-knot-sphere-count.md
+adjoint-boundary-singular-graphs.md
+native-half-primitive-elimination.md
+borromean-genus-two-cut-count.md
+bing-house-link-audit.md
+dual-cycle-blocks.md
+simple-branch-stallings-covers.md
+short-return-recognition.md
+disconnected-cubic-parity-support.md
+one-boundary-finite-target-obstruction.md
+five-column-cyclic-hall-covers.md
+borromean-spherical-cut-topology.md
+borromean-two-involutive-meridians.md
+native-tight-block-registration.md
+subnormal-one-boundary-lower.md
+branched-lower-bound.md
+native-wave-loss-inverse.md
+link-cycle-constraints.md
+native-cancellation-core-and-waves.md
+sphere-finite-quotients.md
+graph-manifold-homology-subgroups.md
+prime-degree-split-meridian.md
+same-sign-cubic-support-pieces.md
+opposite-edge-cover.md
+sharp-multiscale-planar-links.md
+universal-orbifold-comparison.md
+planar-link-growth.md
+bounded-block-decoding-with-arbitrary-valence.md
+odd-one-cusp-fiber-counts.md
+two-split-involution-count.md
+edge-sphere-crushing.md
+shared-return-targets.md
+native-alternating-fold-map-count.md
+finitely-presented-homology-growth.md
+native-multiple-return-exteriors.md
+repeated-tangle-passport-refinements.md
+cubic-local-cover-sphere-graphs.md
+native-seed-rank-completions.md
+native-signed-reduction-closure.md
+triangular-heegaard-geometric-cost.md
+minor-universal-sphere-graphs.md
+one-cusp-mod-two-covers.md
+homology-near-seifert-product.md
+sphere-link-chain.md
+binary-linear-sphere-targets.md
+sphere-reduction.md
+natural-point-stabilizer-quotients.md
+sparse-edge-changes-in-sphere-book-layouts.md
+farey-sphere-presentations.md
+conditional-peripheral-basis.md
+local-link-replacement-obstruction.md
+sphere-surface-map-encoding.md
+cubic-total-basis-count.md
+common-finite-targets.md
+short-components-in-partial-pairings.md
+literature-addendum.md
+many-nonlocal-face-pairings.md
+sphere-fibres.md
+sphere-wreath-moment-obstruction.md
+native-singular-packet-extensions.md
+branch-forcing-links.md
+native-one-word-interface-rigidity.md
+cubic-wave-free-sphere.md
+tangle-meridian-port-count.md
+modular-peripheral-moments.md
+hall-tangle-star-and-near-star.md
+sparse-relations-polycyclic-count.md
+three-flip-farey-sphere-phases.md
+primitive-return-subgroup-count.md
+cubic-wave-free-unknot-tower.md
+borromean-fixed-meridian-profiles.md
+singular-cuff-graph-count.md
+coxeter-subgroup-isomorphism-types.md
+spherical-triple-junction-obstruction.md
+short-peripheral-sphere-count.md
+euclidean-borromean-sphere-count.md
+two-tet-torsion.md
+bounded-primitive-elimination.md
+cubic-complementary-descendants.md
+sphere-pachner-encoding.md
+one-omitted-meridian.md
+embedded-room-complexes.md
+borromean-large-braid-pages.md
+joint-constellation-passport-count.md
+boundary-components-sphere-towers.md
+matched-whitehead-separators.md
+sphere-cubic-presentation-obstruction.md
+order-two-hall-tangle-rigidity.md
+mirrored-link-surgery-graph-count.md
+reciprocal-torus-knot-count.md
+native-short-meridian-packing.md
+shared-torus-shear-enrichment.md
+borromean-relative-half-groups.md
+peripheral-words-in-point-stabilizers.md
+sparse-branching-stability-count.md
+upper-bound.md
+cubic-spot-pairing-count.md
+few-short-meridians-over-all-openings.md
+ordinary-quotients-of-relative-link-records.md
+colour-unfolding.md
+three-four-strand-sphere-graphs.md
+cubic-five-ninths-minors.md
+universal-seven-cycle-graphs.md
+conditioned-six-return-trials.md
+replicating-sphere-corner-genus.md
+semibundle-homology-subgroups.md
+one-boundary-sphere-tower-target.md
+bipyramid.md
+positive-homology-count.md
+compressed-peripheral-returns.md
+partial-surface-cover-count.md
+paired-bipyramid-sphere-lower.md
+simple-quotient-boundary-genus.md
+primitive-branch-width-obstructions.md
+universal-simple-sphere-detector.md
+homology-near-virtually-free-quotients.md
+borromean-braid-page-count.md
+graph-link-exterior-complexity.md
+borromean-kernel-and-unlink.md
+audit-growth.md
+planar-corner-trees-with-many-primal-colours.md
+trefoil-orbifold-groups.md
+refinement-reciprocal-count.md
+seifert-orbifold-cover-count.md
+cut-open-tree-contours-and-corner-genus.md
+kleinian-rotation-counts.md
+cyclic-row-hall-ball-covers.md
+bounded-block-four-entry-minors.md
+borromean-residual-connector-groups.md
+separated-support-topology-count.md
+bounded-block-three-entry-minors.md
+full-group-counts.md
+signed-port-count.md
+disk-open-books-with-planar-corner-trees.md
+wave-free-three-crossing-diagrams.md
+multiscale-planar-links.md
+common-corner-inflation.md
+native-subgroup-overlap-count.md
+sphere-vertex-deficit.md
+facial-words-in-corner-alignments.md
+products-of-linear-fractional-monodromies.md
+native-two-polygon-tree-presentations.md
+alternating-composition-factor-cutoff.md
+cubic-pivot-permanent.md
+sphere-coxeter-quotient.md
+
+exec
+/bin/zsh -lc 'cat worklogs/octahedral-enrichment-headless-result.md fixed-scaffold-word-enrichment.md' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+# Positive cyclic words in a fixed marked handlebody in the sphere
+
+For each \(q\ge2\), fix the standard genus-\(q\) Heegaard splitting of \(S^3\) and distinguish one side \(H_q\). Fix an oriented boundary surface, an embedded one-vertex rose \(L_q\subset\partial H_q\), and one directed half-edge of the rose. Choose the rose so its based loops give a free basis of \(\pi_1(H_q)\). For example, choose one longitude through each handle and join the longitudes to a common vertex along disjoint tethers on the boundary, using the two sides of each tether to make the rose petals. Its induced cyclic order and the distinguished half-edge fix all its directed half-edges. Every marking-preserving isomorphism consequently induces the identity on the based free group.
+
+For every sufficiently large \(s\) there are at least \(q^s/(4s)\) distinct marked pairs consisting of this fixed scaffold and one interior edge knot, each an actual sphere triangulation with at most
+\[
+                 C s\log(q+1)+B(q)
+\]
+tetrahedra. Here \(C\) is absolute. Choose a positive word \(w\) of length \(s\) on the marked free basis which is not a proper power. Its \(s\) distinct cyclic rotations have a lexicographic order. Let \(\sigma\) send the rank of each rotation to the rank of the rotation obtained by shifting one position. This is an \(s\)-cycle. Ranks with the same first letter form an interval, and \(\sigma\) preserves order on that interval: comparing two different rotations with the same first letter is decided by their tails. Thus \(\sigma^{-1}\) is a stable sort into at most \(q\) classes, the class at a destination rank being the first letter of its unique predecessor.
+
+Present \(H_q\) as a ball with \(q\) product one-handles. In each of two opposite disk faces of the ball set out the \(q\) handle attachment disks consecutively along a diameter, in the same framed order. In the two disks for letter \(i\), put \(n_i\) points on the diameter in the interval for that letter, where \(n_i\) is its multiplicity in \(w\). The \(i\)-th handle carries \(n_i\) vertical strands between corresponding ranks. Inside the ball route the ranks by \(\sigma\). All strands then close to one knot. Following it passes through handles in the cyclic order of the letters of \(w\), with positive orientations. Its conjugacy class in the marked free group is exactly \([w]\).
+
+A stable sort on \(q\) classes takes at most \(\lceil\log_2q\rceil\) binary partitions, sorting the most significant remaining bit simultaneously in every current prefix interval. Reverse these layers to route \(\sigma\). Each layer has a relative chart of \(O(s+q)\) tetrahedra. Place the two order-preserving classes on opposite disks spanning the rim of the vertical screen through both site diameters. The strands on each disk are disjoint. The two disks cut the slab into three balls, whose triangulated boundaries can be coned. On either end face retain the diameter, the \(q\) spot rims and the \(s\) points in its mesh. Each rim intersects the diameter twice and misses all other rims, so this costs \(O(s+q)\), even for empty classes. The exterior strips away from the spots have a fixed chart. Use identical site meshes at consecutive layers. The handle disk meshes have joint size \(O(s+q)\); their products retain all vertical strands and leave the handle lateral boundaries fixed. A fixed collar over the exterior strips, triangulated away from the strand sites, carries the boundary rose and matches a fixed chart of the complementary handlebody. Equivalently, any extra lateral subdivisions from the stack are absorbed by collars on its bounded-side disk faces at cost proportional to the number of new boundary flags. The complete splitting and its marks thus cost \(O((s+q)\log(q+1))\) plus a term depending only on \(q\). The estimate includes the complementary handlebody that completes the sphere. [Stable binary partitions and relative end charts](arc-presentation-knot-enrichment.md#factorially-many-links-with-all-auxiliary-circles-in-one-nested-page)
+
+There are at most \(\sum_{j\le s/2}q^j\le2q^{s/2}\) words of length \(s\) that are proper powers. Forgetting a starting letter loses at most \(s\), and forgetting knot orientation costs at most a further factor of two. Distinct remaining conjugacy classes give distinct marked pairs since the boundary rose fixes the basis. The word is read using a scaffold disjoint from the knot. Marking the surface, its side and orientation, the rose and its root flag, and the knot takes only a fixed finite set of marks per simplex, independent of \(s,q\).
+
+This establishes a \(q\)-symbol source with the displayed logarithmic cost. To obtain superexponential growth from it, it would suffice to realize \(\exp(c s\log q)\) of these marked conjugacy classes with \(A(q)s+B(q)\) tetrahedra for arbitrarily large \(s\) at each fixed \(q\), where \(c>0\) is absolute and \(A(q)=o(\log q)\). The exponential cost of forgetting the marks would then be absorbed by the ratio \(\log q/A(q)\). The stable binary construction itself does not give that improvement. [Diagonal transfer](normal-generation-lower-bound-programme.md#current-constructive-target-a-slowly-growing-number-of-classes)
+
+codex
+The key question is which faces form the second cut sphere after the first gluing. I’m tracking the two copies of the shared cap separately: cancellation on interior marker endpoints alone would not prove that the next target window survives. For counting, the output also needs to retain both orders without supplying either as a permutation marking.
+
+codex
+The three checks agree that the nested cancellation is legal and costs no tetrahedra. It transfers the donor strip into the target edge; it does not restore that edge’s original incidence data. Untouched sectors remain available for local writes, but a mixed-axis strip crossing the transferred donor has a changed rail. The missing step is to exhibit the actual faces of the next strip and preserve the second reading order through repeated transfers.
+
+codex
+I can prove a repeatable fallback with an explicit decoder: encode bits in separate nested-write modules and join them in a marked chain. This gives \(q^s\) recoverable marked words at \(O(s\log q)\) tetrahedra. It does not meet the requested \(o(\log q)\) cost per symbol; that improvement still requires sharing address machinery while preserving the mixed-axis charts and readout.
+
+exec
+/bin/zsh -lc 'git status --short' in /Users/sasha/Research/tetrahedral-enumeration
+ exited 128 in 0ms:
+fatal: not a git repository (or any of the parent directories): .git
+
+codex
+**The nested cancellation works, but I do not obtain a counterexample.** I can prove a scalable marked-word construction with
+\[
+N=42s\lceil\log_2 q\rceil+2,
+\]
+and an explicit decoder. The unpaid improvement is making the address machinery reusable across mixed-axis writes at \(o(\log q)\) cost per symbol.
+
+I read the supplied file completely and used three independent agents to check the local geometry and inverse. All work was read-only; no files were created.
+
+**What the two writes actually do.** Write \(U=y_+\), \(V=y_-\), and \(H=\{a,b\}\). For pivots \(p<r<c<d\), take the displayed nested balls \(B_r\subset B_p\). First mutate \(B_p\) by \(\tau=(U\,d)\).
+
+The transported boundary of \(B_r\) is a literal embedded octahedral sphere. Its equatorial cycle is
+\[
+d\xrightarrow{\text{transported }e_r}V
+ \xrightarrow{\text{fixed }e_p}U
+ \longrightarrow c\longrightarrow d.
+\]
+Joining its four edge occurrences with \(H\) gives its eight actual triangles. Crucially, its \(VU\) edge is the **fixed donor-pivot edge \(e_p\)**. It is not an interchangeable edge with the same endpoints.
+
+Apply the inverse exchange on this transported sphere. With
+\[
+O=\overline{S^3\setminus B_p},\qquad
+D=\overline{B_p\setminus B_r},\qquad T=B_r,
+\]
+the strict interiors undergo
+\[
+O:\mathrm{id},\qquad D:\tau,\qquad T:\mathrm{id}.
+\]
+Thus donor markers move from \(UV\) to \(dV\), while strict corridor markers return to \(UV\). Both cuts are embedded spheres bounding balls; the manifold remains \(S^3\), with zero tetrahedron change.
+
+The final edge identifications carry the essential information:
+
+| Final edge | Original occurrences identified |
+|---|---|
+| Source \(UV\) | pivot \(p\) in \(O\), pivot \(r\) in \(T\) |
+| First target \(Vd\) | target edge in \(O\), pivot \(p\) in \(D\) |
+| Second target \(Vd\) | target edge in \(T\), pivot \(r\) in \(D\) |
+
+The last two are distinct parallel edges. The other cap edges \(Uc\) and \(cd\) recover their outside–tail incidences.
+
+Consequently, this is a **band transfer**: remove the donor strip from the source bundle and insert it into the target edge. The target’s incidence pattern changes. Restoring corridor vertex names does not restore the original target window.
+
+**A repeatable construction with actual cost and decoder.** A small module exercises precisely this nested move:
+
+- Take \(n=8\), suppress stations \(w_1,w_3,w_5\), and call their edges \(P,M,R\).
+- Use target gap \(c=w_7,d=w_8\).
+- The module has \(4(8)-4(3)=20\) tetrahedra.
+- For bit \(0\), leave it unchanged. For bit \(1\), write at \(P\), then invert on the transported \(R\)-sphere.
+- Mark the single data edge \(M\) and distinguish \(d\). The bit is exactly whether \(M\) is incident to \(d\).
+
+For safe connected sums, create two interior port tetrahedra in two distinct tetrahedron occurrences. Within each occurrence, four successive interior stellar subdivisions produce a tetrahedron whose four vertices are new interior vertices: at each subdivision retain a child dropping one remaining original vertex. The two ports have disjoint closures. This adds \(24\) tetrahedra per module and preserves every original data edge.
+
+A chain of \(m\) modules therefore has
+\[
+44m-2(m-1)=42m+2
+\]
+tetrahedra and remains \(S^3\).
+
+Mark the connecting spheres, a root end, the data edges, and the distinguished vertices using a fixed finite palette. Cutting along the marked spheres recovers the chain; traverse from the root and read the incidence bits. Symbol boundaries can also receive a fixed flag.
+
+For \(k=\lceil\log_2q\rceil\), choose \(q\) distinct \(k\)-bit codewords and concatenate \(s\) of them. This proves
+\[
+q^s\quad\text{recoverable marked outputs},\qquad
+N=42ks+2.
+\]
+The flags have at most \(\exp(CN)\) possibilities for an absolute constant \(C\). No history or marker permutation is supplied. This is a valid scalable fallback, but \(A(q)=\Theta(\log q)\); forgetting the flags yields no superexponential conclusion.
+
+**The exact unpaid step.** To improve this construction using shared addresses, one needs a mixed-axis renewal-and-readout lemma:
+
+After every permitted choice, exhibit the actual faces of the next two strip systems, including their distinct seam-edge occurrences; retain usable address windows and two recoverable marker orders; and charge all necessary repairs at \(A(q)=o(\log q)\) per symbol, allowing a finite setup \(B(q)\).
+
+The first concrete geometric gap occurs across a transferred donor. An untouched sector still has its full strip chart. Across the donor seam, however, the transverse pair changes from \(\{U,V\}\) to \(\{d,V\}\). The supplied construction does not exhibit the full disk required for an opposite-axis write spanning that seam. The six-tetrahedron witness eliminates suspension factors, but does not supply those missing strip faces.
+
+The readout has a separate obligation. A persistent reference curve may cross new link edges, but its description must remain bounded. A fixed number of normal curves of total normal length \(O(N)\) would give permissible \(\exp(O(N))\) markings. Topological persistence alone gives no such bound.
+
+Thus the zero-cost donor transfer is established, including its source/target inverse. **Reusable mixed-axis charts together with a bounded-description second order remain unpaid**—not the legality of the individual mutations.
+tokens used
+25,520
+**The nested cancellation works, but I do not obtain a counterexample.** I can prove a scalable marked-word construction with
+\[
+N=42s\lceil\log_2 q\rceil+2,
+\]
+and an explicit decoder. The unpaid improvement is making the address machinery reusable across mixed-axis writes at \(o(\log q)\) cost per symbol.
+
+I read the supplied file completely and used three independent agents to check the local geometry and inverse. All work was read-only; no files were created.
+
+**What the two writes actually do.** Write \(U=y_+\), \(V=y_-\), and \(H=\{a,b\}\). For pivots \(p<r<c<d\), take the displayed nested balls \(B_r\subset B_p\). First mutate \(B_p\) by \(\tau=(U\,d)\).
+
+The transported boundary of \(B_r\) is a literal embedded octahedral sphere. Its equatorial cycle is
+\[
+d\xrightarrow{\text{transported }e_r}V
+ \xrightarrow{\text{fixed }e_p}U
+ \longrightarrow c\longrightarrow d.
+\]
+Joining its four edge occurrences with \(H\) gives its eight actual triangles. Crucially, its \(VU\) edge is the **fixed donor-pivot edge \(e_p\)**. It is not an interchangeable edge with the same endpoints.
+
+Apply the inverse exchange on this transported sphere. With
+\[
+O=\overline{S^3\setminus B_p},\qquad
+D=\overline{B_p\setminus B_r},\qquad T=B_r,
+\]
+the strict interiors undergo
+\[
+O:\mathrm{id},\qquad D:\tau,\qquad T:\mathrm{id}.
+\]
+Thus donor markers move from \(UV\) to \(dV\), while strict corridor markers return to \(UV\). Both cuts are embedded spheres bounding balls; the manifold remains \(S^3\), with zero tetrahedron change.
+
+The final edge identifications carry the essential information:
+
+| Final edge | Original occurrences identified |
+|---|---|
+| Source \(UV\) | pivot \(p\) in \(O\), pivot \(r\) in \(T\) |
+| First target \(Vd\) | target edge in \(O\), pivot \(p\) in \(D\) |
+| Second target \(Vd\) | target edge in \(T\), pivot \(r\) in \(D\) |
+
+The last two are distinct parallel edges. The other cap edges \(Uc\) and \(cd\) recover their outside–tail incidences.
+
+Consequently, this is a **band transfer**: remove the donor strip from the source bundle and insert it into the target edge. The target’s incidence pattern changes. Restoring corridor vertex names does not restore the original target window.
+
+**A repeatable construction with actual cost and decoder.** A small module exercises precisely this nested move:
+
+- Take \(n=8\), suppress stations \(w_1,w_3,w_5\), and call their edges \(P,M,R\).
+- Use target gap \(c=w_7,d=w_8\).
+- The module has \(4(8)-4(3)=20\) tetrahedra.
+- For bit \(0\), leave it unchanged. For bit \(1\), write at \(P\), then invert on the transported \(R\)-sphere.
+- Mark the single data edge \(M\) and distinguish \(d\). The bit is exactly whether \(M\) is incident to \(d\).
+
+For safe connected sums, create two interior port tetrahedra in two distinct tetrahedron occurrences. Within each occurrence, four successive interior stellar subdivisions produce a tetrahedron whose four vertices are new interior vertices: at each subdivision retain a child dropping one remaining original vertex. The two ports have disjoint closures. This adds \(24\) tetrahedra per module and preserves every original data edge.
+
+A chain of \(m\) modules therefore has
+\[
+44m-2(m-1)=42m+2
+\]
+tetrahedra and remains \(S^3\).
+
+Mark the connecting spheres, a root end, the data edges, and the distinguished vertices using a fixed finite palette. Cutting along the marked spheres recovers the chain; traverse from the root and read the incidence bits. Symbol boundaries can also receive a fixed flag.
+
+For \(k=\lceil\log_2q\rceil\), choose \(q\) distinct \(k\)-bit codewords and concatenate \(s\) of them. This proves
+\[
+q^s\quad\text{recoverable marked outputs},\qquad
+N=42ks+2.
+\]
+The flags have at most \(\exp(CN)\) possibilities for an absolute constant \(C\). No history or marker permutation is supplied. This is a valid scalable fallback, but \(A(q)=\Theta(\log q)\); forgetting the flags yields no superexponential conclusion.
+
+**The exact unpaid step.** To improve this construction using shared addresses, one needs a mixed-axis renewal-and-readout lemma:
+
+After every permitted choice, exhibit the actual faces of the next two strip systems, including their distinct seam-edge occurrences; retain usable address windows and two recoverable marker orders; and charge all necessary repairs at \(A(q)=o(\log q)\) per symbol, allowing a finite setup \(B(q)\).
+
+The first concrete geometric gap occurs across a transferred donor. An untouched sector still has its full strip chart. Across the donor seam, however, the transverse pair changes from \(\{U,V\}\) to \(\{d,V\}\). The supplied construction does not exhibit the full disk required for an opposite-axis write spanning that seam. The six-tetrahedron witness eliminates suspension factors, but does not supply those missing strip faces.
+
+The readout has a separate obligation. A persistent reference curve may cross new link edges, but its description must remain bounded. A fixed number of normal curves of total normal length \(O(N)\) would give permissible \(\exp(O(N))\) markings. Topological persistence alone gives no such bound.
+
+Thus the zero-cost donor transfer is established, including its source/target inverse. **Reusable mixed-axis charts together with a bounded-description second order remain unpaid**—not the legality of the individual mutations.

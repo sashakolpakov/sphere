@@ -1,0 +1,13 @@
+# A planar link and the extra information in true endpoint identities
+
+A single marked vertex link of an N-tetrahedron three-sphere has at most 4N triangles. Its rooted planar-map description and any fixed finite palette of flags have O(N) bits. More generally, add any auxiliary certificate of O(N) bits and allow exp(O(N)) possible clock readings from each such decorated link. The total number of different clock readings is still exp(O(N)).
+
+Consequently the exp((1/3+o(1))n log h) fixed-forest clock family cannot have a complete linear-size readout confined to one planar vertex link with only these annotations. This is a restriction on a proposed reading, not an upper bound on spheres. In a valid linear-size realization, some information must come from other incidence data or from a more expensive decoration of that link.
+
+One actual source of additional information is easy to miss. A vertex of lk(A) is a PHYSICAL edge incident to A. Two different link vertices can represent parallel A--T edges with the same true endpoint T. The planar link by itself does not specify their shared endpoint. Grouping these link vertices by their true T is information in the ambient three-dimensional triangulation.
+
+Having only O(B) different T vertices does not make this grouping an O(B log N)-bit annotation of an isolated link. Naming those T vertices has that cost only after the incidences assigning individual link vertices to them are already known. Arbitrarily assigning O(n) link vertices to B names can instead require O(n log B) bits. The conditional lower inverse correctly requires these incidences to be material; an initializer must not replace them with free labels.
+
+The same distinction applies to base hubs. A shared ordered carrier in lk(A) may use actual outside endpoint identifications, archive rails or other three-dimensional incidences to retain base and time associations. Such a proposal is outside the planar-link-only bound. Its exact attachments and its total tetrahedron cost, rather than the bare true vertex names, remain the geometric obligations.
+
+The ordinary source chart has this distinction concretely. Its [audited pole-custody calculation](exterior-pole-link-custody.md) ends with both live children on the same true A but different physical AC rails. Each original odd coarse interval contributes a separate degree-three AT edge, and all these edges have the same actual archive endpoint T. Root read and reran the physical incidence check. Thus the proposed shared-pole reading must include these actual outside identifications before the planar-link count can be applied.

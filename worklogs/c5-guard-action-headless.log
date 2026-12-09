@@ -1,0 +1,1272 @@
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/sasha/Research/tetrahedral-enumeration
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a24def-507c-79f2-8795-d3f592461d49
+--------
+user
+Independent exact face-pairing verification for the superexponential S^3 triangulation project. Work in /Users/sasha/Research/tetrahedral-enumeration. Read worklogs/two-fan-interval-reversal.md and worklogs/station-gap-guard-disks.md; use worklogs/verify_r12_registration.py as a small example of occurrence-level bookkeeping. Do not run a census or pursue upper bounds. The task is a symbolic move/invariant audit, not counting small examples.
+
+Implement and trace ONE full C5 pair write with preloaded guard disks and the checked +4 dummy guard refinements. The sources contain the actual face tables. We need the action on remaining private guards and master edges, and a concrete diagnosis of a SECOND write with unused endpoints on different first-write intervals. All real stations should have at least two unused spacers, so local windows are disjoint. A representative circle of 18 or 24 stations is sufficient for a trace if you then identify the symbolic interval rule; do not call this a proof of arbitrary iteration from examples.
+
+Original sphere is C5(u,v,r,h,p)*C. At each prospective station gap xy insert a lune at u,p and another at v,r, then stellar-subdivide both degree-two short xy rails at private guards. These +8/gap disks connect private U_i=[u,p] to old master U_0, and private V_i=[v,r] to old master V_0. They are disjoint except for their designated master edges. The central xy sector still has uv,private up_i,private vr_i,hp,hr page tetrahedra.
+
+For source m and target t use the two ordinary 2→3 preparations through umc and vta, and lune at uv*m,uv*t. The old material path P=(u,a,...,b,h,d,...,c,v) contains every other real station. Its p cap needs a guard bigon at u to bridge private up to the master up used at old upa; its r cap needs the analogous bridge at v. These two disks would be topological caps but have asymmetric extra vertices. Symmetrize with a dummy bigon at P's fresh vp end and at R's fresh ur end: at a seam face s p x in a tetrahedron s p x w, stellar subdivide at z; transfer spxz across the old face; do 2→3 on remaining sxwz,pxwz through xwz; transfer the new spzx across sxz,pxz. The five tetrahedra are e0*xz,e0*wz,e1*zx,e1*xw,e1*wz with e0,e1 distinct sp germs. Net+4. At source use face vpc in W=vpmc; at target use face ura in W=urta. Then both cap triangulations have one guard bigon at each u/v end, so the cap reflection can be simplicial with u,v,P fixed and p↔r.
+
+Main open invariant: reflection cuts the master up edge and sends one interval to a fresh ur edge, likewise vr/vp. It may partition unused guarded sites into different master banks. Track all ACTUAL edge classes and remaining two-/four-face guard disks. Do NOT merge by endpoint names. Determine whether a cross-interval second pair has a valid cap using the existing guard network, or name the exact absent edge identification/disk. The old mt lune pair must survive; hp/hr must retain original cyclic station order. If the preliminary full seam fails already, identify its precise face/germ failure rather than assuming its existence.
+
+You may create ONLY worklogs/verify_c5_guard_action.py and worklogs/c5-guard-action-headless-result.md. Do not edit other files. Standard-library Python is fine; python3 currently has no regina. Root and collaboration agents are pursuing the theoretical induction, so your value is an independent material calculation. Write a rigorous report with the model, tested identities, symbolic rule if justified, and limits. A failed reset is not a theorem about all possible enrichments. No network search needed.
+
+codex
+I’ll read the face tables and occurrence-level verifier, then build an exact face-pairing trace to audit the first seam and the guard connections available for a second write.
+
+exec
+/bin/zsh -lc "pwd; rg --files -g AGENTS.md -g 'two-fan-interval-reversal.md' -g 'station-gap-guard-disks.md' -g 'verify_r12_registration.py'" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+/Users/sasha/Research/tetrahedral-enumeration
+worklogs/two-fan-interval-reversal.md
+worklogs/station-gap-guard-disks.md
+worklogs/verify_r12_registration.py
+
+exec
+/bin/zsh -lc 'cat worklogs/two-fan-interval-reversal.md worklogs/station-gap-guard-disks.md worklogs/verify_r12_registration.py' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+# Reversing an interval between two sphere edge fans
+
+Start with the two parameter balls \(e_0*C_q\) and \(e_1*C_q\), where \(C_q\) is a simple cycle of length \(q\geq3\) and \(e_0,e_1\) are distinct edges between the same two true vertices \(u,v\). Identify the boundary suspensions by matching vertices. Use the five-tetrahedron deposits in [the packet table](reusable-enrichment-headless-result.md), leaving the next stellar subdivision until its site is chosen. After each deposit there is again a moving fan with centre edge \(e_0\). The original stationary fan with centre edge \(e_1\) is still present below the inserted stacks.
+
+For any distinct cycle vertices \(x,y\), the four face occurrences \(e_0*x,e_0*y,e_1*x,e_1*y\) form an embedded sphere. Each pair from one fan forms a disk. Its boundary consists of the four true edges \(ux,xv,vy,yu\). A deposit on a window with endpoints \(w,w'\) leaves \(uw,vw,uw',vw'\) as the very same rim edges on the renewed interface. Inserting the two tetrahedra along the complementary door separates the central \(uv\) edge, while their matching outer-door faces identify both copies of every rim edge. The stationary fan faces are untouched, including those incident to \(e_1\). This proves the four face occurrences and shared rims persist through arbitrary deposits. Their interiors are disjoint and their only other identifications are the two distinct centre edges.
+
+Cut the four-face sphere and exchange \(x,y\) on one side, fixing \(u,v\) and each centre edge. This face permutation extends over the side ball. Around both centre edges the intervening interval is traversed in reverse order from its fixed external end, while the other interval stays in place. The stacks at gaps in the reversed interval travel with their gaps, including the corresponding interchange of their two end roles. Thus the two fan circles again have identical vertex orders and each gap still has its own stack. Reversals can be interleaved with deposits at zero extra tetrahedra per reversal. For an interval with exactly one interior cycle vertex, the operation interchanges its two gap stacks and leaves the cyclic vertex order fixed. This operation alone supplies no second order on archived records.
+
+## Exposing the last bead
+
+At the last window \(xy\), the stored packet is the tetrahedron \(uvxy\) stellarly subdivided at \(m\), capped by \(Q^-\) along the faces \(uvx,uvy\). Transfer \(Q^-\) out of the stationary ball along its exposed disk \(uxy\cup vxy\), adjoining it to the moving ball. Transfer the tetrahedron \(muvx\) through the now exposed \(uvx\) as well. On the stationary side the remaining three stellar tetrahedra are a ball attached along the original \(uxy\cup vxy\). On the moving side the successive attachments are along a two-face disk and a single triangle. The true edge \(mu\), the edges from \(m\) to the window ends, and the record vertex \(m\) survive. The new interface contains \(m\) and differs from the old interface only at this window. This is a reassignment of two existing tetrahedra. Connecting this tip to a remote window and restoring the interface while retaining previous records still requires a separate construction.
+
+## Archiving a remote pair with three parallel edges
+
+Start with two edges \(E,F\) having the same distinct true ends \(u,v\), the same circular list of distinct tips \((m,p,X,t,r,Y)\), and the same radial edge germs \(us,vs\) for each tip \(s\). Here \(X,Y\) are intervals; take each to have an interior station to identify the sides below. The double fan supplies these hypotheses. Make an ordinary two-tetrahedron lune on the two triangles \(E*m,E*t\). Its new true edge is \(mt\); its two opposite edges are the distinct rails \(A=(m,p,X,t)\) and \(B=(m,t,r,Y)\), where a list means the cyclic order around that actual edge. All radial rim edges survive.
+
+Use the triangles from \(A,B\) at \(t\), those from \(A,F\) at \(p\), and those from \(B,F\) at \(r\). Each pair meets on both its radial edges and is a disk bounded by its two parallel \(uv\) edges. The three disks form an embedded two-sphere. In the link of \(u\) its meridian ordering reads \(A,t,B,r,F,p\), with distinct actual germs; the link at \(v\) has the same six incidences. The side containing \(X\) uses the arcs \((p,X,t)\) on \(A\), \((p,X,t,r)\) on \(F\), and the single segment \((t,r)\) on \(B\). Indeed the opposite side contains \(m\) through the complementary arc of \(A\), so the arc of \(B\) containing \(m\) is on that opposite side as well. The two new lune tetrahedra lie there.
+
+Reglue the first side by the simplicial reflection exchanging \(A,B\) and \(p,r\), fixing \(F,u,v,t\). The true edge \(mt\) and its two tetrahedra on the opposite side survive. Writing \(\bar X\) for the reversed interval, the result reads
+
+\[
+ A=(m,p,t),\qquad B=(m,t,\bar X,r,Y),\qquad F=(m,p,t,\bar X,r,Y).
+\]
+
+The two long rails \(B,F\) share their actual radial germs at all their common tips. This follows inside either side by the original identifications and at the three reflection tips by the prescribed edge maps on the cut sphere. At \(A\) a three-to-two move leaves the two tetrahedra \(u m p t,v m p t\); subsequently flattening the now degree-three edge \(mt\) would make both long lists equal and erase that record.
+
+Keeping the true record instead makes \(m,t\) consecutive in the active list. In the direct scheme that reserves the two boundary neighbours of every recorded tip for permanent edges, each fresh record takes one such neighbour at each endpoint. This gives at most degree two on one circular register. Additional physical portals or an independently recoverable register would be needed to use this step to realize many graphs of higher degree. The three-edge operation alone incurs only the two tetrahedra of the initial lune.
+
+## A five-pole construction that preserves the original station order
+
+Take the simplicial join of two circles, the pole pentagon \((u,v,r,h,p)\) and the station circle \(C\). This is a triangulated three-sphere. Orient \(C\), choose two non-neighbouring stations \(m,t\) with room on both arcs, and let \(b,m,c\) and \(d,t,a\) be their respective triples of consecutive stations. Assume these six stations distinct. In the tetrahedra \(uvmc,upmc\) make the two-to-three move through \(umc\); it inserts \(p\) between \(m,c\) in the link of \(uv\). In \(uvta,vrta\) make the two-to-three move through \(vta\); it inserts \(r\) between \(t,a\). All station names are unchanged.
+
+Define the simple path
+
+\[
+ P=(u,a,\ldots,b,h,d,\ldots,c,v).
+\]
+
+Here \(a,\ldots,b\) follows the original station orientation, and \(d,\ldots,c\) goes backwards. Thus every station other than \(m,t\) occurs exactly once on \(P\). The two cones \(p*P,r*P\) consist of material triangles. Along the station arcs these are the original page triangles. At \(h\) they use the old pole edges \(hp,hr\). At \(ua\) the \(p\) face is old and the \(r\) face comes from the second move; at \(cv\) the \(r\) face is old and the \(p\) face comes from the first move. In particular these are the actual pole-edge germs used at the ends of the path.
+
+Make the lune at \(uv*m,uv*t\), with split rails \(A=(m,p,c,\ldots,d,t)\) and \(B=(m,t,r,a,\ldots,b)\). Use the two-face disk at \(t\) between \(A,B\), and the two disks \(p*(A\cup P),r*(B\cup P)\). Their union is an embedded sphere: \(P\) is simple, misses \(p,r,t\), and meets the two rails only at its ends. In the link of \(u\) the six seam germs form the simple cycle \(A,t,B,r,a,p\); at \(v\) the station \(c\) replaces \(a\). Along the interior of \(P\) precisely the two cone faces meet. The reflection exchanges \(A,B\) and \(p,r\), fixes \(P\) pointwise, and fixes \(t\). The side away from \(m\) takes the long \(p\)-to-\(t\) arc at \(A\) and the short \(t,r\) segment at \(B\). Thus the lune's true edge \(mt\) survives on the opposite side. The new long rail reads \((m,t,d,\ldots,c,r,a,\ldots,b)\) and the small rail reads \((m,p,t)\). Every designated station retains its true name. The two preliminary moves and the lune add four tetrahedra in total.
+
+There is an independent material readout of the original order. The link of \(h\) before the reflection is the suspension of \(C\) by \(p,r\). The seam there has the four edges of \(p,b,r,d,p\). It divides both poles' copies of the station circle at the same two positions: each side carries precisely the same \(b\)-to-\(d\) station interval at \(hp\) and at \(hr\). Swapping those two poles on one side exchanges identical interval charts. The two resulting true edge links at \(hp,hr\) consequently retain the full original cyclic station order. This argument applies again whenever a later proposed seam uses the same kind of path through \(h\) and the same two full fans are present.
+
+The independent readout makes a single unrestricted perfect matching on this station set a sufficient lower-bound construction if it can be deposited at linear total cost. The verification above supplies one arbitrary pair. It leaves a registration problem at the other poles. For example the move creating \(ur\) initially gives this edge three tetrahedra. The reflection exchanges part of its link with part of the older \(up\) link; different unused station intervals can thereafter use different pole-edge germs. A later move can create a further parallel \(ur\) or \(vp\). A valid next cap must have the same physical edge on its rail triangle and on its first or last path triangle. Equality of the endpoint names or preservation of the \(hp,hr\) station order does not verify that condition.
+
+### The eight local tetrahedra and the cap attachments
+
+A subsequent two-to-three move creates a fresh diagonal occurrence even if an older edge has the same true endpoints. A reflection exchanges subintervals of the particular \(up,ur\) and \(vr,vp\) that appear on its seam. A parallel edge omitted from the seam is carried whole with its side; this does not join its link to either cut link.
+
+After the preparations and lune, before the reflection, take the interval balls \(R_A=A*[d,t,m,p,c]\) and \(R_B=B*[b,m,t,r,a]\). Each bracket is a four-edge path. Pair the two copies of \(umt\) and the two of \(vmt\) between their lune tetrahedra. Those two faces form a disk, giving a parameter ball \(R\) of eight tetrahedra. Undo any further exterior pairings when specifying this parameter ball. Its sixteen boundary triangles are
+
+\[
+ A*d,\ A*c,\ B*b,\ B*a,\qquad \{u,v\}*[d,t,r,a],\qquad \{u,v\}*[b,m,p,c].
+\]
+
+The last two terms mean six triangles each. The ends of the long \(A\)-interval outside this ball are \(A*c,A*d\); those of the long \(B\)-interval are \(B*a,B*b\). At \(u\) the boundary link has cyclic list \((A,d,t,r,a,B,b,m,p,c)\), where \(A,B\) are distinct germs of edges to \(v\). The same incidences hold at \(v\). A stellar subdivision of the interior degree-two edge \(mt\) inserts one auxiliary tip into both rail circles and leaves a two-edge path recording \(m,t\).
+
+For the reference path starting at \(ua\) and ending at \(cv\), the comparisons are the \(up\) at \(A*p\) versus that at the old triangle \(upa\), and the \(vr\) at \(B*r\) versus that at the old triangle \(vrc\). The edges \(pa\) and \(rc\) of the reference cones do not occur on \(\partial R\).
+
+At the target one can attach the preparatory tetrahedron \(urta\) along \(urt\cup ura\), then the old supporting tetrahedron with vertices \(u,p_t,t,a\) along \(uta\). Here \(p_t\) is a fresh parameter occurrence of the true pole \(p\). At the source attach \(vpmc\) along \(vmp\cup vpc\), then the tetrahedron with vertices \(v,r_m,m,c\) along \(vmc\), using a fresh parameter occurrence \(r_m\) of the true pole \(r\). Each attachment is along a disk. This twelve-tetrahedron parameter ball exposes the true edges \(p_ta\) and \(r_mc\). The rail sides use the original parameter occurrences \(p\) and \(r\). A subsequent replacement would still have to address the two comparisons \(up,up_t\) and \(vr,vr_m\).
+
+The enlarged boundary admits an exact simplicial involution. Write \(p'=p_t,r'=r_m\). Its ten pairs of faces are
+
+\[
+\begin{array}{cc|cc}
+A*d&B*b&A*c&B*a\\
+udt&ubm&vdt&vbm\\
+vtr&vr'm&vra&vr'c\\
+up't&ump&up'a&upc\\
+rta&r'mc&p'ta&pmc .
+\end{array}
+\]
+
+Exchange \(A,B\), \(m,t\), \(b,d\), \(c,a\), \(p,p'\), and \(r,r'\), fixing \(u,v\). Each displayed pair is interchanged by precisely these maps, including the two distinct rail germs. Thus the map extends over the parameter ball topologically. For a retabling, leave its twelve tetrahedra in place and precompose *every* boundary attachment by this involution, treating both occurrences of any external self-pairing. The old interior edge joins the same unordered true pair \(\{m,t\}\) afterwards. The two windows, as well as the two occurrences of each pole, exchange positions. This calculation alone does not register the reference cones along \(p c,p'a\) and \(r'c,r a\) for the next write.
+
+In fact the two comparisons keep exactly their previous truth values for any fixed exterior. The map exchanges the two boundary occurrences \(up,up'\) and separately exchanges \(vr,vr'\). Interchanging the members of a pair preserves whether the exterior identifies them. The two rail intervals also exchange windows without coalescing. [Occurrence-level check](verify_r12_registration.py)
+
+### A solid torus containing the complete reference fan
+
+Adjoin the preserved ball \(Z=h*(\{p,r\}*C)\) to the twelve-tetrahedron parameter ball along \(D_m=(p,r')*mc\) and \(D_t=(p',r)*ta\); here each parenthesized pair means two cone tips. The two attaching disks are disjoint on the twelve-tetrahedron side. Their images on \(\partial Z\) meet at \(p,r\). The links at those points in the union remain disks. In the link disk \(h*C\), the two tabs from the old ball are attached along the disjoint boundary edges \(mc,ta\). All other links are those of ordinary disk attachments. In the resulting domain \(H\), the disk \(D_m\) is proper with boundary
+
+\[
+ \mu_m=(p,m,r,c,p).
+\]
+
+Cutting along it leaves the two balls attached only on \(D_t\), hence a ball; at \(p,r\) the cut separates the corresponding source tab. Thus \(H\) is a solid torus and \(\mu_m\) is a meridian. Similarly \(\partial D_t=(p,t,r,a,p)\) is a meridian. The loop from \(u\) to \(p\) along the source occurrence and back to \(u\) along the target occurrence represents a generator of \(\pi_1(H)\). In the two-ball description it travels through the source attachment and returns through the target attachment. The identical convention with \(v\) and \(r\) gives the same generator up to choice of base tether. The boundary link of \(p\) reads \(C\) with the two \(u\)-germs inserted between \(m,c\) and between \(t,a\). At \(r\) the corresponding inserted germs point to \(v\).
+
+There is a second literal involution. On the twelve-tetrahedron boundary exchange \(u,v\), \(p,r'\), and \(p',r\). Keep both rails as unoriented edges and fix every station vertex. On \(Z\) exchange \(p,r\) and fix \(h\) and the station circle. The face pairs agree on \(D_m,D_t\). The resulting map extends over \(H\) because it extends on both balls. It preserves the source and target attachments individually. Consequently its induced sign on \(\pi_1(H)\cong\mathbb Z\) is positive: the two \(up\) occurrences go in source-to-target order to the two \(vr\) occurrences. This trades the two comparisons. A meridian disk twist likewise has positive sign and cannot by itself exchange the two ordered \(up\) germs with both endpoints fixed; that exchange would invert their longitude. This still allows other boundary rechartings that satisfy the meridian extension condition.
+
+For a family of otherwise legal writes using disjoint, guarded pairs of stations, each earlier pair has a constant-size parameter ball of its own. Keep the two tetrahedra of its lune and their internal faces \(umt,vmt\). An old \(mt\) is a boundary-parallel arc there, with spanning triangle \(umt\) and boundary companion \(m,u,t\). The later local preparations avoid those guarded tetrahedra. A later six-disk construction uses either a rail face at its *new* target or a face of a cone at \(p\) or \(r\), so it does not cut either of those two old internal faces. Thus old record balls keep their two tetrahedra and their marked arcs under such a sequence. This observation supplies bounded archive pieces whenever the next seams exist; it supplies no new seam by itself.
+
+### Inserting a guard in a cap face
+
+Suppose \(spx\) is an interface triangle incident to the tetrahedron \(spxw\) on the chosen side; take its four true vertices distinct. Stellarly subdivide that tetrahedron at a private interior vertex \(z\). Transfer \(spxz\) across \(spx\) to the other side. The exposed triangles are \(spz,sxz,pxz\). On the first side the two tetrahedra \(sxwz,pxwz\) meet on \(xwz\). Replace those two by the three tetrahedra on a new diagonal \(e_1\) from \(s\) to \(p\); the old edge is \(e_0\). Including the tetrahedron already transferred, the five output tetrahedra are
+
+\[
+ e_0*xz,\quad e_0*wz,\quad e_1*zx,\quad e_1*xw,\quad e_1*wz.
+\]
+
+Transfer \(e_1*zx\) across \(sxz\cup pxz\), a two-triangle disk. The modified interface at the old face consists of \(e_1*x\) and the two triangles \(e_0*z,e_1*z\). The latter share the same \(sz,pz\) germs through the two transferred tetrahedra; they form a disk whose boundary is the two distinct parallel \(sp\) edges. The two transfers are along disks in the working parameter balls. The stellar subdivision adds three tetrahedra and the two-to-three adds one. In the five-pole chart the choices \(spxw=vpcm\) and \(spxw=urat\) implement this refinement at the fresh \(vp\) and \(ur\) ends. This verifies a local symmetric guard disk. Maintaining common accessible pole-edge germs at later writes remains open.
+# Guard disks for the five-pole construction
+
+In the join of the pole pentagon \(u,v,r,h,p\) with a station circle, write \(U_0=[u,p]\) and \(V_0=[v,r]\) for the two original edges. A tetrahedron labelled \(upxy\) below carries a specified occurrence of \(up\) and of \(xy\). The distinction matters after the first move. The five-pole write and the twelve-tetrahedron parameter ball are described in [the two-fan worklog](two-fan-interval-reversal.md).
+
+## Preparing a station gap
+
+Let \(xy\) be a station edge. Its original link is the pole pentagon. Cut the two-triangle disk \(xy*u\cup xy*p\) and insert a two-tetrahedron lune. This separates the short \(u,p\) interval of the link from the other interval. The short copy of \(xy\) has degree two. Its two tetrahedra carry \(U_0\) and the new edge \(U_i\) from \(u\) to \(p\), respectively. The long copy has its original \(uvxy\) tetrahedron and a new \(upxy\) tetrahedron carrying \(U_i\), on opposite sides of the material face \(uxy\). At the two ends of this face the original \(ux,uy,px,py\) rim edges persist. In particular the two triangles \(U_0*x\) and \(U_i*x\) have the same \(ux,px\) rims.
+
+On the long copy of \(xy\) perform the same lune between its \(v,r\) tips. The short sector at \(v,r\) is disjoint from the previous short sector. The resulting central copy of \(xy\) still supports \(uvxy\). Its \(uxy\) and \(vxy\) faces see tetrahedra with the private edges \(U_i\) and \(V_i\), respectively, where \(V_i\) is the new edge from \(v\) to \(r\). The two original \(hp,hr\) tetrahedra over the station gap remain on this central copy.
+
+Stellar-subdivide the first degree-two short \(xy\) at a private vertex \(z_i^P\), and the second at \(z_i^R\). Each two-tetrahedron star is replaced by four tetrahedra. At \(z_i^P\) the two material triangles
+
+$$
+ U_i*z_i^P,\qquad U_0*z_i^P
+$$
+
+share the very same \(u z_i^P\) and \(p z_i^P\) rim edges. Their interiors and their \(up\) edges are distinct. Their union is an embedded disk with boundary \(U_i\cup U_0\) and interior vertex \(z_i^P\). The two \(vz_i^R,rz_i^R\) rims give the analogous disk from \(V_i\) to \(V_0\). The original \(xy\) endpoints do not belong to either disk. Two lunes add four tetrahedra and the two stellar subdivisions add four more, for **eight additional tetrahedra per prepared gap**. The preparations can be made at any set of distinct original gaps. They use disjoint tetrahedron interiors and preserve the shared old radial rims.
+
+## Joining two private edges
+
+For prepared distinct gaps \(i,j\), join their \(P\)-disks along \(U_0\). The material result has four triangles and boundary \(U_i\cup U_j\). The two original disks intersect exactly in \(U_0\), since their interior guards and all four rims adjoining those guards are distinct. Interchanging \(U_i,U_j\) and \(z_i^P,z_j^P\) is a simplicial involution of this disk fixing \(u,p,U_0\). The corresponding four-face disk from \(V_i\) to \(V_j\) is disjoint from it; its endpoints are \(v,r\). All these assertions concern actual face and edge occurrences.
+
+The first local preparations of the five-pole write at a chosen source and target use the central \(xy\) copies. The two working two-to-three moves, the lune at the station pair, and the twelve-tetrahedron parameter block do not consume any private guard triangle. In particular the two four-face disks remain available before the reflection. Their external guard vertices do not occur in that parameter block, and its \(up\) and \(vr\) edges in this preparation are the private edges, distinct from the two original master edges.
+
+For a reflection that uses a master edge as a seam edge, preserving its endpoint names does not determine the cyclic order in its link. The four-face disks above supply specified local continuations. A repeated write requires an account of which physical master edges continue to serve all unused stations after regluing. The preparation itself proves no such persistence and gives no new family count.
+
+## What the three-pole shortcut records
+
+In the separate join \(C_3(u,v,p)*C\), the material \(up\) and \(vp\) edges both see the original station circle. At each of two fresh gaps \(mc,ta\), a two-to-three move through \(uxy\) puts \(p\) into the \(uv\) link and creates a private \(vp\) edge. The two remaining \(vpxy\) tetrahedra have opposite \(vp\) edges, one old and one new, and are glued along \(vxy,pxy\). Stellar subdivision of their degree-two \(xy\) edge again gives a private guard and a two-face bigon to the original \(vp\). After the lune at \(m,t\), the two \(p\) faces from the two rails share their actual \(up\). The four-face \(vp\) disk bridges their other two rims. They form a disk between the rails, and the two \(t\) faces form a second such disk. Their union is the same-pole cut sphere. Its reflection exchanges the two rails and the two guards.
+
+At \(up\), the reflection interchanges the two distinct face occurrences with third vertex \(v\) that the gap preparations created. At \(vp\), it interchanges the two guard occurrences. In either cyclic list the marked positions separate the same interval of old stations. The regluing reverses it in both lists. Thus, in the order on real stations, \(m,t\) become neighbours on the two master edges as well as on the live rail. Also, when both live arcs have real stations outside this short seam, a connected reference subcomplex disjoint from the seam cannot join all those stations: they lie on opposite sides of an embedded sphere. This exact shortcut supplies no independent unchanged reference order for a matching.
+#!/usr/bin/env python3
+"""R12 face-pairing verification. Edge germs are tetrahedron-local occurrences."""
+from itertools import combinations
+
+class DSU:
+    def __init__(self, items): self.p = {x:x for x in items}
+    def find(self, x):
+        if self.p[x] != x: self.p[x] = self.find(self.p[x])
+        return self.p[x]
+    def join(self, x, y): self.p[self.find(x)] = self.find(y)
+
+def pair(*xs): return tuple(sorted(xs))
+T = {}
+paths = [('A', ['d','t','m','p','c']), ('B', ['b','m','t','r','a'])]
+for rail,path in paths:
+    for i,(x,y) in enumerate(zip(path,path[1:])): T[rail+str(i)] = ('u','v',x,y)
+T.update(U=('u','r','t','a'), P=('u','pp','t','a'), V=('v','p','m','c'), R=('v','rr','m','c'))
+faces = {(k,pair(*f)) for k,vs in T.items() for f in combinations(vs,3)}
+edges = DSU((k,pair(*e)) for k,vs in T.items() for e in combinations(vs,2))
+verts = DSU((k,v) for k,vs in T.items() for v in vs)
+used = set()
+def glue(k,l,vs):
+    f = pair(*vs)
+    assert (k,f) in faces and (l,f) in faces
+    assert (k,f) not in used and (l,f) not in used
+    used.update([(k,f),(l,f)])
+    for e in combinations(f,2): edges.join((k,pair(*e)),(l,pair(*e)))
+    for v in f: verts.join((k,v),(l,v))
+for rail,path in paths:
+    for i in range(3): glue(rail+str(i),rail+str(i+1),('u','v',path[i+1]))
+for k,l,f in [('A1','B1','umt'),('A1','B1','vmt'),('B2','U','urt'),
+              ('B3','U','ura'),('U','P','uta'),('A2','V','vmp'),
+              ('A3','V','vpc'),('V','R','vmc')]: glue(k,l,f)
+boundary = faces-used
+assert len(T)==12 and len(used)//2==14 and len(boundary)==20
+assert len({verts.find(x) for x in verts.p})==12
+assert len({edges.find(x) for x in edges.p})==33
+swap = dict(zip(['u','v','m','t','b','d','c','a','p','pp','r','rr'],
+                ['u','v','t','m','d','b','a','c','pp','p','rr','r']))
+by_face = {f:(k,f) for k,f in boundary}
+assert len(by_face)==20
+fm = {(k,f):by_face[pair(*(swap[x] for x in f))] for k,f in boundary}
+assert all(fm[fm[x]]==x for x in boundary)
+em, incidence = {}, {}
+for k,f in sorted(boundary):
+    l,g = fm[k,f]
+    for e in combinations(f,2):
+        x = edges.find((k,pair(*e)))
+        y = edges.find((l,pair(*(swap[v] for v in e))))
+        assert x not in em or em[x]==y
+        em[x]=y
+        incidence.setdefault(x,[]).append((k,f))
+assert len(em)==30 and all(len(fs)==2 for fs in incidence.values())
+assert all(em[em[x]]==x for x in em)
+def edge(k,a,b): return edges.find((k,pair(a,b)))
+def label(x):
+    k,e=x
+    if e==('u','v'): return 'A' if k.startswith('A') else 'B'
+    return ''.join(v.replace('pp',"p'").replace('rr',"r'") for v in e)
+def face_label(x):
+    k,f=x
+    if 'u' in f and 'v' in f:
+        return ('A' if k.startswith('A') else 'B')+'*'+next(v for v in f if v not in ('u','v'))
+    return ''.join(v.replace('pp',"p'").replace('rr',"r'") for v in f)
+print('Boundary face pairs, with actual tetrahedron occurrences:')
+seen=set()
+for x in sorted(boundary):
+    if x in seen: continue
+    y=fm[x]; seen.update([x,y])
+    print(f'  {x[0]}:{face_label(x)} <-> {y[0]}:{face_label(y)}')
+print('Boundary edge-germ pairs:')
+seen=set()
+for x in sorted(em,key=label):
+    if x in seen: continue
+    y=em[x]; seen.update([x,y])
+    print(f'  {label(x)} [{x}] <-> {label(y)} [{y}]')
+ports = {'P_rail':edge('A3','u','p'), 'P_support':edge('P','u','pp'),
+         'R_rail':edge('B3','v','r'), 'R_support':edge('R','v','rr'),
+         'P_source_exit':edge('A3','p','c'), 'P_target_exit':edge('P','pp','a'),
+         'R_source_exit':edge('R','rr','c'), 'R_target_exit':edge('B3','r','a')}
+for a,b in [('P_rail','P_support'),('R_rail','R_support'),
+            ('P_source_exit','P_target_exit'),('R_source_exit','R_target_exit')]:
+    assert ports[a]!=ports[b] and em[ports[a]]==ports[b]
+    print(f'PORT {a} <-> {b}')
+interior = set(edges.find(x) for x in edges.p)-set(em)
+assert interior=={edge('A1','m','t'),edge('U','u','r'),edge('V','v','p')}
+print('Interior edges:', sorted((label(x),sum(edges.find(y)==x for y in edges.p)) for x in interior))
+# Test all four possible equality states of the two registration pairs in an exterior.
+# Exterior equivalence is pulled back by em; the symbolic argument covers any exterior.
+for p_equal,r_equal in [(False,False),(False,True),(True,False),(True,True)]:
+    ext=DSU(em)
+    if p_equal: ext.join(ports['P_rail'],ports['P_support'])
+    if r_equal: ext.join(ports['R_rail'],ports['R_support'])
+    for a,b,expected in [('P_rail','P_support',p_equal),('R_rail','R_support',r_equal)]:
+        assert (ext.find(em[ports[a]])==ext.find(em[ports[b]]))==expected
+print('PASS: 20 faces, 30 boundary edge germs, three interior edges; port swaps and equality transport.')
+
+codex
+The local dummy refinements have explicit face tables. The full seam still needs an occurrence-level check: I’ll construct the closed triangulation, recompute edge classes from its face pairings, and test the guarded cap before applying the reflection.
+
+exec
+/bin/zsh -lc 'ls -la .agents; rg --files worklogs | head -30' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+ls: .agents: No such file or directory
+worklogs/r12-registration-headless-result.md
+worklogs/noncollapsible-routing-headless.log
+worklogs/r12-registration-headless-prompt.txt
+worklogs/batched-incidence-headless-prompt.txt
+worklogs/arbitrary-tangle-headless.log
+worklogs/horizontal-strip-headless-prompt.txt
+worklogs/batched-incidence-headless.log
+worklogs/flexible-port-headless.log
+worklogs/horizontal-strip-headless-result.md
+worklogs/octahedral-enrichment-headless.log
+worklogs/horizontal-strip-headless.log
+worklogs/branched-iteration-headless.log
+worklogs/two-fan-interval-reversal.md
+worklogs/flexible-port-headless-result.md
+worklogs/station-gap-guard-disks.md
+worklogs/unordered-batches-and-prefix-headers.md
+worklogs/reusable-enrichment-headless.log
+worklogs/reusable-enrichment-headless-result.md
+worklogs/reusable-enrichment-headless-prompt.txt
+worklogs/arbitrary-tangle-headless-result.md
+worklogs/noncollapsible-routing-headless-prompt.txt
+worklogs/branched-reset-candidate.md
+worklogs/fixed-sheet-pair-headless-result.md
+worklogs/branched-iteration-headless-prompt.txt
+worklogs/c5-guard-action-headless-summary.txt
+worklogs/protected-cap-headless.log
+worklogs/flexible-port-headless-prompt.txt
+worklogs/arbitrary-tangle-headless-prompt.txt
+worklogs/fixed-sheet-pair-headless.log
+worklogs/fixed-sheet-pair-headless-prompt.txt
+
+exec
+/bin/zsh -lc 'ls worklogs/verify_c5_guard_action.py worklogs/c5-guard-action-headless-result.md' in /Users/sasha/Research/tetrahedral-enumeration
+ exited 1 in 0ms:
+ls: worklogs/c5-guard-action-headless-result.md: No such file or directory
+ls: worklogs/verify_c5_guard_action.py: No such file or directory
+
+exec
+/bin/zsh -lc "cat > worklogs/verify_c5_guard_action.py <<'PY'
+#"'!/usr/bin/env python3
+"""Exact C5 guard audit. No census; all identifications come from face maps."""
+from itertools import combinations
+from collections import defaultdict, Counter
+
+
+def key(xs): return tuple(sorted(xs))
+
+class DSU:
+    def __init__(self, xs): self.p = {x:x for x in xs}
+    def find(self, x):
+        if self.p[x] != x: self.p[x] = self.find(self.p[x])
+        return self.p[x]
+    def join(self, x, y): self.p[self.find(x)] = self.find(y)
+
+class Complex:
+    def __init__(self): self.T = {}; self.G = {}
+    def add(self, name, vs):
+        assert name not in self.T and len(set(vs)) == 4
+        self.T[name] = key(vs)
+    def faces(self, name): return [(name, key(f)) for f in combinations(self.T[name], 3)]
+    def glue(self, f, g, mp=None):
+        assert f not in self.G and g not in self.G and f != g
+        assert f in self.faces(f[0]) and g in self.faces(g[0])
+        if mp is None: mp = dict(zip(f[1], f[1]))
+        assert set(mp) == set(f[1]) and set(mp.values()) == set(g[1])
+        self.G[f] = (g, mp); self.G[g] = (f, {v:k for k,v in mp.items()})
+    def unglue(self, f):
+        g, mp = self.G.pop(f); del self.G[g]
+        return g, mp
+    def classes(self, cut=frozenset()):
+        E = DSU((k,key(e)) for k,vs in self.T.items() for e in combinations(vs,2))
+        V = DSU((k,v) for k,vs in self.T.items() for v in vs)
+        for f,(g,mp) in self.G.items():
+            if f in cut: continue
+            for e in combinations(f[1],2): E.join((f[0],key(e)), (g[0],key(mp[v] for v in e)))
+            for v in f[1]: V.join((f[0],v),(g[0],mp[v]))
+        return E,V
+    def replace(self, old, new):
+        """Ball replacement with uniquely labelled boundary triangles."""
+        old = set(old); boundary = {}
+        for k in old:
+            for f in self.faces(k):
+                g,mp = self.G[f]
+                if g[0] not in old:
+                    assert f[1] not in boundary
+                    boundary[f[1]] = (g,mp)
+        for k in old:
+            for f in self.faces(k):
+                if f in self.G: self.unglue(f)
+            del self.T[k]
+        buckets = defaultdict(list)
+        for k,vs in new.items():
+            self.add(k,vs)
+            for f in self.faces(k): buckets[f[1]].append(f)
+        for vs,fs in buckets.items():
+            if vs in boundary:
+                assert len(fs)==1
+                g,mp=boundary.pop(vs); self.glue(fs[0],g,mp)
+            else:
+                assert len(fs)==2, (vs,fs)
+                self.glue(*fs)
+        assert not boundary
+    def move23(self, f, prefix):
+        g,_ = self.G[f]; shared=f[1]
+        a=next(v for v in self.T[f[0]] if v not in shared)
+        b=next(v for v in self.T[g[0]] if v not in shared)
+        assert a != b
+        new={prefix+'"''.join(e):(a,b,*e) for e in combinations(shared,2)}
+        self.replace([f[0],g[0]],new)
+        return list(new)
+    def lune(self, f, g, short_tet, prefix):
+        \"\"\"Cut two faces of one edge; select a sector by a material tet.\"\"\"
+        e=key(set(f[1]) & set(g[1])); assert len(e)==2
+        x=next(v for v in f[1] if v not in e)
+        y=next(v for v in g[1] if v not in e)
+        E,_=self.classes(); root=E.find((f[0],e))
+        star={k for k,vs in self.T.items() if set(e)<=set(vs) and E.find((k,e))==root}
+        cuts={f,g,self.G[f][0],self.G[g][0]}
+        reach={short_tet}; todo=[short_tet]
+        while todo:
+            k=todo.pop()
+            for h in self.faces(k):
+                if set(e)<=set(h[1]) and h not in cuts:
+                    l=self.G[h][0][0]
+                    if l not in reach: reach.add(l); todo.append(l)
+        assert reach < star
+        self.add(prefix+'s',(*e,x,y)); self.add(prefix+'l',(*e,x,y))
+        for h in (f,g):
+            other,mp=self.unglue(h); assert all(a==b for a,b in mp.items())
+            hs,hl=(h,other) if h[0] in reach else (other,h)
+            self.glue(hs,(prefix+'s',h[1])); self.glue(hl,(prefix+'l',h[1]))
+        for v in e: self.glue((prefix+'s',key((v,x,y))),(prefix+'l',key((v,x,y))))
+        return prefix+'s',prefix+'l'
+    def subdiv_edge(self, occurrence, z, prefix):
+        E,_=self.classes(); root=E.find(occurrence); e=occurrence[1]; x,y=e
+        old=[k for k,vs in self.T.items() if set(e)<=set(vs) and E.find((k,e))==root]
+        saved={f:self.G[f] for k in old for f in self.faces(k)}
+        replacement={}
+        for k in old:
+            for i,end in enumerate(e):
+                name=prefix+k+str(i); self.add(name, (set(self.T[k])-{end})|{z})
+                replacement[k,end]=name
+        for k in old:
+            for f in self.faces(k):
+                if f in self.G: self.unglue(f)
+            del self.T[k]
+        def images(f):
+            k,vs=f
+            if k not in old: return [f]
+            if set(e)<=set(vs): return [(replacement[k,end],key((set(vs)-{end})|{z})) for end in e]
+            missing=next(end for end in e if end not in vs)
+            return [(replacement[k,missing],vs)]
+        for f,(g,mp) in saved.items():
+            assert all(a==b for a,b in mp.items())
+            for h,j in zip(images(f),images(g)):
+                if h not in self.G: self.glue(h,j)
+        for k in old:
+            a,b=(replacement[k,end] for end in e)
+            self.glue((a,key(set(self.T[a])&set(self.T[b]))),(b,key(set(self.T[a])&set(self.T[b]))))
+    def dummy(self, k, s, p, x, w, z, prefix):
+        # Stellar subdivision then the specified 2->3. Transfers specify the seam below.
+        self.replace([k],{prefix+'S'+v:tuple((set((s,p,x,w))-{v})|{z}) for v in (s,p,x,w)})
+        self.move23((prefix+'S'+p,key((x,w,z))),prefix+'D')
+    def face(self, vs, edge=None):
+        fs=[f for k in self.T for f in self.faces(k) if f[1]==key(vs)]
+        if edge:
+            E,_=self.classes(); root=E.find(edge)
+            fs=[f for f in fs if E.find((f[0],edge[1]))==root]
+        assert len(fs)==2 and self.G[fs[0]][0]==fs[1], (vs,fs)
+        return fs[0]
+    def closed(self): assert len(self.G)==4*len(self.T)
+
+
+def build(n, stations):
+    C=Complex(); poles=['u','v','r','h','p']
+    for i in range(n):
+        for j in range(5): C.add(f'J{j}_{i}',(poles[j],poles[(j+1)%5],f's{i}',f's{(i+1)%n}'))
+    buckets=defaultdict(list)
+    for k in C.T:
+        for f in C.faces(k): buckets[f[1]].append(f)
+    for fs in buckets.values(): assert len(fs)==2; C.glue(*fs)
+    for i in stations:
+        x,y=f's{i}',f's{(i+1)%n}'
+        C.lune((f'J0_{i}',key(('u',x,y))),(f'J4_{i}',key(('p',x,y))),f'J4_{i}',f'LU{i}')
+        C.lune((f'J0_{i}',key(('v',x,y))),(f'J1_{i}',key(('r',x,y))),f'J1_{i}',f'LV{i}')
+        C.subdiv_edge((f'J4_{i}',key((x,y))),f'P{i}',f'SU{i}_')
+        C.subdiv_edge((f'J1_{i}',key((x,y))),f'R{i}',f'SV{i}_')
+    C.closed(); assert len(C.T)==5*n+8*len(stations)
+    return C
+
+
+def seam_audit(C, fs):
+    \"\"\"Embedded surface check using actual ambient edge/vertex classes.\"\"\"
+    E,V=C.classes(); incidence=defaultdict(list); link=defaultdict(list)
+    for f in fs:
+        for e in combinations(f[1],2): incidence[E.find((f[0],key(e)))].append(f)
+        for v in f[1]:
+            ends=[E.find((f[0],key((v,w)))) for w in f[1] if w"'!=v]
+            link[V.find((f[0],v))].append(ends)
+    bad={e:faces for e,faces in incidence.items() if len(faces)!=2}
+    assert not bad, ('"'surface edge incidence',bad)
+    for v,ls in link.items():
+        adj=defaultdict(list)
+        for a,b in ls: adj[a].append(b); adj[b].append(a)
+        assert all(len(x)==2 for x in adj.values()), ('vertex degree',v)
+        reached=set(); todo=[next(iter(adj))]
+        while todo:
+            a=todo.pop()
+            if a not in reached: reached.add(a); todo.extend(adj[a])
+        assert len(reached)==len(adj), ('vertex link disconnected',v)
+    chi=len(link)-len(incidence)+len(fs)
+    assert chi==2,chi
+    cut=set(fs)|{C.G[f][0] for f in fs}
+    components=[]; unseen=set(C.T)
+    while unseen:
+        todo=[next(iter(unseen))]; part=set()
+        while todo:
+            k=todo.pop()
+            if k not in unseen: continue
+            unseen.remove(k); part.add(k)
+            todo.extend(C.G[f][0][0] for f in C.faces(k) if f not in cut)
+        components.append(part)
+    assert len(components)==2, len(components)
+    return cut,components
+
+
+def write(C,n,m,t):
+    sm,st=f's{m}',f's{t}'; c,a=f's{(m+1)%n}',f's{(t+1)%n}'
+    b,d=f's{(m-1)%n}',f's{(t-1)%n}'
+    C.move23((f'J0_{m}',key(('u',sm,c))),'M')
+    C.move23((f'J0_{t}',key(('v',st,a))),'T')
+    C.lune(C.face(('u','v',sm)),C.face(('u','v',st)),'M'+''.join(key(('u',c))),'PAIR')
+    C.dummy('M'+''.join(key((sm,c))),'v','p',c,sm,'ZP','DP')
+    C.dummy('T'+''.join(key((st,a))),'u','r',a,st,'ZR','DR')
+    C.closed()
+    # Source private and target private bigons; old master end triangles.
+    path=['u']; i=(t+1)%n
+    while True:
+        path.append(f's{i}')
+        if i==(m-1)%n: break
+        i=(i+1)%n
+    path.append('h'); i=(t-1)%n
+    while True:
+        path.append(f's{i}')
+        if i==(m+1)%n: break
+        i=(i-1)%n
+    path.append('v')
+    faces=[]
+    def take(vs,edge=None): faces.append(C.face(vs,edge))
+    # Rail caps and t disk: these faces have separate rail germs.
+    take(('u','v','p')); take(('u','v','r'))
+    for k in ('PAIRs','PAIRl'): faces.append((k,key(('u','v',st))))
+    for pole in ('p','r'):
+        for x,y in zip(path,path[1:]):
+            if (pole,x,y)==('p',c,'v'):
+                take(('v','p',c),('DPD'+''.join(key((c,'ZP'))),key(('v','p'))))
+            elif (pole,x,y)==('r','u',a):
+                take(('u','r',a),('DRD'+''.join(key((a,'ZR'))),key(('u','r'))))
+            else: take((pole,x,y))
+    for pole,s,z in [('p','u',f'P{m}'),('r','v',f'R{t}'),('p','v','ZP'),('r','u','ZR')]:
+        fs=[f for k in C.T for f in C.faces(k) if f[1]==key((pole,s,z))]
+        assert len(fs)==4
+        seen=set()
+        for f in fs:
+            if f not in seen: faces.append(f); seen.update((f,C.G[f][0]))
+    assert len(set(faces))==len(faces)
+    return faces,path
+
+
+def main():
+    n=24; stations=list(range(0,n,3)); m,t=0,12
+    C=build(n,stations)
+    print('INITIAL',len(C.T),'tetrahedra;',stations,'real stations, two spacers each')
+    fs,path=write(C,n,m,t)
+    print('PREPARED',len(C.T),'tetrahedra; path',','.join(path),'seam faces',len(fs))
+    cut,parts=seam_audit(C,fs)
+    print('SEAM PASS', [len(p) for p in parts])
+
+if __name__=='__main__': main()
+PY
+python3 worklogs/verify_c5_guard_action.py" in /Users/sasha/Research/tetrahedral-enumeration
+ exited 1 in 162ms:
+INITIAL 184 tetrahedra; [0, 3, 6, 9, 12, 15, 18, 21] real stations, two spacers each
+Traceback (most recent call last):
+  File "/Users/sasha/Research/tetrahedral-enumeration/worklogs/verify_c5_guard_action.py", line 240, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "/Users/sasha/Research/tetrahedral-enumeration/worklogs/verify_c5_guard_action.py", line 235, in main
+    fs,path=write(C,n,m,t)
+            ~~~~~^^^^^^^^^
+  File "/Users/sasha/Research/tetrahedral-enumeration/worklogs/verify_c5_guard_action.py", line 220, in write
+    else: take((pole,x,y))
+          ~~~~^^^^^^^^^^^^
+  File "/Users/sasha/Research/tetrahedral-enumeration/worklogs/verify_c5_guard_action.py", line 210, in take
+    def take(vs,edge=None): faces.append(C.face(vs,edge))
+                                         ~~~~~~^^^^^^^^^
+  File "/Users/sasha/Research/tetrahedral-enumeration/worklogs/verify_c5_guard_action.py", line 130, in face
+    assert len(fs)==2 and self.G[fs[0]][0]==fs[1], (vs,fs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (('p', 'u', 's13'), [('J4_13', ('p', 's13', 'u')), ('LU12l', ('p', 's13', 'u')), ('SU12_J4_120', ('p', 's13', 'u')), ('SU12_LU12s0', ('p', 's13', 'u'))])
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+p='worklogs/verify_c5_guard_action.py'
+s=open(p).read().replace(\"else: take((pole,x,y))\", \"elif (pole,x,y)==('p','u',a): take((pole,x,y),(f'J4_{(t+1)%n}',key(('u','p'))))\\n            elif (pole,x,y)==('r',c,'v'): take((pole,x,y),(f'J1_{(m+1)%n}',key(('v','r'))))\\n            else: take((pole,x,y))\")
+open(p,'w').write(s)
+PY
+python3 worklogs/verify_c5_guard_action.py" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 210ms:
+INITIAL 184 tetrahedra; [0, 3, 6, 9, 12, 15, 18, 21] real stations, two spacers each
+PREPARED 196 tetrahedra; path u,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23,h,s11,s10,s9,s8,s7,s6,s5,s4,s3,s2,s1,v seam faces 60
+SEAM PASS [99, 97]
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+p='worklogs/verify_c5_guard_action.py'
+s=open(p).read(); pos=s.index('\\ndef main():')
+s=s[:pos]+'''
+def reflection(C, fs, parts):
+    E,V=C.classes(); edge_faces=defaultdict(list)
+    for f in fs:
+        for e in combinations(f[1],2): edge_faces[E.find((f[0],key(e)))].append(f)
+    swap={v:v for vs in C.T.values() for v in vs}
+    for a,b in [('p','r'),('P0','ZR'),('R12','ZP')]: swap[a]=b; swap[b]=a
+    start=next(f for f in fs if f[1]==key(('u','v','p')))
+    target=next(f for f in fs if f[1]==key(('u','v','r')))
+    fm={start:target}; todo=[start]; em={}
+    while todo:
+        f=todo.pop(); g=fm[f]
+        assert key(swap[v] for v in f[1])==g[1]
+        for e in combinations(f[1],2):
+            a=E.find((f[0],key(e))); b=E.find((g[0],key(swap[v] for v in e)))
+            assert a not in em or em[a]==b
+            em[a]=b
+            ff=next(h for h in edge_faces[a] if h"'!=f)
+            gg=next(h for h in edge_faces[b] if h!=g)
+            if ff in fm: assert fm[ff]==gg
+            else: fm[ff]=gg; todo.append(ff)
+    assert len(fm)==len(fs) and all(fm[fm[f]]==f for f in fs)
+    assert all(em[em[e]]==e for e in em)
+    archive=next(p for p in parts if '"'PAIRs' in p)
+    assert 'PAIRl' in archive
+    side=next(p for p in parts if p is not archive)
+    inner={}; outer={}
+    for f in fs:
+        g,_=C.G[f]
+        inner[f],outer[f]=(f,g) if f[0] in side else (g,f)
+    for f in fs: C.unglue(inner[f])
+    for f in fs: C.glue(inner[f],outer[fm[f]],{v:swap[v] for v in inner[f][1]})
+    # Rechart the moved side, never identify edges by these labels.
+    def rename(k,v): return swap[v] if k in side else v
+    def face(f): return f[0],key(rename(f[0],v) for v in f[1])
+    G=C.G; C.G={}
+    C.T={k:key(rename(k,v) for v in vs) for k,vs in C.T.items()}
+    for f,(g,mp) in G.items():
+        ff,gg=face(f),face(g)
+        if ff not in C.G: C.glue(ff,gg,{rename(f[0],v):rename(g[0],w) for v,w in mp.items()})
+    C.closed()
+    assert all(all(v==w for v,w in mp.items()) for _,mp in C.G.values())
+    print('REFLECTION PASS: involution on',len(fm),'faces and',len(em),'edge germs; moved',len(side),'tetrahedra')
+    return side
+
+
+def edge_cycle(C, occurrence):
+    E,_=C.classes(); root=E.find(occurrence)
+    occurrences=[o for o in E.p if E.find(o)==root]
+    # One opposite-edge interval per tetrahedral occurrence, joined by face pairing.
+    k,e=occurrences[0]; initial=(k,e,next(v for v in C.T[k] if v not in e))
+    cur=initial; sequence=[]; seen=set()
+    while cur not in seen:
+        seen.add(cur); k,e,x=cur
+        y=next(v for v in C.T[k] if v not in e and v"'!=x)
+        sequence.append(x)
+        f=(k,key((*e,y))); g,mp=C.G[f]
+        cur=(g[0],key(mp[v] for v in e),mp[y])
+    assert cur==initial and len(seen)==len(occurrences)
+    return sequence
+
+
+def cyclic_equal(a,b):
+    return len(a)==len(b) and any(a==c[i:]+c[:i] for c in (b,b[::-1]) for i in range(len(b)))
+
+
+def inspect(C, stations):
+    E,V=C.classes()
+    groups=defaultdict(list)
+    for o in E.p: groups[E.find(o)].append(o)
+    pole_groups=[os for os in groups.values() if set(os[0][1])<=set(('"'u','v','r','h','p'))]
+    ids={}
+    for j,os in enumerate(sorted(pole_groups,key=lambda os:(os[0][1],min(os))))):
+        root=E.find(os[0]); ids[root]='E'+str(j)
+        print('EDGE',ids[root],''.join(os[0][1]),'degree',len(os),'link',','.join(edge_cycle(C,os[0])))
+    print('UNUSED GUARDS: actual boundary edge ids')
+    banks={}
+    for i in stations:
+        if i in (0,12): continue
+        banks[i]={}
+        for letter in ('P','R'):
+            z=letter+str(i); fs=[]; seen=set()
+            for k in C.T:
+                for f in C.faces(k):
+                    if z in f[1] and len(set(f[1]) & set(('u','v','p','r')))==2 and f not in seen:
+                        fs.append(f); seen.update((f,C.G[f][0]))
+            assert len(fs)==2
+            bounds=[]; rims=[]
+            for f in fs:
+                e=key(v for v in f[1] if v"'!=z)
+                bounds.append(E.find((f[0],e)))
+                rims.append({E.find((f[0],key((z,v)))) for v in e})
+            assert rims[0]==rims[1] and bounds[0]!=bounds[1]
+            banks[i][letter]=set(bounds)
+            print(i,letter,z,[(ids[b],groups[b][0][1]) for b in bounds])
+    for letter in ('"'P','R'):
+        for i,j in [(3,6),(15,18),(3,15)]:
+            common=banks[i][letter]&banks[j][letter]
+            print('FOUR_FACE',letter,i,j,'shared boundary',sorted(ids[e] for e in common))
+            assert bool(common)==((i<12)==(j<12))
+    for poles,j in [(('h','p'),3),(('h','r'),2)]:
+        seq=edge_cycle(C,(f'J{j}_1',key(poles)))
+        assert cyclic_equal(seq,[f's{i}' for i in range(24)])
+    assert C.G[('PAIRs',key(('u','s0','s12')))][0]==('PAIRl',key(('u','s0','s12')))
+    assert C.G[('PAIRs',key(('v','s0','s12')))][0]==('PAIRl',key(('v','s0','s12')))
+    assert len(edge_cycle(C,('PAIRs',key(('s0','s12')))))==2
+    print('PASS: both original hp/hr orders and the two-tetrahedron mt lune survive')
+    return banks
+''' + s[pos:]
+s=s.replace(\"print('SEAM PASS', [len(p) for p in parts])\", \"print('SEAM PASS', [len(p) for p in parts])\\n    reflection(C,fs,parts)\\n    inspect(C,stations)\")
+open(p,'w').write(s)
+PY
+python3 worklogs/verify_c5_guard_action.py" in /Users/sasha/Research/tetrahedral-enumeration
+ exited 1 in 39ms:
+  File "/Users/sasha/Research/tetrahedral-enumeration/worklogs/verify_c5_guard_action.py", line 304
+    for j,os in enumerate(sorted(pole_groups,key=lambda os:(os[0][1],min(os))))):
+                                                                               ^
+SyntaxError: unmatched ')'
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+p='worklogs/verify_c5_guard_action.py';s=open(p).read().replace('min(os))))):','min(os)))):');open(p,'w').write(s)
+PY
+python3 worklogs/verify_c5_guard_action.py" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 487ms:
+INITIAL 184 tetrahedra; [0, 3, 6, 9, 12, 15, 18, 21] real stations, two spacers each
+PREPARED 196 tetrahedra; path u,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23,h,s11,s10,s9,s8,s7,s6,s5,s4,s3,s2,s1,v seam faces 60
+SEAM PASS [97, 99]
+REFLECTION PASS: involution on 60 faces and 90 edge germs; moved 97 tetrahedra
+EDGE E0 hp degree 24 link s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23
+EDGE E1 hr degree 24 link s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23
+EDGE E2 pu degree 17 link s13,s14,s15,P15,s16,s17,s18,P18,s19,s20,s21,P21,s22,s23,s0,P0,s12
+EDGE E3 pu degree 4 link P0,s0,v,s12
+EDGE E4 pu degree 3 link s15,s16,P15
+EDGE E5 pu degree 3 link s18,s19,P18
+EDGE E6 pu degree 3 link s21,s22,P21
+EDGE E7 pv degree 17 link s1,s2,s3,R3,s4,s5,s6,R6,s7,s8,s9,R9,s10,s11,s12,ZP,s0
+EDGE E8 pv degree 4 link ZP,s12,u,s0
+EDGE E9 pv degree 3 link s3,s4,R3
+EDGE E10 pv degree 3 link s6,s7,R6
+EDGE E11 pv degree 3 link s10,s9,R9
+EDGE E12 ru degree 18 link s1,s2,s3,P3,s4,s5,s6,P6,s7,s8,s9,P9,s10,s11,s12,P12,s13,ZR
+EDGE E13 ru degree 4 link ZR,s1,v,s13
+EDGE E14 ru degree 3 link s12,s13,P12
+EDGE E15 ru degree 3 link s3,s4,P3
+EDGE E16 ru degree 3 link s6,s7,P6
+EDGE E17 ru degree 3 link s10,s9,P9
+EDGE E18 rv degree 18 link s13,s14,s15,R15,s16,s17,s18,R18,s19,s20,s21,R21,s22,s23,s0,R0,s1,R12
+EDGE E19 rv degree 4 link R12,s13,u,s1
+EDGE E20 rv degree 3 link s0,s1,R0
+EDGE E21 rv degree 3 link s15,s16,R15
+EDGE E22 rv degree 3 link s18,s19,R18
+EDGE E23 rv degree 3 link s21,s22,R21
+EDGE E24 uv degree 25 link s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s0,s23,s22,s21,s20,s19,s18,s17,s16,s15,s14,s13,r
+EDGE E25 uv degree 3 link p,s0,s12
+UNUSED GUARDS: actual boundary edge ids
+3 P P3 [('E12', ('r', 'u')), ('E15', ('r', 'u'))]
+3 R R3 [('E7', ('p', 'v')), ('E9', ('p', 'v'))]
+6 P P6 [('E12', ('r', 'u')), ('E16', ('r', 'u'))]
+6 R R6 [('E7', ('p', 'v')), ('E10', ('p', 'v'))]
+9 P P9 [('E12', ('r', 'u')), ('E17', ('r', 'u'))]
+9 R R9 [('E7', ('p', 'v')), ('E11', ('p', 'v'))]
+15 P P15 [('E2', ('p', 'u')), ('E4', ('p', 'u'))]
+15 R R15 [('E18', ('r', 'v')), ('E21', ('r', 'v'))]
+18 P P18 [('E2', ('p', 'u')), ('E5', ('p', 'u'))]
+18 R R18 [('E18', ('r', 'v')), ('E22', ('r', 'v'))]
+21 P P21 [('E2', ('p', 'u')), ('E6', ('p', 'u'))]
+21 R R21 [('E18', ('r', 'v')), ('E23', ('r', 'v'))]
+FOUR_FACE P 3 6 shared boundary ['E12']
+FOUR_FACE P 15 18 shared boundary ['E2']
+FOUR_FACE P 3 15 shared boundary []
+FOUR_FACE R 3 6 shared boundary ['E7']
+FOUR_FACE R 15 18 shared boundary ['E18']
+FOUR_FACE R 3 15 shared boundary []
+PASS: both original hp/hr orders and the two-tetrahedron mt lune survive
+
+codex
+The first guarded seam passes: it has 60 faces, is an embedded separating sphere, and admits the specified simplicial reflection. The regluing preserves the old record lune and both `hp/hr` station orders. It also splits the unused guards into two banks; guards on opposite intervals no longer share a master edge. I’m checking the second pair’s actual preparation faces to locate the precise failure.
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+p='worklogs/verify_c5_guard_action.py';s=open(p).read();s=s.replace(\"print('SEAM PASS', [len(p) for p in parts])\", \"print('SEAM PASS', sorted(len(p) for p in parts))\")
+pos=s.index('\\ndef main():')
+s=s[:pos]+'''
+def global_checks(C):
+    C.closed(); E,V=C.classes()
+    eg=defaultdict(list); vg=defaultdict(list)
+    for o in E.p: eg[E.find(o)].append(o)
+    for o in V.p: vg[V.find(o)].append(o)
+    for os in eg.values(): edge_cycle(C,os[0])
+    # Each vertex link is a connected closed surface (edge cycles above), chi=2.
+    for os in vg.values():
+        lv=set(); lf=set()
+        for k,v in os:
+            for w in C.T[k]:
+                if w"'!=v: lv.add((E.find((k,key((v,w)))),v))
+            for f in C.faces(k):
+                if v in f[1]: lf.add(min(f,C.G[f][0]))
+        assert len(lv)-len(lf)+len(os)==2
+    assert len(vg)-len(eg)+len(C.G)//2-len(C.T)==0
+    print('"'GLOBAL PASS V,E,F,T =',len(vg),len(eg),len(C.G)//2,len(C.T),
+          '; every edge link one cycle; every vertex link chi=2')
+
+
+def all_guard_network(C):
+    E,_=C.classes(); graph=defaultdict(set)
+    zs=[f'{p}{i}' for i in range(0,24,3) for p in ('P','R')]+['ZP','ZR']
+    for z in zs:
+        fs=[]; seen=set()
+        for k in C.T:
+            for f in C.faces(k):
+                if z in f[1] and len(set(f[1])&set('uvpr'))==2 and f not in seen:
+                    fs.append(f); seen.update((f,C.G[f][0]))
+        assert len(fs)==2,(z,fs)
+        es=[E.find((f[0],key(v for v in f[1] if v"'!=z))) for f in fs]
+        rims=[{E.find((f[0],key((z,v)))) for v in f[1] if v!=z} for f in fs]
+        assert rims[0]==rims[1] and es[0]!=es[1]
+        graph[es[0]].add(es[1]); graph[es[1]].add(es[0])
+    parts=[]; unseen=set(graph)
+    while unseen:
+        todo=[next(iter(unseen))]; part=set()
+        while todo:
+            e=todo.pop()
+            if e not in unseen: continue
+            unseen.remove(e); part.add(e); todo.extend(graph[e])
+        parts.append(part)
+    assert len(parts)==4
+    print('"'ALL 18 BIGONS survive; guard-network component sizes',sorted(map(len,parts)))
+    return parts
+
+
+def second_diagnosis(C):
+    # The prescribed two moves are legal, but their opposite poles are both r.
+    C.move23(('J0_3',key(('u','s3','s4'))),'SECOND_M')
+    C.move23(('J0_15',key(('v','s15','s16'))),'SECOND_T')
+    ws='SECOND_M'+''.join(key(('s3','s4')))
+    wt='SECOND_T'+''.join(key(('s15','s16')))
+    assert C.T[ws]==key(('v','r','s3','s4'))
+    assert C.T[wt]==key(('u','r','s15','s16'))
+    print('SECOND source residual W =',C.T[ws],'; target W =',C.T[wt])
+    C.lune(C.face(('u','v','s3')),C.face(('u','v','s15')),
+           'SECOND_M'+''.join(key(('u','s4'))),'SECOND_PAIR')
+    def occurrences(vs): return [f for k in C.T for f in C.faces(k) if f[1]==key(vs)]
+    assert not occurrences(('u','r','s16'))
+    assert key(('v','p','s4')) not in [f[1] for f in C.faces(ws)]
+    E,_=C.classes()
+    # Remaining P3 disk still ends at its r-u bank, whereas the requested
+    # p-cone's first material triangle has the distinct p-u master.
+    source_master=(next(k for k in C.T if k.startswith('SU3_J4_')),key(('u','r')))
+    target_master=('J4_16',key(('u','p')))
+    assert E.find(source_master)"'!=E.find(target_master)
+    print('"'SECOND FAIL: source preparation inserts r, target inserts r;')
+    print('  source dummy face v p s4 is absent from W; r-cap start u r s16 is absent globally;')
+    print('  P3 guard ends at the ur bank, not the up master at u p s16.')
+    global_checks(C)
+''' +s[pos:]
+s=s.replace('    inspect(C,stations)','    inspect(C,stations)\\n    global_checks(C)\\n    all_guard_network(C)\\n    second_diagnosis(C)')
+open(p,'w').write(s)
+PY
+python3 worklogs/verify_c5_guard_action.py" in /Users/sasha/Research/tetrahedral-enumeration
+ exited 1 in 2596ms:
+INITIAL 184 tetrahedra; [0, 3, 6, 9, 12, 15, 18, 21] real stations, two spacers each
+PREPARED 196 tetrahedra; path u,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23,h,s11,s10,s9,s8,s7,s6,s5,s4,s3,s2,s1,v seam faces 60
+SEAM PASS [97, 99]
+REFLECTION PASS: involution on 60 faces and 90 edge germs; moved 97 tetrahedra
+EDGE E0 hp degree 24 link s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23
+EDGE E1 hr degree 24 link s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23
+EDGE E2 pu degree 17 link s13,s14,s15,P15,s16,s17,s18,P18,s19,s20,s21,P21,s22,s23,s0,P0,s12
+EDGE E3 pu degree 4 link P0,s0,v,s12
+EDGE E4 pu degree 3 link s15,s16,P15
+EDGE E5 pu degree 3 link s18,s19,P18
+EDGE E6 pu degree 3 link s21,s22,P21
+EDGE E7 pv degree 17 link s1,s2,s3,R3,s4,s5,s6,R6,s7,s8,s9,R9,s10,s11,s12,ZP,s0
+EDGE E8 pv degree 4 link ZP,s12,u,s0
+EDGE E9 pv degree 3 link s3,s4,R3
+EDGE E10 pv degree 3 link s6,s7,R6
+EDGE E11 pv degree 3 link s10,s9,R9
+EDGE E12 ru degree 18 link s1,s2,s3,P3,s4,s5,s6,P6,s7,s8,s9,P9,s10,s11,s12,P12,s13,ZR
+EDGE E13 ru degree 4 link ZR,s1,v,s13
+EDGE E14 ru degree 3 link s12,s13,P12
+EDGE E15 ru degree 3 link s3,s4,P3
+EDGE E16 ru degree 3 link s6,s7,P6
+EDGE E17 ru degree 3 link s10,s9,P9
+EDGE E18 rv degree 18 link s13,s14,s15,R15,s16,s17,s18,R18,s19,s20,s21,R21,s22,s23,s0,R0,s1,R12
+EDGE E19 rv degree 4 link R12,s13,u,s1
+EDGE E20 rv degree 3 link s0,s1,R0
+EDGE E21 rv degree 3 link s15,s16,R15
+EDGE E22 rv degree 3 link s18,s19,R18
+EDGE E23 rv degree 3 link s21,s22,R21
+EDGE E24 uv degree 25 link s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s0,s23,s22,s21,s20,s19,s18,s17,s16,s15,s14,s13,r
+EDGE E25 uv degree 3 link p,s0,s12
+UNUSED GUARDS: actual boundary edge ids
+3 P P3 [('E12', ('r', 'u')), ('E15', ('r', 'u'))]
+3 R R3 [('E7', ('p', 'v')), ('E9', ('p', 'v'))]
+6 P P6 [('E12', ('r', 'u')), ('E16', ('r', 'u'))]
+6 R R6 [('E7', ('p', 'v')), ('E10', ('p', 'v'))]
+9 P P9 [('E12', ('r', 'u')), ('E17', ('r', 'u'))]
+9 R R9 [('E7', ('p', 'v')), ('E11', ('p', 'v'))]
+15 P P15 [('E2', ('p', 'u')), ('E4', ('p', 'u'))]
+15 R R15 [('E18', ('r', 'v')), ('E21', ('r', 'v'))]
+18 P P18 [('E2', ('p', 'u')), ('E5', ('p', 'u'))]
+18 R R18 [('E18', ('r', 'v')), ('E22', ('r', 'v'))]
+21 P P21 [('E2', ('p', 'u')), ('E6', ('p', 'u'))]
+21 R R21 [('E18', ('r', 'v')), ('E23', ('r', 'v'))]
+FOUR_FACE P 3 6 shared boundary ['E12']
+FOUR_FACE P 15 18 shared boundary ['E2']
+FOUR_FACE P 3 15 shared boundary []
+FOUR_FACE R 3 6 shared boundary ['E7']
+FOUR_FACE R 15 18 shared boundary ['E18']
+FOUR_FACE R 3 15 shared boundary []
+PASS: both original hp/hr orders and the two-tetrahedron mt lune survive
+GLOBAL PASS V,E,F,T = 47 243 392 196 ; every edge link one cycle; every vertex link chi=2
+ALL 18 BIGONS survive; guard-network component sizes [5, 5, 6, 6]
+SECOND source residual W = ('r', 's3', 's4', 'v') ; target W = ('r', 's15', 's16', 'u')
+Traceback (most recent call last):
+  File "/Users/sasha/Research/tetrahedral-enumeration/worklogs/verify_c5_guard_action.py", line 427, in <module>
+    if __name__=='__main__': main()
+                             ~~~~^^
+  File "/Users/sasha/Research/tetrahedral-enumeration/worklogs/verify_c5_guard_action.py", line 425, in main
+    second_diagnosis(C)
+    ~~~~~~~~~~~~~~~~^^^
+  File "/Users/sasha/Research/tetrahedral-enumeration/worklogs/verify_c5_guard_action.py", line 400, in second_diagnosis
+    assert not occurrences(('u','r','s16'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+p='worklogs/verify_c5_guard_action.py';s=open(p).read().replace(\"    assert not occurrences(('u','r','s16'))\", \"    assert len(occurrences(('u','r','s16')))==2\")
+s=s.replace(\"    assert E.find(source_master)"'!=E.find(target_master)", "    assert E.find(source_master)!=E.find(target_master)'"\\n    fresh_target=(wt,key(('u','r')))\\n    assert E.find(source_master)"'!=E.find(fresh_target)'"\\n    assert all(E.find((f[0],key(('u','r'))))==E.find(fresh_target) for f in occurrences(('u','r','s16')))\\n    guard_edges=set()\\n    for k in C.T:\\n        for f in C.faces(k):\\n            zs=[v for v in f[1] if v.startswith(('P','R','Z'))]\\n            if len(zs)==1 and len(set(f[1])&set('uvpr'))==2:\\n                guard_edges.add(E.find((k,key(v for v in f[1] if v"'!=zs[0]))))'"\\n    assert E.find(fresh_target) not in guard_edges\")
+s=s.replace(\"    print('  source dummy face v p s4 is absent from W; r-cap start u r s16 is absent globally;')\", \"    print('  source dummy face v p s4 is absent from W;')\\n    print('  the only u r s16 face uses the fresh target ur, distinct from the P3 master ur;')\\n    print('  fresh target ur has no incident pre-existing guard bigon.')\")
+open(p,'w').write(s)
+PY
+python3 worklogs/verify_c5_guard_action.py" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 5006ms:
+INITIAL 184 tetrahedra; [0, 3, 6, 9, 12, 15, 18, 21] real stations, two spacers each
+PREPARED 196 tetrahedra; path u,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23,h,s11,s10,s9,s8,s7,s6,s5,s4,s3,s2,s1,v seam faces 60
+SEAM PASS [97, 99]
+REFLECTION PASS: involution on 60 faces and 90 edge germs; moved 97 tetrahedra
+EDGE E0 hp degree 24 link s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23
+EDGE E1 hr degree 24 link s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23
+EDGE E2 pu degree 17 link s13,s14,s15,P15,s16,s17,s18,P18,s19,s20,s21,P21,s22,s23,s0,P0,s12
+EDGE E3 pu degree 4 link P0,s0,v,s12
+EDGE E4 pu degree 3 link s15,s16,P15
+EDGE E5 pu degree 3 link s18,s19,P18
+EDGE E6 pu degree 3 link s21,s22,P21
+EDGE E7 pv degree 17 link s1,s2,s3,R3,s4,s5,s6,R6,s7,s8,s9,R9,s10,s11,s12,ZP,s0
+EDGE E8 pv degree 4 link ZP,s12,u,s0
+EDGE E9 pv degree 3 link s3,s4,R3
+EDGE E10 pv degree 3 link s6,s7,R6
+EDGE E11 pv degree 3 link s10,s9,R9
+EDGE E12 ru degree 18 link s1,s2,s3,P3,s4,s5,s6,P6,s7,s8,s9,P9,s10,s11,s12,P12,s13,ZR
+EDGE E13 ru degree 4 link ZR,s1,v,s13
+EDGE E14 ru degree 3 link s12,s13,P12
+EDGE E15 ru degree 3 link s3,s4,P3
+EDGE E16 ru degree 3 link s6,s7,P6
+EDGE E17 ru degree 3 link s10,s9,P9
+EDGE E18 rv degree 18 link s13,s14,s15,R15,s16,s17,s18,R18,s19,s20,s21,R21,s22,s23,s0,R0,s1,R12
+EDGE E19 rv degree 4 link R12,s13,u,s1
+EDGE E20 rv degree 3 link s0,s1,R0
+EDGE E21 rv degree 3 link s15,s16,R15
+EDGE E22 rv degree 3 link s18,s19,R18
+EDGE E23 rv degree 3 link s21,s22,R21
+EDGE E24 uv degree 25 link s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s0,s23,s22,s21,s20,s19,s18,s17,s16,s15,s14,s13,r
+EDGE E25 uv degree 3 link p,s0,s12
+UNUSED GUARDS: actual boundary edge ids
+3 P P3 [('E12', ('r', 'u')), ('E15', ('r', 'u'))]
+3 R R3 [('E7', ('p', 'v')), ('E9', ('p', 'v'))]
+6 P P6 [('E12', ('r', 'u')), ('E16', ('r', 'u'))]
+6 R R6 [('E7', ('p', 'v')), ('E10', ('p', 'v'))]
+9 P P9 [('E12', ('r', 'u')), ('E17', ('r', 'u'))]
+9 R R9 [('E7', ('p', 'v')), ('E11', ('p', 'v'))]
+15 P P15 [('E2', ('p', 'u')), ('E4', ('p', 'u'))]
+15 R R15 [('E18', ('r', 'v')), ('E21', ('r', 'v'))]
+18 P P18 [('E2', ('p', 'u')), ('E5', ('p', 'u'))]
+18 R R18 [('E18', ('r', 'v')), ('E22', ('r', 'v'))]
+21 P P21 [('E2', ('p', 'u')), ('E6', ('p', 'u'))]
+21 R R21 [('E18', ('r', 'v')), ('E23', ('r', 'v'))]
+FOUR_FACE P 3 6 shared boundary ['E12']
+FOUR_FACE P 15 18 shared boundary ['E2']
+FOUR_FACE P 3 15 shared boundary []
+FOUR_FACE R 3 6 shared boundary ['E7']
+FOUR_FACE R 15 18 shared boundary ['E18']
+FOUR_FACE R 3 15 shared boundary []
+PASS: both original hp/hr orders and the two-tetrahedron mt lune survive
+GLOBAL PASS V,E,F,T = 47 243 392 196 ; every edge link one cycle; every vertex link chi=2
+ALL 18 BIGONS survive; guard-network component sizes [5, 5, 6, 6]
+SECOND source residual W = ('r', 's3', 's4', 'v') ; target W = ('r', 's15', 's16', 'u')
+SECOND FAIL: source preparation inserts r, target inserts r;
+  source dummy face v p s4 is absent from W;
+  the only u r s16 face uses the fresh target ur, distinct from the P3 master ur;
+  fresh target ur has no incident pre-existing guard bigon.
+  P3 guard ends at the ur bank, not the up master at u p s16.
+GLOBAL PASS V,E,F,T = 47 247 400 200 ; every edge link one cycle; every vertex link chi=2
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+p='worklogs/verify_c5_guard_action.py';s=open(p).read();s=s.replace(\"    C.dummy('M'+''.join(key((sm,c))),\", \"    before_dummy=len(C.T)\\n    C.dummy('M'+''.join(key((sm,c))),\")
+s=s.replace(\"    C.closed()\\n    # Source private\", \"    assert len(C.T)==before_dummy+8\\n    for prefix,s,p,x,w,z in [('DP','v','p',c,sm,'ZP'),('DR','u','r',a,st,'ZR')]:\\n        outputs={k:vs for k,vs in C.T.items() if k.startswith(prefix)}\\n        assert len(outputs)==5\\n        E,_=C.classes(); diagonal=defaultdict(list)\\n        for k,vs in outputs.items(): diagonal[E.find((k,key((s,p))))].append(key(v for v in vs if v not in (s,p)))\\n        assert sorted(sorted(v) for v in diagonal.values())==sorted([sorted([key((x,z)),key((w,z))]),sorted([key((z,x)),key((x,w)),key((w,z))])])\\n        print('DUMMY',prefix,'PASS: five-tet table, two distinct diagonal germs, net +4')\\n    C.closed()\\n    # Source private\")
+s=s.replace(\"    print('ALL 18 BIGONS survive;\", \"    assert all(len(part)-1==sum(len(graph[e]) for e in part)//2 for part in parts)\\n    print('ALL 18 BIGONS survive;\")
+# ensure guard face graph not merely shared master pair examples: add explicit four triangle surface check
+s=s.replace(\"    for letter in ('P','R'):\\n        for i,j\", \"    for letter in ('P','R'):\\n        for i,j\")
+open(p,'w').write(s)
+PY
+python3 worklogs/verify_c5_guard_action.py | tail -13" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 4618ms:
+FOUR_FACE R 3 6 shared boundary ['E7']
+FOUR_FACE R 15 18 shared boundary ['E18']
+FOUR_FACE R 3 15 shared boundary []
+PASS: both original hp/hr orders and the two-tetrahedron mt lune survive
+GLOBAL PASS V,E,F,T = 47 243 392 196 ; every edge link one cycle; every vertex link chi=2
+ALL 18 BIGONS survive; guard-network component sizes [5, 5, 6, 6]
+SECOND source residual W = ('r', 's3', 's4', 'v') ; target W = ('r', 's15', 's16', 'u')
+SECOND FAIL: source preparation inserts r, target inserts r;
+  source dummy face v p s4 is absent from W;
+  the only u r s16 face uses the fresh target ur, distinct from the P3 master ur;
+  fresh target ur has no incident pre-existing guard bigon.
+  P3 guard ends at the ur bank, not the up master at u p s16.
+GLOBAL PASS V,E,F,T = 47 247 400 200 ; every edge link one cycle; every vertex link chi=2
+
+codex
+For the cross-interval pair `(s3,s15)`, the two prescribed preparations both insert `r` into the live rail. The source residual tetrahedron is `v r s3 s4`, so the requested dummy face `v p s4` is absent from it. There is also a precise edge mismatch: the only `u r s16` face uses the fresh target `ur` edge, while the source guard ends at a different `ur` master. The existing guard disks do not connect those edges.
+
+exec
+/bin/zsh -lc "cat > worklogs/c5-guard-action-headless-result.md <<'MD'
+# Exact C5 guard action: one full write and a failed cross-interval reset
+
+The first guarded write **does exist** with the two specified +4 dummy refinements. Its cap sphere and reflection pass an occurrence-level face-pairing check. The unused guard disks survive, but they separate into different master banks. The prescribed second write with endpoints in different first-write intervals does **not** have the claimed cap using this guard network. There is both a changed local pole chart and a specific missing identification between two distinct "'`ur` edges.
+
+This is a single symbolic move audit with a 24-station trace, not a census, an upper bound, or a proof of arbitrary iteration. The negative conclusion concerns this reset and its existing guard disks, not all possible enrichments or alternative seams.
+
+## Reproduction and model
+
+Run:
+
+```sh
+python3 worklogs/verify_c5_guard_action.py
+```
+
+The script uses only the Python standard library. It reads no external data and writes no files. Its assertions are the verification; run without `-O`. The face tables are implemented from `two-fan-interval-reversal.md` and `station-gap-guard-disks.md`, using the occurrence convention of `verify_r12_registration.py`.
+
+A tetrahedron has a unique identifier and four local vertex labels. Every face occurrence has an explicit paired occurrence and vertex bijection. An edge is an equivalence class of **tetrahedron-local edge occurrences generated exclusively by these face maps**. Equal endpoint labels never identify edges. Edge classes are rebuilt after replacement and regluing. In particular, an ordinary 2→3 replacement introduces a fresh diagonal even when other edges have the same endpoints.
+
+The program starts with the simplicial join `C5(u,v,r,h,p)*C24`. Real stations are `s0,s3,s6,s9,s12,s15,s18,s21`; the other sixteen stations are unused spacers. Each real station has two spacers before the next real station. The eight outgoing real-station gaps are preloaded. The initial 120 tetrahedra become 184 after eight +8 preparations. The first pair is source `m=s0`, target `t=s12`, with `c=s1`, `b=s23`, `a=s13`, `d=s11`.
+
+Lune insertion cuts two actual faces around one actual edge and uses a component of that edge star to choose the sector. The degree-two edge subdivision preserves each old exterior face pairing, separately for each occurrence. The 2→3 and stellar replacements preserve the boundary face table of the replaced ball. The dummy refinements are executed as a stellar subdivision followed by the stated 2→3, not as a guessed identification of parallel edges.
+
+After reflection, local labels on the moved side are recharted to agree with the true vertex names on the fixed side. This is a bijective relabeling of occurrences and face maps, not an edge quotient. Thus a transported private `up` edge can legitimately have true ends `u,r` in the output.
+
+## First complete seam
+
+The two ordinary preparations add two tetrahedra, the record lune adds two, and the two dummies add eight. Total: **196 tetrahedra**.
+
+For each dummy the program asserts the five-tetrahedron table
+
+```
+e0*xz, e0*wz, e1*zx, e1*xw, e1*wz
+```
+
+with two distinct actual `sp` diagonal classes, and net +4. The choices are exactly `spxw=v p s1 s0`, guard `ZP`, and `spxw=u r s13 s12`, guard `ZR`. The transfers are represented by selecting the final seam `e1*x ∪ e0*z ∪ e1*z`; transfer changes side membership, not the ambient face pairing.
+
+The material path is
+
+```
+u,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23,
+h,s11,s10,s9,s8,s7,s6,s5,s4,s3,s2,s1,v.
+```
+
+The sphere uses the two rail cap triangles, the two distinct target rail faces, the 48 cone faces over this path (using the refined fresh-end triangles), and eight bigon faces. At `u p s13` it selects the **master** occurrence, not the private target occurrence; at `v r s1` it likewise selects the master occurrence. These face names each have more than one physical realization before this choice.
+
+Checks on this seam:
+
+- 60 distinct material faces, 90 actual edges, 32 actual vertices; Euler characteristic 2.
+- Every surface edge has exactly two incident faces; every surface vertex link is one simple cycle.
+- Cutting its face pairings gives exactly two tetrahedron components, of sizes 97 and 99.
+- The component of size 99 contains both record-lune tetrahedra; the reflection is applied to the other component.
+- The vertex prescription `p↔r`, `P0↔ZR`, `R12↔ZP`, fixing `u,v,t` and every vertex of the path, extends to an involution on all 60 faces and all 90 surface edge classes. The two `uv*t` occurrences exchange. The program propagates the map across actual surface-edge adjacency, so duplicate face names cannot silently choose the wrong rail.
+
+All cut-face attachments on the moved side are reconnected by that involution. Since the initial space is a sphere, the preceding local moves preserve it, and the verified embedded PL 2-sphere bounds balls, this boundary reflection extends over the chosen ball. This topological justification uses the explicit seam check; it is not inferred merely from global Euler characteristic.
+
+After regluing, all 243 actual edge links are single cycles, all 47 vertex links have Euler characteristic 2, and `(V,E,F,T)=(47,243,392,196)`. Vertex equivalence is generated through face adjacencies, so the vertex links are connected. These checks supplement the move argument; they are not a general sphere-recognition algorithm.
+
+## Actual master and private edges after reflection
+
+The script prints all 26 pole-to-pole edge classes, including their complete link cycles. The following names refer to those computed classes. Cycles are understood up to rotation and reversal.
+
+| Master bank | Actual ends | Link cycle |
+|---|---|---|
+| E2 | up | s13,s14,s15,P15,s16,s17,s18,P18,s19,s20,s21,P21,s22,s23,s0,P0,s12 |
+| E12 | ur | s1,s2,s3,P3,s4,s5,s6,P6,s7,s8,s9,P9,s10,s11,s12,P12,s13,ZR |
+| E18 | vr | s13,s14,s15,R15,s16,s17,s18,R18,s19,s20,s21,R21,s22,s23,s0,R0,s1,R12 |
+| E7 | vp | s1,s2,s3,R3,s4,s5,s6,R6,s7,s8,s9,R9,s10,s11,s12,ZP,s0 |
+
+Here `Pi` and `Ri` are the preloaded guard vertices at gap `si s(i+1)`. The names of the four seam guards after recharting are the names on the fixed side of the seam.
+
+Every unused two-face guard disk is checked to have two distinct boundary edge classes and identical actual guard-to-pole rims:
+
+| Real station | P disk: private edge → master | R disk: private edge → master |
+|---|---|---|
+| s3 | E15 (ur) → E12 | E9 (vp) → E7 |
+| s6 | E16 (ur) → E12 | E10 (vp) → E7 |
+| s9 | E17 (ur) → E12 | E11 (vp) → E7 |
+| s15 | E4 (up) → E2 | E21 (vr) → E18 |
+| s18 | E5 (up) → E2 | E22 (vr) → E18 |
+| s21 | E6 (up) → E2 | E23 (vr) → E18 |
+
+These twelve private edges have degree three. Their link is the two gap endpoints and their private guard. The remaining six bigons also survive:
+
+| Guard | Actual boundary edges |
+|---|---|
+| P0 | E3—E2 (up) |
+| R0 | E20—E18 (vr) |
+| P12 | E14—E12 (ur) |
+| R12 | E19—E18 (vr) |
+| ZP | E8—E7 (vp) |
+| ZR | E13—E12 (ur) |
+
+E3,E8,E13,E19 have degree four; E14,E20 have degree three. No extra edge identification is inserted at these disks.
+
+The graph whose vertices are actual boundary edges and whose edges are these eighteen guard bigons has **four tree components**, with vertex counts 5,5,6,6. Consequently no concatenation along whole boundary edges of the existing bigons bridges different banks. Within one bank, two unused bigons join along their common master to give the expected four-face disk: distinct guards have distinct interiors and radial rims, so their only common edge is that master. Across the intervals, the analogous bigons do not share a master. In particular the P3/P15 disks meet only at `u`, and the R3/R15 disks only at `v`; those unions are not the proposed four-face disks.
+
+The script recomputes **all** edge classes, including station and radial edges, and checks every edge link. The tables above isolate the classes relevant to the invariant rather than identifying all edges with common endpoint names.
+
+## Symbolic one-write interval rule
+
+Let the initial station orientation read
+
+```
+m,c,...,d,t,a,...,b,m.
+```
+
+For an unused prepared gap wholly inside `(m,t)`, its central pole pages and private guard disks lie on the moved side at the `u/v` ends of the seam. Their local `p/r` chart is exchanged. Thus its private U edge and U master attachment become `ur`; its private V edge and V master attachment become `vp`. Gaps wholly inside `(t,m)` retain the `up` and `vr` charts. The two masters are cut and spliced with the fresh-end/dummy edges; they are not carried intact as a single common bank.
+
+This rule follows from the cut-face construction: away from the two endpoint windows, the repeated station-gap blocks have the same boundary incidence, the cone seam is their intervening page face, and the chosen side has a constant pole chart along each open interval. Adding another interior station-gap block adds the same local chart and does not change either endpoint splice. An unused guard disk has no face on the seam, so it travels with that interval, while its master boundary edge is a seam edge whose two link intervals are reattached separately. The explicit cycles above record the endpoint splices, including the endpoint guards that do not fall under the unused-gap rule.
+
+This is a symbolic **single-write transport rule** for the initial guarded join with disjoint windows. It is not an assertion that subsequent material paths or cap spheres continue to exist. Spacers ensure disjoint local windows; they do not supply missing bank identifications.
+
+## Preserved archive and original station order
+
+The two original record tetrahedra remain paired along their original `u s0 s12` and `v s0 s12` faces. Their `s0 s12` edge has degree two after reflection. Both assertions use the actual face table.
+
+The actual `hp` and `hr` edges each have degree 24, and each link cycle is exactly
+
+```
+s0,s1,...,s23
+```
+
+up to orientation and cyclic starting point. The full order, including every spacer, is checked. The reason is the matched interval exchange in the two h-fans: the reflection exchanges equal station-interval charts at `hp` and `hr`.
+
+## Concrete second pair: source s3, target s15
+
+These are unused real endpoints on opposite first-write intervals, with disjoint spacer windows. The script executes the two prescribed 2→3 moves and the second lune, reaching 200 tetrahedra. They are legal material moves, but their pole charts are:
+
+```
+source face u s3 s4:   uv s3 s4 + ur_private s3 s4
+                       -> inserts r in the live uv rail
+                       -> residual W = v r s3 s4
+
+target face v s15 s16: uv s15 s16 + vr_private s15 s16
+                       -> inserts r in the live uv rail
+                       -> residual W = u r s15 s16.
+```
+
+Hence both new rail cap triangles have pole `r`, with their own actual germs. The original recipe needed one `p` and one `r`. In particular the specified source dummy face `v p s4` is **not a face of its residual W**. Treating this W as `v p s3 s4` would change the true pole vertex, not just rename a parallel edge.
+
+There is also an exact same-endpoint obstruction if one tries to use the available `r` cone at the source. The source rail'"'s "'`ur` is the old private U3 edge, attached by the P3 disk to master **E12**. At the other end of the proposed old path, the only material triangle `u r s16` after the second preparations belongs to the **fresh target `ur` edge**. The program verifies:
+
+1. This fresh target `ur` is distinct from E12, despite equal true endpoints.
+2. Every occurrence of `u r s16` uses that fresh edge.
+3. No pre-existing guard bigon has that fresh edge as a boundary edge.
+
+The missing object is therefore a disk joining U3 (or its master E12) to this fresh target `ur`, or an explicitly justified identification of those actual edges. Neither is present in the existing guard network. The ordinary p-cone begins instead at the old `up` master E2, which is also distinct from the source'"'s "'`ur` bank. Calling both banks “the master” would conceal the failure.
+
+The original +4 recipe does not fix this as written: its source face is absent. Applying the target dummy alone would connect the fresh target `ur` to another new parallel edge, not to E12. This report does not silently substitute a different second seam, perform a further reflection, or assume an arbitrary reset.
+
+The legal partial second construction still passes the global edge/vertex-link checks, with `(V,E,F,T)=(47,247,400,200)`. Thus the diagnosed failure is registration of the proposed cap, not a corrupt face pairing or an overlap of local windows.
+
+## Scope
+
+Verified: the first complete symmetric guarded seam; its actual reflection; all surviving guard bigons and their bank components; the first record lune; both original h-fan orders; and the concrete missing second-write registration.
+
+Not established: arbitrary iteration, availability of a different cross-interval cap using additional faces or moves, or impossibility of another enrichment. The retained guard network supplies same-bank four-face disks, but it does not by itself reset all unused sites to common masters.
+MD
+python3 worklogs/verify_c5_guard_action.py | head -6' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 4491ms:
+INITIAL 184 tetrahedra; [0, 3, 6, 9, 12, 15, 18, 21] real stations, two spacers each
+DUMMY DP PASS: five-tet table, two distinct diagonal germs, net +4
+DUMMY DR PASS: five-tet table, two distinct diagonal germs, net +4
+PREPARED 196 tetrahedra; path u,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23,h,s11,s10,s9,s8,s7,s6,s5,s4,s3,s2,s1,v seam faces 60
+SEAM PASS [97, 99]
+REFLECTION PASS: involution on 60 faces and 90 edge germs; moved 97 tetrahedra
+
+exec
+/bin/zsh -lc 'python3 worklogs/verify_c5_guard_action.py' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 9399ms:
+INITIAL 184 tetrahedra; [0, 3, 6, 9, 12, 15, 18, 21] real stations, two spacers each
+DUMMY DP PASS: five-tet table, two distinct diagonal germs, net +4
+DUMMY DR PASS: five-tet table, two distinct diagonal germs, net +4
+PREPARED 196 tetrahedra; path u,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23,h,s11,s10,s9,s8,s7,s6,s5,s4,s3,s2,s1,v seam faces 60
+SEAM PASS [97, 99]
+REFLECTION PASS: involution on 60 faces and 90 edge germs; moved 97 tetrahedra
+EDGE E0 hp degree 24 link s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23
+EDGE E1 hr degree 24 link s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23
+EDGE E2 pu degree 17 link s13,s14,s15,P15,s16,s17,s18,P18,s19,s20,s21,P21,s22,s23,s0,P0,s12
+EDGE E3 pu degree 4 link P0,s0,v,s12
+EDGE E4 pu degree 3 link s15,s16,P15
+EDGE E5 pu degree 3 link s18,s19,P18
+EDGE E6 pu degree 3 link s21,s22,P21
+EDGE E7 pv degree 17 link s1,s2,s3,R3,s4,s5,s6,R6,s7,s8,s9,R9,s10,s11,s12,ZP,s0
+EDGE E8 pv degree 4 link ZP,s12,u,s0
+EDGE E9 pv degree 3 link s3,s4,R3
+EDGE E10 pv degree 3 link s6,s7,R6
+EDGE E11 pv degree 3 link s10,s9,R9
+EDGE E12 ru degree 18 link s1,s2,s3,P3,s4,s5,s6,P6,s7,s8,s9,P9,s10,s11,s12,P12,s13,ZR
+EDGE E13 ru degree 4 link ZR,s1,v,s13
+EDGE E14 ru degree 3 link s12,s13,P12
+EDGE E15 ru degree 3 link s3,s4,P3
+EDGE E16 ru degree 3 link s6,s7,P6
+EDGE E17 ru degree 3 link s10,s9,P9
+EDGE E18 rv degree 18 link s13,s14,s15,R15,s16,s17,s18,R18,s19,s20,s21,R21,s22,s23,s0,R0,s1,R12
+EDGE E19 rv degree 4 link R12,s13,u,s1
+EDGE E20 rv degree 3 link s0,s1,R0
+EDGE E21 rv degree 3 link s15,s16,R15
+EDGE E22 rv degree 3 link s18,s19,R18
+EDGE E23 rv degree 3 link s21,s22,R21
+EDGE E24 uv degree 25 link s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s0,s23,s22,s21,s20,s19,s18,s17,s16,s15,s14,s13,r
+EDGE E25 uv degree 3 link p,s0,s12
+UNUSED GUARDS: actual boundary edge ids
+3 P P3 [('E12', ('r', 'u')), ('E15', ('r', 'u'))]
+3 R R3 [('E7', ('p', 'v')), ('E9', ('p', 'v'))]
+6 P P6 [('E12', ('r', 'u')), ('E16', ('r', 'u'))]
+6 R R6 [('E7', ('p', 'v')), ('E10', ('p', 'v'))]
+9 P P9 [('E12', ('r', 'u')), ('E17', ('r', 'u'))]
+9 R R9 [('E7', ('p', 'v')), ('E11', ('p', 'v'))]
+15 P P15 [('E2', ('p', 'u')), ('E4', ('p', 'u'))]
+15 R R15 [('E18', ('r', 'v')), ('E21', ('r', 'v'))]
+18 P P18 [('E2', ('p', 'u')), ('E5', ('p', 'u'))]
+18 R R18 [('E18', ('r', 'v')), ('E22', ('r', 'v'))]
+21 P P21 [('E2', ('p', 'u')), ('E6', ('p', 'u'))]
+21 R R21 [('E18', ('r', 'v')), ('E23', ('r', 'v'))]
+FOUR_FACE P 3 6 shared boundary ['E12']
+FOUR_FACE P 15 18 shared boundary ['E2']
+FOUR_FACE P 3 15 shared boundary []
+FOUR_FACE R 3 6 shared boundary ['E7']
+FOUR_FACE R 15 18 shared boundary ['E18']
+FOUR_FACE R 3 15 shared boundary []
+PASS: both original hp/hr orders and the two-tetrahedron mt lune survive
+GLOBAL PASS V,E,F,T = 47 243 392 196 ; every edge link one cycle; every vertex link chi=2
+ALL 18 BIGONS survive; guard-network component sizes [5, 5, 6, 6]
+SECOND source residual W = ('r', 's3', 's4', 'v') ; target W = ('r', 's15', 's16', 'u')
+SECOND FAIL: source preparation inserts r, target inserts r;
+  source dummy face v p s4 is absent from W;
+  the only u r s16 face uses the fresh target ur, distinct from the P3 master ur;
+  fresh target ur has no incident pre-existing guard bigon.
+  P3 guard ends at the ur bank, not the up master at u p s16.
+GLOBAL PASS V,E,F,T = 47 247 400 200 ; every edge link one cycle; every vertex link chi=2
+
+exec
+/bin/zsh -lc 'git status --short -- worklogs/verify_c5_guard_action.py worklogs/c5-guard-action-headless-result.md' in /Users/sasha/Research/tetrahedral-enumeration
+ exited 128 in 0ms:
+fatal: not a git repository (or any of the parent directories): .git
+
+codex
+Created the [verifier](/Users/sasha/Research/tetrahedral-enumeration/worklogs/verify_c5_guard_action.py) and [rigorous report](/Users/sasha/Research/tetrahedral-enumeration/worklogs/c5-guard-action-headless-result.md). The verifier passes.
+
+- First write: valid 60-face seam and reflection, including both +4 refinements.
+- Old `mt` lune and original `hp/hr` orders survive.
+- Unused guards split into separate master banks.
+- Cross-interval second write fails: its source dummy face is absent, and its fresh target `ur` lacks a guard connection to the source’s distinct `ur` master.
+
+The report gives the symbolic single-write interval rule and explicitly limits the failed-reset conclusion.
+tokens used
+51,763
+Created the [verifier](/Users/sasha/Research/tetrahedral-enumeration/worklogs/verify_c5_guard_action.py) and [rigorous report](/Users/sasha/Research/tetrahedral-enumeration/worklogs/c5-guard-action-headless-result.md). The verifier passes.
+
+- First write: valid 60-face seam and reflection, including both +4 refinements.
+- Old `mt` lune and original `hp/hr` orders survive.
+- Unused guards split into separate master banks.
+- Cross-interval second write fails: its source dummy face is absent, and its fresh target `ur` lacks a guard connection to the source’s distinct `ur` master.
+
+The report gives the symbolic single-write interval rule and explicitly limits the failed-reset conclusion.

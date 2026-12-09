@@ -1,0 +1,15 @@
+{
+  "N": 8,
+  "canonical_supports_audited": 1635,
+  "independently_checked_matching_mass": 2027025,
+  "completed_snapshot_rows": 1635,
+  "sphere_witnesses_validated": 1616,
+  "exhausted_records_checked": 19,
+  "complete": true,
+  "q_lower": "2020817/2027025",
+  "q_upper": "2020817/2027025",
+  "q_exact": "2020817/2027025",
+  "metadata_sha256": "b6c7df3ab08ac74efb212fa1339437444379366fc9f8f55c32240fb1d394706d",
+  "checkpoint_snapshot_sha256": "e5b9517f281682e18e1dc0cf0ba0d51e4ec5fb35a9a804c7dabebd06e21ad4ce",
+  "scope": "Weights and positive witnesses independently checked; negative exhaustiveness audited from the runner, not rerun."
+}

@@ -1,0 +1,39 @@
+# Sphere registrations of a fixed plane tree and a fixed dual tree
+
+Two fixed rooted maps with \(m\) edges, a path and its planar dual, admit \(P_m\) rooted sphere registrations satisfying
+\[
+ \liminf_{m\to\infty}P_m^{1/m}\ \ge\ \sqrt{11.380}\ >3.37 .
+\]
+Each registration gives a four-coloured bipartite sphere table with exactly \(4m\) tetrahedra. The proof gives an injection of semi-meanders and keeps both rooted map shapes fixed at each size. For any first tree, a dual star as the second map gives exactly \(2^{m-1}\) sphere registrations when the star root is at its hub.
+
+## The tree and dual-tree criterion
+
+Write \(c(f)\) for the number of cycles of a permutation, counting fixed points. Use right-to-left composition. Fix a dart and a perfect matching \(J\) on \(2m\) darts. Let \((J,a)\) and \((J,b)\) be connected plane trees, with \(J\) reversing each edge and the second permutation rotating darts at vertices. Put
+\[
+ k=Ja,\qquad d=Jb,\qquad w=a^{-1}d=k^{-1}b.
+\]
+Both \(k\) and \(d\) are full cycles, and \(c(a)=c(b)=m+1\). The two registered maps in the table \((1,J,a,d)\) are \((J,a)\) and \((J,d)\). The second map has one vertex and is the dual tree map in the convention exchanging the two rotation permutations \(b\) and \(Jb\). An isomorphism of rooted \((J,b)\) induces an isomorphism of rooted \((J,d)\), and conversely.
+
+**Criterion.** The table gives \(S^3\) exactly when \(b\) is an oriented noncrossing partition of the circle in order \(k\). The cycles of an oriented noncrossing partition follow the induced order on their blocks, and distinct blocks have disjoint polygon interiors without alternating endpoints.
+
+Indeed, the residues \((1,J,a)\) and \((1,J,d)\) are connected spheres by planarity of the two maps. The residue \((1,a,d)\) is connected because \(d\) is full. Its three bicolour cycle counts are \(m+1,1,c(w)\). The residue \((J,a,d)\) is connected because \(J^{-1}a=k\) is full. Its three counts are \(1,m+1,c(w)\). Each residue has \(4m\) dual vertices and \(6m\) dual edges. Euler's formula makes both links spherical exactly when \(c(w)=m\), or \(c(b)+c(k^{-1}b)=2m+1\). This is the transposition-geodesic characterization of oriented noncrossing partitions. [Geodesic criterion](bracketed-schreier-return-times.md)
+
+Under this condition the table is a closed connected orientable 3-manifold. Collapsing the connected planar anchor \((1,J,a)\) gives one generator per dart and one positive cyclic relation per cycle of \(d,b,w\). Form a bipartite graph with vertices the cycles of \(b\) and of \(w\), and one edge per dart joining its two cycles. Its components are the orbits of \(\langle b,w\rangle\), which contains \(bw^{-1}=k\). The graph is connected with \(2m+1\) vertices and \(2m\) edges, so it is a tree. A leaf relation kills its only generator. Delete this leaf and remove that occurrence from the neighbouring relation. Iteration kills every generator using the \(b,w\) relations alone. The manifold is simply connected, hence is \(S^3\). Conversely, a sphere has spherical vertex links, giving the necessary cycle count above. [Positive presentation of the anchor](one-colour-sphere-switch-action.md#the-full-positive-presentation-in-the-rooted-anchor)
+
+## An arbitrary tree paired with a dual star
+
+Fix the first rooted tree. From each \(J\)-pair choose one dart for a set \(S\), choosing the distinguished dart from its pair. Give \(S\) its cyclic order in \(k\), and let \(b\) be that cycle with all other darts fixed. Then \((J,b)\) is a star with its distinguished dart at the hub. Every rooted plane star of this type has the same rooted shape. The partition has one possible nonsingleton block, so every selection succeeds. For \(m\ge2\) the support of \(b=Jd\) recovers \(S\). Conversely, the hub of a registered star selects one dart per edge and the criterion forces its order. This gives exactly \(2^{m-1}\) rooted registrations. When \(m=1\), the unique registration gives the same formula. A rooted automorphism of the connected first map fixes every dart by propagation under \(J\) and \(a\), so no further quotient occurs.
+
+## A path paired with its dual and the meander lower bound
+
+Use darts \(0,\ldots,2m-1\), set \(k=(0\,1\,\ldots\,2m-1)\), and take \(J(i)=2m-1-i\), the nested matching called a rainbow. Set \(a=Jk\) and distinguish \(2m-1\). The map \((J,a)\) is connected since \(Ja=k\). Its rotations \(a\) consist of two fixed darts \(m-1,2m-1\) and \(m-1\) transpositions. Its underlying graph is a path rooted at a leaf.
+
+Let \(H_m\) count noncrossing perfect matchings \(M\) in the order \(k\) for which the two-coloured multigraph \(J\cup M\) is a single alternating cycle. This is the semi-meander number for \(m\) bridges. Replace the \(M\)-pair containing the distinguished dart by two singleton cycles, leaving all other pairs of \(M\) as cycles of \(b\). The result is noncrossing. Cutting the alternating cycle gives a connected alternating path, so \((J,b)\) is also a path rooted at a leaf. The resulting \(d=Jb\) therefore always has the same rooted dual-path shape. The two fixed darts of \(b\) recover the deleted pair. This injects all \(H_m\) matchings into the successful registrations counted by \(P_m\). [Semi-meander conventions](https://arxiv.org/abs/hep-th/9506030)
+
+For an ordinary closed meander of order \(n\), let \(A,B\) denote the two noncrossing perfect matchings on \(2n\) linearly ordered sites, with connected union. On \(4n\) sites put \(A\) on the first half and a reversed copy of \(B\) on the second. Their union is a noncrossing perfect matching \(M\). The rainbow \(J\) connects each first-half site to its second-half copy. Contract those \(J\) edges and the resulting graph is \(A\cup B\). It follows that \(J\cup M\) is connected. Both inputs are read back from their specified halves. Thus \(H_{2n}\ge M_n\), where \(M_n\) is the closed-meander number.
+
+For all \(p,q\ge1\), one also has \(H_{p+q}\ge H_p H_q\). Insert the entire \(2q\)-site interval into the middle gap of the \(2p\)-site rainbow. The rainbows combine to the \(2(p+q)\)-site rainbow, and the two old noncrossing matchings embed together because the inserted sites occupy one gap. Let \(u\) be the last old site before the inserted interval and \(v\) its first site. Replace their matching pairs \(uu',vv'\) by \(uv,u'v'\). This smoothing preserves noncrossing: the incident two arcs can be joined by a band alongside the empty boundary gap between \(u,v\). The smoothing joins the two alternating cycles. Its only mixed pairs are \(uv,u'v'\), and the prescribed split determines which old partner is in each input. Taking \(q=1\) gives \(H_{2n+1}\ge H_{2n}\). Albert and Paterson prove \(\lim_{n\to\infty}M_n^{1/n}\ge11.380\). These inequalities give the claimed lower bound for every sufficiently large size, with any base strictly below \(\sqrt{11.380}\). [Albert and Paterson, Theorem 1.1](https://cs.otago.ac.nz/research/publications/oucs-2004-08.pdf#page=3)
+
+An elementary finite-size bound is \(P_m\ge 12198^{\lfloor m/12\rfloor}\). For reproducibility, enumerate the noncrossing matching on \(2t\) sites by pairing site \(0\) to \(2i+1\), \(0\le i<t\), and independently enumerating the two remaining intervals. For each resulting \(M\), retain it precisely when the orbit of \(0\) under \(JM\) has length \(t\). An alternating circuit on \(2s\) sites contributes two \(JM\)-orbits of length \(s\). For \(t=1,\ldots,12\) the resulting counts are \(1,1,2,4,10,24,66,174,504,1406,4210,12198\). Supermultiplicativity and \(H_1=1\) give the bound, including the remainder.
+
+In both constructions, forgetting the chamber root and the palette costs at most \(4m\cdot 24\) per unmarked native sphere table. A chosen tetrahedron and ordering of its vertices propagate the colours and identify the root dart in the identity row. The cost and readout refer to native tetrahedron face pairings.

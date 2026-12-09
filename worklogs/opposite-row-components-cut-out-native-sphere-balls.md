@@ -1,0 +1,29 @@
+# Opposite-row components cut out actual balls in a sphere diagram
+
+Use the [two planar row-band channels](simultaneous-planar-band-code-for-native-row-registration.md) of a contracted rational homology sphere, with k meridian returns on either opposite colour pair. Call the 01 curves α and the 23 curves β. Choose a proper subset R of the α curves and put p=k−|R|. Let H_i be the graph on all k β names whose edges are the colour-i pairs of flags of curves in R. Include loops and isolated vertices. This is the restriction of the actual plane dual K_i* to its indicated edges. Write c_i for its component count and c for that of H_0∪H_1 on the shared β names.
+
+Make a bipartite graph Λ with one vertex per H_0 or H_1 component and one edge per β joining its components on the two sides. It has c components. Orient every edge from side 0 to side 1. Each α in R gives a closed alternating edge walk: the turn between two successive β occurrences is the colour-0 or colour-1 matching edge in the relevant H_i. Its signed edge chain is the column of D for α, up to the uniform orientation convention, because black/white flags alternate. These |R| columns are independent over the rationals. Therefore
+
+    |R| ≤ b₁(Λ)=k−c_0−c_1+c,      c_0+c_1−c ≤ p.
+
+This jointly constrains the two partitions. In particular c≤min(c_0,c_1)≤max(c_0,c_1)≤p. Write b_C for the cycle rank of a component C of Λ and R_C for the retained α curves it carries.
+
+## Cutting the native balls
+
+Start with the β handlebody, two vertex balls with k parallel one-handles named β between them. On the sphere of each ball the k β feet are disjoint disks. The portions of α curves there are disjoint arcs between the feet. The retained portions are precisely the plane drawing H_i when the feet shrink to vertices. An α curve crosses its intervening β handles in its true signed order.
+
+Separate the c_i drawing components on each sphere by c_i−1 disjoint circles along boundaries of their thin regular neighbourhoods. Indeed the incidence graph between neighbourhoods and complementary regions, with one edge per common boundary circle, is a tree: each disjoint circle separates the sphere, and the whole decomposition is connected. Assign each complement vertex to an adjacent neighbourhood vertex and contract the chosen incident edges. The remaining c_i−1 circles separate the drawing components. They bound disjoint proper disks in the vertex ball, for instance by successively cutting off innermost disks of the marked boundary sphere and working in the remaining ball. The resulting c_i balls have one drawing component each.
+
+The cuts avoid all β feet and retained arcs. Every excluded vertex-ball arc meets at most two selected circles. Take the neighbourhoods sufficiently thin: the compact portion of each such arc outside its endpoint collars misses the retained drawing, and the endpoint portions leave each foot neighbourhood only once. This gives at most 2p−2 cutting disks in total and at most twice the excluded curves' total native arc count in crossings. No fundamental tree path is expanded.
+
+After these cuts, reattaching the β one-handles gives a thickening of Λ. Each component C is initially a handlebody of genus b_C. The retained α two-handles attach within their respective components and never meet the cutting disks. The curves in R_C are independent classes in the rational homology of this handlebody by their signed edge chains. After any earlier retained two-handles are attached, the next class remains nonzero. The boundary curve is consequently nonseparating on the connected frontier, so each successive compression reduces its genus by one while keeping it connected. The final component has connected frontier of genus b_C−|R_C|, and
+
+    Σ_C (b_C−|R_C|)=p−c_0−c_1+c ≤ p−1.
+
+The pieces embed in the original manifold using the actual meridian disk collars. In S³ every piece with b_C=|R_C| is a PL ball by Schoenflies. Before the cutting disks, the complement of the β handlebody plus the retained two-handles is a genus p−1 handlebody: cutting the opposite α handlebody along its retained meridian disks leaves p parallel edges joining the two vertex balls.
+
+This gives at most 2p cut vertex balls, at most p resulting pieces, and a native bound on their new boundary crossings. With p=1 it can simply return a large original ball. It gives neither a universally balanced sparse separator nor a generally cheap recursive marked inverse. In particular the H_i subgraphs and the COMMON β labels used above come from the actual registration. Using unrelated 023/123 chart shapes without a justified extraction of the retained edges and their β correspondences would introduce the same unknown labels these bounds seek to price.
+
+Root independently checked the joint cycle-rank inequality and the geometric cuts. The signed columns are cycles in Λ because each retained curve alternates its two component types; their independence therefore gives the displayed joint bound, stronger than using c_i<=p separately. The boundaries of disjoint thin neighbourhoods have a tree as their region-incidence graph on the sphere. Contracting one incident edge per complementary region leaves exactly the required c_i-1 separating circles. An omitted arc crosses only the two neighbourhood boundaries at its ends, so the crossing bound uses the original native arcs.
+
+Root also checked the successive compression claim. Attaching previous two-handles quotients first homology by their independent classes. The next retained class remains nonzero, so its boundary curve cannot separate the connected frontier. Each compression keeps that frontier connected and lowers genus by one. For a sphere input, a resulting component with one spherical frontier is a ball. This proves the stated cut-piece theorem, without granting a count of arbitrary triangulated ball interiors or the unknown registration needed to extract these pieces.

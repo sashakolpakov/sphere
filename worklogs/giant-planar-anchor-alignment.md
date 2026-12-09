@@ -1,0 +1,23 @@
+# What two giant planar anchors determine
+
+Write \(A,B,C\in S_s\) for the black-sheet permutations of a properly four-coloured sphere crystallization, using colour zero as reference. Each three-colour residue is a connected oriented planar map. The \(012\) map determines \((A,B)\) up to simultaneous sheet relabelling: identify white with black via the colour-zero edges and read the remaining two matchings. Its \(O(s)\) triangles and edge colours cost \(O(s)\) bits as a rooted planar map. For example, cut along a rooted spanning tree, retain the plane tree and its incident slot positions, then pair the remaining ordered edge ends by a noncrossing matching in the complementary disk. Root slots, finite colours and degree compositions cost linearly. The \(013\) chart similarly determines \((A,C)\).
+
+The [proper two-dipole enrichment](../native-primitive-sphere-actions.md) can arrange prime sheet degree \(s\), an isolated \(p\)-cycle in a power of \(A\) with at least three fixed sheets, and sign vector \((0,1,1)\). Its preparatory moves achieve every even sign vector, after the earlier linear conversion from arbitrary spheres. Connectedness of \(012\) makes \(\langle A,B\rangle\) transitive; prime degree makes it primitive. The prime-cycle theorem used in the cited construction gives \(A_s\le\langle A,B\rangle\), and \(B\) is odd. Thus \(\langle A,B\rangle=S_s\). Likewise \(\langle A,C\rangle=S_s\) using \(013\). Transmitting the two actual planar charts consequently provides two individually known giant groups and their full internal relations. The single local dipole anchor by itself would not do this.
+
+Root independently audited the planar-map code, the use of the prime-degree enrichment on both connected links, and the alignment count below on 8 December 2026. The double-coset description and the third-chart intersection are exact. The multiplicity sector bound is proved; no bound on the number of joint spherical survivors for unrestricted profiles is asserted.
+
+## The alignment
+
+Decode the first chart on named sheets. Conjugate the second chart by any deterministic permutation making its first permutation equal to the decoded \(A\); write its other permutation as \(C_0\). The possible alignments are \(C=\pi C_0\pi^{-1}\), \(\pi\in Z_A=C_{S_s}(A)\), modulo \(Z_A\cap C_{S_s}(B)\) on the left and \(Z_A\cap C_{S_s}(C_0)\) on the right. In the giant situation both intersections are trivial. Hence all these alignments are distinct before imposing the other residues and spherehood. If \(m_j\) counts the \(j\)-cycles of \(A\),
+\[
+ \log_2 |Z_A|=\sum_jm_j\log_2 j+\sum_j\log_2(m_j!).
+\]
+The first sum is \(O(s)\) because \(\sum j m_j=s\). For this shared-return profile the total count is therefore at most \(2^{O(s)}\prod_j m_j!\). Any of the six bicolour returns can be used by renaming colours. In particular \(k=\sum m_j=O(s/\log(2+s))\) on some return suffices for an exponential count; the sharper sufficient condition is \(\sum\log(m_j!)=O(s)\). This upper bound uses only the two planar chart codes. Giant generation explains why the residual centralizer counts actual alignments before the remaining conditions.
+
+A supplied \(023\) chart restricts this set without new sheet names. Write \(B,C_*\) for its pair after identifying its first permutation with \(B\), and choose any known \(\alpha\) with \(C_*=\alpha C_0\alpha^{-1}\). It accepts precisely
+\[
+     \pi\in Z_A\cap C_{S_s}(B)\,\alpha\,C_{S_s}(C_0).
+\]
+The \(123\) chart supplies another simultaneous pair condition in its own reference colour. All four maps still have total linear description. Their number of joint survivors is computable by finite enumeration. Even when all four links are spheres, the global three-manifold still has to satisfy the fundamental-group condition.
+
+For the scope of **two** anchors take odd prime \(s\), odd prime \(p\le s-3\), \(A=(1\,\ldots\,p)\) and \(B=(1\,\ldots\,s)\). The planar identity is \(c(A)+c(B)+c(AB^{-1})=s+2\). Here \(c(A)=s-p+1\) and \(AB^{-1}\) has \(p-1\) fixed points and one other cycle, as follows by direct application (opposite multiplication convention preserves cycle counts). The pair is transitive, primitive and generates \(A_s\) by the prime-cycle theorem. Set \(C_0=B\). All \(\pi\in Z_A\) produce the same two planar chart types and exactly \(p(s-p)!\) distinct unbased triples since both pair centralizers are trivial. Root choices affect type counts by at most a polynomial. The third residue in this example would force \(c(BC^{-1})=s\), hence \(B=C\). The example measures two-chart ambiguity, without a high-multiplicity sphere conclusion.

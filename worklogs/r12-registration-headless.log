@@ -1,0 +1,535 @@
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/sasha/Research/tetrahedral-enumeration
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a24de4-2090-7b80-935c-fbfdc5a2f841
+--------
+user
+Independent exact-combinatorics task for a constructive mathematical project. Work in /Users/sasha/Research/tetrahedral-enumeration. Read worklogs/two-fan-interval-reversal.md and worklogs/unordered-batches-and-prefix-headers.md. We seek superexponentially many uncoloured S^3 triangulations by tetrahedron count; do not pursue upper bounds or censuses. All claims about free gluing/permutations must include actual edge germs, not just vertex names.
+
+The C5 construction in the first file is a verified single arbitrary pair write, adding four tetrahedra, retaining the original station cycle around hp and hr, and restoring an active uv edge incident to all stations. Repeatability fails naively because old up/ur/vp/vr edges split into parallel actual edges. A twelve-tetrahedron parameter ball R12 now has an exact boundary involution. Your focused task is to determine the ACTUAL action of that involution on the exterior ports and whether it gives any useful repeatable registration, with or without a constant-size low-degree station-star collar. A concrete negative answer for the direct template is useful, but do not merely reiterate the known fresh-diagonal observation.
+
+R12 parameter tetrahedra: A*[d,t,m,p,c] and B*[b,m,t,r,a] (four tetrahedra each); glue the two lune faces umt and vmt between the A/B middle tetrahedra; then add urta on urt union ura, up'ta on uta, vpmc on vmp union vpc, and vr'mc on vmc. A,B are DISTINCT uv edge germs, p' is a distinct parameter occurrence of the true p, r' a distinct occurrence of the true r. Each attachment is a disk, hence this parameter region is a ball. All other boundary pairings remain exterior attachments, including self-pairs.
+
+Boundary20: A*d,A*c,B*b,B*a; udt,vdt; vtr,vra; up't,up'a; rta,p'ta; ubm,vbm; ump,upc; vr'm,vr'c; pmc,r'mc.
+The simplicial involution f fixes u,v and exchanges A/B,m/t,b/d,c/a,p/p',r/r'. These twenty faces are permuted exactly. The internal true record edge mt retains its unordered endpoints. Retabling means precompose EVERY external attachment by f, keeping all 12 interior tetrahedra. f extends over the parameter ball, so ambient topology stays S^3. This is not the same map as the earlier global cap reflection p↔r.
+
+Outside before the retabling, long A interval runs c...d, long B a...b. The target original supporting up'ta supplies p'a exit; source original vr'mc supplies r'c exit. Old source pc and target ra are the other two exits. Need to trace actual edge incidences after f, not just names. Potential larger region: include an actual P strip pc→p'a and R strip r'c→ra. These may add two handles, with f reversing their ends. A handlebody boundary map needs an explicit extension (meridians or product), not a generic assertion. Another agent is checking this handlebody possibility, so prioritize exact port action and an economical canonical replacement if found.
+
+Unused stations and their untouched private spacers have uniformly bounded TOTAL vertex stars, despite high-valence poles u,v,p,r,h. This may allow constant-size local collars at a,c,b,d. Old matched targets need not be reused: a single perfect matching relative to preserved original cyclic order already gives factorial information. A weaker total o(q log q) mesh retaining exp(c q log q) matchings suffices; there is no need to prove linear cost.
+
+You may create ONE focused verification script worklogs/verify_r12_registration.py and ONE report worklogs/r12-registration-headless-result.md, but do not edit other files. This is verification of a symbolic move, not a census. A standard-library face-pairing model is fine; python3 in PATH currently has no regina. Report the exact proven port table and what remains unproved, without calling a conditional family a counterexample. No network search is needed for this local finite mathematical calculation.
+
+codex
+I’ll read the two worklogs, trace the involution on actual edge germs, and check whether the resulting ports support repeatable registration. I’ll put the verification and conclusions in the two permitted files.
+exec
+/bin/zsh -lc "pwd; rg --files -g AGENTS.md -g 'two-fan-interval-reversal.md' -g 'unordered-batches-and-prefix-headers.md'" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+/Users/sasha/Research/tetrahedral-enumeration
+worklogs/two-fan-interval-reversal.md
+worklogs/unordered-batches-and-prefix-headers.md
+
+exec
+/bin/zsh -lc 'cat worklogs/two-fan-interval-reversal.md worklogs/unordered-batches-and-prefix-headers.md' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+# Reversing an interval between two sphere edge fans
+
+Start with the two parameter balls \(e_0*C_q\) and \(e_1*C_q\), where \(C_q\) is a simple cycle of length \(q\geq3\) and \(e_0,e_1\) are distinct edges between the same two true vertices \(u,v\). Identify the boundary suspensions by matching vertices. Use the five-tetrahedron deposits in [the packet table](reusable-enrichment-headless-result.md), leaving the next stellar subdivision until its site is chosen. After each deposit there is again a moving fan with centre edge \(e_0\). The original stationary fan with centre edge \(e_1\) is still present below the inserted stacks.
+
+For any distinct cycle vertices \(x,y\), the four face occurrences \(e_0*x,e_0*y,e_1*x,e_1*y\) form an embedded sphere. Each pair from one fan forms a disk. Its boundary consists of the four true edges \(ux,xv,vy,yu\). A deposit on a window with endpoints \(w,w'\) leaves \(uw,vw,uw',vw'\) as the very same rim edges on the renewed interface. Inserting the two tetrahedra along the complementary door separates the central \(uv\) edge, while their matching outer-door faces identify both copies of every rim edge. The stationary fan faces are untouched, including those incident to \(e_1\). This proves the four face occurrences and shared rims persist through arbitrary deposits. Their interiors are disjoint and their only other identifications are the two distinct centre edges.
+
+Cut the four-face sphere and exchange \(x,y\) on one side, fixing \(u,v\) and each centre edge. This face permutation extends over the side ball. Around both centre edges the intervening interval is traversed in reverse order from its fixed external end, while the other interval stays in place. The stacks at gaps in the reversed interval travel with their gaps, including the corresponding interchange of their two end roles. Thus the two fan circles again have identical vertex orders and each gap still has its own stack. Reversals can be interleaved with deposits at zero extra tetrahedra per reversal. For an interval with exactly one interior cycle vertex, the operation interchanges its two gap stacks and leaves the cyclic vertex order fixed. This operation alone supplies no second order on archived records.
+
+## Exposing the last bead
+
+At the last window \(xy\), the stored packet is the tetrahedron \(uvxy\) stellarly subdivided at \(m\), capped by \(Q^-\) along the faces \(uvx,uvy\). Transfer \(Q^-\) out of the stationary ball along its exposed disk \(uxy\cup vxy\), adjoining it to the moving ball. Transfer the tetrahedron \(muvx\) through the now exposed \(uvx\) as well. On the stationary side the remaining three stellar tetrahedra are a ball attached along the original \(uxy\cup vxy\). On the moving side the successive attachments are along a two-face disk and a single triangle. The true edge \(mu\), the edges from \(m\) to the window ends, and the record vertex \(m\) survive. The new interface contains \(m\) and differs from the old interface only at this window. This is a reassignment of two existing tetrahedra. Connecting this tip to a remote window and restoring the interface while retaining previous records still requires a separate construction.
+
+## Archiving a remote pair with three parallel edges
+
+Start with two edges \(E,F\) having the same distinct true ends \(u,v\), the same circular list of distinct tips \((m,p,X,t,r,Y)\), and the same radial edge germs \(us,vs\) for each tip \(s\). Here \(X,Y\) are intervals; take each to have an interior station to identify the sides below. The double fan supplies these hypotheses. Make an ordinary two-tetrahedron lune on the two triangles \(E*m,E*t\). Its new true edge is \(mt\); its two opposite edges are the distinct rails \(A=(m,p,X,t)\) and \(B=(m,t,r,Y)\), where a list means the cyclic order around that actual edge. All radial rim edges survive.
+
+Use the triangles from \(A,B\) at \(t\), those from \(A,F\) at \(p\), and those from \(B,F\) at \(r\). Each pair meets on both its radial edges and is a disk bounded by its two parallel \(uv\) edges. The three disks form an embedded two-sphere. In the link of \(u\) its meridian ordering reads \(A,t,B,r,F,p\), with distinct actual germs; the link at \(v\) has the same six incidences. The side containing \(X\) uses the arcs \((p,X,t)\) on \(A\), \((p,X,t,r)\) on \(F\), and the single segment \((t,r)\) on \(B\). Indeed the opposite side contains \(m\) through the complementary arc of \(A\), so the arc of \(B\) containing \(m\) is on that opposite side as well. The two new lune tetrahedra lie there.
+
+Reglue the first side by the simplicial reflection exchanging \(A,B\) and \(p,r\), fixing \(F,u,v,t\). The true edge \(mt\) and its two tetrahedra on the opposite side survive. Writing \(\bar X\) for the reversed interval, the result reads
+
+\[
+ A=(m,p,t),\qquad B=(m,t,\bar X,r,Y),\qquad F=(m,p,t,\bar X,r,Y).
+\]
+
+The two long rails \(B,F\) share their actual radial germs at all their common tips. This follows inside either side by the original identifications and at the three reflection tips by the prescribed edge maps on the cut sphere. At \(A\) a three-to-two move leaves the two tetrahedra \(u m p t,v m p t\); subsequently flattening the now degree-three edge \(mt\) would make both long lists equal and erase that record.
+
+Keeping the true record instead makes \(m,t\) consecutive in the active list. In the direct scheme that reserves the two boundary neighbours of every recorded tip for permanent edges, each fresh record takes one such neighbour at each endpoint. This gives at most degree two on one circular register. Additional physical portals or an independently recoverable register would be needed to use this step to realize many graphs of higher degree. The three-edge operation alone incurs only the two tetrahedra of the initial lune.
+
+## A five-pole construction that preserves the original station order
+
+Take the simplicial join of two circles, the pole pentagon \((u,v,r,h,p)\) and the station circle \(C\). This is a triangulated three-sphere. Orient \(C\), choose two non-neighbouring stations \(m,t\) with room on both arcs, and let \(b,m,c\) and \(d,t,a\) be their respective triples of consecutive stations. Assume these six stations distinct. In the tetrahedra \(uvmc,upmc\) make the two-to-three move through \(umc\); it inserts \(p\) between \(m,c\) in the link of \(uv\). In \(uvta,vrta\) make the two-to-three move through \(vta\); it inserts \(r\) between \(t,a\). All station names are unchanged.
+
+Define the simple path
+
+\[
+ P=(u,a,\ldots,b,h,d,\ldots,c,v).
+\]
+
+Here \(a,\ldots,b\) follows the original station orientation, and \(d,\ldots,c\) goes backwards. Thus every station other than \(m,t\) occurs exactly once on \(P\). The two cones \(p*P,r*P\) consist of material triangles. Along the station arcs these are the original page triangles. At \(h\) they use the old pole edges \(hp,hr\). At \(ua\) the \(p\) face is old and the \(r\) face comes from the second move; at \(cv\) the \(r\) face is old and the \(p\) face comes from the first move. In particular these are the actual pole-edge germs used at the ends of the path.
+
+Make the lune at \(uv*m,uv*t\), with split rails \(A=(m,p,c,\ldots,d,t)\) and \(B=(m,t,r,a,\ldots,b)\). Use the two-face disk at \(t\) between \(A,B\), and the two disks \(p*(A\cup P),r*(B\cup P)\). Their union is an embedded sphere: \(P\) is simple, misses \(p,r,t\), and meets the two rails only at its ends. In the link of \(u\) the six seam germs form the simple cycle \(A,t,B,r,a,p\); at \(v\) the station \(c\) replaces \(a\). Along the interior of \(P\) precisely the two cone faces meet. The reflection exchanges \(A,B\) and \(p,r\), fixes \(P\) pointwise, and fixes \(t\). The side away from \(m\) takes the long \(p\)-to-\(t\) arc at \(A\) and the short \(t,r\) segment at \(B\). Thus the lune's true edge \(mt\) survives on the opposite side. The new long rail reads \((m,t,d,\ldots,c,r,a,\ldots,b)\) and the small rail reads \((m,p,t)\). Every designated station retains its true name. The two preliminary moves and the lune add four tetrahedra in total.
+
+There is an independent material readout of the original order. The link of \(h\) before the reflection is the suspension of \(C\) by \(p,r\). The seam there has the four edges of \(p,b,r,d,p\). It divides both poles' copies of the station circle at the same two positions: each side carries precisely the same \(b\)-to-\(d\) station interval at \(hp\) and at \(hr\). Swapping those two poles on one side exchanges identical interval charts. The two resulting true edge links at \(hp,hr\) consequently retain the full original cyclic station order. This argument applies again whenever a later proposed seam uses the same kind of path through \(h\) and the same two full fans are present.
+
+The independent readout makes a single unrestricted perfect matching on this station set a sufficient lower-bound construction if it can be deposited at linear total cost. The verification above supplies one arbitrary pair. It leaves a registration problem at the other poles. For example the move creating \(ur\) initially gives this edge three tetrahedra. The reflection exchanges part of its link with part of the older \(up\) link; different unused station intervals can thereafter use different pole-edge germs. A later move can create a further parallel \(ur\) or \(vp\). A valid next cap must have the same physical edge on its rail triangle and on its first or last path triangle. Equality of the endpoint names or preservation of the \(hp,hr\) station order does not verify that condition.
+
+### The eight local tetrahedra and the cap attachments
+
+A subsequent two-to-three move creates a fresh diagonal occurrence even if an older edge has the same true endpoints. A reflection exchanges subintervals of the particular \(up,ur\) and \(vr,vp\) that appear on its seam. A parallel edge omitted from the seam is carried whole with its side; this does not join its link to either cut link.
+
+After the preparations and lune, before the reflection, take the interval balls \(R_A=A*[d,t,m,p,c]\) and \(R_B=B*[b,m,t,r,a]\). Each bracket is a four-edge path. Pair the two copies of \(umt\) and the two of \(vmt\) between their lune tetrahedra. Those two faces form a disk, giving a parameter ball \(R\) of eight tetrahedra. Undo any further exterior pairings when specifying this parameter ball. Its sixteen boundary triangles are
+
+\[
+ A*d,\ A*c,\ B*b,\ B*a,\qquad \{u,v\}*[d,t,r,a],\qquad \{u,v\}*[b,m,p,c].
+\]
+
+The last two terms mean six triangles each. The ends of the long \(A\)-interval outside this ball are \(A*c,A*d\); those of the long \(B\)-interval are \(B*a,B*b\). At \(u\) the boundary link has cyclic list \((A,d,t,r,a,B,b,m,p,c)\), where \(A,B\) are distinct germs of edges to \(v\). The same incidences hold at \(v\). A stellar subdivision of the interior degree-two edge \(mt\) inserts one auxiliary tip into both rail circles and leaves a two-edge path recording \(m,t\).
+
+For the reference path starting at \(ua\) and ending at \(cv\), the comparisons are the \(up\) at \(A*p\) versus that at the old triangle \(upa\), and the \(vr\) at \(B*r\) versus that at the old triangle \(vrc\). The edges \(pa\) and \(rc\) of the reference cones do not occur on \(\partial R\).
+
+At the target one can attach the preparatory tetrahedron \(urta\) along \(urt\cup ura\), then the old supporting tetrahedron with vertices \(u,p_t,t,a\) along \(uta\). Here \(p_t\) is a fresh parameter occurrence of the true pole \(p\). At the source attach \(vpmc\) along \(vmp\cup vpc\), then the tetrahedron with vertices \(v,r_m,m,c\) along \(vmc\), using a fresh parameter occurrence \(r_m\) of the true pole \(r\). Each attachment is along a disk. This twelve-tetrahedron parameter ball exposes the true edges \(p_ta\) and \(r_mc\). The rail sides use the original parameter occurrences \(p\) and \(r\). A subsequent replacement would still have to address the two comparisons \(up,up_t\) and \(vr,vr_m\).
+
+The enlarged boundary admits an exact simplicial involution. Write \(p'=p_t,r'=r_m\). Its ten pairs of faces are
+
+\[
+\begin{array}{cc|cc}
+A*d&B*b&A*c&B*a\\
+udt&ubm&vdt&vbm\\
+vtr&vr'm&vra&vr'c\\
+up't&ump&up'a&upc\\
+rta&r'mc&p'ta&pmc .
+\end{array}
+\]
+
+Exchange \(A,B\), \(m,t\), \(b,d\), \(c,a\), \(p,p'\), and \(r,r'\), fixing \(u,v\). Each displayed pair is interchanged by precisely these maps, including the two distinct rail germs. Thus the map extends over the parameter ball topologically. For a retabling, leave its twelve tetrahedra in place and precompose *every* boundary attachment by this involution, treating both occurrences of any external self-pairing. The old interior edge joins the same unordered true pair \(\{m,t\}\) afterwards. The two windows, as well as the two occurrences of each pole, exchange positions. This calculation alone does not register the reference cones along \(p c,p'a\) and \(r'c,r a\) for the next write.
+# Unordered batches and self-delimiting structural records
+
+This is a sufficient counting target for the active counterexample search, not a sphere construction. It drops the requirement to retain every insertion's chronological position. The geometric problem is to retain membership in batches while reusing the same targets.
+
+## What can be forgotten
+
+There are q target vertices and m batch vertices. Each batch selects k distinct targets. Give only the two vertex classes different roles; do not name or order vertices within either class. There are
+
+\[
+R(q,k)^m,\qquad R(q,k)=\binom qk,
+\]
+
+labelled incidence matrices. Every isomorphism orbit under the two independent relabellings has size at most m!q!. Consequently at least
+
+\[
+\frac{\binom qk^m}{m!q!}
+\tag{1}
+\]
+
+different bipartite incidence graphs remain. Repeated rows and unused targets cause no problem for this lower bound. The graph need not be connected; the ambient sphere must be.
+
+Set m=q and k=ceil(log q), with natural logarithms. Stirling's estimate gives
+
+\[
+\log\frac{\binom qk^q}{(q!)^2}
+=q(\log q)^2-q\log q\log\log q+O(q\log q).
+\tag{2}
+\]
+
+Thus both complete batch order and all target names can be discarded. Their combined factorial ambiguity is of smaller order than the retained information. The incidence graph has E=qk=Theta(q log q) edges.
+
+Suppose every such graph can be recovered from a triangulated S^3 of at most M(q) tetrahedra using a fixed finite palette on simplex flags. The palette may identify the two kinds of vertices, the selected true edges, and boundedly many structural roles. It must not have q or m colours. With a constant C, an unmarked triangulation of N tetrahedra has at most C^N such markings. Hence
+
+\[
+\sum_{N\le M(q)} S_N
+\ge \frac{\binom qk^q}{(q!)^2 C^{M(q)}}.
+\tag{3}
+\]
+
+The marked adjacency relation can equivalently be read from the corresponding subgroup's actual vertex and edge orbits. Supplying insertion histories externally is not allowed.
+
+Any full cost M(q)=o(q(log q)^2) proves the desired counterexample through (2)–(3). For example M(q)=O(q log q log log q) would give unbounded logarithmic count per tetrahedron of order at least log q/log log q. Even M(q)=O(q(log q)^2/log* q) would suffice; here log* is the number of base-two logarithm iterations needed to reach a value at most one, not the sum of iterated logarithms. The entire initial carrier and every reset, complement and record are included in M(q). Unlike the ordered-word criterion with a fixed alphabet followed by arbitrarily long words, this particular m=q choice does not amortize an arbitrarily large unspecified B(q).
+
+The current five-tetrahedron deposit does not realize this graph family: it supplies separate beads with no intrinsic batch membership. A private star, a private edge cycle, or another boundedly marked connected record could supply that membership if its construction and cumulative cost are proved. Giving each batch its own q-target copy costs order q^2 and is insufficient for this parameter choice. Co-facial grouping at the old common pole must also respect its planar vertex link.
+
+### First fix the density
+
+Take \(0<p<1/2\), let \(m=q\), and set \(k=\lfloor pq\rfloor\). As \(q\) tends to infinity at fixed \(p\), the logarithm in (1) is \(q^2 H(p)-O_p(q\log q)\), where \(H(p)=-p\log p-(1-p)\log(1-p)\). Suppose the whole mesh has setup cost \(O_p(q\log q)\) and each batch costs at most \(a(p)k+B(p)\), including its share of all resets and interfaces. The term \(q B(p)\) disappears at order \(q^2\) for each fixed \(p\), however large the finite constant \(B(p)\). The resulting lower rate is at least \(H(p)/(p a(p))-\log C\), with \(C\) the fixed role-mark ambiguity per tetrahedron in (3). Letting \(p\) subsequently decrease, \(H(p)/p=\log(1/p)+1+O(p)\). Thus \(a(p)=o(\log(1/p))\) suffices. This permits density-dependent preparation once per batch; an \(O(q)\) full bank copied per batch contributes \(O(1/p)\) per incidence and does not meet this test.
+
+There is also a pair-only target. Given \(n\) true target vertices, take \(m=n\lceil\log n\rceil\) unordered batches of size two and require the target pairs to be distinct. The recorded data are a simple graph, possibly with isolated vertices. There are at least \(\binom{\binom n2}{m}/n!\) isomorphism classes, with logarithm \((1+o(1))m\log n\). A private bead joined to the two target vertices, with finite marks selecting those spokes, records one complete batch. A construction producing all these graphs with total cost \(o(m\log n)\) therefore suffices. Both target incidences of each bead must persist to the final chart. This version needs neither a multi-bead grouping structure nor an ordering of the batch vertices.
+
+Even m=2n distinct pairs suffice: log[binom(binomial(n,2),2n)/n!]=n log n+O(n). In this version a total o(n log n) sphere mesh would work, but independently naming all n targets with O(log n)-bit tags would spend the desired gain. The unlabelled graph quotient and a fixed finite role palette are sufficient for its inverse. The larger m=n ceil(log n) choice leaves room for O(n log n) independent names if they help the geometry.
+
+Four attachment sites at each target are enough for an explicit factorial source. Take bipartite target classes L_i,R_i, i=1,...,q, and four perfect matchings with transports id, c=(1 ... q), sigma, tau. Matching colours are a fixed palette of four. The first two matchings make the graph connected. An isomorphism preserving the bipartition and matching colours must relabel both fibres in the same way and commute with c, so each isomorphism class contains at most q of the (q!)^2 input pairs (sigma,tau). Hence there are at least (q!)^2/q marked graph types, using 2q targets and 4q pair records. Parallel target pairs are allowed; every target has degree four. Forgetting the four matching colours loses at most 4^(4q), and forgetting the bipartition costs at most two since the graph is connected. The factorial information remains. This is the same elementary permutation-action dictionary as a graph-cover source, now with four physical attachments per target.
+
+This bounded-degree source motivates testing a fixed number of branched-cover sheets, with one matching assigned to each sheet and each target used only once in that sheet. A fixed sheet count keeps the known initializer linear in q. It does not itself prove independent sheet mutations or supply the required shared target attachments. For a branch circle equal to the join factor C_q, the cover is S^1_(2L)*C_q: the two rails in one cut sector have different lifted endpoint vertices. Taking the full lift of a cut sphere may act on every sheet together. A successful construction must establish a genuinely sheet-local ball and its actual caps.
+
+## Prefix codes for the structural information
+
+The user's coding suggestion is useful for variable-size batches and recursive records: their structural boundaries and lengths must be recoverable from the final object. It is not necessary to encode every incidence bit by a separate tetrahedron.
+
+An explicit option for a positive integer n is the Elias omega prefix code. Start with the word 0. While n>1, prepend the ordinary binary expansion of n and replace n by floor(log_2 n). To decode, start with r=1. Read the next bit; 0 terminates and returns r. A 1 begins a block of r+1 bits including that 1; read the other r bits, replace r by the resulting integer, and continue. This gives an unambiguous concatenation of integer headers and establishes the prefix property directly. [Allison et al., On Universal Codes for Integers](https://www.allisons.org/ll/Publications/2021DCC/paper.pdf)
+
+Its length is
+
+\[
+L_\omega(n)=1+\sum_{j:n_j>1}(\lfloor\log_2 n_j\rfloor+1),
+\quad n_0=n,\quad n_{j+1}=\lfloor\log_2 n_j\rfloor.
+\]
+
+Thus it pays the successive logarithmic terms, together with a constant per recursion level. A fixed set of binary and delimiter roles can represent a header by an ordered chain of bounded-size ball pieces, with O(L_omega(n)) tetrahedra if physical tags are needed. Such a chain can be inserted by connected sums with finitely marked sphere pieces at a supplied attachment tetrahedron; this preserves S^3. The tag construction is conditional on an actual attachment port in the proposed batch construction, and does not furnish the missing batch incidence edges. Alternatively a construction may already make k recoverable as a degree, in which case its header can be omitted.
+
+One header per batch for k, and one global header each for q and m, cost
+
+\[
+O\left(m L_\omega(k)+L_\omega(q)+L_\omega(m)\right).
+\]
+
+For m=q and k=ceil(log q), this is O(q log log q), well below the target in (2). Header bits and their delimiters are therefore compatible with a thin gain, provided the geometric incidences themselves remain cheap. Copying these headers per incidence, or encoding the complete subset ranks as separate bit gadgets, is a different accounting and cannot be silently substituted.
+
+If naming every target and batch independently simplifies the geometry, attaching distinct prefix tags for their indices costs O(q log q) in total when m=q. This is affordable in both regimes above. Such tags can replace a common ordering register only if their actual attachment ports survive the construction. They do not permit a growing colour palette for free, and they do not provide edges from a batch to its selected targets.
+
+There is also no unavoidable depth factor for the arity headers of a recursive tree. For a rooted tree with no unary internal vertices and L leaves, sum_v(k_v-1)=L-1. Since L_omega(k)=O(k-1) for k>=2, encoding each internal arity once costs O(L) bits in total. A preorder parse with a fixed leaf marker recovers the tree. Unary nodes, if used, must be charged separately. This observation pays for a recursive parsing structure, not for arbitrary shared references or for the high-entropy incidence data.
+
+## Accumulating a small improvement
+
+An alternative to a single family satisfying (3) is a repeatable increase in the exponential rate. The accounting is explicit. If a family has log count at least hN, an enrichment gives exp(gN) choices, its inverse has multiplicity at most exp(lN), and the final size is at most (1+epsilon)N+o(N), then the certified new rate is at least
+
+\[
+h'=\frac{h+g-l}{1+\epsilon}.
+\]
+
+The improvement condition is g-l>epsilon*h. A positive increment can be arbitrarily small; to refute an exponential bound the iterated certified rates must nevertheless be unbounded. Prefix parsing can reduce or account for l, and shared infrastructure can reduce epsilon. Neither contribution may be assumed without the corresponding final-object inverse and geometric construction.
+
+No batch realization or rate amplifier meeting these costs has yet been proved. The point of this target is that a complete chronological tether is stronger than the information the lower bound actually needs.
+
+exec
+/bin/zsh -lc "rg --files -g 'AGENTS.md' -g '*r12*' -g '*verify*' worklogs .agents; git status --short" in /Users/sasha/Research/tetrahedral-enumeration
+ exited 128 in 0ms:
+rg: .agents: No such file or directory (os error 2)
+worklogs/r12-registration-headless-result.md
+worklogs/r12-registration-headless-prompt.txt
+worklogs/r12-registration-headless.log
+fatal: not a git repository (or any of the parent directories): .git
+
+exec
+/bin/zsh -lc 'ls -la /Users/AGENTS.md /Users/sasha/AGENTS.md /Users/sasha/Research/AGENTS.md /Users/sasha/Research/tetrahedral-enumeration/AGENTS.md' in /Users/sasha/Research/tetrahedral-enumeration
+ exited 1 in 0ms:
+ls: /Users/AGENTS.md: No such file or directory
+ls: /Users/sasha/AGENTS.md: No such file or directory
+ls: /Users/sasha/Research/AGENTS.md: No such file or directory
+ls: /Users/sasha/Research/tetrahedral-enumeration/AGENTS.md: No such file or directory
+
+exec
+/bin/zsh -lc 'cat worklogs/r12-registration-headless-result.md' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+codex
+The boundary map exchanges each rail’s registration edge with its supporting edge. It also exchanges the long-interval doors in pairs. I’m checking these as tetrahedron-edge orbits: the key issue is whether the exchange repairs unequal actual edges or simply carries the mismatch to the opposite window.
+exec
+/bin/zsh -lc "cat > worklogs/verify_r12_registration.py <<'PY'
+#"'!/usr/bin/env python3
+"""R12 face-pairing verification. Edge germs are tetrahedron-local occurrences."""
+from itertools import combinations
+
+class DSU:
+    def __init__(self, items): self.p = {x:x for x in items}
+    def find(self, x):
+        if self.p[x] != x: self.p[x] = self.find(self.p[x])
+        return self.p[x]
+    def join(self, x, y): self.p[self.find(x)] = self.find(y)
+
+def pair(*xs): return tuple(sorted(xs))
+T = {}
+paths = [('"'A', ['d','t','m','p','c']), ('B', ['b','m','t','r','a'])]
+for rail,path in paths:
+    for i,(x,y) in enumerate(zip(path,path[1:])): T[rail+str(i)] = ('u','v',x,y)
+T.update(U=('u','r','t','a'), P=('u','pp','t','a'), V=('v','p','m','c'), R=('v','rr','m','c'))
+faces = {(k,pair(*f)) for k,vs in T.items() for f in combinations(vs,3)}
+edges = DSU((k,pair(*e)) for k,vs in T.items() for e in combinations(vs,2))
+verts = DSU((k,v) for k,vs in T.items() for v in vs)
+used = set()
+def glue(k,l,vs):
+    f = pair(*vs)
+    assert (k,f) in faces and (l,f) in faces
+    assert (k,f) not in used and (l,f) not in used
+    used.update([(k,f),(l,f)])
+    for e in combinations(f,2): edges.join((k,pair(*e)),(l,pair(*e)))
+    for v in f: verts.join((k,v),(l,v))
+for rail,path in paths:
+    for i in range(3): glue(rail+str(i),rail+str(i+1),('u','v',path[i+1]))
+for k,l,f in [('A1','B1','umt'),('A1','B1','vmt'),('B2','U','urt'),
+              ('B3','U','ura'),('U','P','uta'),('A2','V','vmp'),
+              ('A3','V','vpc'),('V','R','vmc')]: glue(k,l,f)
+boundary = faces-used
+assert len(T)==12 and len(used)//2==14 and len(boundary)==20
+assert len({verts.find(x) for x in verts.p})==12
+assert len({edges.find(x) for x in edges.p})==33
+swap = dict(zip(['u','v','m','t','b','d','c','a','p','pp','r','rr'],
+                ['u','v','t','m','d','b','a','c','pp','p','rr','r']))
+by_face = {f:(k,f) for k,f in boundary}
+assert len(by_face)==20
+fm = {(k,f):by_face[pair(*(swap[x] for x in f))] for k,f in boundary}
+assert all(fm[fm[x]]==x for x in boundary)
+em, incidence = {}, {}
+for k,f in sorted(boundary):
+    l,g = fm[k,f]
+    for e in combinations(f,2):
+        x = edges.find((k,pair(*e)))
+        y = edges.find((l,pair(*(swap[v] for v in e))))
+        assert x not in em or em[x]==y
+        em[x]=y
+        incidence.setdefault(x,[]).append((k,f))
+assert len(em)==30 and all(len(fs)==2 for fs in incidence.values())
+assert all(em[em[x]]==x for x in em)
+def edge(k,a,b): return edges.find((k,pair(a,b)))
+def label(x):
+    k,e=x
+    if e==('u','v'): return 'A' if k.startswith('A') else 'B'
+    return ''.join(v.replace('pp',\"p'\").replace('rr',\"r'\") for v in e)
+def face_label(x):
+    k,f=x
+    if 'u' in f and 'v' in f:
+        return ('A' if k.startswith('A') else 'B')+'*'+next(v for v in f if v not in ('u','v'))
+    return ''.join(v.replace('pp',\"p'\").replace('rr',\"r'\") for v in f)
+print('Boundary face pairs, with actual tetrahedron occurrences:')
+seen=set()
+for x in sorted(boundary):
+    if x in seen: continue
+    y=fm[x]; seen.update([x,y])
+    print(f'  {x[0]}:{face_label(x)} <-> {y[0]}:{face_label(y)}')
+print('Boundary edge-germ pairs:')
+seen=set()
+for x in sorted(em,key=label):
+    if x in seen: continue
+    y=em[x]; seen.update([x,y])
+    print(f'  {label(x)} [{x}] <-> {label(y)} [{y}]')
+ports = {'P_rail':edge('A3','u','p'), 'P_support':edge('P','u','pp'),
+         'R_rail':edge('B3','v','r'), 'R_support':edge('R','v','rr'),
+         'P_source_exit':edge('A3','p','c'), 'P_target_exit':edge('P','pp','a'),
+         'R_source_exit':edge('R','rr','c'), 'R_target_exit':edge('B3','r','a')}
+for a,b in [('P_rail','P_support'),('R_rail','R_support'),
+            ('P_source_exit','P_target_exit'),('R_source_exit','R_target_exit')]:
+    assert ports[a]"'!=ports[b] and em[ports[a]]==ports[b]
+    print(f'"'PORT {a} <-> {b}')
+interior = set(edges.find(x) for x in edges.p)-set(em)
+assert interior=={edge('A1','m','t'),edge('U','u','r'),edge('V','v','p')}
+print('Interior edges:', sorted((label(x),sum(edges.find(y)==x for y in edges.p)) for x in interior))
+# Test all four possible equality states of the two registration pairs in an exterior.
+# Exterior equivalence is pulled back by em; the symbolic argument covers any exterior.
+for p_equal,r_equal in [(False,False),(False,True),(True,False),(True,True)]:
+    ext=DSU(em)
+    if p_equal: ext.join(ports['P_rail'],ports['P_support'])
+    if r_equal: ext.join(ports['R_rail'],ports['R_support'])
+    for a,b,expected in [('P_rail','P_support',p_equal),('R_rail','R_support',r_equal)]:
+        assert (ext.find(em[ports[a]])==ext.find(em[ports[b]]))==expected
+print('PASS: 20 faces, 30 boundary edge germs, three interior edges; port swaps and equality transport.')
+PY
+python3 worklogs/verify_r12_registration.py" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+Boundary face pairs, with actual tetrahedron occurrences:
+  A0:dtu <-> B0:bmu
+  A0:dtv <-> B0:bmv
+  A0:A*d <-> B0:B*b
+  A2:mpu <-> P:p'tu
+  A3:cpu <-> P:ap'u
+  A3:A*c <-> B3:B*a
+  B2:rtv <-> R:mr'v
+  B3:arv <-> R:cr'v
+  P:ap't <-> V:cmp
+  R:cmr' <-> U:art
+Boundary edge-germ pairs:
+  A [('A3', ('u', 'v'))] <-> B [('B3', ('u', 'v'))]
+  ap' [('P', ('a', 'pp'))] <-> cp [('V', ('c', 'p'))]
+  ar [('U', ('a', 'r'))] <-> cr' [('R', ('c', 'rr'))]
+  at [('P', ('a', 't'))] <-> cm [('R', ('c', 'm'))]
+  au [('P', ('a', 'u'))] <-> cu [('A3', ('c', 'u'))]
+  av [('B3', ('a', 'v'))] <-> cv [('R', ('c', 'v'))]
+  bm [('B0', ('b', 'm'))] <-> dt [('A0', ('d', 't'))]
+  bu [('B0', ('b', 'u'))] <-> du [('A0', ('d', 'u'))]
+  bv [('B0', ('b', 'v'))] <-> dv [('A0', ('d', 'v'))]
+  mp [('V', ('m', 'p'))] <-> p't [('P', ('pp', 't'))]
+  mr' [('R', ('m', 'rr'))] <-> rt [('U', ('r', 't'))]
+  mu [('B1', ('m', 'u'))] <-> tu [('P', ('t', 'u'))]
+  mv [('R', ('m', 'v'))] <-> tv [('B2', ('t', 'v'))]
+  p'u [('P', ('pp', 'u'))] <-> pu [('A3', ('p', 'u'))]
+  r'v [('R', ('rr', 'v'))] <-> rv [('B3', ('r', 'v'))]
+PORT P_rail <-> P_support
+PORT R_rail <-> R_support
+PORT P_source_exit <-> P_target_exit
+PORT R_source_exit <-> R_target_exit
+Interior edges: [('mt', 2), ('pv', 3), ('ru', 3)]
+PASS: 20 faces, 30 boundary edge germs, three interior edges; port swaps and equality transport.
+
+codex
+The germ calculation shows that unequal registration edges remain unequal: the involution swaps the two ports in each comparison but does not join them. It also leaves two distinct `uv` rails, each carrying one long exterior interval, rather than restoring a rail incident to every station. I’ll state that negative result for the direct template separately from the collar question, which remains open.
+exec
+/bin/zsh -lc "cat > worklogs/r12-registration-headless-result.md <<'MD'
+# R12: exact port action and the direct registration obstruction
+
+The involution exchanges the rail and supporting edge in **each** registration comparison. It does not repair either comparison. It exchanges the four strip exits in pairs, but supplies no strip between them. It also leaves two distinct "'`uv` rails, each carrying just one of the two long exterior intervals. Thus retabling R12 alone is not a repeatable registered write with a restored all-station rail. This is a negative result for this direct template, not an obstruction to an enlarged construction.
+
+The standard-library calculation is in `worklogs/verify_r12_registration.py`; run it with `python3 worklogs/verify_r12_registration.py`. It passes. No enumeration of triangulations or network search was used.
+
+## Occurrence model
+
+Write the tetrahedra as
+
+| ID | Vertices |
+|---|---|
+| A0,A1,A2,A3 | uvdt, uvtm, uvmp, uvpc |
+| B0,B1,B2,B3 | uvbm, uvmt, uvtr, uvra |
+| U,P,V,R | urta, up'"'ta, vpmc, vr'mc |
+
+Consecutive tetrahedra of each fan are paired on their common rail triangle. A1 and B1 are paired on both umt and vmt. The additional pairs are B2–U on urt, B3–U on ura, U–P on uta, A2–V on vmp, A3–V on vpc, and V–R on vmc. No further pairing is imposed in the parameter model.
+
+The script takes the equivalence classes of **tetrahedron-local edges under these face pairings**. In particular it never merges two edges merely because their endpoint names agree. There are 12 parameter vertices, 33 edge classes, 14 internal face pairs, and 20 boundary triangles. The 30 boundary edges each have two boundary triangle incidences. The three interior edges are mt (degree 2), ur (degree 3), and vp (degree 3). The boundary involution induces a well-defined involution of the actual 30 boundary edge classes: its definitions from the two incident faces agree in every case.
+
+The disk-attachment argument in the task establishes the ball property. The finite calculation verifies its boundary and edge incidences, rather than treating an Euler characteristic calculation as a ball recognition algorithm. The extension of f over the ball is topological; f is **not** asserted to permute the twelve interior tetrahedra. In particular, the boundary vertex map would send the interior edge ur to ur', which is absent.
+
+## Exact exterior port table
+
+In the following table an edge is specified by a tetrahedron occurrence. “Receives old exterior attachment at” means that the new attachment at x is the old attachment at f(x). Because f is involutive, the table also gives the converse transport of each old exterior port.
+
+| Port retained inside R12 | Receives old exterior attachment at |
+|---|---|
+| A*d in A0 | B*b in B0 |
+| A*c in A3 | B*a in B3 |
+| B*b in B0 | A*d in A0 |
+| B*a in B3 | A*c in A3 |
+| Rail P: up in A3 (also A2) | Supporting up' in P |
+| Supporting up' in P | Rail up in A3 |
+| Rail R: vr in B3 (also B2) | Supporting vr' in R |
+| Supporting vr' in R | Rail vr in B3 |
+| Source P exit pc in A3 (also V) | Target P exit p'a in P |
+| Target P exit p'a in P | Source P exit pc in A3 |
+| Source R exit r'c in R | Target R exit ra in B3 (also U) |
+| Target R exit ra in B3 | Source R exit r'c in R |
+
+For completeness the fifteen boundary-edge transpositions are
+
+"'```
+A <-> B          pc <-> p'"'a       ra <-> r'c
+at <-> cm        ua <-> uc        va <-> vc
+bm <-> dt        ub <-> ud        vb <-> vd
+mp <-> p't       mr' <-> rt       um <-> ut
+vm <-> vt        up <-> up'       vr <-> vr'
+"'```
+
+Here A and B are the distinct actual rail edge classes, not a single edge named uv. Every other item denotes its unique edge class in this parameter ball; occurrences and representatives are printed by the script. True exterior identifications, including p=p'"' and r=r' as vertices, are imposed only afterwards and do not imply edge equality.
+
+The ten face transpositions, including all attachments rather than only the four rail doors, are
+
+"'```
+A*d <-> B*b      A*c <-> B*a
+udt <-> ubm      vdt <-> vbm
+vtr <-> vr'"'m     vra <-> vr'c
+up't <-> ump     up'a <-> upc
+rta <-> r'mc     p'ta <-> pmc
+"'```
+
+An external self-pairing is transported at **both** ends. If its old map is g from F to G, its new map is f''^{-1} g f from f''^{-1}(F) to f''^{-1}(G), with the appropriate restrictions of f. Applying the table at only one end is not the specified retabling.
+
+## Why this exchanges, rather than repairs, registration
+
+Let E be the equivalence relation on boundary edge germs generated by all exterior attachments and paths of face identifications through the exterior. This includes external self-pairs and any parallel pole edges. Let s be the computed boundary-edge permutation. After retabling, the induced relation is exactly
+
+'"\\[
+x\\ E_{new}\\ y \\quad\\Longleftrightarrow\\quad s(x)\\ E\\ s(y).
+\\]
+
+This follows by transporting every incidence in a face-identification path; the inverse follows by the same transport since s squared is the identity. There is no additional identification between distinct boundary edge classes inside the parameter ball.
+
+In particular,
+
+\\[
+up\\ E_{new}\\ up'\\iff up'\\ E\\ up\\iff up\\ E\\ up',
+\\qquad
+vr\\ E_{new}\\ vr'\\iff vr'\\ E\\ vr\\iff vr\\ E\\ vr'.
+\\]
+
+Thus both registration truth values are preserved. The script checks the four possible equality states as a small sanity check; the path argument proves the statement for arbitrary exterior equivalence, including additional parallel germs. It does not assume that all four test states are realized by spheres in a particular construction history.
+
+In fixed **exterior** station names, the new p insertion is at the old t window and the new r insertion is at the old m window. The corresponding reference path starts at uc and ends at va. Its P start uses the old source up germ, now on the supporting side; its P rail uses the old target up' germ. The R comparison is exchanged in the same way. In the initial join the respective exterior edges can already agree, so this is not a claim that the first write fails. Once a required pair differs, this retabling does not make it agree. This conclusion is stronger than the observation that a later diagonal might be fresh: it explicitly computes what the proposed repair does to the existing physical ports.
+
+The original exterior A interval c...d now closes through the internal **B** path. Read in old exterior station names its local return is
+
+"'```
+d, t, m, r, c.
+```
+
+The original exterior B interval a...b closes through internal **A**, with local return
+
+```
+b, m, t, p, a.
+```
+
+For example, the internal B path b,m,t,r,a acquires these exterior names d,t,m,r,c because the boundary vertices exchange b/d, m/t, a/c, and r/r'"'. The two rail classes remain distinct by the same equivalence-transport argument. If both long intervals have interior stations, neither rail meets every station. The retained interior mt still has the same unordered pair of true endpoints. The exterior tetrahedra at h and the original hp/hr order register are untouched: h does not occur in R12.
+
+Applying the same retabling twice restores every attachment exactly. It is not an accumulating registration mechanism by itself.
+
+## What a collar would still have to accomplish
+
+There is a limited rigorous obstruction to a replacement: replacing R12 by another ball with the **same embedded triangulated boundary**, attached to the same fixed exterior ports, cannot identify two distinct boundary edges. Therefore a replacement that merely retessellates the interior cannot repair these particular boundary-edge equality tests. A genuine product collar with the same port correspondence likewise transports their inequality. Adding a record-preserving interior triangulation alone is insufficient.
+
+This does not rule out the suggested bounded station-star construction. Such a construction can change which exterior triangles supply the cap, consume parts of the exterior, or introduce new routing ports. It would have to specify those ports as actual edge occurrences and prove the new cap disks and their intersections. Bounded total stars at unused stations and private spacers make constant local cost plausible, but do not supply the needed routing or its compatibility after previous writes. No canonical collar achieving it has been established here.
+
+In particular the P exits pc,p'a and R exits r'c,ra are exchanged, not connected, by f. Including strips between them is a different region. Their lengths, intersections, induced boundary maps, and any handlebody extension require additional proof; the ball extension used above does not establish that extension. This report makes no claim about the separate handlebody investigation.
+
+No repeatable matching family, economical replacement, or superexponential family is proved by this calculation. The exact deliverable is the port action and the invariant registration defect for the direct twelve-tetrahedron retabling. A collar that changes the ports, or a proved extension over the larger strip region, remains a possible route forward.
+MD
+python3 worklogs/verify_r12_registration.py" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+Boundary face pairs, with actual tetrahedron occurrences:
+  A0:dtu <-> B0:bmu
+  A0:dtv <-> B0:bmv
+  A0:A*d <-> B0:B*b
+  A2:mpu <-> P:p'tu
+  A3:cpu <-> P:ap'u
+  A3:A*c <-> B3:B*a
+  B2:rtv <-> R:mr'v
+  B3:arv <-> R:cr'v
+  P:ap't <-> V:cmp
+  R:cmr' <-> U:art
+Boundary edge-germ pairs:
+  A [('A3', ('u', 'v'))] <-> B [('B3', ('u', 'v'))]
+  ap' [('P', ('a', 'pp'))] <-> cp [('V', ('c', 'p'))]
+  ar [('U', ('a', 'r'))] <-> cr' [('R', ('c', 'rr'))]
+  at [('P', ('a', 't'))] <-> cm [('R', ('c', 'm'))]
+  au [('P', ('a', 'u'))] <-> cu [('A3', ('c', 'u'))]
+  av [('B3', ('a', 'v'))] <-> cv [('R', ('c', 'v'))]
+  bm [('B0', ('b', 'm'))] <-> dt [('A0', ('d', 't'))]
+  bu [('B0', ('b', 'u'))] <-> du [('A0', ('d', 'u'))]
+  bv [('B0', ('b', 'v'))] <-> dv [('A0', ('d', 'v'))]
+  mp [('V', ('m', 'p'))] <-> p't [('P', ('pp', 't'))]
+  mr' [('R', ('m', 'rr'))] <-> rt [('U', ('r', 't'))]
+  mu [('B1', ('m', 'u'))] <-> tu [('P', ('t', 'u'))]
+  mv [('R', ('m', 'v'))] <-> tv [('B2', ('t', 'v'))]
+  p'u [('P', ('pp', 'u'))] <-> pu [('A3', ('p', 'u'))]
+  r'v [('R', ('rr', 'v'))] <-> rv [('B3', ('r', 'v'))]
+PORT P_rail <-> P_support
+PORT R_rail <-> R_support
+PORT P_source_exit <-> P_target_exit
+PORT R_source_exit <-> R_target_exit
+Interior edges: [('mt', 2), ('pv', 3), ('ru', 3)]
+PASS: 20 faces, 30 boundary edge germs, three interior edges; port swaps and equality transport.
+
+codex
+Verified the actual edge-germ action: `up ↔ up′`, `vr ↔ vr′`, `pc ↔ p′a`, and `ra ↔ r′c`. Both registration equality tests are invariant, so the direct retabling preserves existing mismatches. It also retains two distinct rails rather than restoring one all-station rail.
+
+A collar that changes the ports remains unproved.
+
+- [Report and exact port tables](/Users/sasha/Research/tetrahedral-enumeration/worklogs/r12-registration-headless-result.md)
+- [Verification script](/Users/sasha/Research/tetrahedral-enumeration/worklogs/verify_r12_registration.py) — passes using standard-library Python.
+tokens used
+27,922
+Verified the actual edge-germ action: `up ↔ up′`, `vr ↔ vr′`, `pc ↔ p′a`, and `ra ↔ r′c`. Both registration equality tests are invariant, so the direct retabling preserves existing mismatches. It also retains two distinct rails rather than restoring one all-station rail.
+
+A collar that changes the ports remains unproved.
+
+- [Report and exact port tables](/Users/sasha/Research/tetrahedral-enumeration/worklogs/r12-registration-headless-result.md)
+- [Verification script](/Users/sasha/Research/tetrahedral-enumeration/worklogs/verify_r12_registration.py) — passes using standard-library Python.

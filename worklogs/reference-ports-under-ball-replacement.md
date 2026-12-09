@@ -1,0 +1,11 @@
+# Reference transport requires the port matching, not a knot type
+
+The reference inverse reads an abstract graph with original separators, clock incidences and paired switch cores. It does not use the knot type of that graph in the sphere. This relaxes the marking requirement in a local relative-ball replacement.
+
+Let B be an embedded triangulated ball. Suppose its interior contains no old separator or event core, and the old reference graph meets its boundary in a specified finite set of ports. Inside B the reference consists of arcs with a specified pairing of those ports. Replace B by any other PL ball with the identical triangulated boundary, containing disjoint arcs with the same port pairing. The ambient manifold remains unchanged, and the abstract reference graph, including all its exterior incidences, remains unchanged. The new arcs need not be ambiently isotopic to the old arcs relative to the boundary.
+
+For a uniformly bounded number of ports and boundary triangles, there are finitely many boundary types and port pairings. Each pairing has a fixed PL realization by disjoint arcs in the ball, and a finite compatible triangulation. Taking the maximum gives a uniform constant local cost. If one retains a prescribed finite network rather than just arcs, the same argument applies to that network whenever its desired embedding with those ports is supplied; for arcs every pairing can be embedded in a three-ball.
+
+This does not permit joining ports in two disconnected regions of a patch while also insisting that the new arcs avoid the separating working disk. Nor does it bound the cost of replacing a whole long edge star: that star can have an unbounded boundary. To apply this observation to the cleanup, one must exhibit an actual ball of bounded boundary complexity containing the required port transport, keep every old core outside it, and verify that the chosen new paths survive the later working cuts. Merely sharing a true vertex or physical rail is insufficient.
+
+Thus a boundary-parallel spanning-disk proof is a convenient sufficient construction for the private passive chart, but matching the old arc's embedding is not an extra counting requirement. The unresolved geometric issue remains the location of its actual endpoints and the subsequent cut supports.

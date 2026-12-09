@@ -1,0 +1,333 @@
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/sasha/Research/tetrahedral-enumeration
+model: gpt-6-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a24d7c-a7c0-74b2-a7f1-c2667aa94934
+--------
+user
+Read-only follow-up on the same mathematical counterexample problem. Read two-address-octahedral-mutation.md and worklogs/octahedral-enrichment-headless-result.md. Do not reproduce a binary module or other exponential fallback. We need a genuine saving below log q per q-ary symbol, allowing arbitrarily large finite setup B(q).
+
+New geometric candidate under independent audit: start with S^3 = {a,b}*L, L a triangulated sphere with source/target strip cycles C. Insert a protected inner copy L' inside a*L, retaining a triangulated product L×I. For a disk D bounded by a short cycle C in L, replace the old mutation ball by B'=(D×I) union (b*D). Its bottom boundary disk D' lies in the protected copy. On the top cone b*C apply an orientation-preserving half-turn (U d)(V c) of a 4-cycle C; interpolate across the annulus C×I to identity on D'. This fixes every interior source foot in D'. Source data may be unsuppressed paths U–w_i–V with physical vertical tethers w_i–w_i' to the protected copy. The half-turn sends the two endpoint classes to d,c while keeping w_i and its bottom foot. Nested larger/smaller writes could cancel the corridor while retaining this source-order record.
+
+Root has two cautions to resolve, not bypass. (1) Outer rotation plus inner identity is NOT an automorphism of one fixed triangulated annulus: a simplicial automorphism fixing a boundary edge propagates to the whole annulus. It can be a PL map between two different constant-size annulus meshes, but full independent source/target refinements and 3D collars must be paid. (2) The protected product changes station stars, so the old eight-tet pivot suppression is not automatic. More importantly, after one write the next upper cycle can remain short while its vertical curtain to fixed L' no longer exists as the old subcomplex. Crossing source/target intervals share high-valence vertical edges U–U', V–V'. Trace those actual edge germs. Fixing D' pointwise does not by itself preserve all future curtains.
+
+Try to prove a scalable protocol: a fixed q scaffold, arbitrarily long words, at least exp(c s log q) terminal records and A(q)s+B(q) tetrahedra with A(q)=o(log q). A single new write or arbitrary abstract interpolation is insufficient. The source-order curve or tethers must be part of the actual final triangulation with at most exponential multiplicity when forgotten. If repeated cuts require a boundary intersection overlay, account for it explicitly and identify exactly which earlier geometric requirement forces it. All output must distinguish a candidate from a proved construction. No file edits or census.
+
+codex
+I’ll read both notes, then trace how a write changes the shared vertical edge germs and what that implies for repeated cuts and tetrahedron costs.
+exec
+/bin/zsh -lc 'cat two-address-octahedral-mutation.md worklogs/octahedral-enrichment-headless-result.md' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+# Moving one endpoint by an octahedral sphere mutation
+
+Let \(A=\{a,b\}\) and \(Y=\{y_+,y_-\}\) be zero-spheres and let \(C_n\) be the circle with cyclically ordered vertices \(w_1,\ldots,w_n\), where \(n\ge6\). The join \(A*Y*C_n\) is a triangulated three-sphere with \(4n\) tetrahedra. Select any nonempty set \(I\) of pairwise nonconsecutive stations. For each \(i\in I\), the closed star of \(w_i\) is the ball
+\[
+ (y_+w_i\cup w_i y_-)*\bigl(A*\{w_{i-1},w_{i+1}\}\bigr).
+\]
+Replace its two-edge path factor by a single new edge \(e_i\) from \(y_+\) to \(y_-\). This preserves its boundary and replaces eight tetrahedra by four. The interiors of the replaced balls are disjoint. The resulting generalized triangulation has \(4n-4|I|\) tetrahedra. Its \(e_i\) are distinct parallel edges, and subdividing each at a midpoint gives the initial join back.
+
+Choose any pivot \(i\in I\) and independently choose consecutive unselected stations \(c=w_j,d=w_{j+1}\). In the new triangulation take the following eight triangle occurrences, using the specified edge \(e_i\) for the first two:
+\[
+ e_i*a,\quad e_i*b,\quad y_+ac,\quad y_+bc,\quad
+ y_-ad,\quad y_-bd,\quad acd,\quad bcd.
+\]
+They form an embedded octahedral sphere with opposite pairs \((a,b),(y_+,d),(y_-,c)\). To see the sphere and both sides at once, subdivide the marker edges again. It then becomes \(A*\gamma\), where \(\gamma\) is the embedded five-cycle \(y_+,w_i,y_-,d,c,y_+\) in the two-sphere \(Y*C_n\). Its complementary disks join with \(A\) to give the two ball sides. The circle \(C_n\) meets the five-cycle at the pivot and the edge \(cd\). Hence the other marked midpoints on the open cyclic interval from \(w_i\) to \(c\) lie in one disk and those on the open interval from \(d\) to \(w_i\) in the other. This remains valid for empty intervals. In the unsubdivided triangulation each corresponding open marker edge is on the indicated side, with its two endpoints on the separating sphere.
+
+Cut on the octahedron and reglue either chosen side by the boundary symmetry exchanging \(y_+\) and \(d\) and fixing the other four vertices. Use the untouched side to name the seam vertices. Every strict interior marker on the moved side now joins \(d\) to \(y_-\). Every strict interior marker on the other side still joins \(y_+\) to \(y_-\). The pivot lies on the seam and is excluded from these two lists. The actual tetrahedra incident with all listed marker edges persist. The regluing of two PL balls along their boundary gives a three-sphere at the same tetrahedron count. This proves a single operation with freely selected pivot and target gap in the prepared carrier.
+
+The symmetry fixes \(a,b\). The preceding construction is the suspension by \(A\) of a polygon cut and regluing on the other two-sphere, with the indicated marker midpoints suppressed before mutation. Thus the result still has a global \(A\) suspension. Retaining this same suspension under later operations leaves the decorated equatorial sphere as an exponential-size encoding class at linear tetrahedron size. Independent successive assignments with a recoverable second ordering would require further changes to the carrier.
+
+## Applying the construction in a local strip
+
+Suppose a triangulated two-sphere \(L\) contains the full disk \(\{h_+,h_-\}*P\), where \(P\) is a simplicial path, and start with \(\{a,b\}*L\). Each station in the interior of \(P\) has four-cycle link in \(L\), so nonconsecutive such stations can be suppressed to distinct \(a\)–\(b\) edges by the same ball substitution. Choose a suppressed pivot \(u\) and consecutive unsuppressed stations \(c,d\) to its right. In the subdivided chart write \(D(u,z)=\{h_+,h_-\}*P[u,z]\). The union
+\[
+       (a*D(u,c))\ \cup_{D(u,c)}\ (b*D(u,d))
+\]
+is a PL ball. Its boundary consists of \(a*\partial D(u,c)\), \(b*\partial D(u,d)\), and the exposed pair of triangles \(\{h_+,h_-\}*cd\). Suppressing \(u\) changes this boundary into the same eight triangles, with \((h_+,h_-),(a,d),(b,c)\) as its opposite pairs. The other suppressed edge interiors with stations strictly between \(u\) and \(c\) lie inside the ball. Exchanging \(a\) and \(d\) on its boundary therefore moves just the \(a\) ends of these markers. Their complements outside the strip can be arbitrary. The construction also works whenever this entire strip join and the indicated station stars are present in an ambient sphere.
+
+For instance, after a first mutation that preserves a global pair, an untouched long strip on one side can be used for a second write with that pair as the marker endpoints. The second operation uses only its displayed local ball and can move one of the previously global vertices on that side. The construction charges each new suppressed station by its actual four-tetrahedron replacement. It gives no protocol yet for restoring both address ranges and retaining two independent orders after successive writes.
+
+One can arrange that the relative move removes every global zero-sphere join factor on the existing vertices. Outside the strip place three vertex-disjoint triangles \(\Delta_1,\Delta_2,\Delta_3\) of \(L\) disjoint from the seam vertices. A fixed disk patch in one outside triangle suffices. The six tetrahedra \(a*\Delta_j,b*\Delta_j\) persist in the unmodified side. A suspension pair must meet every tetrahedron in exactly one vertex. If the putative pair omits \(a\), it needs distinct vertices in all three \(\Delta_j\) to meet the three \(a*\Delta_j\), which is impossible. The same test forces \(b\). But the tetrahedron \(b*h_+*cd\) lies in the moving ball and avoids every suppressed station. The mutation changes it into the tetrahedron on \(b,h_+,c,a\), which meets the forced pair twice. Thus the output of this linear-size construction has no global suspension pair.
+
+## The station word on one actual edge
+
+Let the two kinds of writes replace \(y_+\) or \(a\) on the moving side and keep \(b,y_-\) fixed. Choose the **actual edge occurrence** \(E=b y_-\) of the starting join. Its link is an oriented circle after an endpoint and a direction have been chosen. Each link vertex represents a triangular face occurrence at \(E\). Record the true vertex at its third corner. Equalities of these entries define a cyclic partition, allowing many occurrences of the same true vertex. The record uses the specified edge even if a later table has other edges with its endpoints.
+
+Initially this word is the station circle. Suppressing a station to the \(y_+\)–\(y_-\) edge \(e_i\) changes its link vertex to the third corner \(y_+\) of \(b*e_i\). Suppressing a station in the transverse strip to an \(a\)–\(b\) edge \(f_i\) gives the third corner \(a\) of \(y_-*f_i\). Each statement follows also by subdividing the marker at its old station. After a write the strict marker triangles on the moving side retain their incidences with \(E\) and report their new true endpoints.
+
+More generally, suppose an embedded seam contains this actual \(E\) and its regluing fixes \(E\) pointwise. Its two face germs at \(E\) cut the link circle at two distinct ports. The two balls give the two complementary intervals. If the regluing fixes the ports, the two interval orders persist. If it exchanges the ports, orient the resulting circle by the untouched interval; the moving interval occurs in reverse order. In either case apply the seam vertex map to all occurrences of seam vertices on the moving interval, keeping the untouched side's vertex names. This includes strict occurrences of a seam vertex away from its two seam faces. In the first octahedral write the two ports have third corners \(y_+,d\); in the transverse write with cone pole \(y_-\) they have third corners \(a,d\). Both exchanges fix \(E\) pointwise. If the seam misses the edge interior, its link has just one material interval and keeps its cyclic order, with the appropriate vertex relabelling on its side. These rules apply to successive writes whenever the specified physical edge persists. They give the word directly from the terminal table.
+
+There is a subgroup formula for the same word. Take the right coset action \(H\backslash\Gamma\), with \(a,b\) the order-three face and corner rotations, \(t\) the face pairing, \(P=\langle b,t\rangle\), and \(p=b^{-1}t\). A flag \(x=Hg\) selects a corner of a facet. The three facet corners are represented by \(x,xa,xa^{-1}\); their true vertices are their \(P\)-orbits. The flags \(xb^{-1}\) and \(xb^{-1}a^{-1}=xab\) pick the first two corner vertices on the next local facet, by \((ab)^2=1\). Crossing it by \(t\) gives \(xp\), and \((xp)a=xabt\) represents the same second endpoint as \(xa\), by \(tat=a^{-1}\). Traversing the \(p\)-cycle advances one tetrahedron around that oriented edge end. Thus if its length is \(\ell\), the cyclic third-corner word consists of
+\[
+                 Hg p^j a^{-1}P,\qquad 0\le j<\ell .
+\]
+The two endpoint orbits are \(HgP\) and \(HgaP\). All three slots are local flag slots, including when true corner vertices coincide. [Coset and edge-end conventions](filtered-subgroups.md#the-marked-coset-statistic)
+
+An uncoloured \(N\)-tetrahedron sphere has at most \(24N\) oriented flag choices, allowing either ambient orientation. Marking occurrences by a fixed finite alphabet to select marker roles costs at most \(C^N\), since the sum of physical edge degrees is \(6N\). If a family realizes \(W\) different terminal cyclic partitions, including whatever finite role marks its decoder uses, by size at most \(M\), then \(\sum_{N\le M} S_N\ge W/(24M C^M)\). Realizing all words of length \(s\) on \(q\) letters would give at least \(q^s/(2s\,q!)\) cyclic partitions after forgetting the root, direction and class names. At cost \(A(q)s+B(q)\) with \(A(q)=o(\log q)\), first taking \(s\) large for each \(q\) would give the required superexponential subsequence. The one-step and relative writes above do not yet realize that family.
+**The nested cancellation works, but I do not obtain a counterexample.** I can prove a scalable marked-word construction with
+\[
+N=42s\lceil\log_2 q\rceil+2,
+\]
+and an explicit decoder. The unpaid improvement is making the address machinery reusable across mixed-axis writes at \(o(\log q)\) cost per symbol.
+
+I read the supplied file completely and used three independent agents to check the local geometry and inverse. All work was read-only; no files were created.
+
+**What the two writes actually do.** Write \(U=y_+\), \(V=y_-\), and \(H=\{a,b\}\). For pivots \(p<r<c<d\), take the displayed nested balls \(B_r\subset B_p\). First mutate \(B_p\) by \(\tau=(U\,d)\).
+
+The transported boundary of \(B_r\) is a literal embedded octahedral sphere. Its equatorial cycle is
+\[
+d\xrightarrow{\text{transported }e_r}V
+ \xrightarrow{\text{fixed }e_p}U
+ \longrightarrow c\longrightarrow d.
+\]
+Joining its four edge occurrences with \(H\) gives its eight actual triangles. Crucially, its \(VU\) edge is the **fixed donor-pivot edge \(e_p\)**. It is not an interchangeable edge with the same endpoints.
+
+Apply the inverse exchange on this transported sphere. With
+\[
+O=\overline{S^3\setminus B_p},\qquad
+D=\overline{B_p\setminus B_r},\qquad T=B_r,
+\]
+the strict interiors undergo
+\[
+O:\mathrm{id},\qquad D:\tau,\qquad T:\mathrm{id}.
+\]
+Thus donor markers move from \(UV\) to \(dV\), while strict corridor markers return to \(UV\). Both cuts are embedded spheres bounding balls; the manifold remains \(S^3\), with zero tetrahedron change.
+
+The final edge identifications carry the essential information:
+
+| Final edge | Original occurrences identified |
+|---|---|
+| Source \(UV\) | pivot \(p\) in \(O\), pivot \(r\) in \(T\) |
+| First target \(Vd\) | target edge in \(O\), pivot \(p\) in \(D\) |
+| Second target \(Vd\) | target edge in \(T\), pivot \(r\) in \(D\) |
+
+The last two are distinct parallel edges. The other cap edges \(Uc\) and \(cd\) recover their outside–tail incidences.
+
+Consequently, this is a **band transfer**: remove the donor strip from the source bundle and insert it into the target edge. The target’s incidence pattern changes. Restoring corridor vertex names does not restore the original target window.
+
+**A repeatable construction with actual cost and decoder.** A small module exercises precisely this nested move:
+
+- Take \(n=8\), suppress stations \(w_1,w_3,w_5\), and call their edges \(P,M,R\).
+- Use target gap \(c=w_7,d=w_8\).
+- The module has \(4(8)-4(3)=20\) tetrahedra.
+- For bit \(0\), leave it unchanged. For bit \(1\), write at \(P\), then invert on the transported \(R\)-sphere.
+- Mark the single data edge \(M\) and distinguish \(d\). The bit is exactly whether \(M\) is incident to \(d\).
+
+For safe connected sums, create two interior port tetrahedra in two distinct tetrahedron occurrences. Within each occurrence, four successive interior stellar subdivisions produce a tetrahedron whose four vertices are new interior vertices: at each subdivision retain a child dropping one remaining original vertex. The two ports have disjoint closures. This adds \(24\) tetrahedra per module and preserves every original data edge.
+
+A chain of \(m\) modules therefore has
+\[
+44m-2(m-1)=42m+2
+\]
+tetrahedra and remains \(S^3\).
+
+Mark the connecting spheres, a root end, the data edges, and the distinguished vertices using a fixed finite palette. Cutting along the marked spheres recovers the chain; traverse from the root and read the incidence bits. Symbol boundaries can also receive a fixed flag.
+
+For \(k=\lceil\log_2q\rceil\), choose \(q\) distinct \(k\)-bit codewords and concatenate \(s\) of them. This proves
+\[
+q^s\quad\text{recoverable marked outputs},\qquad
+N=42ks+2.
+\]
+The flags have at most \(\exp(CN)\) possibilities for an absolute constant \(C\). No history or marker permutation is supplied. This is a valid scalable fallback, but \(A(q)=\Theta(\log q)\); forgetting the flags yields no superexponential conclusion.
+
+**The exact unpaid step.** To improve this construction using shared addresses, one needs a mixed-axis renewal-and-readout lemma:
+
+After every permitted choice, exhibit the actual faces of the next two strip systems, including their distinct seam-edge occurrences; retain usable address windows and two recoverable marker orders; and charge all necessary repairs at \(A(q)=o(\log q)\) per symbol, allowing a finite setup \(B(q)\).
+
+The first concrete geometric gap occurs across a transferred donor. An untouched sector still has its full strip chart. Across the donor seam, however, the transverse pair changes from \(\{U,V\}\) to \(\{d,V\}\). The supplied construction does not exhibit the full disk required for an opposite-axis write spanning that seam. The six-tetrahedron witness eliminates suspension factors, but does not supply those missing strip faces.
+
+The readout has a separate obligation. A persistent reference curve may cross new link edges, but its description must remain bounded. A fixed number of normal curves of total normal length \(O(N)\) would give permissible \(\exp(O(N))\) markings. Topological persistence alone gives no such bound.
+
+Thus the zero-cost donor transfer is established, including its source/target inverse. **Reusable mixed-axis charts together with a bounded-description second order remain unpaid**—not the legality of the individual mutations.
+codex
+The protected copy can preserve an interior source tether through a single write. The repeatability issue is at the curtain boundary: the two copies of a vertical seam edge can acquire different upper endpoints, so restoring corridor vertex names does not restore its edge-star incidences. I’ll make that trace explicit and separate required mesh costs from any unproved lower bound.
+codex
+**The protected-copy proposal supports a local write, but I cannot prove the scalable protocol.** The unresolved step is preserving or rebuilding the *actual vertical curtains* after repeated writes. Fixing the bottom disk preserves interior source feet; it does not preserve the incidence structure needed for later cuts.
+
+I read both requested notes. No files were edited and no census was run.
+
+**What the protected copy establishes locally.** Suppose \(D\) is a triangulated disk, its product is embedded as stated, and all gluings have compatible triangulations. Then
+\[
+B'=(D\times I)\cup_D(b*D)
+\]
+is a PL ball, with boundary
+\[
+D'\ \cup\ (C\times I)\ \cup\ (b*C).
+\]
+An orientation-preserving half-turn of \(C\) extends over the annulus to the identity on its inner boundary, and hence gives the proposed boundary homeomorphism fixing \(D'\).
+
+This establishes topological legality. It does **not** establish a bounded-cost simplicial mutation. For a chosen local model, one can triangulate the domain and image annuli to make the map simplicial. Both sides of the cut must then be made compatible with these meshes, including their incident tetrahedra. Constant annulus complexity alone does not bound that three-dimensional cost uniformly over successive states.
+
+If \(w_i\) lies strictly inside the top disk \(D\), then it is an interior vertex of \(B'\). Its tether \(w_iw_i'\) can survive unchanged, with \(w_i'\) fixed. Meanwhile, boundary regluing changes the endpoints of the interior paths:
+\[
+U-w_i-V \quad\longmapsto\quad d-w_i-c.
+\]
+Thus the proposal genuinely separates endpoint reassignment from preservation of the source foot for one write.
+
+**The vertical-edge trace exposes the renewal problem.** Write
+\[
+e_U=UU',\qquad e_V=VV'
+\]
+for the old vertical edge occurrences on the curtain. Cutting duplicates their boundary occurrences. On the moving boundary, the annular map \(h\) takes them to arcs
+\[
+h(e_U):d\longrightarrow U',
+\qquad
+h(e_V):c\longrightarrow V'.
+\]
+These may require subdivision into edge paths. They are not the old verticals \(dd'\) and \(cc'\). On the untouched side, the old occurrences still run from \(U\) to \(U'\) and from \(V\) to \(V'\).
+
+The change concerns entire sectors of tetrahedron germs, not just edge names. At an interior point of \(e_U\), the old curtain cuts the circular edge link into moving and untouched intervals. After regluing:
+
+- The untouched interval remains attached along \(e_U\).
+- The moving interval is attached along \(h(e_U)\).
+- The moving germs newly attached along \(e_U\) come from \(h^{-1}(e_U)\), in a mesh where this expression is simplicial.
+
+In particular, the new star of \(e_U\) is generally not its old star. The same applies at \(e_V\).
+
+This is precisely where crossing source/target intervals matter. Their curtains use different ports in those shared high-valence edge links. After the first write, a later curtain that formerly used both kinds of sectors cannot simply retain its old vertical edge and its old faces. Some of its required germs have moved to arcs with different upper endpoints. **A short upper cycle does not specify an existing curtain down to its old protected boundary.**
+
+This trace does not prove that no replacement curtain exists. It proves that the original product chart is not an invariant supplied by the construction.
+
+**Nested cancellation does not resolve that trace automatically.** Even granting a compatible transported inner cut, the familiar decomposition into outside, donor, and tail can give the regional endpoint action
+\[
+O:\mathrm{id},\qquad D:\tau,\qquad T:\mathrm{id}.
+\]
+That restores corridor endpoint names while preserving reassigned donor data.
+
+But a later curtain can traverse the interfaces of these regions. To prove restoration of that curtain, one must also identify its face occurrences and show that their edge-link ports reconnect correctly. The regional permutation formula contains no such assertion.
+
+The earlier note already exhibits the distinction: corridor labels recover while target edge occurrences undergo a band transfer. Here the protected bottom adds persistent feet, but does not by itself undo the corresponding reassignment of annular edge-star sectors.
+
+**When an overlay really is required.** There are two different geometric requirements:
+
+1. Preserve the original protected-coordinate curtains, or their specified transported traces, so future writes and the decoder can use them.
+2. Merely find some new embedded curtain with the desired upper and lower boundaries.
+
+The first requirement can force a common subdivision. If an old required trace and a new required seam run across the same boundary faces, both must become subcomplexes of a compatible mesh. Every *distinct transverse intersection* of those traces on that boundary needs a subdivision vertex. For \(K\) such intersection points, the resulting triangulation has an \(\Omega(K)\) size requirement. With a bounded number of arcs in each original face and ordinary transverse crossings, the surface overlay can be triangulated using \(O(F+K)\) triangles, where \(F\) also counts the input subdivision complexity.
+
+That is only the surface account. Extending it into the incident three-dimensional triangulations is an additional charge. In particular, subdividing a shared edge affects all tetrahedron occurrences incident with that edge; its high valence cannot be ignored.
+
+Two qualifications are essential:
+
+- Sharing a vertical edge is not itself a collection of transverse intersections and does not establish a growing lower bound.
+- Allowing arbitrary new curtains removes the immediate obligation to overlay old geometric traces. It replaces it with an unproved renewal lemma: construct those curtains, keep them compatible with the actual triangulation and source record, and bound their cost.
+
+Thus the requirement forcing an overlay is **simultaneous retention of specified old traces and new cut boundaries in one mesh**, not merely fixation of \(D'\). I do not have a proof that every possible renewal strategy incurs \(\Omega(\log q)\) cost per write.
+
+**The protected source order could give a valid decoder, conditionally.** Suppose the final triangulation actually contains:
+
+- A marked source-order path or cycle through the protected feet;
+- Identifiable tethers from those feet to the data vertices;
+- Identifiable data paths whose endpoint incidences recover target classes.
+
+Then the terminal table can recover an ordered sequence of target classes without receiving the mutation history. If these structures are selected using a fixed finite palette on simplex or flag occurrences, forgetting the marks has at most \(\exp(O(N))\) multiplicity, with an absolute constant. Naming the \(q\) classes separately can contribute a \(q!\) factor, which is harmless when \(q\) is fixed before taking \(s\to\infty\).
+
+This requires the paths and tethers to remain actual subcomplexes. Abstractly persistent curves, arbitrary normal coordinates, or an externally supplied ordering do not establish the same multiplicity bound.
+
+Consequently, a sufficient missing lemma would assert that **after every permitted write**, the resulting triangulation contains the next required curtains and the recoverable source structure, with total size
+\[
+N_s\le B(q)+A(q)s,\qquad A(q)=o(\log q),
+\]
+uniformly over all word prefixes, while realizing at least \(\exp(c\,s\log q)\) distinct terminal records for an absolute \(c>0\).
+
+An arbitrarily large finite \(B(q)\) can pay for all initial address meshes and collars. It cannot absorb an unbounded sequence of state-dependent repairs unless those repairs have the required amortized bound.
+
+The present candidate therefore has a valid local topological mechanism and a plausible conditional readout. **Reusable curtains with a sublogarithmic amortized tetrahedron cost remain unproved.** The edge-germ trace identifies the missing obligation, but does not constitute a no-go theorem for a stronger construction.
+tokens used
+9,426
+**The protected-copy proposal supports a local write, but I cannot prove the scalable protocol.** The unresolved step is preserving or rebuilding the *actual vertical curtains* after repeated writes. Fixing the bottom disk preserves interior source feet; it does not preserve the incidence structure needed for later cuts.
+
+I read both requested notes. No files were edited and no census was run.
+
+**What the protected copy establishes locally.** Suppose \(D\) is a triangulated disk, its product is embedded as stated, and all gluings have compatible triangulations. Then
+\[
+B'=(D\times I)\cup_D(b*D)
+\]
+is a PL ball, with boundary
+\[
+D'\ \cup\ (C\times I)\ \cup\ (b*C).
+\]
+An orientation-preserving half-turn of \(C\) extends over the annulus to the identity on its inner boundary, and hence gives the proposed boundary homeomorphism fixing \(D'\).
+
+This establishes topological legality. It does **not** establish a bounded-cost simplicial mutation. For a chosen local model, one can triangulate the domain and image annuli to make the map simplicial. Both sides of the cut must then be made compatible with these meshes, including their incident tetrahedra. Constant annulus complexity alone does not bound that three-dimensional cost uniformly over successive states.
+
+If \(w_i\) lies strictly inside the top disk \(D\), then it is an interior vertex of \(B'\). Its tether \(w_iw_i'\) can survive unchanged, with \(w_i'\) fixed. Meanwhile, boundary regluing changes the endpoints of the interior paths:
+\[
+U-w_i-V \quad\longmapsto\quad d-w_i-c.
+\]
+Thus the proposal genuinely separates endpoint reassignment from preservation of the source foot for one write.
+
+**The vertical-edge trace exposes the renewal problem.** Write
+\[
+e_U=UU',\qquad e_V=VV'
+\]
+for the old vertical edge occurrences on the curtain. Cutting duplicates their boundary occurrences. On the moving boundary, the annular map \(h\) takes them to arcs
+\[
+h(e_U):d\longrightarrow U',
+\qquad
+h(e_V):c\longrightarrow V'.
+\]
+These may require subdivision into edge paths. They are not the old verticals \(dd'\) and \(cc'\). On the untouched side, the old occurrences still run from \(U\) to \(U'\) and from \(V\) to \(V'\).
+
+The change concerns entire sectors of tetrahedron germs, not just edge names. At an interior point of \(e_U\), the old curtain cuts the circular edge link into moving and untouched intervals. After regluing:
+
+- The untouched interval remains attached along \(e_U\).
+- The moving interval is attached along \(h(e_U)\).
+- The moving germs newly attached along \(e_U\) come from \(h^{-1}(e_U)\), in a mesh where this expression is simplicial.
+
+In particular, the new star of \(e_U\) is generally not its old star. The same applies at \(e_V\).
+
+This is precisely where crossing source/target intervals matter. Their curtains use different ports in those shared high-valence edge links. After the first write, a later curtain that formerly used both kinds of sectors cannot simply retain its old vertical edge and its old faces. Some of its required germs have moved to arcs with different upper endpoints. **A short upper cycle does not specify an existing curtain down to its old protected boundary.**
+
+This trace does not prove that no replacement curtain exists. It proves that the original product chart is not an invariant supplied by the construction.
+
+**Nested cancellation does not resolve that trace automatically.** Even granting a compatible transported inner cut, the familiar decomposition into outside, donor, and tail can give the regional endpoint action
+\[
+O:\mathrm{id},\qquad D:\tau,\qquad T:\mathrm{id}.
+\]
+That restores corridor endpoint names while preserving reassigned donor data.
+
+But a later curtain can traverse the interfaces of these regions. To prove restoration of that curtain, one must also identify its face occurrences and show that their edge-link ports reconnect correctly. The regional permutation formula contains no such assertion.
+
+The earlier note already exhibits the distinction: corridor labels recover while target edge occurrences undergo a band transfer. Here the protected bottom adds persistent feet, but does not by itself undo the corresponding reassignment of annular edge-star sectors.
+
+**When an overlay really is required.** There are two different geometric requirements:
+
+1. Preserve the original protected-coordinate curtains, or their specified transported traces, so future writes and the decoder can use them.
+2. Merely find some new embedded curtain with the desired upper and lower boundaries.
+
+The first requirement can force a common subdivision. If an old required trace and a new required seam run across the same boundary faces, both must become subcomplexes of a compatible mesh. Every *distinct transverse intersection* of those traces on that boundary needs a subdivision vertex. For \(K\) such intersection points, the resulting triangulation has an \(\Omega(K)\) size requirement. With a bounded number of arcs in each original face and ordinary transverse crossings, the surface overlay can be triangulated using \(O(F+K)\) triangles, where \(F\) also counts the input subdivision complexity.
+
+That is only the surface account. Extending it into the incident three-dimensional triangulations is an additional charge. In particular, subdividing a shared edge affects all tetrahedron occurrences incident with that edge; its high valence cannot be ignored.
+
+Two qualifications are essential:
+
+- Sharing a vertical edge is not itself a collection of transverse intersections and does not establish a growing lower bound.
+- Allowing arbitrary new curtains removes the immediate obligation to overlay old geometric traces. It replaces it with an unproved renewal lemma: construct those curtains, keep them compatible with the actual triangulation and source record, and bound their cost.
+
+Thus the requirement forcing an overlay is **simultaneous retention of specified old traces and new cut boundaries in one mesh**, not merely fixation of \(D'\). I do not have a proof that every possible renewal strategy incurs \(\Omega(\log q)\) cost per write.
+
+**The protected source order could give a valid decoder, conditionally.** Suppose the final triangulation actually contains:
+
+- A marked source-order path or cycle through the protected feet;
+- Identifiable tethers from those feet to the data vertices;
+- Identifiable data paths whose endpoint incidences recover target classes.
+
+Then the terminal table can recover an ordered sequence of target classes without receiving the mutation history. If these structures are selected using a fixed finite palette on simplex or flag occurrences, forgetting the marks has at most \(\exp(O(N))\) multiplicity, with an absolute constant. Naming the \(q\) classes separately can contribute a \(q!\) factor, which is harmless when \(q\) is fixed before taking \(s\to\infty\).
+
+This requires the paths and tethers to remain actual subcomplexes. Abstractly persistent curves, arbitrary normal coordinates, or an externally supplied ordering do not establish the same multiplicity bound.
+
+Consequently, a sufficient missing lemma would assert that **after every permitted write**, the resulting triangulation contains the next required curtains and the recoverable source structure, with total size
+\[
+N_s\le B(q)+A(q)s,\qquad A(q)=o(\log q),
+\]
+uniformly over all word prefixes, while realizing at least \(\exp(c\,s\log q)\) distinct terminal records for an absolute \(c>0\).
+
+An arbitrarily large finite \(B(q)\) can pay for all initial address meshes and collars. It cannot absorb an unbounded sequence of state-dependent repairs unless those repairs have the required amortized bound.
+
+The present candidate therefore has a valid local topological mechanism and a plausible conditional readout. **Reusable curtains with a sublogarithmic amortized tetrahedron cost remain unproved.** The edge-germ trace identifies the missing obligation, but does not constitute a no-go theorem for a stronger construction.

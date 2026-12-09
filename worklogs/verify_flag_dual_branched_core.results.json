@@ -1,0 +1,211 @@
+{
+  "all_checks_passed": true,
+  "examples": [
+    {
+      "blocks_around_every_dual_edge": 6,
+      "dual_blocks": 16,
+      "dual_edges": 32,
+      "dual_faces": 48,
+      "dual_polygon_sizes_per_sheet": {
+        "4": 24
+      },
+      "edge_angle_sum_in_pi_units": "6 * (1/3) = 2",
+      "elapsed_seconds": 0.1241,
+      "f_vector": [
+        8,
+        24,
+        32,
+        16
+      ],
+      "flag_tetrahedra": 768,
+      "maximal_cliques": 16,
+      "name": "boundary_of_4D_cross_polytope",
+      "nonfacial_vertex_link_three_cycles": 0,
+      "pillowcase_quotient": {
+        "components": 1,
+        "edges": 6,
+        "euler": 2,
+        "orientable": true,
+        "triangles": 4,
+        "vertex_degrees": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "vertices": 4
+      },
+      "raw_cusp_link": {
+        "components": 1,
+        "deck_fixed_edges": 0,
+        "deck_fixed_triangles": 0,
+        "deck_fixed_vertices": 4,
+        "deck_orientation_preserving": true,
+        "edges": 12,
+        "euler": 0,
+        "orientable": true,
+        "triangles": 8,
+        "vertex_degrees": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "vertices": 4
+      },
+      "regina": {
+        "boundary_components": 16,
+        "connected": true,
+        "deck_fixed_cells_vertices_edges_triangles": [
+          48,
+          64,
+          0
+        ],
+        "deck_is_face_table_automorphism": true,
+        "deck_preserves_orientation": true,
+        "dual_half_edges_by_block_degree": {
+          "6": 64
+        },
+        "euler_ideal_compactification": 16,
+        "euler_manifold": 0,
+        "finite_spherical_links": 96,
+        "ideal_link_triangle_counts": {
+          "48": 16
+        },
+        "ideal_tori": 16,
+        "orientable": true,
+        "tetrahedra": 768,
+        "valid": true,
+        "version": "7.4",
+        "vertices_by_rank": [
+          16,
+          48,
+          32,
+          16
+        ]
+      },
+      "vertex_link_facets": 64,
+      "vertex_link_three_cycles": 64
+    },
+    {
+      "blocks_around_every_dual_edge": 6,
+      "dual_blocks": 60,
+      "dual_edges": 240,
+      "dual_faces": 300,
+      "dual_polygon_sizes_per_sheet": {
+        "4": 90,
+        "6": 60
+      },
+      "edge_angle_sum_in_pi_units": "6 * (1/3) = 2",
+      "elapsed_seconds": 0.791,
+      "f_vector": [
+        30,
+        150,
+        240,
+        120
+      ],
+      "flag_tetrahedra": 5760,
+      "maximal_cliques": 120,
+      "name": "barycentric_boundary_of_4_simplex",
+      "nonfacial_vertex_link_three_cycles": 0,
+      "pillowcase_quotient": {
+        "components": 1,
+        "edges": 6,
+        "euler": 2,
+        "orientable": true,
+        "triangles": 4,
+        "vertex_degrees": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "vertices": 4
+      },
+      "raw_cusp_link": {
+        "components": 1,
+        "deck_fixed_edges": 0,
+        "deck_fixed_triangles": 0,
+        "deck_fixed_vertices": 4,
+        "deck_orientation_preserving": true,
+        "edges": 12,
+        "euler": 0,
+        "orientable": true,
+        "triangles": 8,
+        "vertex_degrees": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "vertices": 4
+      },
+      "regina": {
+        "boundary_components": 120,
+        "connected": true,
+        "deck_fixed_cells_vertices_edges_triangles": [
+          360,
+          480,
+          0
+        ],
+        "deck_is_face_table_automorphism": true,
+        "deck_preserves_orientation": true,
+        "dual_half_edges_by_block_degree": {
+          "6": 480
+        },
+        "euler_ideal_compactification": 120,
+        "euler_manifold": 0,
+        "finite_spherical_links": 600,
+        "ideal_link_triangle_counts": {
+          "48": 120
+        },
+        "ideal_tori": 120,
+        "orientable": true,
+        "tetrahedra": 5760,
+        "valid": true,
+        "version": "7.4",
+        "vertices_by_rank": [
+          60,
+          300,
+          240,
+          120
+        ]
+      },
+      "vertex_link_facets": 480,
+      "vertex_link_three_cycles": 480
+    }
+  ],
+  "negative_controls": {
+    "exhibited_nonfacial_link_three_cycles": 4,
+    "stellar_subdivision_rejected_as_nonflag": true,
+    "untoggled_components": 2,
+    "untoggled_original_tetra_link": {
+      "components": 2,
+      "deck_fixed_edges": 0,
+      "deck_fixed_triangles": 0,
+      "deck_fixed_vertices": 0,
+      "deck_orientation_preserving": true,
+      "edges": 12,
+      "euler": 4,
+      "orientable": true,
+      "triangles": 8,
+      "vertex_degrees": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "vertices": 8
+    },
+    "untoggled_regina": {
+      "all_vertex_links_spheres": true,
+      "components": 2,
+      "ideal_vertices": 0,
+      "tetrahedra": 768
+    }
+  }
+}

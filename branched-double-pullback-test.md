@@ -1,0 +1,30 @@
+# Odd meridian cycles and the homology of double pullbacks
+
+Let \(Y\to S^3\) be a degree-\(m\) branched cover over a nonempty link \(J=\bigcup J_i\). Assume the exterior action is primitive with nonnormal point stabilizer \(H\). For meridian and longitude \(\mu_i,\lambda_i\), let \(o_i\) count the longitude orbits on the **odd-length cycles** of the meridian, including singleton cycles. The two permutations commute. Changing the longitude by a meridian power preserves this number.
+
+For every nonempty subset \(I\) take the double branched cover along \(J_I=\bigcup_{i\in I}J_i\). Its normalized pullback \(Z_I\) is defined by pulling back over the link exterior, then completing the double cover over \(Y\) along its lifted meridians. The map \(Z_I\to Y\) is connected and branches over exactly \(c_I=\sum_{i\in I}o_i\) link components. Indeed the mod-two character downstairs takes value one on the selected meridians and zero on the others. Its restriction to \(H\) is onto by maximality and nonnormality. Each lifted peripheral torus corresponds to one longitude orbit on meridian cycles, all of a common length \(w\). Its primitive filling curve maps to \(\mu_i^w\), on which the character is nontrivial exactly when \(i\in I\) and \(w\) is odd. The double cover branches over the core of precisely these tori. Its extension over all others is unbranched, allowing longitudinal monodromy. [Abelianization lemma](primitive-branch-width-obstructions.md) · [Local completion](reciprocal-torus-knot-count.md#all-graph-links)
+
+Put \(b(X)=\dim H_1(X;\mathbb F_2)\). Whenever \(c_I>0\),
+\[
+ c_I-1\ \le\ b(Z_I)\ \le\ c_I-1+2b(Y).
+\]
+In particular, if \(Y\) is a mod-two homology sphere then \(c_I>0\) and \(b(Z_I)+1=\sum_{i\in I}o_i\) for **every** nonempty \(I\). Thus \(b(Z_I)+1\) is additive on disjoint nonempty sublinks. If \(|\pi_1Y|=d<\infty\), the upper error is at most \(2\log_2d\) when \(c_I>0\).
+
+To prove the inequalities let \(F_I\subset Y\) denote the branch link. For \(F_I\ne\varnothing\) the mod-two branched transfer sequence gives
+\[
+ H_2(Y)\longrightarrow H_1(Y,F_I)\longrightarrow H_1(Z_I)
+       \longrightarrow H_1(Y)\longrightarrow 0.
+\]
+The relative dimension is \(b(Y)-\dim\operatorname{im}(H_1F_I\to H_1Y)+c_I-1\). Both this image rank and the rank of the displayed initial arrow are at most \(b(Y)\), the latter by duality. This gives both bounds. If \(F_I\) were empty with \(b(Y)=0\), the connected map \(Z_I\to Y\) would be an ordinary double cover, impossible. [Lee and Weintraub, *On the Homology of Double Branched Covers*, Theorem 1](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/leewein.pdf#page=2)
+
+Suppose further that every meridian acts as an involution or the identity. For \(I\) the full link, \(Z_I\to\Sigma_2(J)\) is an **ordinary degree-\(m\) cover**: every local degree of \(Y\to S^3\) divides two. Equivalently the restriction to the kernel of total mod-two linking kills all transported meridian squares and so factors through the group of the closed double branched cover. For natural alternating or symmetric monodromy of degree \(m\ge5\), passing to this ordinary cover is injective on actual subgroups. The restricted image is normal of index at most two in the original image and contains \(A_m\), whose centralizer in \(S_m\) is trivial. If two based restricted actions are isomorphic, identify their sheets by the based isomorphism. Images of any fixed odd element must implement its prescribed conjugation on the known restriction, and hence coincide by trivial centralizer. Thus the complete based exterior actions are isomorphic as well. For a sphere total space, the ordinary cover has \(b(Z_I)=\sum_i o_i-1\), now counting the longitude orbits on fixed sheets. This is a necessary condition on the homology of an ordinary subgroup of one fixed closed three-manifold.
+
+## A fixed peripheral prescription where the ordinary-cover test separates factorially many actions
+
+Take the symmetric-monodromy case \(t=2\) of the three-trefoil connected sum split from an unknot. In the notation of that construction the degree is \(m=4q+2-B\), with \(0\le B\le\lfloor(q-1)/2\rfloor\). The trefoil-sum meridian has \(q\) transpositions and the unknot meridian one. Both longitudes act trivially: in each trefoil \(S_3\) quotient its preferred longitude belongs to both \(A_3\) and the centralizer of the meridional transposition, hence is trivial, and the connected-sum longitude is their product. Thus every action in the prescription has \(c=(m-2q)+(m-2)\) above the full link, even when the total-space homology differs. [Construction and counts](natural-actions-peripheral-profile.md)
+
+The ordinary double branched base has group \(P=C_3*C_3*C_3*\mathbb Z\). Indeed each trefoil double branched cover is a lens space of order three, connected sums of knots give connected sums of their double branched covers, and the split unknot adds \(S^1\times S^2\). For the three factors \(S_3\) in the original link orbifold let \(A_i\) count their local \(i\)-letter orbits in total. The number \(v\) of \(C_3\) free-product factors in the degree-\(m\) subgroup of \(P\) equals the number of fixed points of the respective three-cycles, summed over factors: by Kurosh, these are exactly the nontrivial intersections with conjugates of the three finite free factors. Hence \(v=3m-3A_3-6A_6\). Since \(\chi(P)=-2\), the free rank of this subgroup is \(1+2m-2v/3\), which is its mod-two first Betti number. Using \(3q=A_2+A_3+3A_6\) and putting \(j=B-A_2-A_6\), one gets
+\[
+                b(Z)=1+6q-2B+2j=(c-1)+2j .
+\]
+Thus the ordinary-cover test excludes every \(j>0\) in this prescription while permitting the known sphere examples at \(j=0\). At \(B=\lfloor(q-1)/2\rfloor\), the excluded natural actions include \(m^{m/7}\exp(O(m))\) distinct examples even though their complete original peripheral actions agree with those of genuine spheres. The examples with total space \(\#^j(S^1\times S^2)\) attain the upper error \(2b(Y)\) exactly. This distinction is verified from subgroups of the fixed group \(P\), without first identifying the branched total space.

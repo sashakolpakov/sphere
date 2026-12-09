@@ -1,0 +1,21 @@
+# Planar corner trees that require linearly many true rung colours
+
+There are one-vertex generalized triangulations \(X_n\) of \(S^3\), with \(N=\Theta(n)\) tetrahedra, for which
+
+\[
+   p(X_n)=0,\qquad
+   \sigma(X_n)=\min_{\text{opening},A}\bigl(\beta_1(A)+c(\widetilde A)-c(A)\bigr)
+      \ge (N+2)/D
+\]
+
+for an absolute constant \(D\). Here \(p\) is the minimum orientable genus of the physical tree and the residual corner links. Thus choosing a planar drawing of this graph does not bound how many true primal colours any tree in the opened ball requires.
+
+Fix a one-vertex triangulation of \(S^3\) obtained by gluing two layered solid tori along their two-triangle boundaries; keep the two as fixed end pieces of total size \(N_0\). Such examples occur in the proof of Dunfield–Obeidin–Rudd's Theorem 9.1. Choose an ordered basis \(u_0,u_1\) on the common torus so its edge slopes, up to sign, are \(u_0,u_1,u_2=u_0+u_1\). Extend by \(u_{i+2}=u_i+u_{i+1}\). On the torus with slopes \(u_i,u_{i+1},u_{i+2}\), flipping \(u_i=u_{i+2}-u_{i+1}\) replaces it by \(u_{i+2}+u_{i+1}=u_{i+3}\). The lifted fundamental parallelogram has sides \(u_{i+1},u_{i+2}\), so its diagonals have their difference and sum as slopes. The sequence of slopes is distinct up to sign, by its coordinates in the initial basis. [Dunfield–Obeidin–Rudd, §§3 and 9](https://arxiv.org/pdf/2112.03251#page=25)
+
+Layer \(n\) of these flips on one of the solid tori, then layer the inverse flips in reverse order on the same side. Each tetrahedron replaces the two current boundary triangles by the other pair of its faces and preserves the marked solid torus. On return to the original marked boundary triangulation glue the other solid torus by the original identification. This gives \(S^3\) again, with one true vertex and \(N=N_0+2n\) tetrahedra. Its two cores and all layers form a doubled dual chain. The annular construction gives \(p(X_n)=0\) for every \(n\). [Planar annular corner graph](layered-solid-tori-and-corner-genus.md#a-planar-annulus-at-a-double-interface)
+
+Each forward chart has as edge types three successive slopes. A slope appears in at most three charts on the forward run and three on the reverse run. Any contiguous run of charts containing it has length at most six, including at the turnaround. A true edge cannot occur on both sides of a separating interface without an occurrence in that interface. Its incident tetrahedral edge occurrences are connected by face identifications containing the edge, and every route between sides crosses the interface. While it survives from one chart to the next it is the unchanged marked slope: the new diagonal is a distinct tetrahedral edge from the old diagonal and from the side edges. After a gap a reintroduced slope is consequently a distinct true edge. An edge touching more than one variable layer therefore appears in every interface between its first and last such layer, with the same slope there. It meets at most seven variable layer tetrahedra. Its degree is at most \(D=6(N_0+7)\), allowing repeated occurrences within a single tetrahedron.
+
+Open \(X_n\) on any dual spanning tree. Its stacked ball has \(N+3\) vertices. Each true colour occurs on at most \(D\) distinct physical edges, since each physical copy uses a distinct tetrahedral occurrence of that colour. An ordinary spanning tree of the ball graph uses \(N+2\) edges and therefore at least \((N+2)/D\) true colours. From an arbitrary spanning mark \(A\) one can connect its physical components by adding at most \(c(\widetilde A)-1\) colours. The result contains a physical spanning tree. Since there is one true vertex, \(c(A)=1\) and \(|E(A)|=\beta_1(A)\). This proves the lower bound for every \(A\) and every opening. [Spanning-tree colour budget](marked-primal-cycles-and-corner-pairings.md#a-spanning-tree-of-the-opened-ball)
+
+For any allowed spanning tree \(S\) on corner sites, marking every true colour of its tetrahedral rungs makes the physical preimage connected. Thus every \(S\) uses linearly many distinct rung colours in this family, even when \(S\cup D_T\) is planar. These tables have the actual sphere fundamental group and planar witnesses. The construction settles the comparison between two costs; it gives no estimate on the number of other sphere-producing face pairings.

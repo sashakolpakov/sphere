@@ -1,0 +1,62 @@
+{
+  "commands": [
+    {
+      "command": "PYTHONPATH=/tmp/tetra-regina-runtime python3 sphere_census_compute.py 5 --seconds 60",
+      "exit_status": 0
+    },
+    {
+      "command": "for n in 1 2 3 4 6; do PYTHONPATH=/tmp/tetra-regina-runtime python3 sphere_census_compute.py \"$n\" --seconds 60; done",
+      "exit_status": 0
+    },
+    {
+      "command": "PYTHONPATH=/tmp/tetra-regina-runtime python3 sphere_census_compute.py 7 --seconds 420",
+      "exit_status": 2
+    },
+    {
+      "command": "PYTHONPATH=/tmp/tetra-regina-runtime python3 sphere_census_compute.py 7 --seconds 240",
+      "exit_status": 0
+    },
+    {
+      "command": "python3 amalgam_counts.py 9",
+      "exit_status": 0
+    },
+    {
+      "command": "PYTHONPATH=/tmp/tetra-regina-runtime python3 sphere_census_sample.py 8 --batches 1 --seconds 10",
+      "exit_status": 0
+    },
+    {
+      "command": "PYTHONPATH=/tmp/tetra-regina-runtime python3 sphere_census_sample.py 8 --batches 100 --seconds 60",
+      "exit_status": 0
+    },
+    {
+      "command": "PYTHONPATH=/tmp/tetra-regina-runtime python3 sphere_census_sample.py 8 --batches 1000 --seconds 65",
+      "exit_status": 0
+    },
+    {
+      "command": "PYTHONPATH=/tmp/tetra-regina-runtime python3 sphere_census_sample.py 10 --batches 100 --seconds 60",
+      "exit_status": 0
+    },
+    {
+      "command": "PYTHONPATH=/tmp/tetra-regina-runtime python3 sphere_census_sample.py 10 --batches 1000 --seconds 65",
+      "exit_status": 0
+    },
+    {
+      "command": "python3 sphere_census_fit.py",
+      "exit_status": 0
+    },
+    {
+      "command": "python3 sphere_census_validate.py",
+      "exit_status": 0
+    },
+    {
+      "command": "python3 sphere_census_report.py",
+      "exit_status": 0
+    }
+  ],
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "executable": "/Users/sasha/.venvs/global/bin/python3",
+  "architecture": "arm64",
+  "exact_n7_complete": true,
+  "exact_n7_seconds": 632.8268040020484,
+  "note": "Regina commands require PYTHONPATH=/tmp/tetra-regina-runtime, including validate; stdout logs retained."
+}

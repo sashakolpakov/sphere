@@ -1,0 +1,38 @@
+# Counting fourth matchings from the faces of one planar anchor
+
+Take a connected simple 3-connected bipartite cubic anchor graph \(G\) with its three named edge colours and \(n\) vertices per part. Assume its **specified bicoloured circuits** are the faces of its sphere embedding. Index the two parts by the zero matching, so the named anchor is \((1,A,B)\). A dimer cover means a perfect matching, and \(\mathrm{pm}(H)\) counts dimer covers of a graph \(H\), with \(\mathrm{pm}(\varnothing)=1\).
+
+There is a counted sector of successfully normally generating fourth matchings on these very sheets. Write \(\mathcal F\) for any set of anchor faces with at most two selected faces at every vertex. For each selected face \(f\), let \(2k_f\) be its boundary length and let \(T_f\) be its boundary edges shared with other selected faces. Set
+\[
+ w_f=\mathrm{Cat}_{k_f-|T_f|}
+       -\#\{P:\ P\text{ is one of the two alternating boundary matchings of }f,
+                         \ T_f\subseteq P\}.
+\]
+Write \(V(\mathcal F)\) for all boundary vertices of selected faces. Then the following is a lower bound for \(|U(A,B)|\):
+\[
+  \sum_{\mathcal F}
+    \mathrm{pm}\bigl(G-V(\mathcal F)\bigr)\prod_{f\in\mathcal F} w_f .
+\]
+Every summand counts distinct numbered fourth permutations, and different summands have disjoint outputs. The empty summand realizes **every dimer cover of the anchor** as a spherical fourth matching. For pairwise vertex-disjoint selected faces each factor reduces to \(\mathrm{Cat}_{k_f}-2\). Faces of all three colour pairs may participate simultaneously.
+
+The empty summand alone gives the uniform inequality \(|U(A,B)|\ge(4/3)^n\) for **every simple connected cubic bipartite sphere anchor**, including anchors without 3-connectivity. Each fourth edge of a dimer cover is parallel to an old edge and has its own bicoloured bigon. These disks push all fourth edges back into the simply connected anchor. Simplicity ensures different dimer covers give different fourth permutations. Apply the cubic case of the bipartite perfect matching bound. With the exact uncoloured normalization, each such anchor supplies at least \((4/3)^n\) distinct asymmetric spheres at the same prescribed output size. [Schrijver, Counting 1-Factors in Regular Bipartite Graphs](https://doi.org/10.1006/jctb.1997.1798) · [Prescribed sizes](native-symmetric-anchor.md#prescribing-the-exact-degree-with-cube-root-padding)
+
+## Construction and the full return group
+
+Draw the sphere cell complex of the three-colour anchor with its actual bicoloured disks, keeping the bipartition of every boundary polygon. In a polyhedral cubic graph two faces incident at a vertex share a boundary edge there, and distinct faces intersect in at most a single edge or a single vertex. In particular the shared edges in all the \(T_f\) form a matching: at a shared vertex exactly two selected faces meet.
+
+On a face \(f\) use every edge in \(T_f\) as a matched pair. On its remaining boundary vertices choose a noncrossing perfect matching, requiring the full matching on \(f\) to use at least one diagonal between nonconsecutive boundary vertices. Deleting the endpoints of disjoint forced boundary edges leaves an alternating cyclic list. Its noncrossing perfect matchings are counted by \(\mathrm{Cat}_{k_f-|T_f|}\), including the empty choice. Each such matching extends across the forced sides without crossings. Exactly the alternating boundary matchings containing all forced edges fail the diagonal requirement. This proves the factor \(w_f\). Noncrossing perfect matchings on an even polygon pair opposite parities, since each chord cuts off an even number of other sites. Choices on different faces agree at every common vertex, where the shared edge was forced. Match all remaining vertices by any dimer cover of the displayed residual graph. This specifies one fourth matching \(D\) between the black and white parts.
+
+Consider the actual four-colour graph with one disk for every bicoloured circuit, a complex with the full return quotient as its fundamental group. The old three-colour sphere is a simply connected subcomplex containing all vertices. A fourth edge that duplicates an old edge is homotopic to that old edge relative to its endpoints by the disk of the resulting coloured bigon.
+
+For each selected face the fourth matching pairs **all** its boundary vertices among themselves. Its two alternating boundary colours and the fourth edges there thus form an entire component of that three-colour residue. This component is a sphere. To check the actual disks, draw its fourth matching just inside the polygon, using a distinct parallel arc for a matched boundary side. The outer face is the old two-colour disk. Each inner region has boundary alternating between fourth edges and edges of one old colour. Indeed at each polygon vertex one fourth edge ends, and every encountered boundary edge is traversed in the ambient polygon's direction when tracing a region consistently. Alternation of black and white and the intervening fourth edges make all its old boundary edges have the same colour. This gives exactly the bicoloured face cycles, including bigons. Every fourth edge in this component is consequently homotopic with fixed endpoints to a path in the old boundary cycle. Different selected faces may supply the same valid homotopy for a shared fourth edge.
+
+Replace every fourth edge in a loop by its certified old path. The resulting loop lies in the simply connected old anchor. This proves triviality of the full group for each specified \(D\); attaching any additional native bicoloured return disks preserves triviality. In the tetrahedral mother group the associated index-\(24n\) stabilizer therefore equals the normal closure of its first returns, and the completed manifold is \(S^3\). [Native return presentation](native-nielsen-headless-result.md#the-presentation-being-compared) · [Topological criterion](../sphere-subgroup-upper-bound.md)
+
+## Recovering the faces without labels on the choices
+
+A nonconsecutive pair of boundary vertices of a polyhedral face cannot be adjacent in the anchor, nor can it belong to a second common face. For the first assertion, an outside chord between its endpoints separates the two nonempty boundary intervals in the complementary disk, yielding a two-vertex cut. For the second, join the endpoints by arcs in the interiors of the two faces. Their union separates the two intervals of the first face and again gives a two-vertex cut. Both contradict 3-connectivity. This also explains the face-intersection property used above; in a simple plane graph an intersection larger than one edge in this situation would give two nonconsecutive common vertices, apart from the triangular-face case excluded here by bipartiteness.
+
+The fourth edges outside the anchor edge set now recover all selected faces: each such edge determines its unique face, and every selected face has at least one such diagonal. Its local matching is the restriction of \(D\) to that boundary, and its complement recovers the residual dimer cover. This proves the asserted exact count inside the constructed sector.
+
+The [fixed-pair normalization](native-symmetric-anchor.md) transfers the counted matchings to pairwise distinct unbased free-group actions with a common pair generating a full symmetric group. Its stronger uncoloured version gives distinct asymmetric spheres with no conjugacy loss using the stated size and anchor choices. The sum here provides a family of full normal-generation certificates and a combinatorial lower bound before any padding. A superexponential evaluation of sphere completions does not follow from the formula.

@@ -1,0 +1,13 @@
+# Moving the apex of an entire bank
+
+Let B be a triangulated PL ball whose boundary is the union of a disk D and the cone u*C. Here C is the two-edge circle formed by distinct parallel edges R_left and R_right from b to V. The two triangles u*R_left and u*R_right share the actual edges ub and uV. No occurrence of u lies in D. The ball may contain folded pair records or other internal material; it need not be a cone.
+
+Attach a tetrahedron on the distinct vertices u,v,b,V to B along u*R_left. There is a relative replacement with exactly the same number of tetrahedra: copy B with every occurrence of its apex vertex u renamed v, and attach the helper tetrahedron along v*R_right instead. Both complexes are balls, since each attaches a tetrahedron to a ball along one boundary triangle. Their boundaries coincide, including all incidences: they consist of D, v*R_left, u*R_right, uvb and uvV. In particular the replacement fixes D pointwise. This is a whole-bank apex transfer of zero net size.
+
+Any marked seed-pair edge whose endpoints lie in D survives in the copied interior, as do all its incidences with the other marked data. The construction can also move rank tetrahedra that contain u: the matching inverse only uses their seed endpoints. A permanent name for the temporary apex is unnecessary.
+
+The [standalone checker](paired-bank-apex-transfer-check.py) builds the folded seven-tetrahedron pair cap with intervening ordinary cards, attaches the helper on the respective ends, and compares the complete marked boundary faces, vertex partitions and directed-edge partitions. The instances with 0, 1, 2, 5 and 10 intervening cards pass; both sides have exactly 8+2k tetrahedra and retain the same seed pair as a degree-one internal edge. These checks audit the explicit family; the general proof above uses only the ball and boundary hypotheses.
+
+For a bank assembled from ordinary two-tetrahedron cards, this specializes to the three-to-three transfer across each card. It also applies to a folded pair cap together with all ordinary cards between its two endpoints, provided the complete bank has the stated ball and boundary properties. It avoids the need to cancel residual tetrahedra pair by pair in a proposed sweep.
+
+This replacement copies the interior; it does not merge physical edges. In particular, distinct uV rails produced by a previous pair become distinct vV rails. The two end faces must share actual ub and uV edges before applying the lemma. Merely giving their corners the same vertex names is insufficient. The operation therefore does not establish repeatable arbitrary-pair access, or the tetrahedron bound required by the [matching criterion](paired-seed-lower-bound.md).

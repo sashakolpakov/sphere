@@ -1,0 +1,556 @@
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/sasha/Research/tetrahedral-enumeration
+model: gpt-6-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a24dc5-4497-7b62-bf12-c1333976bea0
+--------
+user
+Constructive research only: seek a superexponential family of uncoloured S^3 triangulations by tetrahedron number, even with very slowly unbounded log(count)/N. Read worklogs/unordered-batches-and-prefix-headers.md and worklogs/variable-degree-theta-telescope.md in /Users/sasha/Research/tetrahedral-enumeration. Do not edit files; return a rigorous report. No censuses, no general upper-bound programme, no claim without full sphere mesh and inverse.
+
+The user stresses a narrow escape, analogous to small iterated-log corrections in Elias prefix coding, and explicitly allows actual prefix codes if useful. We need not retain full insertion chronology. Consider q batch vertices and q shared targets; each batch chooses k distinct targets. The number of unlabelled bipartite incidence graphs is at least binom(q,k)^q/(q!)^2. For k=ceil(log q), its log is (1+o(1))q(log q)^2, so any recoverable sphere realization at total o(q log^2 q), e.g. O(q log q loglog q), suffices. Independent prefix tags on all q batch and q target vertices cost O(q log q) and are affordable if actual attachment ports exist. Finite role colours only cost C^N.
+
+An alternative, gentler limit: fix an arbitrarily small p>0, let q tend to infinity, and use k=floor(pq). Entropy is q^2 H(p)-O(q log q). If each batch costs a(p)k+B(p), with global setup O(q log q), the rate tends to at least H(p)/(p a(p)) minus marking constants. Thus a(p)=o(log(1/p)) suffices as p tends to zero. Any finite B(p), however huge, amortizes because q tends to infinity first. A cost k loglog(1/p), not necessarily linear in k, would work.
+
+Explore this specific 4D construction rather than another arbitrary permutation restatement. Let G be such a bipartite incidence graph, map its two vertex classes to the ends of an interval I, and each edge homeomorphically to I. The mapping cylinder collapses to I. An honest handle thickening has a candidate 4-ball proof by cancelling each polygon handle with its private top-edge handle. Top vertex corner graphs are stars; bottom endpoint corner graphs have one base-edge hub joined by degree(v) parallel arcs to each vertical-edge spot. These local charts appear planar and O(E), E=qk. The base-edge side S^2 x I has E strands, but at its ends the strands are grouped into q unordered bundles of k (or variable right degree), rather than individually fixed ordered slots. The inverse need recover only which bundle meets which bundle, not any within-bundle order. Can this extra freedom give O(E log k) for k~log q, or k*a(p) per batch in the alternative limit, with a complete sphere mesh? One can restrict to near-regular G if necessary, but must prove sufficient count.
+
+Possible use of prefix codes: structural lengths/batch boundaries at O(log k + loglog k + ...) per batch, or shared setup and recursive arity parsing. Do not encode the whole high-entropy payload as separate bit tetrahedra. All complement pieces, interface meshes, framing, and recovery must be paid. Handle cancellation is not a free triangulation. If unsuccessful, identify a new concrete geometric lemma rather than 'route the arbitrary graph cheaply'. The main team is separately working on direct sparse-batch pillows and recursive rate amplification; pursue the graph-map/variable-bundle route independently.
+
+codex
+I’ll read both worklogs, then examine the graph-map thickening, focusing on the bundle interface, its tetrahedron cost, and the inverse.
+
+exec
+/bin/zsh -lc "pwd && rg --files -g 'AGENTS.md' -g 'unordered-batches-and-prefix-headers.md' -g 'variable-degree-theta-telescope.md'" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+/Users/sasha/Research/tetrahedral-enumeration
+worklogs/unordered-batches-and-prefix-headers.md
+worklogs/variable-degree-theta-telescope.md
+
+exec
+/bin/zsh -lc 'cat worklogs/unordered-batches-and-prefix-headers.md worklogs/variable-degree-theta-telescope.md' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+# Unordered batches and self-delimiting structural records
+
+This is a sufficient counting target for the active counterexample search, not a sphere construction. It drops the requirement to retain every insertion's chronological position. The geometric problem is to retain membership in batches while reusing the same targets.
+
+## What can be forgotten
+
+There are q target vertices and m batch vertices. Each batch selects k distinct targets. Give only the two vertex classes different roles; do not name or order vertices within either class. There are
+
+\[
+R(q,k)^m,\qquad R(q,k)=\binom qk,
+\]
+
+labelled incidence matrices. Every isomorphism orbit under the two independent relabellings has size at most m!q!. Consequently at least
+
+\[
+\frac{\binom qk^m}{m!q!}
+\tag{1}
+\]
+
+different bipartite incidence graphs remain. Repeated rows and unused targets cause no problem for this lower bound. The graph need not be connected; the ambient sphere must be.
+
+Set m=q and k=ceil(log q), with natural logarithms. Stirling's estimate gives
+
+\[
+\log\frac{\binom qk^q}{(q!)^2}
+=q(\log q)^2-q\log q\log\log q+O(q\log q).
+\tag{2}
+\]
+
+Thus both complete batch order and all target names can be discarded. Their combined factorial ambiguity is of smaller order than the retained information. The incidence graph has E=qk=Theta(q log q) edges.
+
+Suppose every such graph can be recovered from a triangulated S^3 of at most M(q) tetrahedra using a fixed finite palette on simplex flags. The palette may identify the two kinds of vertices, the selected true edges, and boundedly many structural roles. It must not have q or m colours. With a constant C, an unmarked triangulation of N tetrahedra has at most C^N such markings. Hence
+
+\[
+\sum_{N\le M(q)} S_N
+\ge \frac{\binom qk^q}{(q!)^2 C^{M(q)}}.
+\tag{3}
+\]
+
+The marked adjacency relation can equivalently be read from the corresponding subgroup's actual vertex and edge orbits. Supplying insertion histories externally is not allowed.
+
+Any full cost M(q)=o(q(log q)^2) proves the desired counterexample through (2)–(3). For example M(q)=O(q log q log log q) would give unbounded logarithmic count per tetrahedron of order at least log q/log log q. Even M(q)=O(q(log q)^2/log* q) would suffice. The entire initial carrier and every reset, complement and record are included in M(q). Unlike the ordered-word criterion with a fixed alphabet followed by arbitrarily long words, this particular m=q choice does not amortize an arbitrarily large unspecified B(q).
+
+The current five-tetrahedron deposit does not realize this graph family: it supplies separate beads with no intrinsic batch membership. A private star, a private edge cycle, or another boundedly marked connected record could supply that membership if its construction and cumulative cost are proved. Giving each batch its own q-target copy costs order q^2 and is insufficient for this parameter choice. Co-facial grouping at the old common pole must also respect its planar vertex link.
+
+## Prefix codes for the structural information
+
+The user's coding suggestion is useful for variable-size batches and recursive records: their structural boundaries and lengths must be recoverable from the final object. It is not necessary to encode every incidence bit by a separate tetrahedron.
+
+An explicit option for a positive integer n is the Elias omega prefix code. Start with the word 0. While n>1, prepend the ordinary binary expansion of n and replace n by floor(log_2 n). To decode, start with r=1. Read the next bit; 0 terminates and returns r. A 1 begins a block of r+1 bits including that 1; read the other r bits, replace r by the resulting integer, and continue. This gives an unambiguous concatenation of integer headers and establishes the prefix property directly. [Allison et al., On Universal Codes for Integers](https://www.allisons.org/ll/Publications/2021DCC/paper.pdf)
+
+Its length is
+
+\[
+L_\omega(n)=1+\sum_{j:n_j>1}(\lfloor\log_2 n_j\rfloor+1),
+\quad n_0=n,\quad n_{j+1}=\lfloor\log_2 n_j\rfloor.
+\]
+
+Thus it pays the successive logarithmic terms, together with a constant per recursion level. A fixed set of binary and delimiter roles can represent a header by an ordered chain of bounded-size ball pieces, with O(L_omega(n)) tetrahedra if physical tags are needed. Such a chain can be inserted by connected sums with finitely marked sphere pieces at a supplied attachment tetrahedron; this preserves S^3. The tag construction is conditional on an actual attachment port in the proposed batch construction, and does not furnish the missing batch incidence edges. Alternatively a construction may already make k recoverable as a degree, in which case its header can be omitted.
+
+One header per batch for k, and one global header each for q and m, cost
+
+\[
+O\left(m L_\omega(k)+L_\omega(q)+L_\omega(m)\right).
+\]
+
+For m=q and k=ceil(log q), this is O(q log log q), well below the target in (2). Header bits and their delimiters are therefore compatible with a thin gain, provided the geometric incidences themselves remain cheap. Copying these headers per incidence, or encoding the complete subset ranks as separate bit gadgets, is a different accounting and cannot be silently substituted.
+
+There is also no unavoidable depth factor for the arity headers of a recursive tree. For a rooted tree with no unary internal vertices and L leaves, sum_v(k_v-1)=L-1. Since L_omega(k)=O(k-1) for k>=2, encoding each internal arity once costs O(L) bits in total. A preorder parse with a fixed leaf marker recovers the tree. Unary nodes, if used, must be charged separately. This observation pays for a recursive parsing structure, not for arbitrary shared references or for the high-entropy incidence data.
+
+## Accumulating a small improvement
+
+An alternative to a single family satisfying (3) is a repeatable increase in the exponential rate. The accounting is explicit. If a family has log count at least hN, an enrichment gives exp(gN) choices, its inverse has multiplicity at most exp(lN), and the final size is at most (1+epsilon)N+o(N), then the certified new rate is at least
+
+\[
+h'=\frac{h+g-l}{1+\epsilon}.
+\]
+
+The improvement condition is g-l>epsilon*h. A positive increment can be arbitrarily small; to refute an exponential bound the iterated certified rates must nevertheless be unbounded. Prefix parsing can reduce or account for l, and shared infrastructure can reduce epsilon. Neither contribution may be assumed without the corresponding final-object inverse and geometric construction.
+
+No batch realization or rate amplifier meeting these costs has yet been proved. The point of this target is that a complete chronological tether is stronger than the information the lower bound actually needs.
+# Variable-degree theta covers and their sphere thickenings
+
+For each \(d\ge3\), a fixed marked base has at least \(d!/d\) connected degree-\(d\) covers whose capped mapping cylinders give recoverably marked triangulated \(S^3\)'s of size \(O(d\log(d+1))\). All blocks except one \(d\)-strand sphere cylinder have total size \(O(d)\). Only that cylinder uses the logarithmic factor in this construction.
+
+## The cover and the collapse
+
+Take a theta graph with ordered vertices \(u,v\) and three distinguished paths from \(u\) to \(v\), subdividing each path once. Its underlying graph is \(K_{2,3}\). Index the \(d\) sheets over each vertex. The three path transports are the identity, the cycle \(c=(1\,2\,\cdots\,d)\), and a freely chosen \(\sigma\in S_d\). On a subdivided path realize its transport on one half and put the identity on the other. The cover is connected because a cycle in the base acts by \(c\). An isomorphism over the marked base must use the same endpoint relabelling at \(u,v\) by the identity path. It commutes with \(c\), leaving at most \(d\) possibilities. The labels at the subdivision vertices are then forced. Thus at least \(d!/d\) covers survive. Equivalently these are conjugacy classes of index-\(d\) subgroups of the rank-two free group with the indicated first-generator action.
+
+Adjoin the mapping cylinder of the covering to the cone on the base, along the base graph. This regular cell complex \(X_\sigma\) has \(O(d)\) flags. Remove each top edge with its unique square, then each top vertex with its vertical edge. In the remaining cone remove every base edge with its cone triangle and collapse the remaining star to its apex. This is an elementary collapse, as in the telescope construction of Adiprasito, Lackenby, Souto and Yashfe. [ALSY, Claim 52](https://arxiv.org/pdf/2509.06275#page=33)
+
+## The actual three-dimensional port charts
+
+Use \(4\)-dimensional \(0,1,2\)-handles for the respective cells, as in ALSY. In the \(S^3\) boundary of a vertex handle, the required incidence graph has a spot for each incident edge and an arc between the corresponding spots for each incident polygon corner. At a base vertex of valence \(k=2\) or \(3\), the corner graph is \(K_{k,d+1}\). The \(k\) vertices represent the base-edge directions. The \(d\) sheet directions and the direction to the cone point each join all \(k\) base-edge directions. At a top vertex and at the cone point all the required charts have bounded size. [ALSY, Sections 4.1–4.2](https://arxiv.org/pdf/2509.06275#page=12)
+
+Here is a relative \(O(d)\) chart for the large vertex handle that permits cyclic sheet rotation while fixing the cone direction. Take the simplicial \(3\)-sphere \(C_3*C_d\), the join of two polygonal circles. Use \(k\) vertices of \(C_3\) as the base-edge hubs and all \(d\) vertices of \(C_d\) as the fibre directions. Every required hub–sheet arc is an actual join edge. Around each hub truncate a small ball, with boundary its link, the suspension of \(C_d\). The \(d\) sheet slots are equatorial. Use as the extra cone slot the axial pole pointing towards the next vertex of \(C_3\) in its oriented order. The resulting spotted sphere and its subdivided port disks admit the rotation \(c\) fixing the extra slot.
+
+Outside those small balls, continue each extra slot along its outgoing edge of \(C_3\) towards the midpoint. Join the \(k\) midpoints to a small ball for the extra direction by disjoint arms. To see the mesh cost, take one meridian disk \(y*C_3\), \(y\in C_d\). Draw a small \(k\)-armed tree in this disk to the midpoints, avoiding its vertices, and push its interior to one side where it crosses an existing radial spoke. A radial spoke has degree four. The disk has three triangles, and a fixed position in these triangles suffices for the tree. Its branches near the distinct edge midpoints can be added inside constant-complexity sectors. Subdividing an incident \(C_3\)-edge costs \(O(d)\) over its whole star, and there are only three such edges. All changes can be made outside the truncated hub balls. This gives the extra spot joined once to each hub, keeping their prescribed suspension rims. Truncated sheet vertices have bounded valence. Taking regular neighbourhoods of the resulting spots and tubes, using a fixed subdivision of the local flags, gives the entire exterior vertex-handle mesh in \(O(d)\) tetrahedra. Unused join edges are merely mesh edges.
+
+On a base-edge \(1\)-handle the lateral part before attaching the polygon handles is \(S^2\times I\). An identity or cyclic-rotation transport uses the product of the suspension port mesh, with the corresponding rotation at one end. Orientations of the end maps can be set by the two oriented handle charts. In particular the extra cone slot is matched to itself. There are only boundedly many such base edges. All the vertical and lifted top edge handles have boundedly many slots each and total \(O(d)\) cost.
+
+For the single unrestricted base edge, open the equator at a fixed gap. Route \(\sigma\) by \(\lceil\log_2 d\rceil\) stable binary partitions using destination rank bits. In one layer each of the two classes is monotone, with the two classes drawn on opposite sides of the screen through the ordered sites. The disjoint arcs in each page subdivide it into disks of total complexity \(O(d)\). Chart the complementary balls by coning their boundaries. This is the relative stable-partition slab, keeping the ordered diameter at each end. It can be chosen level-monotone, by linearly interpolating the ordered sites for each class on its page. Take the slab in a disk neighbourhood of the opened equator, keeping the chosen axial cone slot outside; the complementary disk product and the end collars cost \(O(d)\) per layer. More explicitly, the suspension chart has two fans to the equator. A narrow strip along the opened equator meets only \(O(d)\) triangular radial sectors, once per incident side; this provides compatible end overlays of size \(O(d)\). The resulting point braid is a product of vertical slots in moving disk coordinates, by levelwise isotopy extension. Its actual end maps implement \(\sigma\) and fix the extra slot. [Relative stable-partition construction](../fixed-scaffold-word-enrichment.md)
+
+Regular tubes of all these strands can be taken after a fixed flag subdivision. Attach a \(2\)-handle along each resulting polygon-corner circuit in the boundary of the \(0,1\)-handlebody. The circuit comes with a tube mesh of cost proportional to its visits to these blocks. Choose an untwisted normal product framing, continue the cross-section around the longitude, and triangulate its complementary solid-torus portion of the \(2\)-handle boundary as a polygonal disk times a constant-size normal boundary circle. End and corner templates have bounded cost per passage. Equivalently each strand tube is a regular strip along its simplicial path, product-framed one segment at a time, whose total strip subdivisions are linear in the path flags. Every strip belongs to one polygon handle, so the cost summed over the actual boundary \(3\)-manifold is \(O(d\log(d+1))\). This calculation does not use the unspecified degree-dependent constant of ALSY Theorem 43. [ALSY, Theorems 22 and 43](https://arxiv.org/pdf/2509.06275#page=28)
+
+The manifold is \(S^3\). Each square \(2\)-handle meets the belt sphere of its own top-edge \(1\)-handle once geometrically, and no other polygon passes over that top-edge handle. Cancel those pairs, then the top vertex \(0\)-handles and their single vertical \(1\)-handles. Each cone triangle now cancels its base-edge handle, leaving the tree of cone spokes, which cancels to one \(4\)-ball. This is also the handle proof of the collapse in this regular-polygon instance.
+
+Consequently one can change the unrestricted strands to **any disjoint properly embedded tangle** in the lateral \(S^2\times I\) with the same slot pairing, leaving the other blocks and the cone strand disjoint. Even if those strands backtrack, each square still traverses its own top-edge handle geometrically once. The square cancellations take place first. Afterwards the single cap curve still needs to meet the belt of its base-edge handle once; keeping the cone strand vertical ensures this. The incidence inverse below still works because the exterior of all the disjoint arcs in the connected three-dimensional lateral block is connected. To use this relaxation quantitatively, the final complement of the tubes, its actual interface meshes and the attached polygon pieces all need to be priced.
+
+## Recovering the input and the outstanding conversion
+
+Give boundary tetrahedra the dimension colour of their handle, with fixed cell roles for the cone, the two levels, and the three base paths. Each boundary handle piece has connected interior, and two pieces meet along a facet interface for every incident pair of consecutive cell dimensions. In a vertex-handle sphere one removes a regular neighbourhood of an embedded graph. For the braid construction the edge piece is a punctured sphere times an interval; for a general tangle it is the connected exterior of its strands. A polygon piece is a solid torus. Thus the monochromatic clusters and their interfaces recover the face incidences, hence the marked cover. The number of role marks is \(C^N\) on \(N\) tetrahedra for an absolute \(C\). Alternatively encode the fixed facet colours in bounded-size subdivisions as in ALSY to obtain an injective uncoloured construction at a further absolute size factor. [ALSY, Section 6 and the reconstruction in Theorem 43](https://arxiv.org/pdf/2509.06275#page=28)
+
+One can concatenate \(m\) disjoint theta blocks in an ordered chain joined by bridges, mark the path roles and orient the chain. Take identity bridge transport, and an independent third path transport \(\sigma_j\) in every block. The two endpoint fibre labels agree in each block and propagate across every bridge, so the same centralizer bound \(d\) applies to the entire record. There are at least \((d!)^m/d\) covers. The base valences are now at most four; the vertex chart above works with \(C_4*C_d\) and a fixed four-armed tree. The cone-point link is the planar theta chain, embeddable and triangulable in a \(2\)-sphere of size \(O(m)\) and then in its \(3\)-sphere suspension at the same cost. All its attaching spots have bounded degree. The total size is \(O(md\log(d+1))\), including the actual \(m\) unrestricted port cylinders.
+
+For this family a joint cost \(A(d)md+B(d)\), with \(A(d)=o(\log d)\), would give the requested superexponential enrichment by first fixing \(d\) and letting \(m\) grow. The binary-partition construction pays \(O(\log d)\) per sheet at each unrestricted port. It gives a complete baseline and does not establish the smaller cost.
+
+exec
+/bin/zsh -lc 'cat fixed-scaffold-word-enrichment.md' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+# Positive cyclic words in a fixed marked handlebody in the sphere
+
+For each \(q\ge2\), fix the standard genus-\(q\) Heegaard splitting of \(S^3\) and distinguish one side \(H_q\). Fix an oriented boundary surface, an embedded one-vertex rose \(L_q\subset\partial H_q\), and one directed half-edge of the rose. Choose the rose so its based loops give a free basis of \(\pi_1(H_q)\). For example, choose one longitude through each handle and join the longitudes to a common vertex along disjoint tethers on the boundary, using the two sides of each tether to make the rose petals. Its induced cyclic order and the distinguished half-edge fix all its directed half-edges. Every marking-preserving isomorphism consequently induces the identity on the based free group.
+
+For every sufficiently large \(s\) there are at least \(q^s/(4s)\) distinct marked pairs consisting of this fixed scaffold and one interior edge knot, each an actual sphere triangulation with at most
+\[
+                 C s\log(q+1)+B(q)
+\]
+tetrahedra. Here \(C\) is absolute. Choose a positive word \(w\) of length \(s\) on the marked free basis which is not a proper power. Its \(s\) distinct cyclic rotations have a lexicographic order. Let \(\sigma\) send the rank of each rotation to the rank of the rotation obtained by shifting one position. This is an \(s\)-cycle. Ranks with the same first letter form an interval, and \(\sigma\) preserves order on that interval: comparing two different rotations with the same first letter is decided by their tails. Thus \(\sigma^{-1}\) is a stable sort into at most \(q\) classes, the class at a destination rank being the first letter of its unique predecessor.
+
+Present \(H_q\) as a ball with \(q\) product one-handles. In each of two opposite disk faces of the ball set out the \(q\) handle attachment disks consecutively along a diameter, in the same framed order. In the two disks for letter \(i\), put \(n_i\) points on the diameter in the interval for that letter, where \(n_i\) is its multiplicity in \(w\). The \(i\)-th handle carries \(n_i\) vertical strands between corresponding ranks. Inside the ball route the ranks by \(\sigma\). All strands then close to one knot. Following it passes through handles in the cyclic order of the letters of \(w\), with positive orientations. Its conjugacy class in the marked free group is exactly \([w]\).
+
+A stable sort on \(q\) classes takes at most \(\lceil\log_2q\rceil\) binary partitions, sorting the most significant remaining bit simultaneously in every current prefix interval. Reverse these layers to route \(\sigma\). Each layer has a relative chart of \(O(s+q)\) tetrahedra. Place the two order-preserving classes on opposite disks spanning the rim of the vertical screen through both site diameters. The strands on each disk are disjoint. The two disks cut the slab into three balls, whose triangulated boundaries can be coned. On either end face retain the diameter, the \(q\) spot rims and the \(s\) points in its mesh. Each rim intersects the diameter twice and misses all other rims, so this costs \(O(s+q)\), even for empty classes. The exterior strips away from the spots have a fixed chart. Use identical site meshes at consecutive layers. The handle disk meshes have joint size \(O(s+q)\); their products retain all vertical strands and leave the handle lateral boundaries fixed. A fixed collar over the exterior strips, triangulated away from the strand sites, carries the boundary rose and matches a fixed chart of the complementary handlebody. Equivalently, any extra lateral subdivisions from the stack are absorbed by collars on its bounded-side disk faces at cost proportional to the number of new boundary flags. The complete splitting and its marks thus cost \(O((s+q)\log(q+1))\) plus a term depending only on \(q\). The estimate includes the complementary handlebody that completes the sphere. [Stable binary partitions and relative end charts](arc-presentation-knot-enrichment.md#factorially-many-links-with-all-auxiliary-circles-in-one-nested-page)
+
+There are at most \(\sum_{j\le s/2}q^j\le2q^{s/2}\) words of length \(s\) that are proper powers. Forgetting a starting letter loses at most \(s\), and forgetting knot orientation costs at most a further factor of two. Distinct remaining conjugacy classes give distinct marked pairs since the boundary rose fixes the basis. The word is read using a scaffold disjoint from the knot. Marking the surface, its side and orientation, the rose and its root flag, and the knot takes only a fixed finite set of marks per simplex, independent of \(s,q\).
+
+This establishes a \(q\)-symbol source with the displayed logarithmic cost. To obtain superexponential growth from it, it would suffice to realize \(\exp(c s\log q)\) of these marked conjugacy classes with \(A(q)s+B(q)\) tetrahedra for arbitrarily large \(s\) at each fixed \(q\), where \(c>0\) is absolute and \(A(q)=o(\log q)\). The exponential cost of forgetting the marks would then be absorbed by the ratio \(\log q/A(q)\). The stable binary construction itself does not give that improvement. [Diagonal transfer](normal-generation-lower-bound-programme.md#current-constructive-target-a-slowly-growing-number-of-classes)
+
+codex
+The local corner charts look compatible with linear cost, but the endpoint bundles do not by themselves provide a mesh for the intervening complement. I’m examining a spanning-tree decomposition to see whether the remaining cost can be isolated in a concrete junction-filling lemma.
+
+codex
+I have a concrete formulation of the missing step: find compatible embedded spanning trees on the two punctured endpoint spheres with few crossings against their bundle meshes. Such trees give explicit compression disks, which allow the entire strand complement to be triangulated and charged. I have not proved the required crossing bound; I’ll separate this conditional reduction from the established counting and inverse arguments.
+
+codex
+I did not obtain the required superexponential family. The graph-map construction does, however, lead to a more concrete missing lemma: **a low-complexity common ribbon tree on the two bundled endpoint spheres**. This supplies an explicit way to mesh the strand complement if the lemma can be proved. It is a planar overlay problem with a precise cost, rather than an unspecified cheap routing assumption.
+
+I read both requested worklogs and the referenced stable-partition description. No files were edited. All logarithms below are natural.
+
+**1. The counting target survives a useful degree restriction.**
+
+Choose the \(q\) left neighbourhoods independently and uniformly from the \(k\)-subsets of the right class. For any fixed right vertex,
+\[
+D\sim\operatorname{Bin}(q,k/q).
+\]
+Exponential Markov with parameter \(\log 4\) gives
+\[
+\Pr(D\ge4k)
+ \le \exp\bigl(-(4\log4-3)k\bigr).
+\]
+Consequently, for \(k=\lceil\log q\rceil\),
+\[
+\Pr(\max D\ge4k)
+ \le q\,e^{-(4\log4-3)k}=o(1).
+\]
+Thus restricting to right degrees at most \(4k\) retains \((1-o(1))\binom qk^q\) labelled graphs. Dividing by \((q!)^2\) still gives
+\[
+\log \#\{\text{unlabelled graphs}\}
+=q(\log q)^2-q\log q\log\log q+O(q\log q).
+\]
+Isolated right vertices can remain; they cause no difficulty in the mapping cylinder.
+
+For fixed \(p\in(0,1/2)\), \(k=\lfloor pq\rfloor\), the analogous restriction
+\[
+k/2\le D\le2k
+\]
+holds simultaneously with probability \(1-o(1)\). For example, the usual exponential-Markov estimates give lower and upper tail bounds \(e^{-k/8}\) and \((e/4)^k\). The retained entropy is therefore
+\[
+q^2H(p)-O(q\log q).
+\]
+
+Neither regime requires ordering the incidences within a bundle.
+
+**2. What the handle cancellation does—and does not—settle.**
+
+Write the base interval as \(ab\). For each graph vertex \(v\), introduce a top vertex and a vertical edge to its corresponding endpoint. Each graph edge \(uv\) supplies a top edge and a quadrilateral
+\[
+u\longrightarrow v\longrightarrow b\longrightarrow a\longrightarrow u.
+\]
+
+In an honest thickening, each quadrilateral’s \(2\)-handle runs geometrically once through its private top-edge \(1\)-handle. No other quadrilateral uses that handle. These pairs cancel. Afterwards each top vertex is attached only by its vertical edge; those \(0/1\)-pairs cancel. The remaining base interval thickens to a \(4\)-ball.
+
+This argument applies after disjoint attaching circuits, their neighbourhoods, and framings have actually been supplied. It gives the sphere conclusion for the completed construction; it supplies no mesh estimate.
+
+The corner graphs themselves present no evident superlinear obstruction:
+
+- At a top vertex, the corner graph is a star.
+- At a bottom vertex, it consists of one base-edge hub and one spot per vertical edge, with parallel arcs representing incidences.
+- These multigraphs are planar and have \(O(E+q)\) total size.
+
+Subdividing parallel arcs makes ordinary planar simplicial charts possible. Their planar embeddings can be extended to triangulated \(2\)-spheres with linear complexity and suspended to give \(3\)-sphere charts. Regular neighbourhoods and their exteriors then have linear complexity after bounded local subdivisions.
+
+The unresolved interface is the lateral part of the base-edge handle.
+
+**3. A concrete certificate for meshing that interface.**
+
+Let \(P_-\) and \(P_+\) be spheres with \(E\) open disks removed. Each boundary circle is one strand port. On each side, the ports are grouped into the prescribed vertex bundles.
+
+Choose triangulated endpoint charts of total size \(O(E+q)\), including the bundle separators and port rims. The pairing of their \(E\) holes is specified by the graph edges. Temporary names for these holes are only construction notation.
+
+Here is the certificate.
+
+Take an abstract tree \(T\) with one vertex for each paired hole. Embed its edges as disjoint proper arcs in each \(P_\pm\), with vertices expanded to their corresponding boundary circles. Require the two embeddings to induce the same cyclic orders at each expanded vertex, using consistent surface orientations. Equivalently, they are embeddings of the same ribbon tree.
+
+Let \(X\) be the total number of transverse crossings between these tree arcs and the two endpoint meshes. Arcs running along mesh edges may first be pushed slightly into general position.
+
+Then the whole strand cylinder, including its complement and interfaces, has a mesh of size
+\[
+O(E+q+X).
+\tag{1}
+\]
+
+Here is the construction behind (1).
+
+1. Overlay the tree arcs on the endpoint meshes. There are \(E-1\) arcs on each side and \(X\) crossings altogether, so the resulting meshes have \(O(E+q+X)\) cells and flags.
+
+2. Join corresponding port rims by annuli. Matching cyclic orders let the tree-arc endpoints be joined by pairwise disjoint longitudinal segments in these annuli. The total number of such endpoints is \(4(E-1)\), so all annular meshes together have \(O(E)\) additional complexity.
+
+3. Each tree edge gives a closed curve consisting of its two endpoint arcs and two annular longitudinal segments. Fill these curves by the standard meridian disks of a product
+   \[
+   P\times I.
+   \]
+   To justify this product description, cut each \(P_\pm\) along its tree arcs. Both cut surfaces are disks. The ribbon-tree correspondence identifies their boundary patterns and extends over the disks, hence gives a homeomorphism between the punctured spheres carrying one tree to the other.
+
+4. Cutting \(P\times I\) along those \(E-1\) meridian disks produces a ball. Triangulate each disk by coning its subdivided boundary, use identical meshes on its two copies, and cone the resulting boundary sphere of the cut-open ball. Reglue the disk pairs. The total tetrahedron count is linear in the total boundary complexity, namely \(O(E+q+X)\).
+
+5. Fill the \(E\) annular interfaces with \(D^2\times I\) strand tubes. Their total boundary complexity is already included in the preceding count. Product triangulations fill them at the same linear cost.
+
+The filled manifold is explicitly \(S^2\times I\): it is obtained by filling every boundary-circle product in \(P\times I\). Thus this certificate includes the complement, not merely the strands.
+
+The intermediate disk identifications can be treated as a regular cell construction and subdivided a bounded number of times to obtain a genuine simplicial mesh. Counting the boundary flags before coning keeps this conversion within the same asymptotic bound.
+
+**4. The resulting missing lemma is entirely two-dimensional.**
+
+The useful statement would be:
+
+> **Bundled common-ribbon-tree lemma.**  
+> Given the two planar bundle charts of a bipartite incidence graph, choose a tree on the incidence holes and compatible ribbon-tree embeddings in the two punctured spheres so that their total overlay complexity satisfies
+> \[
+> X=O(E\log(k+1)+q\log(q+1))
+> \]
+> when left degrees equal \(k\) and right degrees are at most \(4k\).
+
+The endpoint charts may be chosen as part of the construction, but must still extend to the linear-size bottom vertex charts. In particular, one cannot silently absorb an expensive rearrangement of the bundles into their choice.
+
+For \(k=\lceil\log q\rceil\), this lemma would give
+\[
+N=O(q\log q\log\log q),
+\]
+with every interface and complement charged.
+
+The dense alternative asks for a potentially weaker, parameter-dependent statement:
+\[
+X\le a(p)E+B(p)q+O(q\log q),
+\qquad
+a(p)=o(\log(1/p)).
+\tag{2}
+\]
+The coefficient \(B(p)\) may be arbitrarily large but finite.
+
+This is a concrete geometric question: **can one ribbon tree be drawn cheaply relative to both systems of bundle separators?** It permits optimizing the tree, both drawings, the cyclic orders, and all within-bundle orders. It does not prescribe an arbitrary permutation of individually ordered slots.
+
+I have not proved either bound.
+
+**5. Why independent cheap trees are insufficient.**
+
+On either endpoint separately, a cheap tree is immediate: connect ports within each bundle, then connect the bundles. The problem is compatibility.
+
+Two independently chosen trees need not have the same abstract edges on the paired holes. Even if they do, their cyclic orders can disagree. In that situation, the proposed meridian-disk boundaries cannot simply be joined by disjoint longitudinal segments in the port annuli.
+
+Resolving that disagreement requires a geometric operation whose complexity must be counted. Calling the bundles unordered does not itself perform that operation.
+
+This isolates a specific failure in the tempting linear-cost argument:
+
+\[
+\text{cheap tree at each end}
+\;\not\Rightarrow\;
+\text{cheap compatible disk system}.
+\]
+
+Conversely, the certificate above shows that compatible trees really would suffice; there is no additional unpriced three-dimensional complement after that step.
+
+**6. Completion and inverse, conditional on the tree estimate.**
+
+Given the certificate, the remaining handle mesh has cost \(O(E+q+X)\):
+
+- The vertex charts have the linear cost described above.
+- The vertical-edge handles carry the corresponding bundle products.
+- Every top-edge handle has one polygon passage.
+- Polygon attaching tubes inherit their meshes from these pieces and the central cylinder.
+- Choose product framings through the blocks. Triangulate the exposed portion of each polygon handle as a disk times a normal boundary circle. Its cost is linear in its attaching mesh.
+
+The sum of all these attaching-mesh sizes is already \(O(E+q+X)\). The cancellation argument then proves that the boundary is \(S^3\).
+
+A fixed finite set of handle-dimension and role marks gives an inverse. Recover the connected boundary pieces belonging to individual handles and their facet interfaces. In particular:
+
+- top vertex-handle pieces recover the graph vertices;
+- top-edge handle pieces recover the graph edges and their two endpoints;
+- vertical-edge interfaces distinguish the two vertex classes through the two bottom endpoint roles.
+
+The central exterior is connected because it is \(P\times I\). The other relevant exteriors are connected as well, so their components do not introduce an ambiguity in this reconstruction. Temporary port names and the chosen spanning tree need not be recovered.
+
+For some absolute constant \(C\), an uncoloured \(N\)-tetrahedron triangulation has at most \(C^N\) permitted markings. Therefore a mesh bound \(M\) gives
+\[
+\log\!\left(\sum_{n\le M}S_n\right)
+\ge \log(\text{graph count})-M\log C.
+\]
+Passing from cumulative counts to some exact size loses only \(\log(M+1)\).
+
+Under (2), taking \(q\to\infty\) first gives a rate bounded below by
+\[
+\frac{H(p)}{A\,p(1+a(p))}-\log C
+\]
+for an absolute template constant \(A\). Since \(H(p)/p\sim\log(1/p)\), the stipulated bound on \(a(p)\) would make these rates unbounded.
+
+**7. Prefix coding is affordable but does not resolve this lemma.**
+
+Degrees and bundle boundaries are already recoverable from the marked handle incidences, so headers are unnecessary here. If vertex identifiers are desired, a reserved interior tetrahedron in each vertex piece supplies an actual attachment port for a tagged connected-sum chain. Using prefix codes costs \(O(q\log q)\) altogether and preserves the sphere.
+
+Such tags identify the bundles; they do not make the two ribbon-tree embeddings compatible.
+
+The concrete remaining task is therefore to establish a sublogarithmic overlay cost per incidence for a common ribbon tree relative to the two bundle charts. The disk-cut construction above would convert that planar result into a fully priced sphere mesh and inverse. At present, that estimate—and hence the requested superexponential family—remains unproved.
+tokens used
+14,417
+I did not obtain the required superexponential family. The graph-map construction does, however, lead to a more concrete missing lemma: **a low-complexity common ribbon tree on the two bundled endpoint spheres**. This supplies an explicit way to mesh the strand complement if the lemma can be proved. It is a planar overlay problem with a precise cost, rather than an unspecified cheap routing assumption.
+
+I read both requested worklogs and the referenced stable-partition description. No files were edited. All logarithms below are natural.
+
+**1. The counting target survives a useful degree restriction.**
+
+Choose the \(q\) left neighbourhoods independently and uniformly from the \(k\)-subsets of the right class. For any fixed right vertex,
+\[
+D\sim\operatorname{Bin}(q,k/q).
+\]
+Exponential Markov with parameter \(\log 4\) gives
+\[
+\Pr(D\ge4k)
+ \le \exp\bigl(-(4\log4-3)k\bigr).
+\]
+Consequently, for \(k=\lceil\log q\rceil\),
+\[
+\Pr(\max D\ge4k)
+ \le q\,e^{-(4\log4-3)k}=o(1).
+\]
+Thus restricting to right degrees at most \(4k\) retains \((1-o(1))\binom qk^q\) labelled graphs. Dividing by \((q!)^2\) still gives
+\[
+\log \#\{\text{unlabelled graphs}\}
+=q(\log q)^2-q\log q\log\log q+O(q\log q).
+\]
+Isolated right vertices can remain; they cause no difficulty in the mapping cylinder.
+
+For fixed \(p\in(0,1/2)\), \(k=\lfloor pq\rfloor\), the analogous restriction
+\[
+k/2\le D\le2k
+\]
+holds simultaneously with probability \(1-o(1)\). For example, the usual exponential-Markov estimates give lower and upper tail bounds \(e^{-k/8}\) and \((e/4)^k\). The retained entropy is therefore
+\[
+q^2H(p)-O(q\log q).
+\]
+
+Neither regime requires ordering the incidences within a bundle.
+
+**2. What the handle cancellation does—and does not—settle.**
+
+Write the base interval as \(ab\). For each graph vertex \(v\), introduce a top vertex and a vertical edge to its corresponding endpoint. Each graph edge \(uv\) supplies a top edge and a quadrilateral
+\[
+u\longrightarrow v\longrightarrow b\longrightarrow a\longrightarrow u.
+\]
+
+In an honest thickening, each quadrilateral’s \(2\)-handle runs geometrically once through its private top-edge \(1\)-handle. No other quadrilateral uses that handle. These pairs cancel. Afterwards each top vertex is attached only by its vertical edge; those \(0/1\)-pairs cancel. The remaining base interval thickens to a \(4\)-ball.
+
+This argument applies after disjoint attaching circuits, their neighbourhoods, and framings have actually been supplied. It gives the sphere conclusion for the completed construction; it supplies no mesh estimate.
+
+The corner graphs themselves present no evident superlinear obstruction:
+
+- At a top vertex, the corner graph is a star.
+- At a bottom vertex, it consists of one base-edge hub and one spot per vertical edge, with parallel arcs representing incidences.
+- These multigraphs are planar and have \(O(E+q)\) total size.
+
+Subdividing parallel arcs makes ordinary planar simplicial charts possible. Their planar embeddings can be extended to triangulated \(2\)-spheres with linear complexity and suspended to give \(3\)-sphere charts. Regular neighbourhoods and their exteriors then have linear complexity after bounded local subdivisions.
+
+The unresolved interface is the lateral part of the base-edge handle.
+
+**3. A concrete certificate for meshing that interface.**
+
+Let \(P_-\) and \(P_+\) be spheres with \(E\) open disks removed. Each boundary circle is one strand port. On each side, the ports are grouped into the prescribed vertex bundles.
+
+Choose triangulated endpoint charts of total size \(O(E+q)\), including the bundle separators and port rims. The pairing of their \(E\) holes is specified by the graph edges. Temporary names for these holes are only construction notation.
+
+Here is the certificate.
+
+Take an abstract tree \(T\) with one vertex for each paired hole. Embed its edges as disjoint proper arcs in each \(P_\pm\), with vertices expanded to their corresponding boundary circles. Require the two embeddings to induce the same cyclic orders at each expanded vertex, using consistent surface orientations. Equivalently, they are embeddings of the same ribbon tree.
+
+Let \(X\) be the total number of transverse crossings between these tree arcs and the two endpoint meshes. Arcs running along mesh edges may first be pushed slightly into general position.
+
+Then the whole strand cylinder, including its complement and interfaces, has a mesh of size
+\[
+O(E+q+X).
+\tag{1}
+\]
+
+Here is the construction behind (1).
+
+1. Overlay the tree arcs on the endpoint meshes. There are \(E-1\) arcs on each side and \(X\) crossings altogether, so the resulting meshes have \(O(E+q+X)\) cells and flags.
+
+2. Join corresponding port rims by annuli. Matching cyclic orders let the tree-arc endpoints be joined by pairwise disjoint longitudinal segments in these annuli. The total number of such endpoints is \(4(E-1)\), so all annular meshes together have \(O(E)\) additional complexity.
+
+3. Each tree edge gives a closed curve consisting of its two endpoint arcs and two annular longitudinal segments. Fill these curves by the standard meridian disks of a product
+   \[
+   P\times I.
+   \]
+   To justify this product description, cut each \(P_\pm\) along its tree arcs. Both cut surfaces are disks. The ribbon-tree correspondence identifies their boundary patterns and extends over the disks, hence gives a homeomorphism between the punctured spheres carrying one tree to the other.
+
+4. Cutting \(P\times I\) along those \(E-1\) meridian disks produces a ball. Triangulate each disk by coning its subdivided boundary, use identical meshes on its two copies, and cone the resulting boundary sphere of the cut-open ball. Reglue the disk pairs. The total tetrahedron count is linear in the total boundary complexity, namely \(O(E+q+X)\).
+
+5. Fill the \(E\) annular interfaces with \(D^2\times I\) strand tubes. Their total boundary complexity is already included in the preceding count. Product triangulations fill them at the same linear cost.
+
+The filled manifold is explicitly \(S^2\times I\): it is obtained by filling every boundary-circle product in \(P\times I\). Thus this certificate includes the complement, not merely the strands.
+
+The intermediate disk identifications can be treated as a regular cell construction and subdivided a bounded number of times to obtain a genuine simplicial mesh. Counting the boundary flags before coning keeps this conversion within the same asymptotic bound.
+
+**4. The resulting missing lemma is entirely two-dimensional.**
+
+The useful statement would be:
+
+> **Bundled common-ribbon-tree lemma.**  
+> Given the two planar bundle charts of a bipartite incidence graph, choose a tree on the incidence holes and compatible ribbon-tree embeddings in the two punctured spheres so that their total overlay complexity satisfies
+> \[
+> X=O(E\log(k+1)+q\log(q+1))
+> \]
+> when left degrees equal \(k\) and right degrees are at most \(4k\).
+
+The endpoint charts may be chosen as part of the construction, but must still extend to the linear-size bottom vertex charts. In particular, one cannot silently absorb an expensive rearrangement of the bundles into their choice.
+
+For \(k=\lceil\log q\rceil\), this lemma would give
+\[
+N=O(q\log q\log\log q),
+\]
+with every interface and complement charged.
+
+The dense alternative asks for a potentially weaker, parameter-dependent statement:
+\[
+X\le a(p)E+B(p)q+O(q\log q),
+\qquad
+a(p)=o(\log(1/p)).
+\tag{2}
+\]
+The coefficient \(B(p)\) may be arbitrarily large but finite.
+
+This is a concrete geometric question: **can one ribbon tree be drawn cheaply relative to both systems of bundle separators?** It permits optimizing the tree, both drawings, the cyclic orders, and all within-bundle orders. It does not prescribe an arbitrary permutation of individually ordered slots.
+
+I have not proved either bound.
+
+**5. Why independent cheap trees are insufficient.**
+
+On either endpoint separately, a cheap tree is immediate: connect ports within each bundle, then connect the bundles. The problem is compatibility.
+
+Two independently chosen trees need not have the same abstract edges on the paired holes. Even if they do, their cyclic orders can disagree. In that situation, the proposed meridian-disk boundaries cannot simply be joined by disjoint longitudinal segments in the port annuli.
+
+Resolving that disagreement requires a geometric operation whose complexity must be counted. Calling the bundles unordered does not itself perform that operation.
+
+This isolates a specific failure in the tempting linear-cost argument:
+
+\[
+\text{cheap tree at each end}
+\;\not\Rightarrow\;
+\text{cheap compatible disk system}.
+\]
+
+Conversely, the certificate above shows that compatible trees really would suffice; there is no additional unpriced three-dimensional complement after that step.
+
+**6. Completion and inverse, conditional on the tree estimate.**
+
+Given the certificate, the remaining handle mesh has cost \(O(E+q+X)\):
+
+- The vertex charts have the linear cost described above.
+- The vertical-edge handles carry the corresponding bundle products.
+- Every top-edge handle has one polygon passage.
+- Polygon attaching tubes inherit their meshes from these pieces and the central cylinder.
+- Choose product framings through the blocks. Triangulate the exposed portion of each polygon handle as a disk times a normal boundary circle. Its cost is linear in its attaching mesh.
+
+The sum of all these attaching-mesh sizes is already \(O(E+q+X)\). The cancellation argument then proves that the boundary is \(S^3\).
+
+A fixed finite set of handle-dimension and role marks gives an inverse. Recover the connected boundary pieces belonging to individual handles and their facet interfaces. In particular:
+
+- top vertex-handle pieces recover the graph vertices;
+- top-edge handle pieces recover the graph edges and their two endpoints;
+- vertical-edge interfaces distinguish the two vertex classes through the two bottom endpoint roles.
+
+The central exterior is connected because it is \(P\times I\). The other relevant exteriors are connected as well, so their components do not introduce an ambiguity in this reconstruction. Temporary port names and the chosen spanning tree need not be recovered.
+
+For some absolute constant \(C\), an uncoloured \(N\)-tetrahedron triangulation has at most \(C^N\) permitted markings. Therefore a mesh bound \(M\) gives
+\[
+\log\!\left(\sum_{n\le M}S_n\right)
+\ge \log(\text{graph count})-M\log C.
+\]
+Passing from cumulative counts to some exact size loses only \(\log(M+1)\).
+
+Under (2), taking \(q\to\infty\) first gives a rate bounded below by
+\[
+\frac{H(p)}{A\,p(1+a(p))}-\log C
+\]
+for an absolute template constant \(A\). Since \(H(p)/p\sim\log(1/p)\), the stipulated bound on \(a(p)\) would make these rates unbounded.
+
+**7. Prefix coding is affordable but does not resolve this lemma.**
+
+Degrees and bundle boundaries are already recoverable from the marked handle incidences, so headers are unnecessary here. If vertex identifiers are desired, a reserved interior tetrahedron in each vertex piece supplies an actual attachment port for a tagged connected-sum chain. Using prefix codes costs \(O(q\log q)\) altogether and preserves the sphere.
+
+Such tags identify the bundles; they do not make the two ribbon-tree embeddings compatible.
+
+The concrete remaining task is therefore to establish a sublogarithmic overlay cost per incidence for a common ribbon tree relative to the two bundle charts. The disk-cut construction above would convert that planar result into a fully priced sphere mesh and inverse. At present, that estimate—and hence the requested superexponential family—remains unproved.

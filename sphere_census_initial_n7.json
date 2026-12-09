@@ -1,0 +1,21 @@
+{
+  "n": 7,
+  "complete": false,
+  "pairings_completed": 222,
+  "counts": {
+    "manifold_all": 493370,
+    "manifold_one": 349538,
+    "sphere_all": 186406,
+    "oriented_all": 371690,
+    "rooted_all": 30636897,
+    "sphere_one": 119559,
+    "oriented_one": 239047,
+    "rooted_one": 19769538
+  },
+  "seconds_this_run": 420.8150171251036,
+  "seconds_completed_pairings": 420.67290266719647,
+  "regina": "7.4",
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "recognition_unresolved": 0,
+  "unprocessed_pairings": "remaining; not a random sample"
+}

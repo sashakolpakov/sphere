@@ -1,0 +1,602 @@
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/sasha/Research/tetrahedral-enumeration
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: low
+reasoning summaries: none
+session id: 01a24e2f-5952-7e53-9fac-5f4e9323350e
+--------
+user
+Work only in /Users/sasha/Research/tetrahedral-enumeration. This is a focused theoretical construction task, not a census. Do not edit GOALS.md or other agents' notes. Write findings, exact constructions and proofs to worklogs/proper-immersion-realization-result.md. State all gaps explicitly.
+
+Goal: construct superexponentially many distinct uncoloured S3 triangulations at linear or suitably sub-logarithmic overhead, via the established native permutation/subgroup model. Any unbounded logarithmic count per tetrahedron suffices. Do not substitute an upper-bound programme. Seek an actual realization or a sharp diagnostic of the proposed realization, not unrelated literature.
+
+Read worklogs/fixed-link-dihedral-alignments.md (especially graph-map and injective cycle maps). Also relevant: worklogs/pole-ring-permutation-actions.md; native-tight-label-factors.md, section A forest contraction on the actual block ports.
+
+Exact current family: choose g,k on d slots, noncrossing in the same prescribed circle C, with c(g)+c(Cg)=d+1 and the same for k. Solve tau^2=k tau g. It gives actual compatible three-link permutations on 3d+1 slots and full fundamental group Q=<a_i | a_(g i)=a_(tau i) a_i>. Q=1 certifies a genuine sphere at linear cost. Counts up to simultaneous renaming lose only exponentially many markings because the original reference circle survives. Focus connected <g,k>; otherwise Q surjects F_(c(g,k)-c(g,tau)), ruling out component joining for finite Q.
+
+Set h=tau g^-1. Let K be the incidence graph of g,k cycles and G that of g,h cycles, with named edges i directed from g-vertices to other vertices. K is planar. G and K have equal vertex/edge counts and rank. A vertex-bijective map f sends a k-vertex i to the h-vertex tau^-1 i, fixes g-vertices, and maps edge i to E_i E_(h^-1 i)^-1 E_(tau^-1 i). Cone K along f to recover exactly Q=pi1(G)/normal-closure(f_* pi1(K)). Every target edge has three preimage traversals, two positive, one negative. If Q=1, f_* is injective but can be proper. In the absence of degree-one vertices, f is a graph immersion: original vertex germs map injectively, and all three-edge paths are reduced. It cannot be onto pi1(G), since a core isomorphism would imply degree-one covering rather than three traversals. Thus proper normally generating images are essential for leafless constructions. A degree-one h vertex cancels the first two path letters; degree-one g cancels the latter two. Those are actual unit-generator configurations.
+
+Constructive candidates to examine:
+1. A planar tree of digons for K. Can its short cycle basis map to individually conjugated target free generators while the target ribbon graph G has growing genus and recoverable arbitrary permutation data? Conjugates of a free basis always normally generate. Proper basis-conjugating embeddings are allowed. For example free endomorphisms xi -> xi^2 xj^-1 xi^-1 (i!=j), others fixed, are injective, proper and normally generate; compositions retain normal generation. Merely writing such words does not realize native permutations.
+2. A concrete short graph-map source: for an arbitrary bounded-degree graph B, target G is its cone graph (one root with spokes to all B vertices). Source K is a planar star with an additional parallel root-to-i edge for each oriented B edge j->i. Map spokes to themselves and the extra edge to spoke_j followed by edge_ji. This is a vertex-bijective homotopy equivalence, lengths at most two, and linear size. Its targets retain factorially many B types. Need an actual normalization to the special native three-traversal map. Arbitrary graph maps need not have planar local links! One naive private-spoke normalization has already failed: after leaf padding its source root cyclic order places head(e),tail(e) consecutively, so smoothing those pairs in planar K recovers B, forcing B planar. Do not rediscover this. A new construction might change the based images of tree edges and individually conjugate the cycle basis, preserving normal generation rather than the isomorphism, to remove this exact rotation obstruction.
+
+Do not revisit: g,k both involutions (full Q classified, at most one finite-Q completion per fixed pair); g=k braid family (exact branched-trefoil group plus free component factor); rank-zero G or planar ribbon G (exponential); modifications only to paired-site boundaries in the dihedral stock (sphere endpoints are plane pieces on a tree); changing only one hub from its coherent sphere seed (exponential). No cap gadgets or arbitrary presentation substitutions without a native realization.
+
+Deliver a concrete candidate with explicit permutations or a repeatable native move, proof of full normal generation, and endpoint multiplicity accounting. If not achieved, give the exact mathematical obstruction and the smallest remaining realization problem. Do not claim the active research goal is solved.
+
+codex
+I’ll read the graph-map and port-contraction results, then test the proposed realizations within the native permutation constraints. I’ll write the constructions, proofs, and explicit gaps to the requested worklog.
+exec
+/bin/zsh -lc "pwd; rg --files -g 'AGENTS.md' -g '*fixed-link-dihedral*' -g '*pole-ring*' -g '*native-tight*' -g '*proper-immersion*'" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+/Users/sasha/Research/tetrahedral-enumeration
+worklogs/pole-ring-permutation-actions.md
+worklogs/proper-immersion-realization-prompt.txt
+worklogs/proper-immersion-realization-summary.txt
+worklogs/pole-ring-spectral-endpoints.md
+worklogs/proper-immersion-realization.log
+worklogs/fixed-link-dihedral-alignments.md
+native-tight-label-factors.md
+native-tight-block-registration.md
+
+exec
+/bin/zsh -lc 'cat worklogs/fixed-link-dihedral-alignments.md' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+# Factorially many compatible identifications of three planar links
+
+Let \(d\) be the number of indices, and put \(q=3d+1\). On the gaps \(z,U_i,V_i,W_i\) use the three permutations
+\[
+ A(z)=z,\quad A=\prod_i(W_{g^{-1}i}\;U_i\;V_i),\qquad
+ B=(z\;V_1\;\cdots\;V_d)\prod_i(U_i\;W_i),\qquad
+ D=(z\;U_{\tau^{-1}1}\;\cdots\;U_{\tau^{-1}d})\prod_i(V_i\;W_{\tau^{-1}i}).
+\]
+In the formula for \(A\) the product specifies its action off \(z\). Write \(k=\tau^2g^{-1}\tau^{-1}\). Suppose first that \(g,k\) consist of fixed points and disjoint adjacent transpositions in the indicated linear order. Every pair of the three permutations gives its required connected plane dessin, with the positive rotations at the first part and inverse rotations at the second. The \(BD\) map consists of two hubs joined by the edge \(z\) and by \(d\) length-three paths. The path starting in \(V_j\) ends in \(U_{\tau^{-1}j}\). The two positive lists agree in this path order.
+
+In \(AB\) each \(a_i\) receives a spoke \(V_i\) from the \(B\)-hub. The remaining circuits run from \(a_i\) via \(U_i,W_i\) to \(a_{g i}\). At each \(a_i\) the positive order is incoming circuit edge, outgoing circuit edge, spoke. In \(AD\) the spokes are \(U_i\) from the \(D\)-hub. Its remaining circuits run from \(a_j\) via \(W_{g^{-1}j},V_{\tau g^{-1}j}\) to \(a_{\tau g^{-1}j}\). Here incoming, outgoing, spoke is \((V_j,W_{g^{-1}j},U_j)\), the same cyclic order at \(a_j\). The hub sees the second permutation of circuits in the transported \(V\)-order as \(k\). In each map a circuit uses one or two consecutive hub spokes. Each can be embedded in a separate sector, with the specified circuit orientation; at two spokes the positive cyclic order of the spoke ends has only one possibility. The remaining \(z\)-spoke ends at a leaf in both these maps. This gives the actual three plane rotations. In particular, for fixed \(g,k\) all three rooted pair maps have fixed isomorphism types, taking the \(z\)-edge and the parts as roots. [Native six-layer realization](pole-ring-permutation-actions.md)
+
+The triangle rows in the three-vertex presentation are
+\[
+ (a_0,b_0,d_0),\quad(a_i,b_i,d_0),\quad(a_i,b_0,d_i),\quad(a_{g i},b_i,d_{\tau i}).
+\]
+Killing the tree edges \(a_0,b_0\) makes \(d_0=1\); the middle two rows solve \(b_i=d_i=a_i^{-1}\). The remaining full group is
+\[
+                  \langle a_i\mid a_{g i}=a_{\tau i}a_i\;(i=1,\ldots,d)\rangle .
+\]
+This calculation applies to general \(g,\tau\) whenever the stated pair rotations are planar. The three links already verified do not by themselves certify spherical links at every remaining true vertex, or a sphere table. [Full dihedral orbit calculation](dihedral-alignment-groups.md)
+
+For an explicit example take \(d=6\), \(g=(1\,2)(3\,4)(5\,6)\), \(\tau=(1\,3\,5)(2\,6\,4)\). The order of the \(U\)'s at their hub is \(5,4,1,6,3,2\), and \(k=g\).
+
+For \(d=6l\) fix the adjacent transpositions \(g\) and choose \(\tau\) so that all orbits of \(\langle g,\tau\rangle\) are regular six-point orbits of the group \(\mathfrak S_3\), with the order-three element acting as \(\tau\). Then \(\tau^3=1\), \(g\tau g=\tau^{-1}\) and \(k=g\). All such \(\tau\) form one orbit of the centralizer of \(g\). The pointwise action centralizer for one regular orbit is the six-element opposite regular group; identical orbits may also be permuted. The count is therefore
+\[
+ \frac{2^{3l}(3l)!}{6^l l!}=\exp(2l\log d+O(d)).
+\]
+With \(d=3l\), choose \(l\) fixed points and \(l\) adjacent transpositions of \(g\). Pair each fixed point with a transposition to form the natural three-point \(\mathfrak S_3\)-orbits, parametrized by \(2^l l!\) choices of \(\tau\). The full groups in these two constructions are respectively \(F_{2l}\) and \(F_l\).
+
+These choices survive simultaneous gap renaming. The distinctive \(A\)-singleton is \(z\); its distinguished location at the \(B\)-hub orders all \(V_i\). The cycle of \(A\) at \(V_i\) identifies its preceding \(U_i\) and the \(B\)-cycle there identifies \(W_i\). The \(D\)-cycle at \(W_i\) then reads \(V_{\tau i}\). Conversely, forgetting the finite pole-layer markings from the resulting \(6q\)-tetrahedron table costs at most \(C^q\) in this count. The logarithmic entropy above matches, up to \(O(d)\), one \(\log d\) per free generator. A sphere lower bound would require a recovery argument after eliminating this free group, or a different family with much smaller full group.
+
+## A free quotient and a permutation extension
+
+Let \([i]\) denote the orbit under the fixed pair \(g,k\). The graph with one edge \([\tau i]\to[i]\) per slot has components the orbits of \(g,\tau\), since \(k\) is a word in them. Give each vertex a generator \(x_{[i]}\), killing one root per component. Send \(a_i\) to \(x_{[\tau i]}^{-1}x_{[i]}\). The relations hold because \([gi]=[i]\) and \([\tau gi]=[k\tau gi]=[\tau^2i]\). Products of these edge differences along root paths generate every remaining vertex generator. Thus \(Q\) maps onto \(F_{c(g,k)-c(g,\tau)}\), where \(c\) counts joint orbits. A finite endpoint must preserve each fixed component.
+
+For longer cycles let \(C=(1\cdots d)\). In \(A^{-1}B\) the \(W\)'s have the cycles of \(g^{-1}\); the remaining entries alternate \(U,V\) with first-return cycle sizes given by \(Cg\), apart from \(z\) subdividing one interval. In \(A^{-1}D\) the \(V\)'s have the cycles of \(g\tau^{-1}\) and the remaining entries have the cycles of \(Ck\), by transporting along \(\tau\). Both pair maps are connected. Their exact Euler plane tests are
+\[
+               c(g)+c(Cg)=d+1,\qquad c(k)+c(Ck)=d+1 .
+\]
+The \(BD\) drawing holds for all choices. Thus \(g,k\) must be noncrossing permutations with cycle orientations induced by \(C^{-1}\). For fixed \(g,k\), the choices of \(\tau\) extend their prescribed permutation action of \(L=\langle g,t^2g^{-1}t^{-1}\rangle<F(g,t)\) to the full free group. The folded based core of \(L\) has a \(g\)-loop at the base \(o\), a \(t\)-edge from \(o\) to \(v\), and parallel \(g,t\)-edges from \(v\) to \(w\).
+
+## Branched trefoil covers when the two fixed permutations agree
+
+When \(k=g\), the action satisfies \(t^2=gtg\), with \(t\) acting as \(\tau\). This is the trefoil group, with braid generators \(t g^{-1},g\) satisfying the braid relation and with \(g\) a meridian. The presentation complex lifted on the sheets of an action orbit has vertices \(i\), arrows \(G_i:i\to gi, T_i:i\to\tau i\) and disks along the paths
+\[
+                  T_iT_{\tau i}=G_iT_{gi}G_{\tau gi}.
+\]
+Filling the lifted meridian slope gives the irregular branched trefoil cover corresponding to this orbit. Its fundamental group is obtained by capping every lifted \(G\)-cycle: one meridian lift per boundary torus suffices and the others on that torus are conjugate. The filled \(G\)-cycles form disjoint disks, each contractible to its own point. The resulting groupoid has vertices the \(g\)-cycles, arrows \(T_i:[i]\to[\tau i]\), and relations \(T_iT_{\tau i}=T_{gi}\). Identifying the remaining vertices within each action orbit adds one free generator per vertex beyond the first. With \(a_i=T_i^{-1}\) the relators are exactly \(a_{gi}=a_{\tau i}a_i\). Consequently \(Q\) is the free product of the fundamental groups of these branched covers with \(F_{c(g)-c(g,\tau)}\). In the single cyclic case \(\tau=g^2\), with \(g\) a full cycle, this recovers the cyclic Sieradski presentations of branched trefoil covers. [Cyclic Sieradski manifolds, Theorem 1.4 and introduction](https://msp.org/pjm/2016/284-1/pjm-v284-n1-p01-p.pdf)
+
+## A graph map with three-edge paths
+
+Put \(h=\tau g^{-1}\), so that \(\tau=hg\) and \(k=\tau h\tau^{-1}\). Let \(K\) be the bipartite incidence graph of the cycles of \(g,k\), and \(G\) the analogous graph of \(g,h\). In each graph direct each edge from its \(g\)-vertex to its other vertex and give it the slot name \(i\). Write \(E_i\) for the edges in \(G\). The map \(f:K\to G\) fixes the \(g\)-vertices, sends the \(k\)-vertex of \(i\) to the \(h\)-vertex of \(\tau^{-1}i\), and sends edge \(i\) to
+\[
+                 E_i E_{h^{-1}i}^{-1}E_{\tau^{-1}i}.
+\]
+The first turn is at a single \(h\)-vertex, and the next at a single \(g\)-vertex because \(\tau^{-1}=g^{-1}h^{-1}\). The vertex map is a bijection. Cone off \(K\) along \(f\), using one cone tip per component of \(G\). The spoke edges form a spanning forest since the vertex map is bijective. Collapsing them gives one generator \(x_i\) per edge and the relations \(x_i x_{h^{-1}i}^{-1}x_{\tau^{-1}i}=1\). At \(i=\tau j\) this says \(x_{gj}=x_jx_{\tau j}\), exactly the displayed group under \(x_i=a_i^{-1}\).
+
+In particular if \(g,k\) are jointly transitive, both graphs are connected, with the same rank \(d-c(g)-c(k)+1\). The exact quotient is \(\pi_1G/\langle\!\langle f_*\pi_1K\rangle\!\rangle\). The source graph \(K\) has an actual plane drawing by using the two noncrossing partitions on opposite sides of the order circle. A transitive specified action of the subgroup \(L\) above, based at a slot with stabilizer \(P\), extends precisely via index-\(d\) subgroups \(H\le F(g,t)\) with \(H\cap L=P\). Indeed the cosets reached by \(L\) already number \([L:P]=d\), so fill the whole action and determine its based identification.
+
+If the rank is zero the group condition is automatic. The rooted tree \(G\) with its cyclic orders \(g,h\) has at most \(C^d\) possibilities as an oriented map. Its rotations recover \(\tau=hg\) and \(k=\tau h\tau^{-1}\). One dart of the specified connected pair \(g,k\) fixes the alignment back to the original slots. Thus the tree sector has only exponentially many completions even before testing an additional sphere condition. The same counting argument applies if the ribbon map on \(G\) is planar and connected at higher rank.
+
+## Injective cycle maps and normal generation
+
+In the connected case write \(r=\operatorname{rank}\pi_1K=\operatorname{rank}\pi_1G\). If \(Q=1\), the image of \(f_*\) normally generates the target free group. In particular its image in the target abelianization has rank \(r\). The subgroup \(J=f_*\pi_1K\) is free of rank at least \(r\) by this abelianization, and at most \(r\) because it is generated by the images of a basis. A surjection between finitely generated free groups of equal rank is an isomorphism by Hopficity. Thus \(f_*\) is injective. A surjection onto the entire target also suffices for the sphere condition; the normal-generation test allows a proper image.
+
+For example, on a free basis \(x_1,\ldots,x_r\), choose \(i\ne j\) and send
+\[
+                x_i\longmapsto x_i^2x_j^{-1}x_i^{-1},
+                \qquad x_k\longmapsto x_k\quad(k\ne i).
+\]
+The image normally generates: killing the fixed generators reduces the displayed word to \(x_i\). The map is injective by the preceding equal-rank argument. Its image is proper: in the folded core described above, with \(t=x_i\) and \(g=x_j\), the \(t\)-edge from the base is not a loop. Attach the other fixed-generator loops at the base without any further folds. Compositions of these endomorphisms still have normally generating images; the normal closure of \(\varphi\psi(F_r)\) in \(\varphi(F_r)\) is \(\varphi(F_r)\), whose own image normally generates the ambient group. Realizing such maps with actual permutations and a counted inverse would be a separate construction.
+
+exec
+/bin/zsh -lc "cat worklogs/pole-ring-permutation-actions.md; sed -n '1,220p' native-tight-label-factors.md" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+# Permutation actions on a ring of pole edges
+
+Fix \(s\ge3\) pole positions in cyclic order and \(q\) station gaps. For each pole edge \(e_i=(v_i,v_{i+1})\) and gap \(j\in[q]\), take one oriented tetrahedron joining the two intervals \(e_i\) and \(j\). Glue the faces at each pole end to the next pole-edge tetrahedron of the same gap, matching the station interval pointwise. At the other two faces glue the end of gap \(j\) to the start of gap \(f_i(j)\), fixing the two corners of \(e_i\), for an arbitrary \(f_i\in\mathfrak S_q\). Orient by the join of two oriented intervals. When all permutations equal one \(q\)-cycle this is the join of two circles. Every table has \(sq\) tetrahedra; its dual graph is connected precisely when the \(f_i\) act transitively together. Its flag stabilizer then has index \(12sq\) in \(\Gamma=A_4*_{C_3}S_3\).
+
+## Full group from the cycle partitions
+
+At pole position \(i\) take a black vertex for each cycle of \(f_{i-1}\), a white vertex for each cycle of \(f_i\) and one edge \(j\) joining the cycles containing \(j\). Give the black vertices rotations \(f_{i-1}\) and the white vertices rotations \(f_i^{-1}\). Its capped ribbon surfaces are the links of the true vertices at this position. The connected components are the orbits of \(\langle f_{i-1},f_i\rangle\). On an orbit of size \(b\) the Euler characteristic is
+\[
+            c(f_{i-1})+c(f_i)+c(f_i^{-1}f_{i-1})-b ,
+\]
+with all cycle counts restricted to the orbit. In the tetrahedron link the two kinds of pole-edge germ give the black and white vertices, the station-gap triangles give their ribbons and the remaining radial corners are the complementary faces.
+
+Suppose that all these capped surfaces are spheres. Define a finite polygonal complex \(X\) from the underlying cycle partitions.
+
+* At position \(i\) put one vertex for each joint orbit of \(f_{i-1},f_i\).
+* Across layer \(i\) put a directed edge for each cycle of \(f_i\), joining its two containing joint orbits.
+* For each gap \(j\) attach one \(s\)-gon going once round the layers, following the cycle containing \(j\) at each step.
+
+The fundamental group of the truncated triangulation equals \(\pi_1X\). Thus among cyclic orders giving planar polar links the full group depends only on the cycle partitions. The sphere condition is exactly \(\pi_1X=1\); duality for the truncated manifold then includes the links at the station vertices. [Native sphere criterion](../sphere-subgroup-upper-bound.md)
+
+To prove the formula, contract the \(q\) disjoint dual disks about the true station-gap edges, whose boundaries run around the fixed pole ring. The resulting graph has vertices \(j\) and arrows \(E_{i,j}:j\to f_i(j)\). Its pole-edge relations cap every monochrome cycle. Its radial-edge relations cap the alternating circuits which follow one \(i-1\) arrow and one reverse \(i\) arrow. The two consecutive colours, with both monochrome disk sets and all their alternating disks, form the surfaces above: on a joint orbit there are \(b\) vertices, \(2b\) arrows and the three indicated sets of disks.
+
+Temporarily give each two-colour surface its own copies of the gap vertices and disks. Connect consecutive surfaces by a cylinder on each shared monochrome disk. This graph of spaces has simply connected vertex surfaces and contractible edge disks. Its group is the fundamental group of the graph in the first two bullets. For each \(j\) its copies round the layers are linked by a transverse circuit of cylinder segments. Attach a disk to each of these \(q\) circuits. Contracting a spanning path of each circuit and using its disk kills its final segment. The cylinder squares now identify both copies of every monochrome arrow, and the duplicate disk relations agree. This gives the original dual group presentation. In the graph of spaces the transverse circuits project precisely to the polygons of \(X\).
+
+## Six layers with three full cycles suffice
+
+Let a contracted bipartite four-coloured sphere crystallization on \(2q\) vertices have matchings \(1,A,B,D\), with the two vertex classes identified using colour zero. Contracted means there is one true vertex of each triangulation colour. Its three residues of colours \((0,A,B),(0,B,D),(0,D,A)\) are therefore connected plane bipartite maps after the standard dessin conversion. For example the first has black rotations \(A\), white rotations \(B^{-1}\), and one named edge for each gap \(j\).
+
+Such a map supplies one cyclic order \(H_{AB}\) of all its edges in which the cycles of \(A\) form a noncrossing partition with their given order, and the same holds for \(B\). At each white corner draw an arc from one incident black vertex to the next, following the two corresponding edge sides and passing through the white corner. The interiors of all these arcs can be made disjoint from each other and from the original edges. Their graph on the black vertices is connected: at every white vertex the bypasses connect all its neighbours. Take a spanning tree, including a single black vertex if applicable. A small disk neighbourhood of the tree and black vertices has boundary crossing every original edge exactly once, near its black endpoint. Its complementary disk contains every white vertex. The two disk orientations are opposite, so the induced cyclic order agrees with \(A\) on the black blocks and \(B\) on the white blocks. Equivalently the two corresponding full-cycle polar maps are planar; this follows directly by drawing the respective disjoint stars against the common boundary circle.
+
+Use the six bank permutations
+\[
+                 H_{DA},\ A,\ H_{AB},\ B,\ H_{BD},\ D .
+\]
+By a simultaneous relabelling take \(H_{DA}=(1\ 2\ \cdots\ q)\). All polar links are spheres. Every pair of adjacent banks contains a full cycle, so every pole position has a single vertex in \(X\). The three full-cycle edges form a forest of three disjoint edges. Contracting them gives a triangle complex on three vertices, with edges the cycles of \(A,B,D\) and one triangle per gap \(j\), using its incident three blocks. This is the subcomplex of triangles opposite colour zero in the original crystallization. In the complement of the open star truncated at its colour-zero vertex, normalization of the barycentric coordinates on the three other colours retracts to that subcomplex; the formulas agree on all paired faces. Equivalently remove the colour-zero point and retract there. Its link is a sphere and its removal preserves the original trivial fundamental group. Hence the six-bank flag action satisfies the full sphere condition.
+
+The \(6q\)-tetrahedron table recovers its input with at most \(C^q\) ambiguity. Mark the finite vertex and facet roles at each tetrahedron, including its layer and the directed station gap. Fixed pole-end transitions recover the \(q\) material gap edges, even when they have coincident endpoints. The remaining triangles then give all six successor permutations on those edges up to simultaneous renaming. Reading layers two, four and six recovers the four matchings \(1,A,B,D\) of the original graph. Consequently restricting to this explicit family with one prescribed reference cycle loses no possible superexponential growth: contracted sphere crystallizations already suffice at linear cost and exponential inverse loss. [Reduction to contracted sphere crystallizations](../positive-dipole-descendants.md)
+
+## Moving a cut from one partition to its neighbour
+
+In a ring alternating full cycles and local permutations, consider the consecutive rows \(G,A,H,B,J\), where \(G,H,J\) are full cycles. Suppose all pole links are planar. Let \(T\) be a union of whole \(A\)-blocks. Of the \(B\)-blocks, exactly one, \(v\), has gaps on both sides of \(T\). Require \(v\cap T\) to be a cyclic interval of \(v\). Choose an \(A\)-block \(u_1\) in \(T\) and an \(A\)-block \(u_0\) outside. The operation merges \(u_1,u_0\) and splits \(v\) into \(v_{\rm in}=v\cap T\) and \(v_{\rm out}=v\setminus T\).
+
+Choose the two successor slots \(i\in u_1,j\in u_0\) for the merger. Set \(A'=A(i\ j)\). At \(B\), exchange the successors of the last gap of each of the two cyclic intervals of \(v\). This gives \(B'\) with the desired blocks in their inherited orders. These are four changed image positions in the two original banks. With all three full cycles fixed, the exact planarity test is that \(i,j\) lie in a common cycle of \(A^{-1}G\) and in a common cycle of \(A^{-1}H\). At a full neighbour \(P\), the \(A\)-vertex count drops by one and the face permutation becomes \((i\ j)A^{-1}P\). Planarity persists precisely when that transposition splits a face. At either full neighbour of \(B\), connectivity persists under the block split and the vertex count increases by one. The face count must decrease by one, since the other possibility would give Euler characteristic four for a connected orientable surface.
+
+When the test passes, the complete fundamental group is unchanged. Contract the intervening full-cycle edge \(H\) of the polygonal complex. Write \(a_u,b_v\) for directed edges at the two consecutive stages, with path products in traversal order. The path \(h=a_{u_1}^{-1}a_{u_0}\) is a loop at their middle vertex. On the \(T\) side use new edges \(a'_u=a_u h\) and \(b'_v=h^{-1}b_v\). Use the old edges on the other side. The two names at the merger agree because \(a_{u_1}h=a_{u_0}\). These substitutions take each new polygon subpath to its old subpath by free reduction. Conversely \(h=b'_{v_{\rm out}}(b'_{v_{\rm in}})^{-1}\) recovers the omitted loop. Multiplication on the appropriate side by \(h^{-1}\) or \(h\) recovers all original edges. The substitutions are inverse and fix the other rows, so they identify the two polygon groupoids with all their relations. Every legal move on a sphere therefore gives another sphere at the same index.
+
+For \(T=\{i\}\) this transfers a singleton from \(A\) to \(B\), provided \(B(i)\ne i\). Its possible \(A\)-merger slots are exactly the other gaps in the intersection of the two face cycles in the test. If \(A\) is the identity, every other slot passes. This evaluates the choices at that state. Applying the entropy criterion to a family still requires controlling incoming multiplicities and the average number of choices. [Bounded-support entropy criterion](permutation-sphere-switch-entropy.md)
+
+
+## Counting transfers after choosing new full cycles
+
+Fix \(q\ge2\) and \(C=(1\,2\,\ldots\,q)\). Use triples \((A,B,D)\) of permutations of the named gaps with the following properties.
+
+* The \(A\)- and \(D\)-cycles are noncrossing in \(C\), each with its inherited cyclic order.
+* The dessins on \(A,B\) and on \(B,D\) are connected and planar, with the rotation conventions above.
+* The triangle complex on the blocks of \(A,B,D\), with one triangle per gap and the three vertex positions distinguished, has trivial fundamental group.
+
+Denote this set by \(U_q\). Each triple gives an actual sphere by taking \(C,A,H_{AB},B,H_{BD},D\) as the six layers. Choose either missing full cycle by the plane construction above. The terminal table recovers the triple up to at most \(C_0^q\) possible markings, with a rotation of the named reference cycle among them. Thus \(S_{6q}\ge C_0^{-q}|U_q|\). View the three disjoint permutation banks as positions of one permutation on \(3q\) letters. The support condition for the entropy inequality can be imposed on those parameter positions. One can choose the two missing full cycles afresh for each endpoint.
+
+Fix in advance one gap \(\ell(j)\ne j\) for every \(j\). Call \(j\) eligible if \(B(j)=j\) and its \(A\)-block contains \(\ell(j)\). Let \(F_j\) be the cycle of \(B^{-1}D\) at \(j\). Every \(i\in F_j\setminus\{j\}\) gives a move within \(U_q\). Splice \(B'=B(i\ j)\), and split \(j\) from its old \(A\)-block as a singleton by exchanging its successor with that of its predecessor. Fix \(D\). Splitting off the singleton preserves noncrossing with \(C\). In the \(AB\) map remove the pendant edge \(j\) and its old \(B\)-leaf. Insert \(j\) as a new \(A\)-leaf at the specified \(B\)-slot. This gives the required connected plane drawing. The \(BD\) graph stays connected when the two \(B\)-vertices merge, and the common face cycle condition precisely compensates for that merger in its Euler characteristic. The groupoid calculation above, in the reverse cyclic order if needed, preserves the full trivial quotient. Indeed a polygon may be traversed backwards and both edge names inverted to put the merged block layer before the split one. The subsequent choice of full cycles has no effect on this triangle complex.
+
+At the pivot position \(j\) in the \(B\)-bank the new values \(B(i)\) are distinct. The move changes four parameter positions. From the new triple and this pivot recover \(i\) as the predecessor of \(j\) in \(B'\), giving the old \(B\) uniquely. The old \(A\) inserts \(j\) in the new block of \(\ell(j)\), at its unique place in the order \(C\). This gives incoming multiplicity one, uniformly in \(q\). The bounded-support entropy inequality applied on these banks gives
+\[
+ \log |U_q|\ \ge\ \frac1{16}\,\mathbb E_{U_q}
+                 \sum_{j\ {\rm eligible}}\log |F_j|.
+\]
+Averaging over independent uniform choices of \(\ell(j)\ne j\) gives the same bound with the sum replaced by \(\sum_{j:\ B(j)=j} (|A(j)_{\rm block}|-1)\log|F_j|/(q-1)\). Here \(A(j)_{\rm block}\) denotes the cycle of \(A\) containing \(j\); the last formula concerns the uniform distribution on all of \(U_q\). The move count applies with no assumption about the sizes of these blocks or faces. A superlinear lower bound for the weighted sum in expectation remains open. [Entropy inequality](permutation-sphere-switch-entropy.md)
+
+
+## The polygon complex inside the native manifold
+
+Choose the midpoint \(m_j\) of each true station-gap edge. In the tetrahedron indexed by \((i,j)\) take the triangle from \(m_j\) to the pole edge \(e_i\). For fixed \(j\) the radial sides glue cyclically through the fixed pole-end faces, forming the fan of a parameter \(s\)-gon. All other tetrahedron face identifications meet these triangles only on their outer pole edges and endpoints. Different fan interiors are disjoint. Their outer edge copies correspond to the cycles of \(f_i\), and their corner copies to the joint orbits of the two incident permutations. The embedded union is precisely the polygon complex \(X\) above, with all boundary identifications included. It avoids the true station vertices. When the polar links are spherical, it therefore lies in the orientable manifold locus regardless of the other links.
+
+In the six-layer construction each auxiliary full-cycle pole edge is an embedded arc between distinct pole levels. The three such closed arcs are pairwise disjoint. Collapsing them takes place in disjoint regular ball neighbourhoods. The quotient of a PL three-ball by a tame interior arc is again a three-ball with its original boundary, as follows by taking the arc's regular neighbourhood and its concentric shells. On \(X\) the same collapse removes the three alternating sides of each parameter hexagon, yielding exactly the triangle complex with its given block identifications. Consequently each of its subcomplexes has an actual orientable three-manifold regular neighbourhood which retracts to that subcomplex. This conclusion requires the stated planar polar links and does not require prior information about the full group.
+# Tight sets of paired edges give connected-sum factors
+
+Let \(T\) be a plane page graph of a fully paired genus-\(r\) Heegaard diagram. Each label occurs on two directed edges. Assume the cycle-label map \(H_1(T;\mathbb F_2)\to\mathbb F_2^r\) has rank \(r\), as it does for a sphere. Both spaces have dimension \(r\). Write \(T_X\) for the spanning subgraph on both edges of every label in \(X\), and call \(X\) **tight** if its graphic rank is \(|X|\). The normalized incidence columns \(B_j,B_j+e_j\) give
+\[
+  \operatorname{rk}_T(E_X)=|X|+\operatorname{rank} B_{\bar X,X}.
+\]
+Thus the tight sets are exactly the unions of strongly connected components closed under successors in the directed graph \(j\to i\) for \(i\ne j,\ B_{ij}\ne0\). [Page graphs and their signed words](native-higher-degree-wave-folds.md#two-plane-graphs-with-the-full-return-quotient) · [Normalized incidence](native-seed-rank-completions.md)
+
+For a graph \(G\) labelled in \(I\), let \(Q(G)=F_I/\langle\!\langle\text{signed words of all closed walks of }G\rangle\!\rangle\), allowing disconnected graphs. For **every tight \(X\)** the diagram group splits as
+\[
+                     Q(T)\cong Q(T_X)*Q(T/T_X).
+\]
+Here \(T/T_X\) contracts each connected component of \(T_X\) to a vertex and deletes its edges. The splitting comes from a connected sum of the represented closed orientable manifold.
+
+The cycle rank of \(T_X\) is \(2|X|-\operatorname{rk}_T(E_X)=|X|\). Its cycle-label image lies in the \(X\)-coordinates and injects there by the global isomorphism, hence fills them. In the actual planar attaching page take a small regular neighbourhood of each component of \(T_X\). Its boundary contours are disjoint and cross only meridian disks labelled in \(X\), recording the signed edge traversals. In each component all but one contour normally generate its cycle group because the neighbourhood is planar. The contours bound simultaneous disks on the attaching side. Indeed, after cutting that side along its complete meridian disks the page lies in a sphere with disk spots. Push spanning disks for the circles into the ball at nested levels. They remain properly embedded when its spots are reattached. One may therefore add the contour disks to the original attaching system: compressing along the additional disks and capping the additional sphere boundaries gives the same closed manifold.
+
+Cut away the meridian handles outside \(X\) and attach the contour two-handles. This connected compact orientable manifold has group \(Q(T_X)\) and vanishing rational first homology by the rank calculation. Its boundary components are spheres by duality. The [geometric block theorem](native-two-polygon-tree-presentations.md#the-known-plane-graph-and-full-rank-geometric-blocks) splits its capped manifold off as a connected summand. In the other summand the surviving attaching words are the old ones with \(X\) erased. The projected cycles of \(T\) are exactly the cycle words of \(T/T_X\): a walk in the contraction lifts after joining successive ports by paths inside the contracted components.
+
+For any tight chain \(\varnothing=D_0\subset D_1\subset\cdots\subset D_k=[r]\), the successive factors are \(Q(T_{D_i}/T_{D_{i-1}})\) on disjoint sets of new labels. Take nested regular neighbourhoods of all the \(T_{D_i}\) in the original page and add their disjoint contours before the first compression. At step \(i\) the level-\(i\) contours project onto the full normal subgroup of cycle words of the indicated minor. Their mod-two image fills the new coordinates by projection from \(D_i\), and they miss every later handle. Apply the same spherical-boundary argument on the residual summand. Thus \(Q(T)=1\) exactly when each displayed factor is trivial. Taking components in sink-first order gives this test for the strongly connected components. The minors provide cycle presentations; the proof uses the original geometric diagram throughout. The calculation applies to either page graph, and to the group presentation obtained by [changing to the third plane type](native-three-plane-map-resolutions.md#the-third-rotation-and-the-full-quotient).
+
+## Physical locations of the next component
+
+Let \(D\) be disclosed and tight, and \(X\) a nonempty minimal set of remaining labels such that \(D\cup X\) is tight. Use the complementary known map on the same physical vertices as \(T\). Its individual arms are known before their partnerships. After contracting the components of \(T_D\), **the \(2|X|\) individual known arms of \(X\) form a connected subgraph** on their incident vertices. This holds even with one vertex per boundary cuff of the disclosed ribbon neighbourhood, assigning each remaining port to its actual cuff. The target edges of \(X\) themselves may give a disconnected graph.
+
+To see why cuff vertices suffice, embed the disclosed ribbon components in the target sphere. Their incidence graph with the complementary chambers, with one edge per common boundary circle, is a tree because each circle separates the sphere. Every new target edge lies in a single chamber. After collapsing the old components, the new edge graphs in the different chambers are joined only at vertices according to this tree. Their cycle spaces therefore form a direct sum. Splitting the old component vertices into their cuff vertices preserves the cycle space on every subset of the new edges and preserves its signed cycle words up to normal generation. The cuff assignment uses just the disclosed ribbon and its marked ports.
+
+Colour each connected component of the known-arm subgraph on those cuff vertices by a distinct basis potential. The two target traversals of a true pair run from the ends of one known arm to the ends of the other, with a common choice of sign. The difference of the arm potentials is therefore the same on both traversals and these differences telescope on every target cycle. Tightness and the projection calculation give full mod-two cycle-label rank on \(X\), so both arms of each true pair belong to the same component. Its target edges also stay in that component. Each component's cycles fill its own label coordinates and the sum of the cycle ranks is \(|X|\). Thus each component has cycle rank equal to its number of labels, making its labels alone a tight extension of \(D\). Minimality leaves exactly one nonempty component. Identifying cuffs of the same old ribbon component preserves this connectivity.
+
+At a cuff with many available ports, connectivity alone leaves the positions of the selected arms unspecified. The [physical registration theorem](native-tight-block-registration.md) now bounds their total discovery cost across the chain and proves \(C^r\prod_i\lfloor b_i/2\rfloor!\), including all attachments and original port rotations. Large individual blocks remain the unresolved counting sector.
+
+## Realizing the factors by native sphere charts
+
+Take a minimal tight extension \(D\subset U=D\cup X\) in an actual sphere chart. Let \(b=|X|\), and let \(H\) be the target graph on the boundary cuffs touched by the \(2b\) new edges. Omit its isolated vertices and put \(c=|\pi_0H|\). There is an actual fully paired rank-\(b\) sphere chart with one dependency component in the chosen target plane, from which the entire paired local graph \(H\) can be recovered with at most \(C^b\) choices. A second construction gives a rank-\(b-c+1\) sphere chart with the same inverse bound.
+
+To locate the local page on an actual handlebody, take nested ribbon neighbourhoods of \(T_D\) and \(T_U\) in the original attaching page. The difference consists of old cuff collars and two strips per new label across its meridian. Cut the first handlebody along all meridian disks outside \(D\), and attach two-handles on the old contours as in the factor proof. Its boundary consists of spheres. On the exterior bank of each old cuff, its cap disk and collar make a vertex disk; the half-strips cut at the new meridians run from these disks to their prescribed spots. Replace the boundary spheres by balls carrying these same spots and patches. Reattach only the \(X\)-handles, with their original port correspondences, restoring the two strips per new label. Discard unused patches. The two spots of each new handle are on the same old sphere by the component-potential argument in the geometric block theorem. The occupied patches therefore form disjoint planar surfaces, one ribbon neighbourhood for each component of \(H\), on the boundary of the resulting handlebodies. Each meridian meets their union in two transverse intervals, one for each of its target edges.
+
+Join two \(H\) components when a label has an edge in each. This graph on components is connected. Otherwise a collection of its components would contain a nonempty proper union of whole labels and a direct summand of the cycle matroid, contradicting minimal tightness. Each such join is realized on a single meridian, so all the occupied surfaces and all \(b\) meridians belong to one genus-\(b\) handlebody. Choose a spanning tree of \(c-1\) joining labels. For each use a narrow band running just parallel to a complementary interval of its meridian between the two page intervals. It joins the two distinct page components and misses the meridian disks. Bands on distinct meridians are disjoint. Adding them makes one connected planar page with \(b+1\) boundary cuffs, retaining its four visits per meridian. The added bridges form a tree, so the normal closure of the page's cycle words is exactly the normal closure from the original components; basing paths only conjugate those images. Thus the quotient is \(Q(H)=1\). Attachment on the cuffs and capping spherical boundaries gives the three-sphere. The [four-visit re-entry](native-higher-degree-wave-folds.md#returning-to-the-native-four-visit-model) yields an actual rank-\(b\) chart. On cutting the new page along the meridian intervals, each added band joined two disk regions in previously distinct components. The page dual is therefore obtained by identifying one pair of vertices across each tree join. Every subset retains its original graphic rank, so the page in this new chart has no proper nonempty tight set.
+
+Alternatively, centre the same bands on the complementary meridian intervals, attaching their feet across the two former contour intersections. Each chosen meridian then has one interval in the page rather than two. The total visits are \(L=4b-2(c-1)\); the page is still planar with \(b+1\) cuffs and still carries the same normal subgroup. A parallel path in each bridge misses all meridians. The \(c-1\) chosen handles have degree two and the others degree four. Cancel the two-visit forest by the counted re-entry theorem to obtain a native chart of rank \(L/2-b=b-c+1\), allowing rank zero. This second chart need not have a single dependency component.
+
+In the inverse, first use the counted two-visit forest inverse when necessary. Mark which of the two pages was constructed. The disjoint co-core arcs of the added bands have their endpoints on its cuffs. They miss all meridians in the parallel construction and cross their respective meridians once in the centred construction. On the cut sphere encode the cuff endpoint counts along the transition edges, and the meridian crossing positions along the spot intervals, with the matched flags at the opposite spots. Weak compositions and the noncrossing arc pairings in the disk faces cost \(C^b\) in total. Cutting along the co-cores restores the old ribbon components. Their dual graphs across the meridian intervals give the original \(H\), with its vertex rotations, both edges of each label, and its ports. Finite signs and local roles per label specify the two complementary physical arms on the same four ports.
+
+For a count, let \(I_b\) denote all unlabelled fully paired native sphere charts at rank \(b\) whose distinguished target has no proper nonempty tight set, allowing all crossing densities. For all rank-\(r\) sphere triples in a fixed plane description the count is at most
+\[
+                 C^r\sum_{b_1+\cdots+b_k=r}\ \prod_i I_{b_i},
+                 \qquad b_i\ge1 .
+\]
+Indeed choose the rooted complementary starting map at exponential cost. Attach one local template to a distinct marked starting arm of each block, giving the templates in the order of their roots in that source. Mark the discovery-tree corners in the recovered local graph and choose its root arm in \(O(b)\) ways. The [global registration inverse](native-tight-block-registration.md) places all local arm positions on the physical source at total exponential cost. The paired template now supplies every mate, with one root alignment on its connected known-arm support even when \(H\) itself was disconnected. The choices over all blocks outside their native templates multiply to \(C^r\). The centred version gives the corresponding product of unrestricted chart counts at ranks \(b_i-c_i+1\), with the \(c_i\) profiles costing at most another exponential.
+
+It follows that the exponential upper bound for the actual single-component charts \(I_b\) is equivalent to the one for arbitrary uncoloured sphere tables, using the universal normalized chart transfer and the exponential number of compositions. For a whole chart already consisting of one component, its initial target is connected and \(c=1\); neither realization forces a smaller rank. Applying a new plane choice independently in each descendant would charge the sum of all ranks over that decomposition tree. The single-pass inverse above bounds only one level of that sum. [Universal transfer](native-two-polygon-sphere-actions.md#a-full-matching-with-one-crossing-per-curve-in-the-second-polygon)
+
+## Counting charts with small rank loss in all plane choices
+
+For one of the six ordered plane descriptions choose a sink-first ordering of the dependency components of its target \(T\). At step \(i\) let \(D\) be the union of the earlier components, \(X_i\) the new component, and \(b_i=|X_i|\). Let \(c_i\) count the occupied connected components of the local target graph \(H_i\) on the actual boundary cuffs of the disclosed target ribbon, as in the construction above. Each isolated old vertex has one vertex disk and hence one cuff. Only cuffs carrying a port of \(X_i\) enter \(H_i\). Define
+\[
+   \Delta=\sum_i(c_i-1),\qquad
+   \Delta_{\max}=\max_{\text{six plane descriptions and all sink-first orders}}\Delta .
+\]
+The centred factors are actual sphere charts of total rank \(r-\Delta\). This uses the full group splitting: a sphere has trivial factor groups, and the marked-band construction realizes each factor as a sphere. The plane choice changes the presentation by the full-quotient equivalences of the [three plane maps](native-three-plane-map-resolutions.md).
+
+There is an exact calculation for each summand. In the common vertex space of \(T\) and its complementary arm map \(F\), the mod-two sum \(s_j\) of the two incidence columns at label \(j\) is the sum of its four port vertices in either map. The \(s_j\) form a basis of the reduced vertex space. Let \(B_F\) record one of each label's two \(F\)-columns in that basis, so its other column is \((B_F)_j+e_j\). Map the occupied cuff vertices of \(H_i\) to the corresponding vertices after contracting each old \(T_D\)-component. Let \(\eta_i\) be the number of occupied cuff vertices minus the number of their distinct images. Then
+\[
+ c_i-1=\operatorname{rank}_{\mathbb F_2}(B_F)_{[r]\setminus(D\cup X_i),\,X_i}+\eta_i.
+\]
+Indeed the incidence span of the tight \(T_D\) is exactly the span of the \(s_j\) for \(j\in D\). After its contraction, the complementary edges at \(X_i\) span the \(b_i\) independent pair sums there plus the indicated rank on the remaining coordinates. On the cuff vertices before contraction these same arms are connected by the minimal-tight-extension lemma. Their graphic rank is the number of occupied vertices minus one, namely \(b_i+c_i-1\) because the target on those vertices has graphic rank \(b_i\). Identifying cuff vertices with equal images preserves connectedness and subtracts exactly \(\eta_i\) from the complementary rank. In particular a connected occupied tight subgraph at the first step is tight and connected in both maps. If the complementary plane is irreducible, any proper nonempty tight first block in this plane must therefore lose rank in the centred construction.
+
+Fix \(0<\varepsilon\le1\). Write \(J_r(\varepsilon)\) for the number of rank-\(r\) sphere charts with an irreducible distinguished plane and \(\Delta_{\max}<\varepsilon r\), allowing every first-polygon crossing density. An exponential bound on these charts is equivalent to an exponential bound on all sphere triangulations. More precisely the number of all fully paired sphere charts of rank \(r\) is bounded by
+\[
+ C_\varepsilon^r
+ \sum_{\substack{k\ge0,\ h_1+\cdots+h_k\le r\\ h_j\ge1}}
+               \prod_{j=1}^k J_{h_j}(\varepsilon).
+\]
+First apply the rank-exact construction to get irreducible charts whose ranks sum to \(r\), with total inverse cost \(C^r\). At an irreducible chart of rank \(u>0\) with \(\Delta_{\max}\ge\varepsilon u\), apply a maximizing centred decomposition. The child sphere ranks sum to at most \((1-\varepsilon)u\). Apply the rank-exact construction separately to each positive child to restore irreducibility at the same combined rank. Both inverses together cost at most \(C_1^u\), including their local profiles. The local templates are supplied in physical root order by the registration theorem, so a sink-first chronology contributes no additional ordering factor. Rank zero has just the empty chart.
+
+Each such node consumes at least \(\varepsilon u\) rank. Summing initial rank minus remaining rank over the finite tree gives \(\sum u\le r/\varepsilon\) over all rewritten irreducible nodes. Their positive terminal ranks sum to at most \(r\). There are at most \(O(r+r/\varepsilon)\) nodes including the intermediate and empty factors, since a rank-\(u\) template produces at most \(u\) components at either stage. Ordered tree shapes and unary encodings of all their ranks therefore have \(\exp(O(r+r/\varepsilon))\) possibilities. Multiplying the per-node inverse costs gives the asserted bound. The converse follows by inclusion and the uncoloured transfer above. In particular, if sphere counts have no uniform exponential bound, there are ranks \(r_j\to\infty\) and families counted by \(J_{r_j}(1/j)\) whose log counts divided by \(r_j\) tend to infinity. This follows by first fixing \(j\) in the inequality and then choosing \(r_j\). Neither the mod-two calculation nor the full-group splitting asserts a positive fraction of rank loss for every chart.
+
+For a chart with one irreducible distinguished plane, \(\Delta_{\max}=0\) holds exactly when all six plane descriptions are irreducible. Indeed, a proper first component in the complementary plane on the same vertices would have \(c_1=1\) at zero loss. Its labels would then form a proper nonempty tight set in the distinguished plane by the first-step calculation above. Passing to a plane dual also preserves irreducibility, since its off-diagonal dependency matrix is the transpose of the original one. Interchanging the targets on common vertices and taking duals reaches all six descriptions. Conversely, if every description is irreducible, every chain consists of the connected full target and has zero loss.
+
+## The full group on the complementary arms of a tight block
+
+For any nonempty subset \(X\) of the quartets, restrict a target map \(T\) and its complementary arm map \(F\) to their common occupied vertices. Let \(c_T,c_F\) be their respective component counts. The cycle-word groups satisfy
+\[
+                Q(F_X)*F_{c_F-1}\ \cong\ Q(T_X)*F_{c_T-1}.
+\]
+Here \(F_j\) on a free-product factor denotes the free group of rank \(j\). To verify this, give each vertex a potential \(t_v\), fix one of them to the identity, and introduce an independent generator \(x_j\) per label. For each directed target edge \(v\to w\) of label \(j\), impose \(t_v^{-1}t_w=x_j\). Choose a root and spanning tree in each occupied component. Eliminating the nonroot potentials by the tree leaves the non-tree cycle words as relations on the \(x_j\). The other \(c_T-1\) component root potentials multiply all potentials in their own tree on the left, so they cancel from every relation. This works even when the same \(x_j\) occurs in two components. Alternatively eliminate the \(x_j\) first. At a quartet with target edges \(a\to b,p\to q\) the remaining equation is \(t_a^{-1}t_b=t_p^{-1}t_q\). Inverting each vertex generator converts it to the equivalent equation \(t_a^{-1}t_p=t_b^{-1}t_q\) for the complementary arms. Applying the same spanning-forest calculation proves the identity.
+
+For a \(T\)-tight \(X\) the formula strengthens to
+\[
+                     Q(F_X)\ \cong\ Q(T_X)*F_{c_T-c_F}.
+\]
+Indeed the \(T_X\) incidence columns span exactly the pair sums on \(X\). Those sums belong to the span of the \(F_X\) columns. Thus the endpoints of each \(T_X\)-edge are in one \(F_X\)-component, and the complementary arms of its quartet put both \(T_X\)-edges in that same component. Every label is internal to a single \(F_X\)-component. Apply the first identity separately on each of these components, where the complementary graph is connected, and take their free product. In a sphere chart the tight-factor theorem gives \(Q(T_X)=1\), so \(Q(F_X)\) is free of the displayed rank.
+
+More generally, in a minimal tight step let \(H\) be its target on the occupied old cuffs and \(G\) its complementary physical arms with the actual label partnerships. The graph \(G\) is connected. The first identity therefore gives \(Q(G)\cong Q(H)*F_{c-1}\) for \(c=|\pi_0H|\). Hence \(Q(H)=1\) exactly when \(Q(G)\) is free of rank \(c-1\): in the reverse direction its free factor \(Q(H)\) is itself free, and the rank comparison forces it to be trivial. For an actual closed orientable mod-two homology sphere chart this tests the full sphere condition by requiring the indicated free group at every step of one complete tight chain of minimal extensions. The free-product splitting supplies the implication from the local tests to the full group.
+
+## A forest contraction on the actual block ports
+
+Both local maps on the occupied cuffs have planar rotations. To check the complementary map before making any joins, write the original target and arm maps as \((\sigma,\alpha)\) and \((\sigma,\beta)\). A subscript on an involution restricts it to the named labels and fixes all other darts. For a tight disclosed set \(D\), consider the map on **all** original darts with vertex rotation \(\sigma\alpha_D\) and edge involution \(\beta\alpha_D\). Its face rotation is \(\sigma\beta\). Its vertices are the contours of the spanning planar ribbon on \(T_D\), including disks at isolated vertices. There are \(2(r+1-|D|)-(r+1)+2|D|=r+1\) contours. The dual map is connected because on the fixed \(\sigma\beta\)-vertices all quartet incidence sums are unchanged and span the even-coordinate subspace. Euler characteristic two proves planarity. Deleting all but the next block \(X\) gives its actual complementary graph \(G\), with the first-return rotation \(\operatorname{res}_X(\sigma\alpha_D)\) on occupied cuffs. The target \(H\) uses this same rotation and its own edge matching. This argument accounts for arbitrary interleaving of old ports. [Hybrid map genus](native-seed-rank-completions.md#joint-tests-hybrid-genus-and-the-full-group)
+
+Let \(b=|X|\), let \(c\) count the components of \(H\), and put \(d=b-c+1\). Form a graph \(\Lambda\) on those components, with one directed edge per label. At a quartet with target edges \(a\to b',p\to q\), the complementary arms \(a\to p,b'\to q\) both map to the same edge of \(\Lambda\). Sending each cuff vertex to its component gives a map \(f:G\to\Lambda\); both connected graphs have cycle rank \(d\). In the rose on the \(b\) labels, \(\pi_1\Lambda\) is a free factor. In fact a spanning tree \(S\) of \(\Lambda\) gives a free basis consisting of its \(c-1\) edge letters and the fundamental-cycle words for the other edges: each such word differs from its own letter only by tree-edge words at its ends. With compatible basepoints this gives
+\[
+ Q(G)=\bigl(\pi_1\Lambda/\langle\!\langle f_*\pi_1G\rangle\!\rangle_{\pi_1\Lambda}\bigr)*F_{c-1}.
+\]
+The first factor is precisely \(Q(H)\), even when this group is nontrivial. To see the isomorphism directly, kill the \(c-1\) tree-edge letters in \(Q(G)\). In the common potential presentation, after vertex inversion, the letter on an arm \(a\to p\) is \(t_at_p^{-1}\). Write \(t_v=u_Cw_v\) in each \(H\)-component \(C\), where \(u_C\) is its root potential and \(w_v\) is the word along a chosen component tree. Killing a tree-edge letter across components \(C,D\) gives \(u_D=u_Cw_aw_p^{-1}\). These equations along \(S\) eliminate all extra root potentials and impose no relation on \(Q(H)\). Thus on a sphere block the image normally generates \(\pi_1\Lambda\) in that group. The natural free quotient sends each original edge letter to the difference of the potentials on its two component vertices, with one root potential fixed to one.
+
+The two lifts in \(G\) of each edge of \(S\) together form a forest. A mod-two cycle in these edges would project to a cycle in a tree, so its label image would be zero. The cycle-label map on \(G\) is injective: its source has dimension \(d\) and its cokernel has dimension \(c-1\) by the stable identity and the mod-two full rank of the tight factor. Contract the lifted forest. The connected plane graph \(G'\) has \(2d\) edges; for \(d>0\) it has \(d+1\) occupied vertices. Its cycle-word quotient is exactly \(\pi_1\Lambda/\langle\!\langle f_*\pi_1G\rangle\!\rangle_{\pi_1\Lambda}\), since collapsing \(S\) identifies its fundamental-cycle basis with the surviving individual labels.
+
+The other map has the same physical vertex rotations after these contractions. Write \(\eta\) for the local cuff permutation and use \(\alpha,\beta\) now on the local darts. For \(S'\subseteq S\), use the full map \((\eta\beta_{S'},\alpha\beta_{S'})\). Its faces stay \(\eta\alpha\); the forest contour formula gives \(b+c-2|S'|\) vertices. Its Euler characteristic is \(2(c-|S'|)\). Its components are planar and correspond to the components of the forest on the \(c\) old components with edge set \(S'\). For induction, switch the two edges of the next tree label in the dual, whose vertices have the fixed old face rotation. The edges belong to distinct current components. Reconnecting their four ends crosswise joins the components unless both old dual edges are bridges. In the current plane maps this latter case means both corresponding primal edges are loops. The two new \(G\)-arms would then be parallel after contracting the preceding forest, contradicting the forest property for the enlarged set. Thus the component count drops by one and the displayed Euler characteristic proves planarity again.
+
+For \(L=X\setminus S\), delete the switched edges of \(S\) from this last map. The survivor \(H'\) has the exact common rotation \(\operatorname{res}_L(\eta\beta_S)\), with original edge involution \(\alpha|_L\). The map \(G'\) has the same rotation and \(\beta|_L\). Its group \(Q(G')\cong Q(H)\) has zero mod-two first homology, so the stable identity forces \(H'\) connected for \(d>0\) and gives \(Q(H')\cong Q(G')\). These two plane maps, the full-rank rainbow-tree construction and the original quartet roles give a native rank-\(d\) chart with the full block group. In particular it represents the sphere when the block group is trivial. Rank zero gives the empty chart. All its darts are original surviving block darts. For every one of the three rotations, follow the old rotation for that type at surviving quartets and the old \(G\)-face rotation \(\eta\beta\) at erased quartets, continuing until the next survivor. Successive restrictions can therefore be composed on the original ports, including after permuting the plane types. An inverse must still recover the physical memberships and pairings of the erased quartets.
+
+There is also a geometric meaning for the complementary free-group test. Realize each connected plane component of \(H\) by its four-valent medial graph on a sphere, colouring the regions corresponding to its vertices black. Join these spheres in white faces and use the edge spots and their original reversing identifications to construct a genus-\(b\) handlebody from the cut ball. Its black surface is precisely the ribbon for \(G\), which is connected and planar by the calculation above. Its \(d+1\) cuffs give \(d\) two-handle attachments after any one is omitted. The resulting compact manifold \(Y\) has group \(Q(G)\). Its two-cell boundary map into the first homology of the meridian handlebody has rank \(d\) modulo two, so \(H_2(Y;\mathbb Z)=0\). Duality and the boundary exact sequence give one boundary component, of genus \(c-1\) by Euler characteristic. The block is spherical exactly when \(Y\) is a handlebody. Indeed if \(Q(G)\) is free, the loop theorem gives a compressing disk for every positive-genus boundary component of every remaining piece: its closed surface group cannot inject into a free group. Disk cutting preserves vanishing second homology and gives pieces with free fundamental group, as seen by reattaching a one-handle. Each piece has connected boundary; compression terminates with sphere-boundary pieces with zero first Betti number and hence trivial free group. Capping and applying Poincaré gives balls. Reattaching the one-handles proves the assertion. No quantitative bound on a complete disk system for \(Y\) is used in the count.
+
+Given a paired local block on \(b\) labels and its cuff rotations, the contracted maps and their facial presentation can be constructed in \(O(b)\) pointer operations. Find the \(H\)-components by a graph traversal, take a spanning tree of \(\Lambda\), and traverse each hybrid permutation cycle once, recording the surviving darts in order. For \(d>0\) this gives \(d\) generators and \(d+1\) facial rows with exactly \(4d\) visits in total. This bound starts from the supplied block and covers the unmarked maps.
+
+Consequently a closed orientable mod-two homology sphere chart represents \(S^3\) if every minimal block of one complete tight chain has \(b-c+1\le1\). At rank zero the block group is trivial. At rank one its connected arm graph has two edges on two vertices. A spanning tree leaves one fundamental cycle of length at most two. Mod-two full rank makes its signed exponent on the sole generator odd, so that exponent is \(1\) or \(-1\). The full block group is trivial, and the tight free-product decomposition gives the assertion regardless of the original block sizes.
+
+At reduced rank two, mod-two full rank alone permits \(C_3\). For an explicit native chart use two quartets \(a,b\), each with standard involutions \(\beta=(B\,\bar R)(\bar B\,R)\) and \(\alpha=(B\,\bar B)(\bar R\,R)\). Give their darts the common rotation
+\[
+ (aB, b\bar R,b\bar B)\;(a\bar R,a\bar B,bB)\;(aR,bR).
+\]
+Both maps are connected with three vertices, four edges and three faces. The arm faces have cyclic words \(a^2b^{-1},a^{-1}b^{-1},a^{-1}b^2\). They give \(b=a^{-1}\) and \(a^3=1\), so the full group is cyclic of order three and its mod-two first homology vanishes.
+
+codex
+The tree-of-digons candidate has an exact obstruction when paired with the cone-graph basis: in a leafless native map, the digon images collectively traverse every target edge three times, but a fundamental cycle basis uses each non-tree edge only once. Individually conjugating those basis elements does not fix this, because immersion makes each digon image cyclically reduced.
+
+I’ll write out that obstruction and a necessary-and-sufficient permutation test for normalizing a three-edge graph map. This isolates the constraints a different normally generating family would need to satisfy.
+exec
+/bin/zsh -lc "ls worklogs/proper-immersion-realization-result.md; rg --files -g AGENTS.md -g '"'!worklogs/**'"'" in /Users/sasha/Research/tetrahedral-enumeration
+ exited 1 in 0ms:
+ls: worklogs/proper-immersion-realization-result.md: No such file or directory
+
+apply patch
+patch: completed
+/Users/sasha/Research/tetrahedral-enumeration/worklogs/proper-immersion-realization-result.md
+diff --git a/worklogs/proper-immersion-realization-result.md b/worklogs/proper-immersion-realization-result.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..05dfb73e777c03bbbd5452c1ef67580bace72da4
+--- /dev/null
++++ b/worklogs/proper-immersion-realization-result.md
+@@ -0,0 +1,117 @@
++# Proper immersion realization: an exact obstruction and a normalization test
++
++Status: **no superexponential sphere family is constructed here**. The result is a sharp obstruction to one precise combination of the proposed constructions: a leafless tree of digons cannot map its digon basis to individually conjugated **graph fundamental-cycle generators** of the target by the native map. This includes the natural triangle basis of a subdivided cone graph. It does not rule out conjugates of an arbitrary algebraic free basis, more complicated normally generating words, or sources with bridges or leaves.
++
++This note uses the exact graph map and full-group calculation in [fixed-link-dihedral-alignments.md](fixed-link-dihedral-alignments.md), the six-layer realization and marking recovery in [pole-ring-permutation-actions.md](pole-ring-permutation-actions.md), and the actual-port contraction in [native-tight-label-factors.md](../native-tight-label-factors.md# a-forest-contraction-on-the-actual-block-ports) (the section titled “A forest contraction on the actual block ports”). No census or unrestricted presentation substitution is used.
++
++## 1. Native maps have a rigid occurrence budget
++
++Permutations act on the left, with rightmost factors applied first. Put
++
++\[
++ h=\tau g^{-1},\qquad k=\tau h\tau^{-1},\qquad
++ f(i)=E_iE_{h^{-1}i}^{-1}E_{\tau^{-1}i}.
++\]
++
++Assume the incidence graph of \(g,k\) is connected. The target is the incidence graph of \(g,h\); both graphs have rank
++\(r=d-c(g)-c(h)+1\). The source vertices and target vertices are bijectively matched as in the cited calculation. The quotient by the normal closure of the image is exactly the full group \(Q\), not merely its abelianization.
++
++Every target edge appears exactly three times in the entire collection of source-edge paths: once in the first position, once negatively in the middle position, and once in the last position. Each of these position assignments is a bijection.
++
++If every cycle of \(g,h\) has length at least two, every displayed path is reduced. Indeed cancellation of its first pair means \(h^{-1}i=i\), and cancellation of its last pair means \(g^{-1}h^{-1}i=h^{-1}i\). At a source \(g\)-vertex the first-edge assignment is the identity on its incident germs. At a source \(k\)-vertex the last-edge assignment is \(i\mapsto\tau^{-1}i\), bijectively onto the incident germs of its matched \(h\)-vertex. Thus the subdivided map is an immersion, including at the original vertices. In particular, the image of an immersed closed source circuit is cyclically reduced, with no shortening even at its closing turn.
++
++This occurrence budget is a constraint on **actual paths before contracting a target tree**. Free reductions in a rose presentation must not be used to discard it.
++
++## 2. Obstruction for a tree of digons
++
++Here a tree of digons means the graph obtained by replacing each edge of a tree by two parallel edges. Its \(r\) digons partition its \(2r\) edges. It has no degree-one vertices, so the preceding immersion assertion applies whenever it is a native source. More generally the same argument applies to any bridgeless cactus source, with its edge-disjoint circuit basis.
++
++**Proposition.** Let \(K\) be a native tree of digons, with \(r>0\). There is no spanning tree \(T\) of the target \(G\) such that, up to permutation and inversion, each digon image represents a conjugate of one of the fundamental-cycle basis elements associated to \(T\).
++
++**Proof.** Orient each digon once and read its image cyclically. Each image has length six and is cyclically reduced. Because the digons partition the source edges, the combined images traverse each target edge exactly three times, counting either orientation.
++
++For a non-tree edge \(e\), the cyclically tightened representative of its fundamental-cycle generator is the simple circuit consisting of \(e\) and the unique tree path between its endpoints. It traverses \(e\) once and traverses no other non-tree edge. Conjugacy of nontrivial elements in a graph identifies their cyclically reduced circuits up to cyclic shift; inversion reverses them. Consequently, if the proposed conjugacy condition held, the combined digon images would traverse each non-tree edge exactly once. This contradicts the three-traversal budget. There are \(r>0\) non-tree edges. QED.
++
++The proof is independent of the target ribbon genus, orientations of the individual digons, and the lengths of based conjugating words. A long based conjugator disappears on cyclic tightening; it cannot contribute the two missing traversals because the digon image is already cyclically reduced. In addition, each proposed target fundamental circuit would have to have length exactly six.
++
++**Application to the cone candidate.** Subdivide every edge of the cone on a loopless graph \(B\) once, to make the target bipartite. Take the spanning tree consisting of all subdivided spokes and one half of each subdivided \(B\)-edge. The non-tree edges give the natural six-edge triangle circuits, one per edge of \(B\). These circuits are indeed a free basis and normally generate. Nevertheless a native tree-of-digons source cannot realize their individually conjugated conjugacy classes. In fact each of the two halves of a \(B\)-edge occurs in only its own triangle, giving the same contradiction separately on both halves.
++
++This is a different obstruction from smoothing adjacent head/tail pairs at the private-spoke root. It does not assume that failed normalization or its rotation pattern. Changing only based tree-edge images and conjugating this same cycle basis cannot repair the occurrence deficit while retaining a bridgeless digon source and an immersion.
++
++### What adding bridges would have to accomplish
++
++Suppose instead that \(K\) is a cactus with \(r\) digons and \(b\) bridge edges, still with no degree-one vertices. If its digon images are conjugates of a graph fundamental-cycle basis, then the images of its bridges must supply exactly two traversals of each non-tree target edge. Hence
++
++\[
++                         3b\ge 2r.
++\]
++
++For the subdivided cone and its triangle basis, both halves of every \(B\)-edge require two extra traversals, so \(3b\ge4r\). These are necessary resource inequalities, not impossibility results at linear cost. Bridges joining cyclic pieces need not introduce leaves. They are a concrete remaining escape route. Allowing leaves is another escape route, but then the cyclic-length and occurrence argument must be redone after the native cancellations; it cannot be applied unchanged.
++
++## 3. Exact permutation normalization test
++
++Here is a necessary-and-sufficient test for an already supplied candidate three-edge map. It makes explicit the additional data missing from an arbitrary short normally generating graph map.
++
++Let source and target be bipartite graphs, each with \(d\) named edges directed from the first part to the second, with a proposed part-preserving vertex bijection. Suppose, after using the first-position bijection to name source edges, the proposed edge paths are
++
++\[
++                       F_i=E_iE_{p(i)}^{-1}E_{q(i)},
++\]
++
++where \(p,q\) are permutations of the edge set. Paths are required to have the prescribed endpoints. Define, with no further choices,
++
++\[
++ h=p^{-1},\qquad g=pq^{-1},\qquad
++ \tau=q^{-1},\qquad k=q^{-1}p^{-1}q.
++\]
++
++The map is an exact native map in the current prescribed-circle family if and only if all the following hold:
++
++1. The target first-part incident-edge sets are exactly the cycles of \(pq^{-1}\), and its second-part incident-edge sets are exactly the cycles of \(p^{-1}\).
++2. The source first-part incident-edge sets are these same \(g\)-cycles, and its second-part incident-edge sets are exactly the cycles of \(q^{-1}p^{-1}q\). Its vertex bijection on the second part sends a block \(S\) to \(q(S)\).
++3. In the prescribed circle \(C\), both recovered permutations obey
++   \[
++   c(g)+c(Cg)=d+1,\qquad c(k)+c(Ck)=d+1.
++   \]
++   Require joint transitivity of \(g,k\) as well for the connected case considered here.
++
++If rotations are already part of the candidate data, their orders must equal the recovered cycles, with the inverse convention at the second part where appropriate; merely matching the incident sets is not enough to preserve those specified rotations.
++
++**Proof.** Necessity follows by reading the three positions of the native formula: \(p=h^{-1}\), \(q=\tau^{-1}=g^{-1}h^{-1}\). Solving gives precisely the displayed permutations. Conversely these definitions give
++
++\[
++ hg=q^{-1}=\tau,\qquad
++ \tau h\tau^{-1}=k,\qquad
++ \tau^2=k\tau g.
++\]
++
++Conditions 1 and 2 identify exactly the incidence graphs and vertex map. Substitution recovers every proposed path. Condition 3 is precisely the two planar-link tests in the prescribed circle; the third pair map is automatic in this family. Thus this is a native realization, and the established full-group formula applies. QED.
++
++In particular, the negative-middle traversal pairing is not arbitrary local turn data: \(p\) must be a **single cycle on each whole target second-part star**. Likewise \(pq^{-1}\) must be a single cycle on each whole target first-part star. Splitting either star into several permutation cycles changes the graph and the vertex bijection. Even satisfying these local requirements does not replace the common-circle test.
++
++The test is constructive and linear in the supplied permutation and incidence data, including cycle counting. It does not supply \(p,q\), and it does not prove normal generation. It identifies exactly where a proposed normalization must provide additional mathematics.
++
++## 4. The remaining realization problem
++
++The smallest unresolved step for the specific digon/cone strategy is now explicit. Supply a repeatable padding construction, on a subdivided cone carrying recoverable arbitrary bounded-degree \(B\), with:
++
++* a planar cactus source containing digons and enough bridges to meet the occurrence deficit (or a different explicitly described source cycle system);
++* three-position bijections \(1,p,q\) satisfying the star-cycle and common-circle tests above;
++* a proof that the actual circuit images normally generate the target free group, for example by conjugating its graph basis when the bridges supply the missing traversals;
++* a controlled inverse recovering \(B\) from the resulting native table.
++
++Even a repeatable bridge-padding gadget satisfying the first two requirements while preserving the stated conjugacy classes is currently missing. The inequalities above permit linear padding; they do not prove that such padding exists. Alternatively, keeping the original bridgeless digon source requires changing the cyclic conjugacy classes themselves: they must collectively use every target edge three times. Conjugates of an algebraic free basis with more complicated graph representatives are not excluded, but an explicit basis and native realization are both missing.
++
++The actual-port forest contraction in the cited tight-block result does not fill this gap. That theorem starts with supplied native paired ports and proves its forest property using the cycle-label injection of that block. Its first-return rotations preserve those actual ports. It does not realize arbitrary short graph maps, nor does it justify inserting unspecified bridges into the current permutation model. Conversely the obstruction here is only for the stated uncontracted native immersion; it is not a prohibition on all port-contraction constructions.
++
++## 5. Endpoint accounting required of a successful repair
++
++For completeness, the quantitative target can be stated without assuming the missing gadget. Suppose an input family has \(\exp(c m\log m-O(m))\) distinct uncoloured graph types and a proposed native realization uses at most \(d(m)=O(mL(m))\) slots. Suppose it proves \(Q=1\), passes the common-circle tests, and each marked output recovers at most \(\exp(O(d(m)))\) input types. The established six-layer construction has \(6(3d+1)=18d+6\) tetrahedra. Forgetting its finite local markings costs at most another \(\exp(O(d))\). Consequently its endpoint count would satisfy
++
++\[
++ \log N\ge c m\log m-O(m)-O(d(m)).
++\]
++
++If sizes vary, pigeonholing among the \(O(d(m))\) possible sizes adds only \(O(\log d(m))\) loss. Thus \(L(m)=o(\log m)\) would give unbounded logarithmic count per tetrahedron along a subsequence. The reference circle and finite layer markings handle only the established native-to-uncoloured loss; they do **not** automatically recover \(B\) through a new padding gadget. That inverse is an independent obligation.
++
++No such padding, normal-generation proof for it, or input recovery map has been obtained in this note. The active research goal remains open. The proven diagnostic excludes the unpadded bridgeless-digon realization of the natural cone cycle basis, even with arbitrary individual conjugation, and gives exact native tests and a traversal budget for a proposed repair.
+
+apply patch
+patch: completed
+/Users/sasha/Research/tetrahedral-enumeration/worklogs/proper-immersion-realization-result.md
+diff --git a/worklogs/proper-immersion-realization-result.md b/worklogs/proper-immersion-realization-result.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..629308a8122469bfe0421d7fbc59bcec4013681c
+--- /dev/null
++++ b/worklogs/proper-immersion-realization-result.md
+@@ -0,0 +1,117 @@
++# Proper immersion realization: an exact obstruction and a normalization test
++
++Status: **no superexponential sphere family is constructed here**. The result is a sharp obstruction to one precise combination of the proposed constructions: a leafless tree of digons cannot map its digon basis to individually conjugated **graph fundamental-cycle generators** of the target by the native map. This includes the natural triangle basis of a subdivided cone graph. It does not rule out conjugates of an arbitrary algebraic free basis, more complicated normally generating words, or sources with bridges or leaves.
++
++This note uses the exact graph map and full-group calculation in [fixed-link-dihedral-alignments.md](fixed-link-dihedral-alignments.md), the six-layer realization and marking recovery in [pole-ring-permutation-actions.md](pole-ring-permutation-actions.md), and the actual-port contraction in [native-tight-label-factors.md](../native-tight-label-factors.md#a-forest-contraction-on-the-actual-block-ports) (the section titled “A forest contraction on the actual block ports”). No census or unrestricted presentation substitution is used.
++
++## 1. Native maps have a rigid occurrence budget
++
++Permutations act on the left, with rightmost factors applied first. Put
++
++\[
++ h=\tau g^{-1},\qquad k=\tau h\tau^{-1},\qquad
++ f(i)=E_iE_{h^{-1}i}^{-1}E_{\tau^{-1}i}.
++\]
++
++Assume the incidence graph of \(g,k\) is connected. The target is the incidence graph of \(g,h\); both graphs have rank
++\(r=d-c(g)-c(h)+1\). The source vertices and target vertices are bijectively matched as in the cited calculation. The quotient by the normal closure of the image is exactly the full group \(Q\), not merely its abelianization.
++
++Every target edge appears exactly three times in the entire collection of source-edge paths: once in the first position, once negatively in the middle position, and once in the last position. Each of these position assignments is a bijection.
++
++If every cycle of \(g,h\) has length at least two, every displayed path is reduced. Indeed cancellation of its first pair means \(h^{-1}i=i\), and cancellation of its last pair means \(g^{-1}h^{-1}i=h^{-1}i\). At a source \(g\)-vertex the first-edge assignment is the identity on its incident germs. At a source \(k\)-vertex the last-edge assignment is \(i\mapsto\tau^{-1}i\), bijectively onto the incident germs of its matched \(h\)-vertex. Thus the subdivided map is an immersion, including at the original vertices. In particular, the image of an immersed closed source circuit is cyclically reduced, with no shortening even at its closing turn.
++
++This occurrence budget is a constraint on **actual paths before contracting a target tree**. Free reductions in a rose presentation must not be used to discard it.
++
++## 2. Obstruction for a tree of digons
++
++Here a tree of digons means the graph obtained by replacing each edge of a tree by two parallel edges. Its \(r\) digons partition its \(2r\) edges. It has no degree-one vertices, so the preceding immersion assertion applies whenever it is a native source. More generally the same argument applies to any bridgeless cactus source, with its edge-disjoint circuit basis.
++
++**Proposition.** Let \(K\) be a native tree of digons, with \(r>0\). There is no spanning tree \(T\) of the target \(G\) such that, up to permutation and inversion, each digon image represents a conjugate of one of the fundamental-cycle basis elements associated to \(T\).
++
++**Proof.** Orient each digon once and read its image cyclically. Each image has length six and is cyclically reduced. Because the digons partition the source edges, the combined images traverse each target edge exactly three times, counting either orientation.
++
++For a non-tree edge \(e\), the cyclically tightened representative of its fundamental-cycle generator is the simple circuit consisting of \(e\) and the unique tree path between its endpoints. It traverses \(e\) once and traverses no other non-tree edge. Conjugacy of nontrivial elements in a graph identifies their cyclically reduced circuits up to cyclic shift; inversion reverses them. Consequently, if the proposed conjugacy condition held, the combined digon images would traverse each non-tree edge exactly once. This contradicts the three-traversal budget. There are \(r>0\) non-tree edges. QED.
++
++The proof is independent of the target ribbon genus, orientations of the individual digons, and the lengths of based conjugating words. A long based conjugator disappears on cyclic tightening; it cannot contribute the two missing traversals because the digon image is already cyclically reduced. In addition, each proposed target fundamental circuit would have to have length exactly six.
++
++**Application to the cone candidate.** Subdivide every edge of the cone on a loopless graph \(B\) once, to make the target bipartite. Take the spanning tree consisting of all subdivided spokes and one half of each subdivided \(B\)-edge. The non-tree edges give the natural six-edge triangle circuits, one per edge of \(B\). These circuits are indeed a free basis and normally generate. Nevertheless a native tree-of-digons source cannot realize their individually conjugated conjugacy classes. In fact each of the two halves of a \(B\)-edge occurs in only its own triangle, giving the same contradiction separately on both halves.
++
++This is a different obstruction from smoothing adjacent head/tail pairs at the private-spoke root. It does not assume that failed normalization or its rotation pattern. Changing only based tree-edge images and conjugating this same cycle basis cannot repair the occurrence deficit while retaining a bridgeless digon source and an immersion.
++
++### What adding bridges would have to accomplish
++
++Suppose instead that \(K\) is a cactus with \(r\) digons and \(b\) bridge edges, still with no degree-one vertices. If its digon images are conjugates of a graph fundamental-cycle basis, then the images of its bridges must supply exactly two traversals of each non-tree target edge. Hence
++
++\[
++                         3b\ge 2r.
++\]
++
++For the subdivided cone and its triangle basis, both halves of every \(B\)-edge require two extra traversals, so \(3b\ge4r\). These are necessary resource inequalities, not impossibility results at linear cost. Bridges joining cyclic pieces need not introduce leaves. They are a concrete remaining escape route. Allowing leaves is another escape route, but then the cyclic-length and occurrence argument must be redone after the native cancellations; it cannot be applied unchanged.
++
++## 3. Exact permutation normalization test
++
++Here is a necessary-and-sufficient test for an already supplied candidate three-edge map. It makes explicit the additional data missing from an arbitrary short normally generating graph map.
++
++Let source and target be bipartite graphs, each with \(d\) named edges directed from the first part to the second, with a proposed part-preserving vertex bijection. Suppose, after using the first-position bijection to name source edges, the proposed edge paths are
++
++\[
++                       F_i=E_iE_{p(i)}^{-1}E_{q(i)},
++\]
++
++where \(p,q\) are permutations of the edge set. Paths are required to have the prescribed endpoints. Define, with no further choices,
++
++\[
++ h=p^{-1},\qquad g=pq^{-1},\qquad
++ \tau=q^{-1},\qquad k=q^{-1}p^{-1}q.
++\]
++
++The map is an exact native map in the current prescribed-circle family if and only if all the following hold:
++
++1. The target first-part incident-edge sets are exactly the cycles of \(pq^{-1}\), and its second-part incident-edge sets are exactly the cycles of \(p^{-1}\).
++2. The source first-part incident-edge sets are these same \(g\)-cycles, and its second-part incident-edge sets are exactly the cycles of \(q^{-1}p^{-1}q\). Its vertex bijection on the second part sends a block \(S\) to \(q(S)\).
++3. In the prescribed circle \(C\), both recovered permutations obey
++   \[
++   c(g)+c(Cg)=d+1,\qquad c(k)+c(Ck)=d+1.
++   \]
++   Require joint transitivity of \(g,k\) as well for the connected case considered here.
++
++If rotations are already part of the candidate data, their orders must equal the recovered cycles, with the inverse convention at the second part where appropriate; merely matching the incident sets is not enough to preserve those specified rotations.
++
++**Proof.** Necessity follows by reading the three positions of the native formula: \(p=h^{-1}\), \(q=\tau^{-1}=g^{-1}h^{-1}\). Solving gives precisely the displayed permutations. Conversely these definitions give
++
++\[
++ hg=q^{-1}=\tau,\qquad
++ \tau h\tau^{-1}=k,\qquad
++ \tau^2=k\tau g.
++\]
++
++Conditions 1 and 2 identify exactly the incidence graphs and vertex map. Substitution recovers every proposed path. Condition 3 is precisely the two planar-link tests in the prescribed circle; the third pair map is automatic in this family. Thus this is a native realization, and the established full-group formula applies. QED.
++
++In particular, the negative-middle traversal pairing is not arbitrary local turn data: \(p\) must be a **single cycle on each whole target second-part star**. Likewise \(pq^{-1}\) must be a single cycle on each whole target first-part star. Splitting either star into several permutation cycles changes the graph and the vertex bijection. Even satisfying these local requirements does not replace the common-circle test.
++
++The test is constructive and linear in the supplied permutation and incidence data, including cycle counting. It does not supply \(p,q\), and it does not prove normal generation. It identifies exactly where a proposed normalization must provide additional mathematics.
++
++## 4. The remaining realization problem
++
++The smallest unresolved step for the specific digon/cone strategy is now explicit. Supply a repeatable padding construction, on a subdivided cone carrying recoverable arbitrary bounded-degree \(B\), with:
++
++* a planar cactus source containing digons and enough bridges to meet the occurrence deficit (or a different explicitly described source cycle system);
++* three-position bijections \(1,p,q\) satisfying the star-cycle and common-circle tests above;
++* a proof that the actual circuit images normally generate the target free group, for example by conjugating its graph basis when the bridges supply the missing traversals;
++* a controlled inverse recovering \(B\) from the resulting native table.
++
++Even a repeatable bridge-padding gadget satisfying the first two requirements while preserving the stated conjugacy classes is currently missing. The inequalities above permit linear padding; they do not prove that such padding exists. Alternatively, keeping the original bridgeless digon source requires changing the cyclic conjugacy classes themselves: they must collectively use every target edge three times. Conjugates of an algebraic free basis with more complicated graph representatives are not excluded, but an explicit basis and native realization are both missing.
++
++The actual-port forest contraction in the cited tight-block result does not fill this gap. That theorem starts with supplied native paired ports and proves its forest property using the cycle-label injection of that block. Its first-return rotations preserve those actual ports. It does not realize arbitrary short graph maps, nor does it justify inserting unspecified bridges into the current permutation model. Conversely the obstruction here is only for the stated uncontracted native immersion; it is not a prohibition on all port-contraction constructions.
++
++## 5. Endpoint accounting required of a successful repair
++
++For completeness, the quantitative target can be stated without assuming the missing gadget. Suppose an input family has \(\exp(c m\log m-O(m))\) distinct uncoloured graph types and a proposed native realization uses at most \(d(m)=O(mL(m))\) slots. Suppose it proves \(Q=1\), passes the common-circle tests, and each marked output recovers at most \(\exp(O(d(m)))\) input types. The established six-layer construction has \(6(3d+1)=18d+6\) tetrahedra. Forgetting its finite local markings costs at most another \(\exp(O(d))\). Consequently its endpoint count would satisfy
++
++\[
++ \log N\ge c m\log m-O(m)-O(d(m)).
++\]
++
++If sizes vary, pigeonholing among the \(O(d(m))\) possible sizes adds only \(O(\log d(m))\) loss. Thus \(L(m)=o(\log m)\) would give unbounded logarithmic count per tetrahedron along a subsequence. The reference circle and finite layer markings handle only the established native-to-uncoloured loss; they do **not** automatically recover \(B\) through a new padding gadget. That inverse is an independent obligation.
++
++No such padding, normal-generation proof for it, or input recovery map has been obtained in this note. The active research goal remains open. The proven diagnostic excludes the unpadded bridgeless-digon realization of the natural cone cycle basis, even with arbitrary individual conjugation, and gives exact native tests and a traversal budget for a proposed repair.
+
+exec
+/bin/zsh -lc 'git status --short -- worklogs/proper-immersion-realization-result.md; wc -l worklogs/proper-immersion-realization-result.md' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+fatal: not a git repository (or any of the parent directories): .git
+     117 worklogs/proper-immersion-realization-result.md
+
+codex
+Wrote [the result](worklogs/proper-immersion-realization-result.md).
+
+Proved that a leafless tree-of-digons native map cannot send its digons to conjugates of a target graph fundamental-cycle basis: native images traverse every target edge three times, whereas that basis traverses each non-tree edge once.
+
+Also recorded an exact permutation-normalization test, necessary bridge-padding bounds, and conditional endpoint accounting. The missing native padding construction and recovery proof are explicit; no superexponential sphere family is claimed.
+tokens used
+26,632
+Wrote [the result](worklogs/proper-immersion-realization-result.md).
+
+Proved that a leafless tree-of-digons native map cannot send its digons to conjugates of a target graph fundamental-cycle basis: native images traverse every target edge three times, whereas that basis traverses each non-tree edge once.
+
+Also recorded an exact permutation-normalization test, necessary bridge-padding bounds, and conditional endpoint accounting. The missing native padding construction and recovery proof are explicit; no superexponential sphere family is claimed.

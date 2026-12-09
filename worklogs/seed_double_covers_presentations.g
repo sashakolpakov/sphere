@@ -1,0 +1,13 @@
+f:=FreeGroup(5);;
+q:=f/[f.5*f.4*f.4*f.4*f.2^-1*f.1*f.1,f.5^-1*f.3*f.3*f.3*f.1^-1*f.2*f.2,f.3^-1*f.3^-1*f.1^-1*f.5,f.4^-1*f.4^-1*f.2^-1*f.5^-1,f.1*f.3^-1*f.5*f.2^-1,f.2*f.4^-1*f.5^-1*f.1^-1];;
+s:=SimplifiedFpGroup(q);;
+Print("d=1,e=1: ",s," relators=",RelatorsOfFpGroup(s),"\n");
+f:=FreeGroup(5);;
+q:=f/[f.4*f.5^-1*f.2^-1*f.3^-1*f.1*f.1,f.5*f.4*f.4*f.1^-1*f.3*f.2*f.2,f.4^-1*f.1^-1*f.3^-1,f.5*f.4^-1*f.5^-1*f.2^-1*f.3,f.2*f.5*f.2^-1*f.3^-1,f.1*f.4^-1*f.5^-1*f.1^-1*f.3];;
+s:=SimplifiedFpGroup(q);;
+Print("d=1,e=0: ",s," relators=",RelatorsOfFpGroup(s),"\n");
+f:=FreeGroup(5);;
+q:=f/[f.4*f.5*f.3*f.3*f.1,f.4^-1*f.3*f.5^-1*f.2,f.3^-1*f.1^-1*f.4,f.5*f.3^-1*f.5^-1*f.2^-1*f.4^-1,f.2*f.5*f.4^-1*f.1^-1,f.1*f.3^-1*f.5^-1*f.4*f.2^-1];;
+s:=SimplifiedFpGroup(q);;
+Print("d=0,e=1: ",s," relators=",RelatorsOfFpGroup(s),"\n");
+QUIT;

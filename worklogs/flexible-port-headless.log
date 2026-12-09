@@ -1,0 +1,407 @@
+OpenAI Codex v0.174.0
+--------
+workdir: /Users/sasha/Research/tetrahedral-enumeration
+model: gpt-6-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: low
+reasoning summaries: none
+session id: 01a24dbc-a8b0-7a11-bdfd-b4fe085947ad
+--------
+user
+Work only on constructing a superexponential family of uncoloured triangulations of S^3, counted by tetrahedra. Do not run censuses or pursue upper bounds. Read worklogs/variable-degree-theta-telescope.md and worklogs/reusable-enrichment-headless-result.md in /Users/sasha/Research/tetrahedral-enumeration. You are an independent mathematician helping the active team. Do not change files; return a rigorous report.
+
+Concrete source: a degree-d cover of a marked theta graph, transports (id,c,sigma) with c a d-cycle and sigma arbitrary, gives at least d!/d distinct connected covers. Mapping cylinder plus cone on the base collapses to a point. Its 4D handle thickening is a 4-ball by explicit 1/2-handle cancellations, hence its boundary is S^3. Known explicit boundary mesh costs O(d log d): all local K_{k,d+1} vertex-handle blocks have O(d) charts using C_k*C_d, and the only logarithm is the d-strand arbitrary permutation across the S^2 x I side of one base-edge handle. Independent theta blocks in a chain give (d!)^m/d choices and O(md log d) tetrahedra. Constant finite handle-role colours permit reconstruction and cost only C^N ambiguity. Any o(md log d)+B(d) sphere mesh retaining the cover would suffice for the goal. B(d) can be arbitrarily large but finite: fix d, then m goes to infinity.
+
+Find a constructive way around the per-sheet logarithm. Port meshes may depend on sigma and may be changed jointly across all incident handles. The unrestricted strands may be any disjoint tangle, not necessarily monotone: retain the cone strand vertical so the cap cancellation is literal. Alternatively triangulate the final filled 3D boundary jointly, but do not secretly charge an untriangulated complement zero. Literal fixed coloured handle interfaces imply one can extract a cheap tangle router from any cheap final mesh, so a genuinely global construction may need flexible endpoints or a different finite-colour inverse.
+
+Explore an actual new construction, not a renaming of arbitrary routing. The following possible leads are unproved, not assumptions: (i) triangulating the region between convex polyhedra is linear in their total input size (Chazelle-Shouraboura), but retaining a specified matching of strands may cost more; (ii) using extra canceling handles to relax the product end charts, with all new cancellation curves and triangulations paid; (iii) shared, reusable routing infrastructure amortized over arbitrarily many blocks. Any proposal must verify final S^3, all genuine face/edge incidences, final tetrahedron bound, and surviving uncoloured cardinality. If unsuccessful, isolate the one exact missing lemma, with a checked construction up to it. Do not state a counterexample without a proof.
+
+codex
+I’ll read both worklogs, then look for a construction that reduces the routing cost while preserving the cover data and the explicit sphere cancellations. I’ll return a report without changing files.
+
+exec
+/bin/zsh -lc 'cat worklogs/variable-degree-theta-telescope.md worklogs/reusable-enrichment-headless-result.md' in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+# Variable-degree theta covers and their sphere thickenings
+
+For each \(d\ge3\), a fixed marked base has at least \(d!/d\) connected degree-\(d\) covers whose capped mapping cylinders give recoverably marked triangulated \(S^3\)'s of size \(O(d\log(d+1))\). All blocks except one \(d\)-strand sphere cylinder have total size \(O(d)\). Only that cylinder uses the logarithmic factor in this construction.
+
+## The cover and the collapse
+
+Take a theta graph with ordered vertices \(u,v\) and three distinguished paths from \(u\) to \(v\), subdividing each path once. Its underlying graph is \(K_{2,3}\). Index the \(d\) sheets over each vertex. The three path transports are the identity, the cycle \(c=(1\,2\,\cdots\,d)\), and a freely chosen \(\sigma\in S_d\). On a subdivided path realize its transport on one half and put the identity on the other. The cover is connected because a cycle in the base acts by \(c\). An isomorphism over the marked base must use the same endpoint relabelling at \(u,v\) by the identity path. It commutes with \(c\), leaving at most \(d\) possibilities. The labels at the subdivision vertices are then forced. Thus at least \(d!/d\) covers survive. Equivalently these are conjugacy classes of index-\(d\) subgroups of the rank-two free group with the indicated first-generator action.
+
+Adjoin the mapping cylinder of the covering to the cone on the base, along the base graph. This regular cell complex \(X_\sigma\) has \(O(d)\) flags. Remove each top edge with its unique square, then each top vertex with its vertical edge. In the remaining cone remove every base edge with its cone triangle and collapse the remaining star to its apex. This is an elementary collapse, as in the telescope construction of Adiprasito, Lackenby, Souto and Yashfe. [ALSY, Claim 52](https://arxiv.org/pdf/2509.06275#page=33)
+
+## The actual three-dimensional port charts
+
+Use \(4\)-dimensional \(0,1,2\)-handles for the respective cells, as in ALSY. In the \(S^3\) boundary of a vertex handle, the required incidence graph has a spot for each incident edge and an arc between the corresponding spots for each incident polygon corner. At a base vertex of valence \(k=2\) or \(3\), the corner graph is \(K_{k,d+1}\). The \(k\) vertices represent the base-edge directions. The \(d\) sheet directions and the direction to the cone point each join all \(k\) base-edge directions. At a top vertex and at the cone point all the required charts have bounded size. [ALSY, Sections 4.1–4.2](https://arxiv.org/pdf/2509.06275#page=12)
+
+Here is a relative \(O(d)\) chart for the large vertex handle that permits cyclic sheet rotation while fixing the cone direction. Take the simplicial \(3\)-sphere \(C_3*C_d\), the join of two polygonal circles. Use \(k\) vertices of \(C_3\) as the base-edge hubs and all \(d\) vertices of \(C_d\) as the fibre directions. Every required hub–sheet arc is an actual join edge. Around each hub truncate a small ball, with boundary its link, the suspension of \(C_d\). The \(d\) sheet slots are equatorial. Use as the extra cone slot the axial pole pointing towards the next vertex of \(C_3\) in its oriented order. The resulting spotted sphere and its subdivided port disks admit the rotation \(c\) fixing the extra slot.
+
+Outside those small balls, continue each extra slot along its outgoing edge of \(C_3\) towards the midpoint. Join the \(k\) midpoints to a small ball for the extra direction by disjoint arms. To see the mesh cost, take one meridian disk \(y*C_3\), \(y\in C_d\). Draw a small \(k\)-armed tree in this disk to the midpoints, avoiding its vertices, and push its interior to one side where it crosses an existing radial spoke. A radial spoke has degree four. The disk has three triangles, and a fixed position in these triangles suffices for the tree. Its branches near the distinct edge midpoints can be added inside constant-complexity sectors. Subdividing an incident \(C_3\)-edge costs \(O(d)\) over its whole star, and there are only three such edges. All changes can be made outside the truncated hub balls. This gives the extra spot joined once to each hub, keeping their prescribed suspension rims. Truncated sheet vertices have bounded valence. Taking regular neighbourhoods of the resulting spots and tubes, using a fixed subdivision of the local flags, gives the entire exterior vertex-handle mesh in \(O(d)\) tetrahedra. Unused join edges are merely mesh edges.
+
+On a base-edge \(1\)-handle the lateral part before attaching the polygon handles is \(S^2\times I\). An identity or cyclic-rotation transport uses the product of the suspension port mesh, with the corresponding rotation at one end. Orientations of the end maps can be set by the two oriented handle charts. In particular the extra cone slot is matched to itself. There are only boundedly many such base edges. All the vertical and lifted top edge handles have boundedly many slots each and total \(O(d)\) cost.
+
+For the single unrestricted base edge, open the equator at a fixed gap. Route \(\sigma\) by \(\lceil\log_2 d\rceil\) stable binary partitions using destination rank bits. In one layer each of the two classes is monotone, with the two classes drawn on opposite sides of the screen through the ordered sites. The disjoint arcs in each page subdivide it into disks of total complexity \(O(d)\). Chart the complementary balls by coning their boundaries. This is the relative stable-partition slab, keeping the ordered diameter at each end. It can be chosen level-monotone, by linearly interpolating the ordered sites for each class on its page. Take the slab in a disk neighbourhood of the opened equator, keeping the chosen axial cone slot outside; the complementary disk product and the end collars cost \(O(d)\) per layer. More explicitly, the suspension chart has two fans to the equator. A narrow strip along the opened equator meets only \(O(d)\) triangular radial sectors, once per incident side; this provides compatible end overlays of size \(O(d)\). The resulting point braid is a product of vertical slots in moving disk coordinates, by levelwise isotopy extension. Its actual end maps implement \(\sigma\) and fix the extra slot. [Relative stable-partition construction](../fixed-scaffold-word-enrichment.md)
+
+Regular tubes of all these strands can be taken after a fixed flag subdivision. Attach a \(2\)-handle along each resulting polygon-corner circuit in the boundary of the \(0,1\)-handlebody. The circuit comes with a tube mesh of cost proportional to its visits to these blocks. Choose an untwisted normal product framing, continue the cross-section around the longitude, and triangulate its complementary solid-torus portion of the \(2\)-handle boundary as a polygonal disk times a constant-size normal boundary circle. End and corner templates have bounded cost per passage. Equivalently each strand tube is a regular strip along its simplicial path, product-framed one segment at a time, whose total strip subdivisions are linear in the path flags. Every strip belongs to one polygon handle, so the cost summed over the actual boundary \(3\)-manifold is \(O(d\log(d+1))\). This calculation does not use the unspecified degree-dependent constant of ALSY Theorem 43. [ALSY, Theorems 22 and 43](https://arxiv.org/pdf/2509.06275#page=28)
+
+The manifold is \(S^3\). Each square \(2\)-handle meets the belt sphere of its own top-edge \(1\)-handle once geometrically, and no other polygon passes over that top-edge handle. Cancel those pairs, then the top vertex \(0\)-handles and their single vertical \(1\)-handles. Each cone triangle now cancels its base-edge handle, leaving the tree of cone spokes, which cancels to one \(4\)-ball. This is also the handle proof of the collapse in this regular-polygon instance.
+
+Consequently one can change the unrestricted strands to **any disjoint properly embedded tangle** in the lateral \(S^2\times I\) with the same slot pairing, leaving the other blocks and the cone strand disjoint. Even if those strands backtrack, each square still traverses its own top-edge handle geometrically once. The square cancellations take place first. Afterwards the single cap curve still needs to meet the belt of its base-edge handle once; keeping the cone strand vertical ensures this. The incidence inverse below still works because the exterior of all the disjoint arcs in the connected three-dimensional lateral block is connected. To use this relaxation quantitatively, the final complement of the tubes, its actual interface meshes and the attached polygon pieces all need to be priced.
+
+## Recovering the input and the outstanding conversion
+
+Give boundary tetrahedra the dimension colour of their handle, with fixed cell roles for the cone, the two levels, and the three base paths. Each boundary handle piece has connected interior, and two pieces meet along a facet interface for every incident pair of consecutive cell dimensions. In a vertex-handle sphere one removes a regular neighbourhood of an embedded graph. For the braid construction the edge piece is a punctured sphere times an interval; for a general tangle it is the connected exterior of its strands. A polygon piece is a solid torus. Thus the monochromatic clusters and their interfaces recover the face incidences, hence the marked cover. The number of role marks is \(C^N\) on \(N\) tetrahedra for an absolute \(C\). Alternatively encode the fixed facet colours in bounded-size subdivisions as in ALSY to obtain an injective uncoloured construction at a further absolute size factor. [ALSY, Section 6 and the reconstruction in Theorem 43](https://arxiv.org/pdf/2509.06275#page=28)
+
+One can concatenate \(m\) disjoint theta blocks in an ordered chain joined by bridges, mark the path roles and orient the chain. Take identity bridge transport, and an independent third path transport \(\sigma_j\) in every block. The two endpoint fibre labels agree in each block and propagate across every bridge, so the same centralizer bound \(d\) applies to the entire record. There are at least \((d!)^m/d\) covers. The base valences are now at most four; the vertex chart above works with \(C_4*C_d\) and a fixed four-armed tree. The cone-point link is the planar theta chain, embeddable and triangulable in a \(2\)-sphere of size \(O(m)\) and then in its \(3\)-sphere suspension at the same cost. All its attaching spots have bounded degree. The total size is \(O(md\log(d+1))\), including the actual \(m\) unrestricted port cylinders.
+
+For this family a joint cost \(A(d)md+B(d)\), with \(A(d)=o(\log d)\), would give the requested superexponential enrichment by first fixing \(d\) and letting \(m\) grow. The binary-partition construction pays \(O(\log d)\) per sheet at each unrestricted port. It gives a complete baseline and does not establish the smaller cost.
+I did not obtain the required lower bound. I did find an **explicit, iterable five-tetrahedron deposit/reset** for the proposed boundary. Its failure is precise: it preserves target stacks, but not chronological order. A natural way of adding chronology at the fixed pole is obstructed by its planar vertex link. This does **not** rule out an off-pole tether repair.
+
+Everything below is read-only and uses actual disk attachments.
+
+**The constant-cost deposit/reset.** Write \(x=w_j,\ y=w_{j+1}\), and let the moving ball be
+\[
+B=[u,v]*C_q.
+\]
+It has \(q\) tetrahedra and boundary \(\Sigma=\{u,v\}*C_q\). Stellarly subdivide its distinguished tetrahedron \(uv w_0w_1\) at an interior record vertex \(m\), costing three additional tetrahedra. Rotation sends this packet to any chosen tetrahedron \(uvxy\).
+
+Put
+\[
+D_j=(uxy)\cup(vxy),\qquad
+D'_j=(uvx)\cup(uvy).
+\]
+These are the two complementary boundary disks of the parameter tetrahedron \(uvxy\).
+
+Let \(T^*\) be its stellar subdivision. The following replacement is completely explicit:
+
+1. Remove \(T^*\) from the moving ball and attach it to the stationary ball along \(D_j\). The remaining moving ball is
+   \[
+   [u,v]*(C_q\setminus\operatorname{int}(xy)),
+   \]
+   a join of two intervals, hence a ball. The stationary side is also a ball, being two balls joined along \(D_j\). Their new interface uses \(D'_j\) instead of \(D_j\).
+
+2. Insert two ordinary tetrahedra \(Q^-,Q^+\), each with parameter vertices \(u,v,x,y\). Pair their faces \(uxy\) with \(uxy\), and \(vxy\) with \(vxy\), by the identity on named vertices. Their union is a ball whose boundary consists of two copies of \(D'_j\).
+
+3. Attach one boundary copy to the stationary side and the other to the moving side. Assign \(Q^-\) to the stationary ball and \(Q^+\) to the moving ball.
+
+Thus the stationary ball has gained the five-tetrahedron packet
+\[
+P_j=T^*\cup_{D'_j}Q^-.
+\]
+Its two boundary doors are copies of \(D_j\). The moving ball is again exactly \([u,v]*C_q\), using \(Q^+\) as its replacement tetrahedron. Its interface is again exactly the bipyramid sphere.
+
+All pairings above are specified by named vertices and physical face occurrences. In particular, the two \(uv\) edges in the inserted two-tetrahedron ball are **different physical edges**. This is essential.
+
+Finally, stellarly subdivide \(Q^+\) to prepare the next pending packet. Relative to the preceding prepared state, the increase is
+\[
+\boxed{\Delta N=2+3=5.}
+\]
+A further boundary rotation normalizes the pending packet to the reference sector. It does not move any archived packet.
+
+The archived vertex \(m\) retains actual edges to \(u,v,x,y\). A finite role mark can select \(mx\) as its target record. Every stage consists of two actual balls glued along their whole boundary, so the entire space is \(S^3\).
+
+**Why this genuinely reusable reset still loses the word.** For distinct \(j\), the interiors of the disks \(D_j\) are disjoint. In the construction just specified, inserting packets at different disks commutes: the resulting stationary ball is the original ball with a stack of \(n_j\) identical packets inserted at each \(D_j\). The common rims introduce no additional choice of pairing.
+
+Consequently, after normalizing the pending packet, the terminal construction depends only on
+\[
+(n_0,\ldots,n_{q-1}),\qquad \sum_j n_j=s,
+\]
+rather than on the word of length \(s\). It therefore supplies at most
+\[
+\binom{s+q-1}{q-1}
+\]
+terminal marked states in this particular implementation.
+
+The physical edge links make the loss visible. Each deposited packet has a private \(uv\) edge with link cycle
+\[
+x,m,y,
+\]
+whereas the live moving \(uv\) edge again has link \(C_q\). There is no common edge whose terminal word orders the deposited \(m\)'s. The subgroup dictionary reads these existing links; it does not recover their insertion chronology.
+
+**A concrete obstruction to the simplest fixed-pole tether repair.** Suppose one tries to retain chronology through record vertices \(m_1,\ldots,m_s\), while keeping both kinds of triangles
+\[
+u\,m_i\,w_{a_i},
+\qquad
+u\,m_i\,m_{i+1}.
+\]
+The first triangles are already present in the deposited packets. The second would realize chronological bypasses directly at \(u\).
+
+Then \(\operatorname{lk}(u)\), a triangulated sphere, contains the graph
+\[
+m_1-m_2-\cdots-m_s,
+\qquad m_iw_{a_i}.
+\]
+This cannot accommodate even the word
+\[
+abc\,abc\,abc
+\]
+on three distinct targets. Contract each of the three consecutive three-vertex blocks of the \(m\)-path, and delete the two edges between blocks. Each contracted block is adjacent to all of \(a,b,c\), giving a \(K_{3,3}\) minor in the vertex link.
+
+Thus a repair that keeps all target spokes and all chronological connections **cofacial with \(u\)** is impossible, regardless of its tetrahedron budget. A successful tether must leave this common vertex link somewhere.
+
+Merely using the two-edge paths \(m_i-u-m_{i+1}\) avoids that planar graph only by losing the chain: their union is a hub. Supplying a chronological pairing of its spokes externally would be precisely the forbidden history ordering.
+
+The remaining constructive obligation is therefore narrower than “restore the symmetric boundary”:
+
+> After the explicit packet deposit, create an actual connection from the previous archive endpoint to \(m\), leaving the common \(u\)-link, and expose the next pending connection while retaining all previous connections and the two-ball interface. Its total retained cost must be \(o(\log q)\) per deposit.
+
+I have neither face pairings nor a disk decomposition accomplishing that off-pole reset. The displayed construction pays for target selection, deposit, and renewed \(\Sigma\); it does **not** pay for chronological transfer. Accordingly, \(N=B(q)+5s\) here is not a \(q^s\)-word construction and gives no superexponential lower bound.
+exec
+/bin/zsh -lc "rg -n 'stable.partition|page|slab' fixed-scaffold-word-enrichment.md" in /Users/sasha/Research/tetrahedral-enumeration
+ succeeded in 0ms:
+13:A stable sort on \(q\) classes takes at most \(\lceil\log_2q\rceil\) binary partitions, sorting the most significant remaining bit simultaneously in every current prefix interval. Reverse these layers to route \(\sigma\). Each layer has a relative chart of \(O(s+q)\) tetrahedra. Place the two order-preserving classes on opposite disks spanning the rim of the vertical screen through both site diameters. The strands on each disk are disjoint. The two disks cut the slab into three balls, whose triangulated boundaries can be coned. On either end face retain the diameter, the \(q\) spot rims and the \(s\) points in its mesh. Each rim intersects the diameter twice and misses all other rims, so this costs \(O(s+q)\), even for empty classes. The exterior strips away from the spots have a fixed chart. Use identical site meshes at consecutive layers. The handle disk meshes have joint size \(O(s+q)\); their products retain all vertical strands and leave the handle lateral boundaries fixed. A fixed collar over the exterior strips, triangulated away from the strand sites, carries the boundary rose and matches a fixed chart of the complementary handlebody. Equivalently, any extra lateral subdivisions from the stack are absorbed by collars on its bounded-side disk faces at cost proportional to the number of new boundary flags. The complete splitting and its marks thus cost \(O((s+q)\log(q+1))\) plus a term depending only on \(q\). The estimate includes the complementary handlebody that completes the sphere. [Stable binary partitions and relative end charts](arc-presentation-knot-enrichment.md#factorially-many-links-with-all-auxiliary-circles-in-one-nested-page)
+
+codex
+I’m examining a restricted family: stable partitions into many classes. They still give factorial-scale many choices, and their strands fit on disjoint pages spanning one common rim. The unresolved cost is concrete: cutting the complement along every full page repeats all endpoint subdivisions on every page. I’m checking whether that repetition can be removed while retaining a triangulation of the whole complement.
+
+codex
+I did not obtain a superexponential construction. I found a concrete restricted family worth isolating: **balanced stable partitions carried by disjoint pages**. It retains factorial-scale entropy while replacing arbitrary permutation routing by a specific geometric tangle. The remaining gap is a precise triangulation lemma for its complement.
+
+The construction below is checked, including a fully paid but insufficient mesh. I do not claim the missing lemma.
+
+**1. Restrict the permutations without losing the needed entropy.**
+
+Put \(d=k^{2}\). Choose a word
+\[
+a=(a_1,\ldots,a_d)\in\{1,\ldots,k\}^{d}
+\]
+in which each symbol occurs exactly \(k\) times. Define
+\[
+\sigma_a(i)=(a_i-1)k+
+ \#\{r\le i:a_r=a_i\}.
+\]
+Thus \(\sigma_a\) stably sorts the positions into \(k\) consecutive target blocks.
+
+Different words give different permutations. Their number is
+\[
+L_k=\frac{(k^2)!}{(k!)^k},
+\qquad
+\log L_k=k^2\log k+O(k^2).
+\]
+Consequently this restriction retains \(\Theta(d\log d)\) entropy per theta block.
+
+Use these permutations in the supplied transports \((\mathrm{id},c,\sigma_a)\). Connectivity still follows from \(c\). For an ordered chain of \(m\) blocks, the identity transports and bridges force a common sheet relabelling; preserving \(c\) restricts it to its centralizer of order \(d\). Hence at least
+\[
+\frac{L_k^m}{d}
+\]
+marked covers survive. This argument does not require the restricted set of permutations to be invariant under conjugation.
+
+**2. An explicit page tangle.**
+
+Inside the unrestricted \(S^2\times I\), take a ball
+\[
+B=D^2\times I
+\]
+away from the vertical cone strand. On its boundary choose a rectangular rim \(\rho\): its bottom and top sides are diameters in the two end disks, and its other sides run along the lateral boundary.
+
+Place source sites \(s_1,\ldots,s_d\) along the bottom diameter and target sites \(t_1,\ldots,t_d\) along the top diameter, both ordered left to right.
+
+Choose \(k\) disks \(P_1,\ldots,P_k\) spanning \(\rho\), with disjoint interiors, arranged in their natural order across \(B\). They divide \(B\) into \(k+1\) balls.
+
+On page \(P_j\), join
+\[
+s_i\longrightarrow t_{\sigma_a(i)}
+\quad\text{for every }a_i=j.
+\]
+These arcs can be disjoint: within a class, source order and target order agree. Around the boundary of a page, the target sites occur in the reverse boundary order to the source sites, so these pairings are noncrossing. Arcs on distinct pages have disjoint interiors and distinct endpoints.
+
+This specifies an actual tangle. No crossing choices or unspecified routing remain. The cone strand stays vertical outside \(B\).
+
+**3. A fully paid triangulation—and exactly where it wastes size.**
+
+There is a direct \(O(kd)\) triangulation of this tangle and its entire complementary region:
+
+- Subdivide \(\rho\) at all \(2d\) sites.
+- Triangulate each page with its \(k\) arcs as subdivided edges. Each page requires \(O(d+k)=O(d)\) triangles.
+- Triangulate the two exterior boundary disks bounded by \(\rho\) with \(O(d)\) triangles.
+- Cone the triangulated boundary of each of the \(k+1\) complementary balls to its own interior vertex.
+
+For genuine simplicial incidences, apply a fixed relative subdivision to the disks so that every non-rim simplex has a page-specific interior vertex. This prevents distinct pages from inadvertently identifying diagonals with the same endpoint names.
+
+The face pairings are explicit: the two cones adjacent to \(P_j\) use exactly the same triangulated copy of \(P_j\). All cone vertices are distinct. The two exterior disks occur only on \(\partial B\). At \(\rho\), the consecutive sectors are the sectors of the chosen embedded disk arrangement. Thus the result is a triangulated ball, not a collection of abstract pieces with an unpaid filling.
+
+A fixed subdivision gives regular strand tubes. The total number of flags involved is \(O(kd)\), so their exteriors, annular interfaces, and the subsequent polygon-handle boundary pieces are all paid within that bound. The complementary part of \(S^2\times I\), including the vertical cone strand, has an \(O(d)\) product mesh.
+
+The expense is identifiable: **every full page carries every endpoint subdivision, although only \(k\) strands use that page**. The construction repeats the length-\(d\) rim \(k\) times.
+
+This is not an improvement over the worklog’s binary routing.
+
+**4. The one missing lemma for this candidate.**
+
+Here is a sufficient statement with an absolute constant; it concerns only the explicit tangles above.
+
+> **Sparse-page filling lemma.** There exists an absolute \(M\) such that, for every \(k\ge3\), \(d=k^2\), and balanced word \(a\), the pair \((B,A_a)\) consisting of the ball and its page tangle admits a triangulation with at most
+> \[
+> M(d+k^2)
+> \]
+> tetrahedra.
+>
+> The tangle is a subcomplex. The boundary triangulation agrees, after a fixed subdivision, with prescribed \(O(d)\)-size end charts and a prescribed lateral chart, independent of \(a\). The triangulated pair realizes the specified page embedding relative to the boundary.
+>
+> The spanning pages themselves need not be subcomplexes.
+
+The last sentence is essential. Retaining all full pages as triangulated cutting surfaces recreates the repeated-rim expense.
+
+A triangulation of the pair would pay for the complement: regular-neighbourhood subdivision has a dimension-dependent constant cost, and each resulting simplex flag is charged only boundedly often. It would also pay for tube interfaces and strand passages used by the polygon pieces. Thus the lemma does not assign zero cost to a hidden exterior.
+
+This is more specific than asking for a cheap arbitrary-permutation router. Each page contains an order-preserving matching, its targets form one consecutive block, and the page embedding is fixed. Nevertheless, I have no construction that removes the unused page sheets near the rim while controlling the resulting seams and filling their complement. Merely deleting those sheets from the cutting description does not supply a triangulation.
+
+**5. What the lemma would prove.**
+
+Assume that lemma. Insert its triangulated ball into each unrestricted edge cylinder. All other supplied charts remain available, yielding
+\[
+N\le Kmd+B(d)
+\]
+for an absolute \(K\), including all boundary pieces and the fixed subdivisions needed for reconstruction.
+
+The sphere verification is unchanged and does not depend on the pages being monotone:
+
+1. Each square \(2\)-handle traverses its private lifted top-edge \(1\)-handle geometrically once; no other polygon uses that handle. Cancel these pairs.
+2. Cancel the top-vertex handles with their vertical handles.
+3. The surviving cone strand is vertical, so each cap \(2\)-handle cancels its base-edge \(1\)-handle.
+4. Cancel the remaining cone-spoke tree.
+
+The thickening is therefore a \(4\)-ball, and its triangulated boundary is \(S^3\).
+
+For reconstruction, use only the supplied fixed handle-role colours; page numbers and word letters need no colours. The tangle exterior is connected: a path in the ambient three-dimensional block can be perturbed away from finitely many embedded arcs, and then pushed outside sufficiently small regular tubes. The monochromatic handle pieces and their actual facet interfaces therefore recover the cover exactly as in the supplied inverse.
+
+With \(C\) fixed colours, the number of uncoloured triangulations of size at most \(N\) is consequently at least
+\[
+\frac{L_k^m}{d\,C^N}.
+\]
+For fixed \(k\), let \(m\to\infty\); the finite \(B(d)\) disappears from the asymptotic rate. The logarithmic count per tetrahedron is at least
+\[
+\frac{\log L_k}{Kd}-\log C-o(1)
+=\frac{\log k}{K}-O(1).
+\]
+Letting \(k\to\infty\) would give unbounded exponential growth rates. Pigeonholing among the at most \(N+1\) sizes converts this cumulative count into exact-size counts along a sequence.
+
+The result of this attempt is thus a concrete reduction: balanced stable partitions already supply enough distinct covers; their page tangles, handle cancellations, and inverse are checked. **The unresolved step is a linear-size triangulation of these specified page-tangle pairs with compatible end charts.** The explicit construction currently costs \(O(kd)\), and I have not justified the proposed \(O(d+k^2)\) replacement.
+tokens used
+24,639
+I did not obtain a superexponential construction. I found a concrete restricted family worth isolating: **balanced stable partitions carried by disjoint pages**. It retains factorial-scale entropy while replacing arbitrary permutation routing by a specific geometric tangle. The remaining gap is a precise triangulation lemma for its complement.
+
+The construction below is checked, including a fully paid but insufficient mesh. I do not claim the missing lemma.
+
+**1. Restrict the permutations without losing the needed entropy.**
+
+Put \(d=k^{2}\). Choose a word
+\[
+a=(a_1,\ldots,a_d)\in\{1,\ldots,k\}^{d}
+\]
+in which each symbol occurs exactly \(k\) times. Define
+\[
+\sigma_a(i)=(a_i-1)k+
+ \#\{r\le i:a_r=a_i\}.
+\]
+Thus \(\sigma_a\) stably sorts the positions into \(k\) consecutive target blocks.
+
+Different words give different permutations. Their number is
+\[
+L_k=\frac{(k^2)!}{(k!)^k},
+\qquad
+\log L_k=k^2\log k+O(k^2).
+\]
+Consequently this restriction retains \(\Theta(d\log d)\) entropy per theta block.
+
+Use these permutations in the supplied transports \((\mathrm{id},c,\sigma_a)\). Connectivity still follows from \(c\). For an ordered chain of \(m\) blocks, the identity transports and bridges force a common sheet relabelling; preserving \(c\) restricts it to its centralizer of order \(d\). Hence at least
+\[
+\frac{L_k^m}{d}
+\]
+marked covers survive. This argument does not require the restricted set of permutations to be invariant under conjugation.
+
+**2. An explicit page tangle.**
+
+Inside the unrestricted \(S^2\times I\), take a ball
+\[
+B=D^2\times I
+\]
+away from the vertical cone strand. On its boundary choose a rectangular rim \(\rho\): its bottom and top sides are diameters in the two end disks, and its other sides run along the lateral boundary.
+
+Place source sites \(s_1,\ldots,s_d\) along the bottom diameter and target sites \(t_1,\ldots,t_d\) along the top diameter, both ordered left to right.
+
+Choose \(k\) disks \(P_1,\ldots,P_k\) spanning \(\rho\), with disjoint interiors, arranged in their natural order across \(B\). They divide \(B\) into \(k+1\) balls.
+
+On page \(P_j\), join
+\[
+s_i\longrightarrow t_{\sigma_a(i)}
+\quad\text{for every }a_i=j.
+\]
+These arcs can be disjoint: within a class, source order and target order agree. Around the boundary of a page, the target sites occur in the reverse boundary order to the source sites, so these pairings are noncrossing. Arcs on distinct pages have disjoint interiors and distinct endpoints.
+
+This specifies an actual tangle. No crossing choices or unspecified routing remain. The cone strand stays vertical outside \(B\).
+
+**3. A fully paid triangulation—and exactly where it wastes size.**
+
+There is a direct \(O(kd)\) triangulation of this tangle and its entire complementary region:
+
+- Subdivide \(\rho\) at all \(2d\) sites.
+- Triangulate each page with its \(k\) arcs as subdivided edges. Each page requires \(O(d+k)=O(d)\) triangles.
+- Triangulate the two exterior boundary disks bounded by \(\rho\) with \(O(d)\) triangles.
+- Cone the triangulated boundary of each of the \(k+1\) complementary balls to its own interior vertex.
+
+For genuine simplicial incidences, apply a fixed relative subdivision to the disks so that every non-rim simplex has a page-specific interior vertex. This prevents distinct pages from inadvertently identifying diagonals with the same endpoint names.
+
+The face pairings are explicit: the two cones adjacent to \(P_j\) use exactly the same triangulated copy of \(P_j\). All cone vertices are distinct. The two exterior disks occur only on \(\partial B\). At \(\rho\), the consecutive sectors are the sectors of the chosen embedded disk arrangement. Thus the result is a triangulated ball, not a collection of abstract pieces with an unpaid filling.
+
+A fixed subdivision gives regular strand tubes. The total number of flags involved is \(O(kd)\), so their exteriors, annular interfaces, and the subsequent polygon-handle boundary pieces are all paid within that bound. The complementary part of \(S^2\times I\), including the vertical cone strand, has an \(O(d)\) product mesh.
+
+The expense is identifiable: **every full page carries every endpoint subdivision, although only \(k\) strands use that page**. The construction repeats the length-\(d\) rim \(k\) times.
+
+This is not an improvement over the worklog’s binary routing.
+
+**4. The one missing lemma for this candidate.**
+
+Here is a sufficient statement with an absolute constant; it concerns only the explicit tangles above.
+
+> **Sparse-page filling lemma.** There exists an absolute \(M\) such that, for every \(k\ge3\), \(d=k^2\), and balanced word \(a\), the pair \((B,A_a)\) consisting of the ball and its page tangle admits a triangulation with at most
+> \[
+> M(d+k^2)
+> \]
+> tetrahedra.
+>
+> The tangle is a subcomplex. The boundary triangulation agrees, after a fixed subdivision, with prescribed \(O(d)\)-size end charts and a prescribed lateral chart, independent of \(a\). The triangulated pair realizes the specified page embedding relative to the boundary.
+>
+> The spanning pages themselves need not be subcomplexes.
+
+The last sentence is essential. Retaining all full pages as triangulated cutting surfaces recreates the repeated-rim expense.
+
+A triangulation of the pair would pay for the complement: regular-neighbourhood subdivision has a dimension-dependent constant cost, and each resulting simplex flag is charged only boundedly often. It would also pay for tube interfaces and strand passages used by the polygon pieces. Thus the lemma does not assign zero cost to a hidden exterior.
+
+This is more specific than asking for a cheap arbitrary-permutation router. Each page contains an order-preserving matching, its targets form one consecutive block, and the page embedding is fixed. Nevertheless, I have no construction that removes the unused page sheets near the rim while controlling the resulting seams and filling their complement. Merely deleting those sheets from the cutting description does not supply a triangulation.
+
+**5. What the lemma would prove.**
+
+Assume that lemma. Insert its triangulated ball into each unrestricted edge cylinder. All other supplied charts remain available, yielding
+\[
+N\le Kmd+B(d)
+\]
+for an absolute \(K\), including all boundary pieces and the fixed subdivisions needed for reconstruction.
+
+The sphere verification is unchanged and does not depend on the pages being monotone:
+
+1. Each square \(2\)-handle traverses its private lifted top-edge \(1\)-handle geometrically once; no other polygon uses that handle. Cancel these pairs.
+2. Cancel the top-vertex handles with their vertical handles.
+3. The surviving cone strand is vertical, so each cap \(2\)-handle cancels its base-edge \(1\)-handle.
+4. Cancel the remaining cone-spoke tree.
+
+The thickening is therefore a \(4\)-ball, and its triangulated boundary is \(S^3\).
+
+For reconstruction, use only the supplied fixed handle-role colours; page numbers and word letters need no colours. The tangle exterior is connected: a path in the ambient three-dimensional block can be perturbed away from finitely many embedded arcs, and then pushed outside sufficiently small regular tubes. The monochromatic handle pieces and their actual facet interfaces therefore recover the cover exactly as in the supplied inverse.
+
+With \(C\) fixed colours, the number of uncoloured triangulations of size at most \(N\) is consequently at least
+\[
+\frac{L_k^m}{d\,C^N}.
+\]
+For fixed \(k\), let \(m\to\infty\); the finite \(B(d)\) disappears from the asymptotic rate. The logarithmic count per tetrahedron is at least
+\[
+\frac{\log L_k}{Kd}-\log C-o(1)
+=\frac{\log k}{K}-O(1).
+\]
+Letting \(k\to\infty\) would give unbounded exponential growth rates. Pigeonholing among the at most \(N+1\) sizes converts this cumulative count into exact-size counts along a sequence.
+
+The result of this attempt is thus a concrete reduction: balanced stable partitions already supply enough distinct covers; their page tangles, handle cancellations, and inverse are checked. **The unresolved step is a linear-size triangulation of these specified page-tangle pairs with compatible end charts.** The explicit construction currently costs \(O(kd)\), and I have not justified the proposed \(O(d+k^2)\) replacement.

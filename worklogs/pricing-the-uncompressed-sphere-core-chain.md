@@ -1,0 +1,15 @@
+# Pricing repeated sphere-core extraction
+
+Root independently checked the exact telescope, the first-step coefficient choice, and the conditional optimization below. For A>1 the two expensive terms balance at (A/theta)^t of order log n; rounding changes constants only. For A=1 the per-step sum is O(n t). Repeatability remains an explicit unproved hypothesis, so these conditional estimates are not asserted for unrestricted spheres.
+
+Take a chain of actual sphere diagrams. At step i all outputs except the next sphere core have a proved dictionary. Let n_i be the flags of the paid core, k_i its number of α circles, m_i the number of those old flags allocated to the auxiliary outputs, and δ_i=n_(i+1)−(n_i−m_i). This measures the new flag overhead in the expensive core alone; changes of chart belong in it. Let w_i bound the inverse, sizes/order and auxiliary dictionary bits, and let r_i=k_i−k_(i+1) count the change in actual circle names.
+
+For fixed λ≥0 the exact budget identity is
+
+    Σ_i (m_i−δ_i+λ r_i) = n_0+λ k_0 − n_last−λ k_last.
+
+It suffices to construct such a chain, with a prefix-readable choice of terminal versus continuation, for which w_i≤C(m_i−δ_i+λ r_i) at every step and the final diagram has exp(O(n_last+λ k_last)) possibilities. This gives an exponential dictionary when k_0=O(n_0). A positive integer decrease gives termination. The same telescope works for a tree when the expensive outputs are summed and all other children are actually paid at the node. Every marking needed after normalization or loss of a row belongs in w or in the expensive output. Treating deleted original names as permanently paid can fail by the [auxiliary-name transfer](sphere-core-with-only-new-row-names.md).
+
+There is an all-input first step meeting this positive local test for fixed constants. On a two/four-slot sphere crystallization the [solid-torus macrostep](a-macroscopic-genus-or-registration-drop-for-bounded-returns.md) has w≤C_0 n, n_next≤C_1 n, and r≥k/13≥n/52. Taking λ≥52(C_1+C_0+1) makes the actual local decrease at least C_0 n. This uses the cheap genus-at-most-two children as whole charts and the genuine remaining sphere. It compares to the unrenormalized core. The result proved so far is one such step. A later operation that adds α circles must change the next r with its actual sign.
+
+A weaker repeatability theorem would already improve the growth order. Suppose every recovered expensive core, in a class stable under the operation, can be stepped with n_next≤A n, k_next≤θ k, w≤C n for fixed A≥1 and 0<θ<1. A terminal planar-chart bound exp(O(n)) k! then gives a log-count bound at any depth t of O(n Σ_(j=0)^t A^j + k θ^t log(2+k)). For A>1 take t nearest log(log(2+n))/log(A/θ). The exponent becomes O(n(log(2+n))^γ), γ=log A/log(A/θ)<1, when k=O(n). For A=1 a depth of order log log(2+n) gives O(n log log(2+n)). These are conditional subfactorial improvements. A summable sequence of actual core sizes, or the stronger local budget inequality, would give a linear exponent. A first step on bounded returns gives neither general repeatability nor a bound on later primitive-disk costs.

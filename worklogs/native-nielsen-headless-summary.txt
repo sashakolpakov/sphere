@@ -1,0 +1,7 @@
+Wrote [the substantive result](worklogs/native-nielsen-headless-result.md).
+
+- Proved exact quotient preservation for \((a,a,b)\mapsto(1,a,b)\), with bounded inverse fibres and genuinely distinct sphere endpoints.
+- Proved the unrestricted Nielsen move fails: \((s,s,1)\mapsto(s^2,s,1)\) changes the trivial return quotient into a positive-genus surface group for odd \(q\ge3\).
+- Identified the remaining counting gap; no superexponential lower bound follows.
+
+Root project files were unchanged.

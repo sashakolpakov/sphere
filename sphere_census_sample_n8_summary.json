@@ -1,0 +1,42 @@
+{
+  "n": 8,
+  "batches": 1000,
+  "counts": {
+    "trials": 1000000,
+    "connected": 967049,
+    "manifolds": 51,
+    "spheres": 17,
+    "one_vertex_spheres": 11
+  },
+  "seconds": 54.865436021471396,
+  "recognition_unresolved": 0,
+  "sphere_fraction_connected": 1.757925399850473e-05,
+  "sphere_fraction_connected_wilson95": [
+    1.0976169323620944e-05,
+    2.8154535016805207e-05
+  ],
+  "sphere_fraction_manifolds_wilson95": [
+    0.21969931853588517,
+    0.47031622143029195
+  ],
+  "measure": "IID labelled coherent-orientation tables; conditional connected inverse Aut+ / rooted measure",
+  "regina": "7.4",
+  "sphere_fraction_connected_exact95": [
+    1.0240595551544234e-05,
+    2.814593987311204e-05
+  ],
+  "sphere_fraction_manifolds_exact95": [
+    0.20758333491373582,
+    0.4792125542306298
+  ],
+  "ambient_connected_rooted_classes": 44237386925568,
+  "estimated_rooted_sphere_classes": 777660260.9946921,
+  "estimated_rooted_sphere_classes_wilson95": [
+    485557049.3295697,
+    1245483059.2478652
+  ],
+  "estimated_rooted_sphere_classes_exact95": [
+    453017187.7619127,
+    1245102832.5506296
+  ]
+}

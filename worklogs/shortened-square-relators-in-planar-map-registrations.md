@@ -1,0 +1,17 @@
+# What paired planar graphs remember about shortened square relators
+
+Use the two connected plane maps from the [edge registration construction](connected-plane-map-edge-registrations.md). The common involution A pairs the 2k sheets into k disks. Both map systems are connected and planar. Assume the mixed return B⁻¹C is an involution, allowing fixed points, as in the native universal class. The two-vertex disk-incidence graph J has k parallel edges and free fundamental group of rank k−1. Each mixed word is a bigon or a square in J. [Mixed relator formula](two-planar-permutation-maps-and-the-remaining-sphere-relators.md)
+
+Form a graph L on the k disks from those mixed words that cyclically reduce in J to two distinct edges i,j. Place an edge between i and j. Let u count the components of L, including isolates. The number of registrations between two fixed rooted map shapes with this u is at most exp(O(k)) u!. The same bound holds over all unlabelled map shapes. Thus superexponential growth requires u log(k+1)/k unbounded along a subsequence.
+
+## Encoding the common endpoint graph
+
+Contract each A-disk to a point in each planar surface. Each of its two sheets has one incoming and one outgoing edge of the remaining permutation, giving degree four with multiplicity. A literal bigon gives a direct path from i to j in each bank. For a shortened square cyclically rotate or reverse its visit list to i,h,h,j. The two consecutive crossings at h cancel. In one bank the corners provide a path i–h–j. In the other one corner gives the direct i–j path and the fourth corner is a loop at h. Multiple edges and repeated endpoints before reduction are allowed.
+
+Different mixed circuits use disjoint transitions in each bank, since they partition the sheets and each directed bank edge occurs once over all the circuits. Mark the graph edges of the chosen paths, and at intermediate vertices mark which halfedges to continue across. Leave path ends unpaired. The degree-four bound gives constantly many options per vertex. These marks recover L in each bank, even when paths meet other paths at vertices. Isolated disks are included. Each vertex has L-degree at most four since path ends use distinct bank halfedges.
+
+A valid disk registration induces an isomorphism of the two recovered L graphs. There are at most u! permutations of their components. In matched connected components of size v an isomorphism is determined by the image of one vertex and compatible choices of neighbour images along a spanning tree, giving at most v(4!)^v possibilities. Multiplying over components costs exp(O(k)). For each disk bijection there are at most 2^k choices of ends. The path marks and the rooted plane map shapes also cost exp(O(k)). This proves the estimate.
+
+Killing these bigons identifies the parallel J-edges within each component of L. The remaining free group has rank u−1. Other squares may still normally generate it. The count of successful systems with unbounded u log(k+1)/k remains open.
+
+This applies the earlier [common-forest registration bound](a-macroscopic-genus-or-registration-drop-for-bounded-returns.md) to a graph read directly from individually shortened square relators. It only charges the first round of cancellations. If identifications of *different* intermediate disks enable a new shortening, the original bank paths need not meet at one physical vertex. [Component alignment comparison](../corner-potentials-and-alignment-count.md)

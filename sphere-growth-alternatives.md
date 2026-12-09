@@ -1,0 +1,100 @@
+# Determine sphere growth without assuming its scale
+
+Let \(S_N\) be the number of combinatorial isomorphism classes of connected uncoloured generalized triangulations of \(S^3\) with \(N\) tetrahedra, forgetting orientation. Problem 6 asks whether
+\[
+ \lambda=\limsup_{N\to\infty}\max(1,S_N)^{1/N}
+\]
+is finite or infinite. The connected-sum argument below proves that the extended ordinary growth rate exists as well. The bounds and restricted classes proved so far do not decide whether it is finite. The current search pursues the superexponential lower bound.
+
+The recent literature still states the exponential-bound question as open. Durhuus–Pavelka prove that the question for simplicial spheres is equivalent to the one for generalized one-vertex spheres; their theorem does not decide either outcome. [Durhuus–Pavelka, introduction and Theorems 7–8](https://arxiv.org/html/2611.16518v1#S3)
+
+## Current quantitative and structural results
+
+The [Euler-tour probability identity](worklogs/euler-tour-sphere-probability-and-automorphism-weights.md) gives a common test for the two alternatives. Sample a uniform matching of 2N rooted stations and coherent affine face maps, and let p_N be the probability of a sphere. The sequence N p_N^(1/N) is bounded exactly in the exponential case. A lower bound (a_N/N)^N with unbounded a_N already gives the required margin.
+
+The [alternating two-cycle construction](worklogs/alternating-two-full-cycle-actions-with-sparse-sphere-hosts.md) reduces the lower target to expanding, maximal-subgroup conjugacy classes of one fixed group. Each class in the constructed family has a linear-size sphere host and a complete disk system with at most three crossings per ordinary tube. The full sphere input can be recovered after arbitrary sheet renaming. When only k ordinary tubes have more than two crossings, the number of chart registrations at size t is at most exp(O(t))(2k−1)!!. An unbounded logarithmic count per cell requires k log(k+1)/t unbounded. [Forest reconstruction](worklogs/degree-two-belt-forests-determine-disk-pairings.md)
+
+The latest lower-bound construction realizes at least (d−1)!/d sheet-conjugacy classes over one fixed prepared base with a single singular vertex. All corresponding truncated tables are explicit genus-(d−1) handlebodies and admit sphere fillings. The proven cost of retaining the input in a sphere is O(d log d). A size of o(d log d) for exp(Ω(d log d)) records would prove superexponential growth. [Exact branch graph and filling reduction](worklogs/the-planar-branch-graph-and-its-compression-body-covers.md)
+
+There are exponentially many members of the reduced four-coloured sphere class along an explicit arithmetic progression. The fixed cyclic unknot construction supplies primitive blocks in every degree. An ordered chain of them admits a primitive double branched cover with at most 48N ways to recover the ordered block types from N uncoloured tetrahedra. [All-degree blocks](worklogs/primitive-cyclic-unknot-lifts-and-the-four-cut-test.md) · [Chain inverse and exact size](worklogs/primitive-cyclic-promotion-of-registered-sphere-chains.md)
+
+For the original unlabelled generalized spheres, \(\liminf_{N\to\infty}S_N^{1/N}\ge4.620351020714\ldots\). The all-size count uses a recoverable four-colour edge substitution and an infinite stock of Hamiltonian-pair atoms. [Proof of the constant](worklogs/four-colour-meandric-atom-enrichment.md)
+
+The exponential-versus-superexponential alternative is equivalent to the same alternative for the contracted four-coloured sphere graphs with every four-edge cut isolating a chamber. For each such nontrivial graph the normalized coset action directly supplies the cut test, and the six families of alternating cycles contain at least twelve four-cycles. The cut reduction includes a logarithmic cost for nonadjacent second attachment faces. Neither the topological reduction nor the strict generating-function gap determines the growth of this remaining stock. [Four-edge cut theorem and Schreier criterion](worklogs/cyclic-four-edge-cuts-and-the-sphere-registration-clock.md) · [Atom radius gap and sufficient lower-bound recodings](worklogs/four-colour-sphere-atom-series-and-the-radius-gap.md)
+
+A single expanding sphere with O(n log(n+1)) tetrahedra carries all (2n−1)!! Euler matching patterns on 2n stations by varying the tour and its selected tetrahedra. That cost is optimal for a single universal host. A sublogarithmic-overhead construction distributed across many distinct spheres could still give the desired lower bound, even using patterns that have no sphere gluing on their original n chambers. [Universal sphere and counting inverse](worklogs/every-matching-is-a-pattern-of-a-sphere-euler-tour.md)
+
+## Exact subgroup formulation
+
+Put \(\Gamma=A_4*_{C_3}S_3\). Let \(A_N\) count actual torsion-free index-\(12N\) subgroups whose edge-meridian words normally generate the subgroup. By the established dictionary these are precisely the sphere triangulations with a marked oriented flag. Each oriented unmarked triangulation contributes between one and \(12N\) actual subgroups; forgetting orientation identifies at most two oriented classes. Consequently
+\[
+ S_N\le A_N\le24N S_N.
+\]
+Thus \(A_N\le C^N\) for some constant is equivalent to \(\lambda<\infty\). A sequence of actual-subgroup counts with \(\log A_{N_j}/N_j\to\infty\) proves \(\lambda=\infty\). Arbitrary subgroups are allowed; normality is not part of this condition. Counts of labelled permutation representations need a separate normalization and cannot be substituted for \(A_N\). [Dictionary and the normal-generation criterion](sphere-subgroup-upper-bound.md)
+
+The fixed Coxeter-group reductions provide additional equivalent targets, including torsion-generated finite-index subgroups and natural alternating or symmetric coset actions in a fixed parent. Those equivalences may transfer either upper bounds or lower constructions when their stated size and reconstruction bounds are retained. They do not predict the answer. [Torsion-generated subgroups](sphere-subgroup-towers.md) · [Fixed parent](fixed-parent-sphere-count.md) · [Prime-degree reduction](prime-degree-split-meridian.md)
+
+## What would disprove the exponential bound
+
+It suffices to construct \(\exp(kf(k))\) candidates with \(f(k)\to\infty\), each producing a sphere with at most \(Ck\) tetrahedra, and with at most \(\exp(C'k)\) candidates producing any one unlabelled triangulation. Then
+\[
+ \sum_{N\le Ck}S_N\ge\exp(kf(k)-C'k).
+\]
+Pigeonholing over the at most \(\lfloor Ck\rfloor\) possible sizes gives a sequence with unbounded \(\log S_N/N\), and refutes every exponential upper bound. This argument needs no padding to an exact size.
+
+The construction must establish four facts: the action satisfies the mother-group relations and the required freeness; the actual edge meridians normally generate the stabilizer; its index is linear in the size parameter; and the claimed number of outputs survives conjugacy, reflection and any other decoding multiplicity. An equivalent topological construction can verify the sphere condition directly. Merely imposing vanishing first homology is insufficient.
+
+A lower bound such as \(\exp(cN\log\log N)\) would already settle the question negatively. A bound \(N^{cN}\) is not required. Conversely, \(k!\) candidates costing \(\Theta(k\log k)\) tetrahedra yield only an exponential lower bound on that scale. Subdivision, decorations and routing costs therefore have to be included before claiming a superexponential construction.
+
+For another concrete parameter check, Nevo–Santos–Wilson's many-spheres construction gives independent choices for subdividing \(b\) bipyramids into two or three tetrahedra. If the other cells contribute \(t\) tetrahedra, the resulting size is \(N=t+2b+k\), where \(k\) counts the three-tetrahedron choices. The total \(2^b\) choices are consequently at most \(2^{N/2}\) for every such output size. Its superexponential growth as a function of the number of vertices does not supply a superexponential lower bound as a function of tetrahedra. [Nevo–Santos–Wilson, Theorem 1.1, Corollary 1.2 and their subdivision construction](https://arxiv.org/pdf/1408.3501#page=2)
+
+## Amplifying sparse lower-bound families to every large size
+
+There are absolute constants \(C,C_1\) such that
+\[
+ S_{n+m+22}\ge\frac{S_nS_m}{C(n+m+22)^4}.
+\]
+To see this, choose one parameter tetrahedron in each input. Replace it by a smaller inner tetrahedron and a triangulated collar between its boundary and the old tetrahedron boundary. The four triangular prisms in this collar take three tetrahedra each, using one ordering of the original four vertices to make their face subdivisions agree. Delete the inner tetrahedron. The replacement adds eleven tetrahedra and exposes an embedded tetrahedral boundary sphere, even if the original parameter tetrahedron had boundary identifications. Glue the two new boundaries with reversed orientations. The result is the connected sum of the two spheres, hence a sphere with \(n+m+22\) tetrahedra.
+
+For the inverse, specify the four physical seam faces among the at most \(2(n+m+22)\) faces, their side and corner choices, and the finite collar templates. Each valid seam separates the result into the two sides. The bounded collars are recovered from their boundary flags and the face adjacency table; strip them and restore the two original parameter tetrahedra with their inherited outer identifications. The number of ordered input pairs giving one output is at most \(C(n+m+22)^4\). Choices used to select a parameter tetrahedron in each input require no extra counting factor: fix one choice per input before constructing the map.
+
+Now fix \(n\) with \(S_n>0\), put \(k=n+22\), and combine \(r\) inputs in a balanced binary tree. A node with \(a\) leaves has \(ak-22\) tetrahedra. For a balanced tree, the sum of \(\log a\) over all internal nodes is \(O(r)\): at depth \(d\) there are at most \(2^d\) nodes, each with at most \(\lceil r/2^d\rceil\) leaves. Multiplying the inverse costs at the nodes therefore gives
+\[
+ \log S_{rk-22}\ge r\bigl[\log S_n-4\log k-C_1\bigr].
+\]
+This already accounts for permutations of equal or distinct summands through the counted inverse at every merge. There is no additional factorial division.
+
+Exact-size padding costs only a polynomial in the final size when \(n\) is fixed. Relative to its original boundary, a parameter tetrahedron can be replaced by a four-tetrahedron ball, adding three tetrahedra. It can also be replaced by a five-tetrahedron generalized ball, adding four: perform the preceding \(1\to4\) subdivision followed by a \(2\to3\) move on two children sharing an interior face, inside the parameter ball before imposing any old boundary identifications. The new interior edge is distinct from the old boundary edge with the same endpoints. This is a valid generalized ball replacement. Every integer \(d\ge6\) is a sum of threes and fours.
+
+For all sufficiently large \(N\), take
+\[
+ r=\left\lfloor\frac{N+22-6}{k}\right\rfloor,
+ \qquad d=N-(rk-22).
+\]
+Then \(6\le d\le k+5\). Use a fixed succession of the preceding replacements in one parameter tetrahedron to add \(d\) tetrahedra. The resulting patch has \(d+1\) tetrahedra. Its ordered tetrahedron images and corner identifications can be specified in at most \((24N)^{d+1}\) ways; removing a valid specified patch restores the input. Consequently
+\[
+ \log S_N\ge
+ r\bigl[\log S_n-4\log(n+22)-C_1\bigr]
+ -(d+1)\log(24N).
+\]
+In particular,
+\[
+ \liminf_{N\to\infty}\frac{\log S_N}{N}
+ \ge \frac{\log S_n-4\log(n+22)-C_1}{n+22}.
+\]
+There is at least one sphere at every sufficiently large size, by the same padding operation. Letting \(n\) run along a subsequence attaining the limsup proves that
+\[
+ \lim_{N\to\infty}\frac{\log S_N}{N}\in[0,\infty]
+\]
+exists as an extended real number. The same limit holds for the actual sphere-subgroup counts \(A_N\), because \(S_N\le A_N\le24N S_N\).
+
+Thus a successful construction at arbitrarily sparse sizes with unbounded logarithmic count per tetrahedron would imply \(\log S_N/N\to\infty\) at all sufficiently large exact sizes. No quantitative excess function is asserted without quantitative source bounds. This amplification does not provide the missing source family, and no priority claim is made for the argument.
+
+## Parallel tasks
+
+1. Construct large families of eligible subgroup actions with normal generation built in; retain the index and inverse multiplicity costs.
+2. Reduce the cost per symbol in the fixed-scaffold positive-word family to \(o(\log q)\), allowing an arbitrary finite setup cost depending on \(q\). [Audited source family](fixed-scaffold-word-enrichment.md)
+3. Construct recoverable class partitions by shared geometric routing, or produce geometric normal-generation gadgets with a growing entropy parameter. The full ambient three-manifold chart must be counted.
+4. Apply the amplification above to any successful sparse source family. Even an arbitrarily slowly diverging logarithmic count per tetrahedron suffices. The parallel upper search asks whether every realizable family admits an exponential description.
+
+The explicit failures of universal linear collapse witnesses and bounded-depth reconstructions rule out those proposed proofs. They do not prove superexponential growth. Likewise, exponential counts for restricted monodromy classes do not prove an exponential count for all spheres. [Collapse-witness obstruction](quadratic-spine-cylinder-obstruction.md) · [Reconstruction depth](weak-basis-insertion-depth.md) · [Support assembly and its scope](disconnected-cubic-parity-support.md)

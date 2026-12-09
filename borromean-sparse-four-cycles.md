@@ -1,0 +1,69 @@
+# A few four-cycles at one Borromean meridian
+
+Let \(U=B_{4,4,4}\). Fix one of the three meridians \(z\). For each actual index-\(n\) subgroup \(H\), let \(Y_H\) denote the underlying closed orientable manifold and \(v(H)\) the number of four-cycles of \(z\) on the sheets. For every field \(F\), every real \(Q\ge n\), and integer \(v\ge0\), an absolute constant \(C\) gives
+\[
+ \sum_{\substack{[U:H]=n\\v(H)\le v}}Q^{-b_1(Y_H;F)}
+            \le e^{Cn}(n+1)^{Cv}.
+\]
+In particular the number with \(b_1(Y_H;F)\le b\) is at most \(e^{Cn}(n+1)^{b+Cv}\). Sphere and rational-homology-sphere covers number at most exponentially many when one specified meridian has \(O(n/\log(n+1))\) four-cycles. Its transpositions and the permutations at the other two components are unrestricted. Equivalently the defect at this component is \(|\operatorname{supp}(z^2)|=4v(H)\). Taking the union over the three choices changes the bound by a factor of at most three. The proof uses the local surface-cover estimate at order two, together with replacements inside each cut piece. [Exact one-involution estimate](borromean-one-involutive-meridian.md)
+
+## The two marked balls
+
+The splitting surface is a sphere meeting the chosen axis \(B\) in four points and separating the other rings. Each half, up to a fixed boundary marking, is a ball \(D^2\times I\) containing two vertical \(B\)-arcs and a circle concentric in the mid-disk and enclosing the two punctures. Use perpendicular rectangles \(C\) in the \(xy\)-plane with half-lengths \(2,1\), \(A\) in the \(yz\)-plane with half-lengths \(2,1\), and \(B\) in the \(zx\)-plane with half-lengths \(2,1\), respectively. Take the inner spanning disk of \(C\) and the outer spanning disk of \(A\) in the compactified \(yz\)-plane, including infinity. These disks are disjoint, and each meets \(B\) twice transversely. Thicken slightly enlarged copies of the disks to disjoint product balls, with their circles in their interiors. Each now has the stated two arcs and interior circle. [Rectangular Borromean model](https://www.archive.bridgesmathart.org/2008/bridges2008-63.pdf#page=3)
+
+Choose the balls symmetric about the compactified \(zx\)-plane containing \(B\). They meet this plane in two disks, one around the horizontal diameter of the inner disk and one around the exterior vertical diameter of the outer disk. In the remaining planar annulus the four leftover arcs of \(B\) are disjoint arcs between the two boundary circles. The inner disk cuts its two vertical sides and the outer disk cuts its two horizontal sides. This annulus with its arcs is a product. On either side of the plane the shell between the product balls is a ball with boundary consisting of this annulus and two endpoint disks, obtained by removing two boundary-attached half-balls from a hemisphere. A product chart on the annulus extends to \(D^2\times I\) on each side by extending over the endpoint disks and then the ball. Hence the shell is a four-marked sphere product with a fixed gluing map, which we absorb into the gluing of the two marked balls.
+
+In each half choose a smaller concentric disk containing the two punctures but missing the interior circle. Its product with \(I\) is denoted \(A_0\), and its complement is a solid torus \(T_0\) whose core is the singular circle of order four. Their intersection is an annulus on the boundary of \(A_0\), and the top and bottom disks of \(A_0\) lie on the exterior splitting surface. The arc meridians generate \(C_4*C_4\) in the orbifold \(A_0\), with their product \(w\) following the common annulus. A finite cover of a half is specified by its two piece actions and an equivariant identification of their annular sheet sets.
+
+## Replacement inside a local cover
+
+Consider a connected action of one half. A component over \(A_0\) is \(F_0\times I\), where \(F_0\) is the underlying oriented surface of a connected degree-\(l\) orbifold cover of a disk with two order-four points. Write \(p,q\) for the two permutations on this orbit. Its boundary circles correspond to the cycles of \(pq\). Let \(e\) be the total number of four-cycles of \(p,q\) on this orbit. Riemann–Hurwitz and the nonempty boundary give
+\[
+     b_1(F_0;\mathbb Q)=1-l+\operatorname{ind}(p)+\operatorname{ind}(q)
+           \le 1+e,\qquad
+     |\pi_0(\partial F_0)|\le2+e .
+\]
+Indeed the index of a permutation of degree \(l\) with cycle lengths \(1,2,4\), minus \(l/2\), is its number of four-cycles minus half its number of fixed points.
+
+Remove every component over \(A_0\) with \(e>0\). At each opened annulus of covering degree \(j\), install the product ball of a degree-\(j\) dihedral disk cover. On the original sheet set of that annulus, write its existing \(w=pq\) cycle in coordinates as \(u\mapsto u+1\) on \(\mathbb Z/j\). Put \(p'(u)=-u\) and \(q'=p'w\). Both are involutions and \(p'q'=w\) exactly. They act transitively and together have \(j-1\) transpositions, counting both permutations. Thus the disk cover has one boundary component and Euler characteristic one, also for \(j=1\). These assignments on the original \(w\)-cycles keep the full annulus permutation and the action of the core meridian of \(T_0\) unchanged. They therefore determine a covering of the half with both arc orders reduced to two. It can disconnect in this operation. All pieces over \(T_0\) and all retained \(A_0\)-pieces remain in place, with the same underlying spaces. Over all local actions in both halves let \(e_{\rm tot}\) be the sum of \(e\). Each half has two arc meridians conjugate to \(z^{\pm1}\), so \(e_{\rm tot}=4v(H)\). At most \(e_{\rm tot}\) old components are removed and at most \(3e_{\rm tot}\) annuli are opened.
+
+## Homology comparison
+
+Let \(Y_u\) run over the original connected half covers and \(Y'_j\) over the connected components after the local replacements, without gluing the two halves. Each \(Y'_j\) is the underlying space of a Seifert orbifold cover. Let \(\bar S_j\) be its underlying base surface with every boundary circle capped, and \(b'_j=b_1(\bar S_j;\mathbb Q)\). Rational characters of \(\pi_1\bar S_j\) pull back injectively to \(H^1(Y'_j;\mathbb Q)\) and vanish on every boundary component of \(Y'_j\), since each projects into a boundary circle of the underlying base. [Local characters and the capped base](borromean-one-involutive-meridian.md#estimating-one-local-action)
+
+Inside each \(Y_u\), retain the common remainder \(R_u\) of all the retained pieces and their gluings after removing the specified \(F_0\times I\). Each replacement ball attaches to \(R_u\) along one connected annulus, so restriction from the corresponding union of the \(Y'_j\) to \(R_u\) injects \(H^1\) and vanishes on each attaching annulus. Every such character on \(R_u\) therefore extends over \(Y_u\), by taking its class to be zero on every removed \(F_0\times I\). This follows from the exact Mayer–Vietoris sequence even if \(R_u\) is disconnected. Choose a linear section of these extensions on the subspace from the capped bases. The dimensions \(\sum b'_j\) survive restriction to the common remainder.
+
+Mark the original splitting-surface components meeting a top or bottom copy of \(F_0\) of any removed piece on either side. Each of the two copies is connected, so at most \(2e_{\rm tot}\) components are marked. An unmarked splitting surface is entirely in the common remainder on both sides and persists in the corresponding local boundaries after replacement. All the chosen extensions consequently restrict trivially there. For a marked connected splitting surface \(\Sigma\) of genus \(g\) and degree \(d\), let \(f_i,v_i\) count respectively the one- and four-cycles over each of its four marked points. Riemann–Hurwitz gives
+\[
+                      2g-2=\sum_{i=1}^{4}(v_i-f_i/2).
+\]
+Summing over marked components gives \(\sum b_1(\Sigma;\mathbb Q)\le 2(2e_{\rm tot})+4v(H)\), because the restrictions over each marked point partition all the sheets and its full meridian has \(v(H)\) four-cycles.
+
+Let \(\beta\) be the cycle rank of the connected graph of the original splitting of \(Y_H\). Over \(\mathbb Q\), Mayer–Vietoris expresses \(b_1(Y_H)\) as \(\beta\) plus the dimension of the kernel of the difference-of-restrictions map from the local \(H^1(Y_u)\) to the splitting-surface cohomologies. On the chosen subspaces only the marked surfaces impose constraints. Therefore
+\[
+         \beta+\sum_j b'_j\le b_1(Y_H;\mathbb Q)+20v(H)
+                           \le b_1(Y_H;F)+20v(H).
+\]
+This argument uses cohomology of underlying compact manifolds and needs no injectivity of the underlying splitting-surface fundamental groups.
+
+## Counting the local covers and gluing them
+
+For a repaired local component of degree \(l_j\), the number of unbased actions with fixed \(b'_j\) is at most \(e^{C_0l_j}(l_j+1)^{b'_j}\). This is the local, rather than closed, cover estimate from the one-involution proof. Its single possible extra power of \(l_j\) for a nonorientable capped base is absorbed at that component's own degree. The \(l_j\) over a single original half cover sum to its degree. Order the components, record their degrees and capped Betti numbers, and use this estimate to encode their actions. All degree and Betti distributions, including the grouping into original local covers, cost at most \(e^{O(n)}\): the total degree on both sides is \(2n\), and the total of the capped Betti numbers is \(O(n)\) by the triangulated surface bound. Fix representatives with numbered sheets for each unbased action used here. [Local surface-cover estimate](borromean-one-involutive-meridian.md#estimating-one-local-action)
+
+The following additional data reconstruct each original half action from its list of repaired components.
+
+* Mark the replacement \(A_0\)-balls among the \(A_0\)-orbits of the repaired action. Each covering component is supplied with its projection to the fixed base, so these orbits and their annulus maps are known. Record the removed components' degrees, numbers of marked annuli and the integers \(e\) at exponential cost by compositions.
+* For each removed component, store its original transitive pair \(p,q\). For degree \(l\) its permutation-index excess is \(1-l+\operatorname{ind}(p)+\operatorname{ind}(q)=b_1(F_0)\le1+e\). The fixed two-generator permutation-index estimate gives at most \(e^{C_1l}(l+1)^{1+e}\) possibilities, including the sum over smaller excesses. Because \(e\ge1\) here, the total of these powers of \(n+1\) is at most \(2e_{\rm tot}\). [Permutation-index estimate](torsion-cycle-excess-count.md#encoding-a-rooted-action)
+* Delete the marked balls. For each boundary annulus of each stored \(F_0\times I\), record one of the vacated positions and a cyclic shift of its sheet correspondence. A connected \(j\)-sheeted annulus cover has at most \(j\) equivariant choices after the target orbit is specified. These identifications recover the original coverings over both \(A_0\) and \(T_0\) and over their intersection, hence the whole original local covering. Marking, assigning and shifting the at most \(3e_{\rm tot}\) annuli costs \((n+1)^{O(e_{\rm tot})}e^{O(n)}\).
+
+Finally assemble the **original** connected local actions along the four-point splitting sphere. Root a spanning tree of the original graph of pieces, giving its vertices their decorated local covers. At each vertex mark the port leading to its parent and a subset of the remaining ports for its children, ordered by their numbers in the chosen representative. The tree shapes and these markings cost \(e^{O(n)}\), since the sum of all port counts is at most \(2n\). The unmatched ports give \(\beta\) further edge pairs. Scanning the first unused port and choosing its mate costs at most \((2n)^\beta\). For any matched pair, an equivariant map of its transitive splitting-surface sheet sets is determined by the image of one sheet. The product of these choices is \(e^{O(n)}\) since the orbit degrees summed over whole glued surfaces equal \(n\). The fixed marking between the two base halves is used when identifying their two boundary actions. The global action, with one designated sheet, specifies an actual subgroup. [Spanning-tree decoder for the splitting](borromean-one-involutive-meridian.md#the-homology-and-the-cost-of-assembly)
+
+After fixing the discrete degree, genus, marked-piece and graph-rank data, the number of codes is at most
+\[
+           e^{Cn}(n+1)^{\,\beta+\sum_j b'_j+C_2 e_{\rm tot}}.
+\]
+There are exponentially many strata in \(n\) by the same composition bounds; all statistics being distributed have total \(O(n)\). The homology inequality cancels the first two exponents upon multiplication by \(Q^{-b_1(Y_H;F)}\), up to \(20v(H)\) and an exponential constant: for \(Q\ge n\), \((n+1)/n\) to an exponent \(O(n)\) is bounded. Each admissible action has at least one code in a stratum satisfying that inequality. Assign one such code per action, or count all valid codes in their respective strata. Since \(e_{\rm tot}=4v(H)\), this proves the reciprocal bound. Taking \(Q=n+1\) gives the stated Betti-number cutoff.
+
+An individual removed component can have arbitrarily large degree. Its number of boundary annuli and its permutation-index excess are bounded in terms of its four-cycles, which is what controls the counting cost. When \(v=o(n)\) and \(b=o(n)\), the Betti-number cutoff is \(\exp(o(n\log n))\).
+
+The same theorem, with the same absolute form of constant, holds for \(B_{r,s,4}\) for arbitrary \(r,s\ge2\), choosing \(z\) on the specified order-four component. The decomposition, the disk covers and all irregularity estimates concern the two order-four arcs. The other labels occur only on the cores of the two solid tori, whose actions are retained. The estimates for the repaired local actions are uniform for the pieces of \(B_{r,s,2}\) by the cited local surface-cover theorem. The gluing and homology bounds depend on neither core order.

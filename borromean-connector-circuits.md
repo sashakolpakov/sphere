@@ -1,0 +1,41 @@
+# Recovering large-page pairings from the actual connector circuits
+
+Use the notation of the [connector-rank count](borromean-connector-rank-count.md) for a connected cover of \(B_{4,4,4}\), or of fixed \(B_{r,s,4}\). The former estimate charges \(r_i\log(a_i+1)\) for a component \(P_i\) of the large-page pairing graph, with \(a_i\) edges and connector-image rank \(r_i\) over \(\mathbb Q\). We lower that charge without any bound on individual splitting genus, graph valence or page degree.
+
+Each connected component of the solid-side connector graph \(K\) is a path, a cycle or an isolated vertex. Let \(L_i\) be the total number of edges in its cycle components mapping to \(P_i\), counted before projection, and let \(D_i\) be the largest number of double ports of a large page in \(P_i\). Put \(s_i=0\) for \(r_i=0\). Otherwise put
+\[
+  s_i=\left\lceil\max\{r_i^2/L_i,\ r_i/D_i\}\right\rceil .
+\]
+For every coefficient field \(k\), replace the entropy in the connector-rank theorem by
+\[
+ E'=\sum_F2g(F)\log(l_F+1)+
+     \sum_\Sigma q_\Sigma\log(e_\Sigma+1)+
+     \sum_i(r_i-s_i)\log(a_i+1).
+\]
+The number of actual index-\(n\) subgroups with \(E'\le E_0\) and \(b_1(Y;k)\le b\) is at most \(e^{Cn+E_0}(n+1)^b\). The full reciprocal sum with weights \(e^{-E'}Q^{-b_1(Y;k)}\) is at most \(e^{C'n}\) for \(Q\ge n\). In particular each fixed bound \(D\) on the number of double ports per page saves at least a fraction \(1/D\) of the previous large-page rank charge. An individual splitting genus bound \(g\) gives \(D_i\le2g\): a horizontal page with essential cuffs capped at its inessential cuffs consumes at least \(d_F-2\) of the containing surface's negative Euler characteristic if it has \(d_F\ge3\) double ports.
+
+## The transition at the solid side is intrinsic
+
+Cut all ordinary and mixed annuli and all the double annuli at large products, exactly as in the connector-rank proof. In a remaining component, decompose an old horizontal patch into horizontal ends of nonlarge products and complementary annular strips on the solid tori. Join these pieces across the end circles of the retained ports. A product end has at most two retained cuffs. A strip has two cuff occurrences in total. Thus the incidence graph of the pieces of the patch is connected of maximum degree two. Isolated patches are included. At a strip, every unused cuff occupies one of its two slots outside these adjacencies. Summing over the connected path or cycle shows that at most two such *solid-strip* slots stay free on an entire patch. Unused cuffs on a product end can be numerous; a far connector always uses a solid-strip cuff. Ignoring disk-side patches at inessential cuts removes no essential cuff from its core patch and adds no connectors to it.
+
+A far vertex in \(K\) therefore has degree at most two. Each edge of a cycle component maps to the matching edge of the large page on the opposite side of that cut double annulus. The total \(\sum_i L_i\) is at most the total number of cut double annuli, which is \(O(n)\). A large page edge is traversed by all the projected cycle words together at most as many times as it has double ports.
+
+Within each recorded boundary graph \(B_\Sigma\), the essential edge at a large-page horizontal end specifies its solid-side patch. Mark the edge type, including whether it is one end of a cut double port. At a solid-side patch with two such occurrences, join the two. At a patch with one, leave it terminal. This is a known partial matching on the labelled double-cuff slots at the large horizontal ends; its determination uses no pairing of large pages. The unknown mate of a horizontal end matches its ordered double slots to those of the opposite end, position by position in the common order of the page model. Upon installing all mates the alternating circuits of these two matchings correspond exactly to the cycle components of \(K\). Each matched slot pair represents one physical cut double annulus.
+
+## Independent circuits force pairs
+
+Choose a spanning tree of \(P_i\). Its \(p_i=\beta_1(P_i)\) non-tree edges give coordinates on graph homology. Orient the edges and connector circuits arbitrarily. Choose \(r_i\) actual connector circuits with independent signed edge vectors and a nonsingular minor on \(r_i\) non-tree rows. A nonzero determinant term matches each selected circuit \(C_j\) to a different row \(e_j\) where its signed traversal sum is nonzero. Let \(t_j\) count selected circuits traversing \(e_j\), including those whose signed sum there is zero. Then \(1\le t_j\le D_i\), and \(\sum_jt_j\le L_i\).
+
+Order the selected circuits uniformly at random. Retain \((e_j,C_j)\) if \(C_j\) precedes every other selected circuit traversing \(e_j\). The expected number retained is \(\sum_j1/t_j\), at least both \(r_i/D_i\) and \(r_i^2/L_i\). Fix an order achieving the integer bound and keep exactly \(s_i\) successes. Record all tree pairs and all but these \(s_i\) non-tree pairs. Every other retained row traversed by a surviving \(C_j\) has an earlier matched circuit. Thus the earliest still missing retained row has a witness circuit whose only missing page pair is \(e_j\).
+
+Even a circuit traversing this edge repeatedly proposes the correct mate. Its cyclic sequence of signed traversals of \(e_j\) has nonzero sum. At least one traversal is followed cyclically by another of the same sign, including the case of just one occurrence. The intervening known transitions and installed mates run from one horizontal end of \(e_j\) to its opposite end. These are distinct occurrences even when the page is a loop at one boundary graph.
+
+## A decoder for unbounded port sizes
+
+The rooted plane tree of boundary-graph models, their parent and child port markings and the identifications on tree edges cost exponentially apart from the separate boundary-graph entropy. Mark the ends of the remaining freely recorded pairs and match them at cost \(e^{O(a_i)}(a_i+1)^{p_i-s_i}\). Every installed pair identifies its ordered double-cuff lists by rank. Consider the paths of the known partial matching of slots and the installed mates. A path of known transitions with both ends available at two distinct unpaired horizontal ends proposes pairing those ends. Use a fixed ordering for the initial queue and later insertions. Read one decision bit per current candidate and install every proposed true mate. Discard candidates made stale by an earlier installation.
+
+There are \(O(n)\) decisions across the entire reconstruction. Initially each slot belongs to at most one path. Installing a page of \(d\) slots joins the prescribed \(d\) pairs one at a time. Each elementary join changes only the paths touching those slots and creates at most a constant number of new endpoint proposals. Queue the new paths surviving the entire installation, including paths that become eligible again. The sum of \(d\) over installed pages is the number of cut double annuli, \(O(n)\), regardless of maximum degree. If the queue exhausted with pairs still missing, the earliest missing witness would supply a true candidate. That path was queued initially or at its latest creation while its endpoints were available and would have been installed. Thus the code recovers every pair. The witness circuits, order and minor need no encoding.
+
+The remaining reconstruction and joint restriction bound are those of the connector-rank proof. Split \(p_i-s_i=(p_i-r_i)+(r_i-s_i)\); the first summand is paid by the first Betti number together with the other assembly terms. The integer strata including \(L_i,s_i,D_i\) have linear totals. This proves both estimates.
+
+For a rational homology sphere the connector-rank identity gives \(r_i=p_i\). Under a bound \(D\) on double ports per page the large-page pairing cost is then at most \(e^{Cn}\prod_i(a_i+1)^{(1-1/D)p_i}\), with no bound on the numbers of low or high ends at a splitting surface. A positive power can remain. Independently, square faces in a planar rectangular grid normally generate its graph group, although grids have degree four and unbounded treewidth. This abstract example explains why the general short-word condition alone cannot yield the earlier bounded-treewidth argument. No realization of a grid as a Borromean page graph is used here.

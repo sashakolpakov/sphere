@@ -1,0 +1,86 @@
+{
+  "regina": "7.4",
+  "complete": true,
+  "negative_pairings_required": 23,
+  "negative_pairings_replayed": 23,
+  "source_checksums": {
+    "6": {
+      "checkpoint_sha256": "6ba4de3cbcc39ab404b5691680445d91a30553a5ef22230fefeebbcdd463112b"
+    },
+    "7": {
+      "checkpoint_sha256": "1dc446c17f2dfe3c349618a23e0f6b135b7fbad7b501d65540dcb4c5ece65431"
+    },
+    "8": {
+      "checkpoint_sha256": "e5b9517f281682e18e1dc0cf0ba0d51e4ec5fb35a9a804c7dabebd06e21ad4ce",
+      "metadata_sha256": "b6c7df3ab08ac74efb212fa1339437444379366fc9f8f55c32240fb1d394706d"
+    }
+  },
+  "summaries": [
+    {
+      "N": 6,
+      "total_pairings": 97,
+      "sphere_pairings": 95,
+      "sphere_matching_mass": 10310,
+      "matching_mass": 10395,
+      "negative_callbacks_replayed": 58,
+      "integral_homology_supported_mass": 10310,
+      "mod2_homology_supported_mass": 10392,
+      "integral_homology_supported_pairings": 95,
+      "mod2_homology_supported_pairings": 96,
+      "q_sphere": "2062/2079",
+      "q_integral_homology_sphere": "2062/2079",
+      "q_mod2_homology_sphere": "3464/3465",
+      "sphere_given_integral_support": "1",
+      "sphere_given_mod2_support": "5155/5196",
+      "negative_with_integral_support": [],
+      "negative_with_mod2_support": [
+        95
+      ]
+    },
+    {
+      "N": 7,
+      "total_pairings": 359,
+      "sphere_pairings": 357,
+      "sphere_matching_mass": 135093,
+      "matching_mass": 135135,
+      "negative_callbacks_replayed": 331,
+      "integral_homology_supported_mass": 135093,
+      "mod2_homology_supported_mass": 135093,
+      "integral_homology_supported_pairings": 357,
+      "mod2_homology_supported_pairings": 357,
+      "q_sphere": "6433/6435",
+      "q_integral_homology_sphere": "6433/6435",
+      "q_mod2_homology_sphere": "6433/6435",
+      "sphere_given_integral_support": "1",
+      "sphere_given_mod2_support": "1",
+      "negative_with_integral_support": [],
+      "negative_with_mod2_support": []
+    },
+    {
+      "N": 8,
+      "total_pairings": 1635,
+      "sphere_pairings": 1616,
+      "sphere_matching_mass": 2020817,
+      "matching_mass": 2027025,
+      "negative_callbacks_replayed": 10499,
+      "integral_homology_supported_mass": 2020817,
+      "mod2_homology_supported_mass": 2026353,
+      "integral_homology_supported_pairings": 1616,
+      "mod2_homology_supported_pairings": 1622,
+      "q_sphere": "2020817/2027025",
+      "q_integral_homology_sphere": "2020817/2027025",
+      "q_mod2_homology_sphere": "96493/96525",
+      "sphere_given_integral_support": "1",
+      "sphere_given_mod2_support": "2020817/2026353",
+      "negative_with_integral_support": [],
+      "negative_with_mod2_support": [
+        1477,
+        1501,
+        1536,
+        1551,
+        1624,
+        1634
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+{"n": 2, "pairing": 0, "counts": {"manifold_all": 12, "manifold_one": 10, "sphere_all": 5, "oriented_all": 8, "rooted_all": 78, "sphere_one": 3, "oriented_one": 5, "rooted_one": 48}, "seconds": 0.0007812909316271544}
+{"n": 2, "pairing": 1, "counts": {"manifold_all": 4, "manifold_one": 1, "sphere_all": 1, "oriented_all": 1, "rooted_all": 1}, "seconds": 0.0005152910016477108}
