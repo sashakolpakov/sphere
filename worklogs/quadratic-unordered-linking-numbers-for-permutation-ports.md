@@ -22,6 +22,8 @@ Concatenate each supplied strand with its left and right access arcs. Take a nar
 
 Read n from the number of data components. The remainder of each absolute linking number modulo n+1 recovers i, and its quotient recovers π(i). Only K and the union of the data loops have to be marked in the output triangulation.
 
+The circle collars can also be prepared as the preferred longitudes of a simultaneous data unlink. Trefoil infection then puts the same permutation into the Alexander polynomial of a single edge knot, whose value at two suffices to recover it. [Frame preparation and algebraic inverse](permutation-ports-in-one-alexander-polynomial.md)
+
 ## Comparison with sphere counts
 
 Let S(N) count unlabelled generalized sphere triangulations with at most N tetrahedra. Let L(N) count distinct unordered multisets arising from a marked edge link in such a sphere, with one distinguished unknot and n≥1 other components, and with all absolute linkings at most n²+2n. For absolute constants c,C,

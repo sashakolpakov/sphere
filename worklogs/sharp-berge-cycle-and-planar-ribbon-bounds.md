@@ -18,9 +18,9 @@ In [planar-dipole-cycle-closure-matching-bound.md](planar-dipole-cycle-closure-m
    - across *all* $(n + 1)$-component planar ribbon tables (without rank or dipole hypotheses), $|X(G)| \le |\mathcal{R}_{n+1, 0}(G)| \le 2^{28n} (2n + 1)!! = \exp(n \log n + O(n))$;
    - on $\mathcal{D}_{\mathbb{F}_2}(G)$ and $\mathcal{D}_{\mathbb{F}_2}^{\mathrm{loop}}(G)$, the fixed-$G$ upper bound drops from $2^{41n}(2\lfloor 8(n+1)/15 \rfloor - 1)!!$ to $2^{31n + 2}(2\lfloor (n + 1)/2 \rfloor - 1)!!$ and $2^{43n + 2}(2\lfloor (n + 1)/2 \rfloor - 1)!! = \exp(\frac{1}{2} n \log n + O(n))$ respectively;
    - across multi-face planar ribbon tables with $c_1(T) \le c_1^*$, leaf-tree pre-contraction gives $|\mathcal{X}_{\mathbb{F}_2, \le c_1^*}(G)| \le 2^{55n + 1}(2\lfloor (n + 1 + c_1^*)/2 \rfloor - 1)!! = \exp(\frac{1 + c_1^*/n}{2} n \log n + O(n))$ and $|\mathcal{X}_{\mathbb{Q}, \le c_1^*}(G)| \le 2^{55n + 1}(2\lfloor (2(n + 1) + c_1^*)/3 \rfloor - 1)!!$.
-3. **Strict four-tier sphere-registration hierarchy and resolution of the $P = 1$ non-native dipole question (Proposition 1):** on cubic plane maps, every inclusion in
-   $$\mathcal{D}_{\mathrm{nat}, S^3}(G) \;\subsetneq\; X(G) \cap \mathcal{D}(G) \;\subsetneq\; X(G) \cap \mathcal{D}^{\mathrm{loop}}(G) \;\subsetneq\; X(G)$$
-   is strict: at $n = 3$ ($36$ darts), an explicit loop-free planar-dipole table has $\det \overline{B} = -1$, $P(T) = 1$, $g(K_T) = 0$ (producing a genuine $72$-tetrahedron $S^3$), yet $c(A^{-1} C_0) = 14 \neq 18$ and $(F T_0)^2 \neq \mathrm{id}$; at $n = 2$ on the simple $3$-connected cube $Q_3$ ($24$ darts), $X(Q_3) \cap \mathcal{D}(Q_3) = \emptyset$, whereas $X(Q_3)$ contains genuine $48$-tetrahedron $S^3$ tables both with loop-dipole profile $(2, 2, 2)$ and with multi-face ribbon profiles $(1, 2, 3)$ and $(1, 1, 4)$.
+3. **Strict four-tier sphere-registration hierarchy and resolution of the $P = 1$ non-native dipole question (Proposition 1):** for each cubic plane map the four classes satisfy
+   $$\mathcal{D}_{\mathrm{nat}, S^3}(G) \;\subseteq\; X(G) \cap \mathcal{D}(G) \;\subseteq\; X(G) \cap \mathcal{D}^{\mathrm{loop}}(G) \;\subseteq\; X(G)$$
+   Each of the three inclusions is strict for some map. At $n = 3$ ($36$ darts), an explicit loop-free planar-dipole table has $\det \overline{B} = -1$, $P(T) = 1$, $g(K_T) = 0$ (producing a genuine $72$-tetrahedron $S^3$), yet $c(A^{-1} C_0) = 14 \neq 18$ and $(F T_0)^2 \neq \mathrm{id}$; at $n = 2$ on the simple $3$-connected cube $Q_3$ ($24$ darts), $X(Q_3) \cap \mathcal{D}(Q_3) = \emptyset$, whereas $X(Q_3)$ contains genuine $48$-tetrahedron $S^3$ tables both with loop-dipole profile $(2, 2, 2)$ and with multi-face ribbon profiles $(1, 2, 3)$ and $(1, 1, 4)$.
 
 These fixed-$G$ bounds control algebraic and topological triple registrations at factorial exponents in $[1/2, 1]$ and do not by themselves settle whether the unlabelled sphere count $S_N$ grows exponentially or superexponentially.
 
@@ -133,12 +133,13 @@ In [planar-dipole-cycle-closure-matching-bound.md](planar-dipole-cycle-closure-m
 
 Let $\mathcal{D}_{\mathrm{nat}, S^3}(G) := \mathcal{D}_{\mathrm{nat}}(G) \cap X(G)$ denote the sphere-producing native one-vertex tables on $G$.
 
-**Proposition 1 (Strict four-tier separation of genuine $S^3$ triple registrations).** *On connected cubic plane maps $G = (A, U)$ with $6n$ edges and $2n + 2$ faces, every inclusion in the sphere-producing chain*
+**Proposition 1 (Strict four-tier separation of genuine $S^3$ triple registrations).** *On connected cubic plane maps $G = (A, U)$ with $6n$ edges and $2n + 2$ faces, the sphere-producing classes satisfy*
 
-$$\mathcal{D}_{\mathrm{nat}, S^3}(G) \;\subsetneq\; X(G) \cap \mathcal{D}(G) \;\subsetneq\; X(G) \cap \mathcal{D}^{\mathrm{loop}}(G) \;\subsetneq\; X(G)$$
+$$\mathcal{D}_{\mathrm{nat}, S^3}(G) \;\subseteq\; X(G) \cap \mathcal{D}(G) \;\subseteq\; X(G) \cap \mathcal{D}^{\mathrm{loop}}(G) \;\subseteq\; X(G)$$
 
-*is strict:*
-1. **Non-native loop-free planar-dipole $S^3$ registrations at $n = 3$ ($\mathcal{D}_{\mathrm{nat}, S^3}(G) \subsetneq X(G) \cap \mathcal{D}(G)$).** *Let $G_3 = (A_3, U_3)$ ($36$ darts, $12$ cubic vertices, $8$ faces of lengths $(7, 9, 7, 9, 1, 1, 1, 1)$) be the connected cubic vertex-link dual of an explicit closed orientable $3$-tetrahedron one-vertex triangulation of the lens space $L(3, 1)$ (all $27$ connected native dual-tree openings of the source have $\det \overline{B} = -3$, so $\mathcal{D}_{\mathrm{nat}, S^3}(G_3) = \emptyset$). Nevertheless, $G_3$ admits an explicit non-native loop-free opposite-cyclic planar-dipole table $T \in X(G_3) \cap \mathcal{D}(G_3)$ ($4$ closed cycle triples, $2$ open path triples, $M(T) = \{\{0, 1\}, \{2, 3\}, \{4, 5\}, \{6, 7\}\}$) such that:*
+*For each inclusion there exists a connected cubic plane map on which it is strict. Part 1 witnesses the first inclusion. Part 2 witnesses the second and third on the cube.*
+
+1. **Non-native loop-free planar-dipole $S^3$ registrations at $n = 3$ ($\mathcal{D}_{\mathrm{nat}, S^3}(G) \subsetneq X(G) \cap \mathcal{D}(G)$).** *Let $G_3 = (A_3, U_3)$ ($36$ darts, $12$ cubic vertices, $8$ faces of lengths $(7, 9, 7, 9, 1, 1, 1, 1)$) be the connected cubic vertex-link dual of an explicit closed orientable $3$-tetrahedron one-vertex triangulation of the lens space $L(3, 1)$ (the exhaustive table enumeration on this chart finds $27$ native candidates of nonzero determinant, all with $\det \overline{B} = -3$, so $\mathcal{D}_{\mathrm{nat}, S^3}(G_3) = \emptyset$). Nevertheless, $G_3$ admits an explicit non-native loop-free opposite-cyclic planar-dipole table $T \in X(G_3) \cap \mathcal{D}(G_3)$ ($4$ closed cycle triples, $2$ open path triples, $M(T) = \{\{0, 1\}, \{2, 3\}, \{4, 5\}, \{6, 7\}\}$) such that:*
    - *$\det \overline{B} = -1$, and the $8$ facial relators of $P(T) = \langle g_1, g_2, g_3, g_4 \mid R_0, \dots, R_7 \rangle$ are*
      $$R_4 = g_1^{-1},\;\; R_5 = g_1,\;\; R_6 = g_4^{-1},\;\; R_7 = g_4,$$
      $$R_0 = g_2 g_3^{-1} g_1^{-1} g_3 g_4^{-1},\;\; R_1 = g_1 g_3 g_2^{-1} g_4 g_3^{-1},\;\; R_2 = g_3^{-1} g_2 g_4^{-1} g_2^{-1} g_1^{-1},\;\; R_3 = g_2 g_4 g_2^{-1} g_3 g_1,$$

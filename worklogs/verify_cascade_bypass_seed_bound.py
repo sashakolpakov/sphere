@@ -9,12 +9,12 @@ Verifies:
        * Psi(K_{i-1}) - Psi(K_i) >= 11 * delta_r_i on every step (1-seed, 2-seed,
          3-seed cascade-bypass Branch 1, and 4-seed cascade-bypass Branch 2),
        * Psi(K_0) <= 7 * u(K_0) - 1 and r <= floor((7*k + 3) / 11) for all k >= 2,
-     across 500+ randomized 2/4-flag QHS^3 systems (k = 2..15, exercising mixed 2/4-flag
+     across 500+ randomized 2/4-flag incidence systems of rational rank k-1 (k = 2..15, exercising mixed 2/4-flag
      rows/columns and dead d_2 / d_4 columns), PLUS an explicit synthetic 3-seed Branch-1
      cascade-bypass trigger so both Lemma 2(1) and Lemma 2(2) are exercised!
    - Proposition 1(1): 4-regular single-cascade family (k = 41 + 3*ell, ell = 0, 1, 2, 5, 10)
-     with rank_F2(D_ell) = rank_Q(D_ell) = k - 1 (odd reduced cofactor det), forcing 1-step
-     max-gain greedy from root 0 to use 2*ell + 9 -> (2/3)k seeds while Theorem 1 uses 8 seeds.
+     with rank_F2(D_ell) = rank_Q(D_ell) = k - 1 (odd reduced cofactor det), for which 1-step
+     max-gain greedy from root 0 with high-index tie-breaking uses 2*ell + 9 -> (2/3)k seeds while Theorem 1 uses 8 seeds.
    - Proposition 1(2): Two-cascade barrier-root family (k = 20 + 6*ell, |det| = 39 * 4^(2*ell))
      and Eight-cascade bipartite-sink ring (k = 82 + 24*ell, |det| = 4^(8*ell) * |det_0|),
      confirming at ell = 1 (k = 106) that EVERY single root v_0 in V is forced to take >= 1
@@ -1361,9 +1361,9 @@ def main():
         "step_4_bypass_branch2": 0,
     }
 
-    # --- Suite 1: Step-by-step Psi invariant across random QHS^3 + Proposition 1 cascades ---
+    # --- Suite 1: Step-by-step Psi invariant across random rank-(k-1) incidence systems + Proposition 1 cascades ---
     rng = random.Random(314159)
-    random_qhs3_tested = 0
+    random_rank_systems_tested = 0
     for k in range(2, 16):
         for trial in range(110):
             h = [2] * k
@@ -1387,9 +1387,9 @@ def main():
             dm = make_d_matrix(cols, k)
             if rank_q(dm, k, k) != k - 1:
                 continue
-            random_qhs3_tested += 1
+            random_rank_systems_tested += 1
             cascade_bypass_bootstrap(cols, k, root=0, branch_stats=branch_stats)
-    assert random_qhs3_tested >= 500
+    assert random_rank_systems_tested >= 500
 
     # Exercise synthetic Lemma 2(1) 3-seed cascade-bypass branch:
     cols_b1, k_b1 = build_prop1_two_cascade_barrier(1, force_branch1_3seed=True)
@@ -1437,7 +1437,7 @@ def main():
     for b_key, b_cnt in branch_stats.items():
         assert b_cnt > 0, f"Algorithm branch {b_key} was not exercised!"
     print(
-        f"[OK] Suite 1: Psi invariant & floor((7k+3)/11) verified on {random_qhs3_tested} random QHS^3 "
+        f"[OK] Suite 1: Psi invariant & floor((7k+3)/11) verified on {random_rank_systems_tested} random rank-(k-1) incidence systems "
         f"+ all 3 Prop 1 cascade families (branches={branch_stats})."
     )
 
