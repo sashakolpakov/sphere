@@ -1,0 +1,35 @@
+# Recognizing chamber replacements with a doubled cap edge
+
+Use a four-edge-connected, bipartite sphere table with four named colours and an untouched black root. An odd-prime donor is such a table with no odd four-edge cut having both sides larger than a singleton. It has a marked chamber called the cap. The cap-deleted piece is black-heavy or white-heavy according to which shore has one extra chamber. Its four boundary edges each have a different colour, and their endpoints inside it belong to its heavy shore. These properties follow by counting the signed imbalance separately in every colour matching.
+
+At a simple cap all four neighbours are distinct. At a cap with one double edge, define its signature \(U\) to be the two colours leading to the same neighbour; the other two neighbours are distinct. Use all simple caps. At black-heavy sites allow single-double caps whose signature contains colour zero. At white-heavy sites allow single-double caps whose signature omits colour zero. All recognitions are away from the untouched root.
+
+**The resulting library has a unique recursive inverse at arbitrary depth and with arbitrary donor sizes.** Four-colour symmetry makes all six individual signatures equinumerous in a colour-symmetric stock. Hence each site may use all simple caps and half of all single-double caps. The [original chamber-replacement equation](odd-four-edge-cuts-and-recursive-chamber-replacements.md#the-inverse-at-arbitrary-depth) applies with these enlarged counts.
+
+## The two ways that punctured primes cross
+
+Suppose two recognized vertex sets \(A,B\) cross. Write \(P=A\cap B\), \(Q=A\setminus B\), \(R=B\setminus A\), and \(S=(A\cup B)^c\). Submodularity and four-edge connectivity force each of the four quadrant cuts to have size four. Equality eliminates both pairs of diagonal edges. Each adjacent pair of quadrants has exactly two edges between them: their row and column sums are four, and the cuts of \(A\) and \(B\) each have size four. The quadrant cuts inside \(A\) have the same size when its exterior is replaced by a cap. In its capped prime donor, the odd quadrant inside \(A\) must therefore be a singleton. The same holds for \(B\).
+
+* If \(P\) is odd, it is a singleton \(w\). The two edges from \(w\) into \(R\) cross the boundary of \(A\), and its other two, into \(Q\), cross the boundary of \(B\). The two pieces consequently have the same heavy shore. In each capped donor \(w\) is a double neighbour of its cap, with complementary colour pairs in the two donors.
+* If \(P\) is even, \(Q\) and \(R\) are singletons \(q,r\). The two edges from \(q\) to \(S\) leave \(A\), while its two edges to \(P\) enter \(B\) from outside. The two heavy shores are opposite. Let \(U\) be the two colours from \(q\) to \(S\). The edges from \(P\) to \(R\) complete the cut of \(A\), so they have the complementary colours. The other two edges of \(r\), to \(S\), must have colours \(U\) as well. Thus the two capped donors have the same double signature. More precisely, their full coloured graphs agree: the common part is \(P\); the \(q\) of the first graph is the cap of the second, and the cap of the first is the \(r\) of the second. Their designated caps are opposite ends of the same double edge.
+
+A simple cap occurs in neither case. Within either of the prescribed heavy-shore libraries no two signatures are complementary, and the two libraries share no double signature. Crossings are excluded. Strict containment of recognizable sets is also impossible by odd primeness, since the smaller set would give an internal proper odd four-edge cut. Thus currently recognizable pieces are disjoint. Contracting one preserves the others as actual coloured subsets. The terminating contractions commute, including their recovered chamber positions. Reversing them establishes the rooted substitution bijection with the heavy-shore rule: a piece restored to a black (respectively white) chamber is black-heavy (respectively white-heavy). This argument only requires excluding crossings among simultaneously recognizable pieces.
+
+## A sharp criterion for other cap libraries
+
+Allow a general cap to list every colour pair on a double edge at that cap. An allowed family is universally noncrossing, across all rooted sphere-atom hosts, precisely when both tests below hold.
+
+1. No two double pairs that can occur at the same heavy shore are complementary, allowing two copies of a type.
+2. Across opposite shores, no two cap-rooted types are the same coloured donor designated at opposite endpoints of the same double edge, with the shore convention transported accordingly.
+
+The quadrant argument proves sufficiency. For necessity in the first test, take cap \(v\) with a double-\(U\) neighbour \(w\). Replace \(w\) by the second donor punctured at a cap with a double-\(U^c\) neighbour \(w'\). The actual graft and the first punctured donor in which \(w'\) stands for \(w\) are both present and meet exactly in \(w'\). The original cap \(v\) is outside both. It can itself be replaced by a two-pair sphere piece if the common exterior needs to contain a black root.
+
+For the second test, write \(q,r\) for the opposite endpoints of the double-\(U\) edge of a donor. Replace that bond by a two-chamber strip: retain every other old edge, join \(q\) to a new \(v\) by the two colours \(U\), join a new \(u\) to \(r\) by the same colours, and join \(u,v\) by \(U^c\). This is a chamber replacement by the doubled four-cycle with one cap removed. Both old capped types now occur, with common interior \(K-\{q,r\}\) and different singleton ends. The new strip contains a possible black root. The ambient graphs in both witnesses remain sphere atoms by the vertex-sum lemma. In particular a cap with two different double neighbours has complementary double pairs and cannot be admitted even by itself in a same-shore library requiring every exposed support to be disjoint.
+
+For odd-prime donors on at least three pairs, a chamber with two double neighbours is already impossible. Together with those two neighbours it makes a three-chamber shore of boundary four, whose complement has at least three chambers. Thus the double edges form a matching, and every cap in the non-Hamiltonian stock is either simple or has just one double neighbour.
+
+## Finite stock
+
+Among the non-Hamiltonian sphere atoms, the complete rooted counts available **at either heavy shore** are \(23,228,5151\) for sizes four, five and six. The simple-cap contributions are \(8,96,2340\). In a Hamiltonian host these donors cannot have been present initially, since cutting a Hamiltonian pair along its two crossings and closing the shore at a single cap would give the same Hamiltonian pair in the donor. Up through size six there is room for at most one insertion. The new counts of non-Hamiltonian descendants there are \(23,435,9618\). The remaining disjoint census contributions are \(87,2475,55476\).
+
+[Native crossing witnesses and full stock checker](verify_nonsimple_chamber_replacements.py) · [Original finite census](verify_rigid_chamber_replacements.py)
