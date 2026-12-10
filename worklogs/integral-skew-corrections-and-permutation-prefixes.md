@@ -4,8 +4,10 @@ The target is an integral matrix T with T-T^t=K for the signed chord
 intersection matrix in
 [the doubled-leaf source](linear-first-disk-system-for-doubled-leaf-matchings.md),
 with a short addition/subtraction circuit. The linear prefix circuit for K
-does not by itself give such a circuit for T. No sublogarithmic general
-bound is established here.
+does not by itself give such a circuit for T. A subsequent
+[batching argument](batched-integral-corrections-for-chord-intersections.md)
+constructs an integral correction in O(g log g / log log g) operations
+for every chord diagram and in O(g) for a superexponential family.
 
 ## General chords reduce to the all-open-then-all-close case
 
