@@ -12,17 +12,19 @@ B = (4, 3, 5, 1, 0, 2, 10, 9, 11, 7, 6, 8)
 THETA = (1, 2, 0, 4, 5, 3, 7, 8, 6, 10, 11, 9)
 
 
-def lifted_tables(x, y):
+def lift_graph_action(base_a, base_b, base_theta, chord_images):
     """Index a lifted dart by its sheet at the left end of its target edge."""
-    triples = diagrams.cycles(THETA)
+    triples = diagrams.cycles(base_theta)
     labels = bases.cycle_indices(triples)
-    left = bases.cycle_indices(bases.components(A, THETA))
-    right = bases.cycle_indices(bases.components(B, THETA))
+    left = bases.cycle_indices(bases.components(base_a, base_theta))
+    right = bases.cycle_indices(bases.components(base_b, base_theta))
     offset = len(set(left.values()))
     edges = [(left[row[0]], offset + right[row[0]]) for row in triples]
     _, tree = bases.spanning_tree(edges)
-    chords = iter((x, y))
-    identity = tuple(range(len(x)))
+    assert len(chord_images) == len(edges) - len(tree)
+    chords = iter(chord_images)
+    degree = len(chord_images[0])
+    identity = tuple(range(degree))
     images = [
         identity if index in tree else next(chords)
         for index in range(1, len(edges) + 1)
@@ -30,16 +32,20 @@ def lifted_tables(x, y):
     # Paths in the graph read from left to right. The corresponding right
     # action takes a sheet to its image under the inverse permutation.
     along = [diagrams.inverse(image) for image in images]
-    dart_count = len(THETA)
+    dart_count = len(base_theta)
     a, b, theta = [], [], []
-    for sheet in range(len(x)):
+    for sheet in range(degree):
         for dart in range(dart_count):
             remote = along[labels[dart]][sheet]
-            new_sheet = images[labels[B[dart]]][remote]
-            a.append(dart_count * sheet + A[dart])
-            b.append(dart_count * new_sheet + B[dart])
-            theta.append(dart_count * sheet + THETA[dart])
+            new_sheet = images[labels[base_b[dart]]][remote]
+            a.append(dart_count * sheet + base_a[dart])
+            b.append(dart_count * new_sheet + base_b[dart])
+            theta.append(dart_count * sheet + base_theta[dart])
     return tuple(a), tuple(b), tuple(theta)
+
+
+def lifted_tables(x, y):
+    return lift_graph_action(A, B, THETA, (x, y))
 
 
 def check_lift(degree, pairs):

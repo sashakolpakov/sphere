@@ -132,6 +132,10 @@ sufficiency claim for \(b\le6\). [Modular subgroup signature and cusp formula](h
 
 ## The three rank-three bases
 
+For the third base in the census, setting \(b=1\) realizes the
+sphere test for every transitive pair of permutations at a cost of
+24 tetrahedra per sheet. [Six facial words and unmarked count](origami-sphere-lifts-on-one-four-cube-base.md)
+
 The verifier lists these in order after the rank-two base. Here \(a,b,c\)
 are oriented free generators. In a transitive cyclic action with sphere
 normalization and \(d>1\), exactly two face permutations are nonidentity

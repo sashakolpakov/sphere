@@ -172,6 +172,12 @@ Every noncrossing choice supplies a legal shift because of the alternating polar
 
 ## A test on one permutation
 
+The [pure-triple construction](worklogs/recoverable-mergers-and-the-pure-triple-sphere-fraction.md)
+restricts the variable permutation to three-cycles, retains the original
+triangulation, and realizes each successful input with \(m\) triples
+on just \(2m\) tetrahedra. A choice of root and four vertex ranks bounds
+the number of readings of each unmarked output by \(48m\).
+
 Fix $c_n=(1\,2\,\ldots\,n)$. Let $A_n$ count the permutations $\rho\in S_n$ all of whose cycles have length two or three and for which
 \[
  (x,y)=(c_n\rho^{-1},\rho)
