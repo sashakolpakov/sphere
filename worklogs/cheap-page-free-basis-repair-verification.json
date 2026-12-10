@@ -1,0 +1,57 @@
+{
+  "scope": "Exact free-group words and folded graphs; no geometric realization claim",
+  "max_k": 6,
+  "permutations": 873,
+  "repair_tuples": 4642,
+  "degrees": [
+    {
+      "k": 1,
+      "permutations": 1,
+      "all_one_edge_per_orbit_deletions": 1,
+      "maximum_inverse_word_length": 1,
+      "folded_incoming_graph": "pass",
+      "both_free_substitution_directions": "pass"
+    },
+    {
+      "k": 2,
+      "permutations": 2,
+      "all_one_edge_per_orbit_deletions": 3,
+      "maximum_inverse_word_length": 4,
+      "folded_incoming_graph": "pass",
+      "both_free_substitution_directions": "pass"
+    },
+    {
+      "k": 3,
+      "permutations": 6,
+      "all_one_edge_per_orbit_deletions": 13,
+      "maximum_inverse_word_length": 8,
+      "folded_incoming_graph": "pass",
+      "both_free_substitution_directions": "pass"
+    },
+    {
+      "k": 4,
+      "permutations": 24,
+      "all_one_edge_per_orbit_deletions": 73,
+      "maximum_inverse_word_length": 12,
+      "folded_incoming_graph": "pass",
+      "both_free_substitution_directions": "pass"
+    },
+    {
+      "k": 5,
+      "permutations": 120,
+      "all_one_edge_per_orbit_deletions": 501,
+      "maximum_inverse_word_length": 16,
+      "folded_incoming_graph": "pass",
+      "both_free_substitution_directions": "pass"
+    },
+    {
+      "k": 6,
+      "permutations": 720,
+      "all_one_edge_per_orbit_deletions": 4051,
+      "maximum_inverse_word_length": 20,
+      "folded_incoming_graph": "pass",
+      "both_free_substitution_directions": "pass"
+    }
+  ],
+  "status": "pass"
+}

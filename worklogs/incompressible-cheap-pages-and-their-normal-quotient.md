@@ -126,6 +126,8 @@ remaining 2k edges give exactly the loops in (1), and its rank is 2k.
 It therefore immerses in the rose for the ambient free group F_(2k)
 and injects on pi_1.
 
+For k≥2 this connected folded graph has 2k−1 vertices and is missing labelled turns. It cannot cover the rose. All its edges lie in reduced based loops (the A/B tree edges occur in the displayed cotree loops), so it is the core graph of the subgroup. The incoming subgroup is proper and has infinite index. The outgoing computation uses the top slot of each wall region and the corresponding top reference paths. These still form access bases and the two sets of stable edges are again matchings, so the same core-graph argument applies there.
+
 For example, when P is the identity, a four-edge page loop representing
 one of the earlier homology-kernel classes has image
 
@@ -176,6 +178,8 @@ For A_(r_j), draw a fan in D_X from its reference slot to the d−1 nonreference
 
 The end-disk stars, the one fan on D_X and the single D_E chord each have O(k) cells. To include a fan without overlaying an old wall-disk triangulation, insert a disk-times-interval collar and put the fan in its middle disk. Triangulate each half-collar by coning its boundary, with the slot locations matched along its side. The slots that carry old graph edges use short transverse tracks through this collar. End-disk stars can be supplied in their own disk collars as well. Thus the graph and the original marked incoming and outgoing pages can be retained at O(k) total cost. This constructs a homotopy-equivalent embedded graph, with shared spokes allowed. A complementary ball structure, an embedding on a common primitive boundary page, or a sphere cap would need additional geometric control.
 
+The [free-group verifier](verify_cheap_page_free_basis_repair.py) reconstructs the old generators by propagation, then checks both substitution directions by free reduction. It tests all 873 permutations on one through six sites and all 4,642 possible tuples of orbit-edge deletions. [Verification output](cheap-page-free-basis-repair-verification.json)
+
 ## Consequences for composing pieces
 
 Glue a finite chain of these pieces or their reverses along whole
@@ -192,3 +196,5 @@ first inclusion has a nonzero H_1 kernel, the chain cannot be a homology
 product with the unchanged external page. Additional caps, changed
 external registration, or genuine surgery can impose new relations;
 those operations are exactly what must be priced separately.
+
+Even when the first page has injective first homology, its image remains a proper subgroup in the full chain for k≥2. Any element of the first piece outside its page subgroup remains outside it by injectivity of that piece into the amalgam. A chain of these pieces therefore cannot be a product over the unchanged external page.
