@@ -46,6 +46,8 @@ In particular the complete crossing diagram on \(2g\) bands, whose first and sec
 
 For two separately rooted intervals of \(n\) sites, take a matching from one to the other. There are \(n!\) distinct input permutations. A family of \(H_n\) of them admitting total route length \(D_n\) gives at least \(H_n\exp[-O(n+D_n)]\) unmarked sphere types cumulatively up to \(C(n+D_n)\) tetrahedra, by the protected surface and the finite marking palette. An unbounded ratio \(\log H_n/(n+D_n)\) remains to be proved. The arbitrary choice of order in which eligible pairs are processed is only a witness and supplies no factor to \(H_n\).
 
+An entire later subsequence can be prepared at once by connecting its selected sites with a subtree of current polygons. The [batch preparation and return](batching-doubled-bands-on-a-subtree-of-cap-tiles.md) gives a common plane tree for both fillings and charges its actual size at each reset.
+
 ## A threshold estimate for long routes
 
 The conservative rule which retires both tails gives another way to price a schedule without estimating the length of each route. Begin with one cap tile. Within each cap, its usable interfaces form a tree on tiles. Indeed replacing the tiles along a tree path attaches each off-path sector to exactly one of the two fresh compression disks. Within each of the two disks this again gives a tree. The merger joins the two trees through one band tile. Edges along inactive tails remain part of the triangulation and do not enter this auxiliary tree.
