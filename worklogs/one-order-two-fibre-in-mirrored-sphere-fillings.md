@@ -39,8 +39,8 @@ $$
 $$
 No normalization of the odd integer $\beta$ is needed. In these section coordinates,
 $$
- \rho s_i=-\epsilon s_i+t_i f,qquad
- t_0=-\epsilon\beta,qquad
+ \rho s_i=-\epsilon s_i+t_i f,\qquad
+ t_0=-\epsilon\beta,\qquad
  \sum_{i=1}^k t_i=\epsilon\beta.                \tag{2}
 $$
 The first equality follows from boundary orientation, the second from the exceptional meridian, and the third from the section relation. Therefore an odd number $2u+1$ of external $t_i$ are odd.
@@ -51,7 +51,7 @@ $$
 $$
 Set $x_i^*=-\epsilon t_i/2$. At an even cusp use its invariant section slope $s_i+x_i^*f$. At an odd cusp choose
 $$
-           s_i+(x_i^*+\eta_i/2)f,qquad \eta_i\in\{-1,1\}.
+           s_i+(x_i^*+\eta_i/2)f,\qquad \eta_i\in\{-1,1\}.
 $$
 These two primitive slopes meet both primitive mirror eigen-slopes once, so they are the intrinsic two short choices already available on the original Möbius cusp grid. Equation (2) gives
 $$
