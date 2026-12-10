@@ -30,18 +30,26 @@ def cycle_table(p):
 def insert(host, pair, charts, phases):
     """Join the two links separately and register the two orphan half-cubes."""
     donor, _ = seed()
+    result, survivors, _ = insert_donor(
+        host, pair, charts, phases, donor, (0, 1), (IDENTITY, IDENTITY)
+    )
+    return result, survivors
+
+
+def insert_donor(host, pair, charts, phases, donor, donor_ports, donor_charts):
+    """Return the splice, the surviving host indices, and all donor half registrations."""
     tables = (host, donor)
     sizes = tuple(len(t) // 6 for t in tables)
     i, j = pair
     maps = cross_maps(phases)
     charts_to_donor = {
-        (p, bit): compose(direction, charts[p])
-        for (p, bit), (_, _, direction) in maps.items()
+        (p, bit): compose(inverse(donor_charts[d]), compose(direction, charts[p]))
+        for (p, bit), (d, _, direction) in maps.items()
     }
     # A lower or upper link triangle is indexed by (summand, old cube).
     side_tables = []
     for bit in range(2):
-        holes = (pair[bit], bit)
+        holes = (pair[bit], donor_ports[bit])
         bridge = charts_to_donor[bit, bit]
         side = {}
         for summand, old in enumerate(tables):
@@ -60,10 +68,11 @@ def insert(host, pair, charts, phases):
                         side[(summand, c), axis] = (summand, n), turn
         side_tables.append(side)
 
-    lower = [(s, c) for s in range(2) for c in range(sizes[s]) if c != (i, 0)[s]]
+    first, second = donor_ports
+    lower = [(s, c) for s in range(2) for c in range(sizes[s]) if c != (i, first)[s]]
     matching = {key: (key, IDENTITY) for key in lower}
-    matching[0, j] = (1, 0), charts_to_donor[1, 0]
-    matching[1, 1] = (0, i), inverse(charts_to_donor[0, 1])
+    matching[0, j] = (1, first), charts_to_donor[1, 0]
+    matching[1, second] = (0, i), inverse(charts_to_donor[0, 1])
     upper_to_lower = {target: old for old, (target, _) in matching.items()}
     index = {key: n for n, key in enumerate(lower)}
     result = {}
@@ -80,7 +89,9 @@ def insert(host, pair, charts, phases):
                 compose(to_lower, compose(turn, to_upper)),
             )
     survivors = {c: index[0, c] for c in range(sizes[0]) if c not in pair}
-    return result, survivors
+    donor_indices = {c: index[1, c] for c in range(sizes[1]) if c != first}
+    donor_indices[first] = index[0, j]
+    return result, survivors, donor_indices
 
 
 def interface(table, pair):
