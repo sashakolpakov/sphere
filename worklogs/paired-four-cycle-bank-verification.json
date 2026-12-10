@@ -1,0 +1,67 @@
+{
+  "scope": "Exact permutation/ribbon arithmetic only; no census",
+  "sizes": [
+    {
+      "k": 2,
+      "full_cycles_checked": 1,
+      "connected_unrotated_top": 1,
+      "root_count": 1,
+      "root_count_formula": 1,
+      "unrotated_quotient": {
+        "free_rank": 1,
+        "cyclic_order": 1
+      },
+      "planar_cap_quotient": {
+        "free_rank": 0,
+        "cyclic_order": 2
+      }
+    },
+    {
+      "k": 4,
+      "full_cycles_checked": 6,
+      "connected_unrotated_top": 4,
+      "root_count": 2,
+      "root_count_formula": 2,
+      "unrotated_quotient": {
+        "free_rank": 3,
+        "cyclic_order": 1
+      },
+      "planar_cap_quotient": {
+        "free_rank": 1,
+        "cyclic_order": 2
+      }
+    },
+    {
+      "k": 6,
+      "full_cycles_checked": 120,
+      "connected_unrotated_top": 64,
+      "root_count": 8,
+      "root_count_formula": 8,
+      "unrotated_quotient": {
+        "free_rank": 5,
+        "cyclic_order": 1
+      },
+      "planar_cap_quotient": {
+        "free_rank": 2,
+        "cyclic_order": 2
+      }
+    },
+    {
+      "k": 8,
+      "full_cycles_checked": 5040,
+      "connected_unrotated_top": 2304,
+      "root_count": 48,
+      "root_count_formula": 48,
+      "unrotated_quotient": {
+        "free_rank": 7,
+        "cyclic_order": 1
+      },
+      "planar_cap_quotient": {
+        "free_rank": 3,
+        "cyclic_order": 2
+      }
+    }
+  ],
+  "all_permutation_quotient_checks_through_six": 873,
+  "passed": true
+}
