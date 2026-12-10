@@ -3,7 +3,8 @@
 Run: python3 -B worklogs/verify_radial_offset_routes.py
 
 Standard library only. Checks integer lifts, exact crossing multiplicities,
-offset priorities and repeated-target order. Mesh and isotopy claims are in
+offset priorities, repeated-target order and occupied-class rotations.
+Mesh and isotopy claims are in
 radial-braid-mesh-for-the-actual-offset-lift.md.
 """
 
@@ -50,6 +51,26 @@ def stable_target_sort(row, target, crossing):
     result = recurse(list(row), 0, len(row))
     assert result == wanted
     return result
+
+
+def check_class_windings(offsets):
+    """Check both the packet permutation and every strand's integer lift."""
+    h = len(offsets)
+    for cut in {0, h // 2}:
+        rotated = offsets[cut:] + offsets[:cut]
+        classes = {}
+        for v, offset in enumerate(rotated):
+            classes.setdefault(offset, []).append(v)
+        for offset, sources in classes.items():
+            n = len(sources)
+            wrapped = sum(v + offset >= h for v in sources)
+            destinations = sorted(sources, key=lambda v: (v + offset) % h)
+            target_rank = {v: i for i, v in enumerate(destinations)}
+            for i, v in enumerate(sources):
+                rank, winding = (i + wrapped) % n, (i + wrapped) // n
+                assert target_rank[v] == rank
+                assert winding == int(v + offset >= h)
+                assert (v + offset) % h + winding * h == v + offset
 
 
 def check(offsets, q):
@@ -117,6 +138,7 @@ def check(offsets, q):
     assert observed == expected
     assert all(multiplicity == 1 for multiplicity in observed.values())
     assert active_total == sum(s > 0 for s in offsets)
+    check_class_windings(offsets)
     return (
         any(target(x) >= h for x in range(h)),
         len({target(x) % h for x in range(h)}) < h,

@@ -257,6 +257,184 @@ If destination block \(i\) receives \(m_i\) active sources, then
 up to an absolute constant. The untouched stationary stock and all
 source, destination and annular frames are already included in \(O(h)\).
 
+## Entropy-sensitive grouping by occupied offsets
+
+The exact lifted braid has a sharper estimate in terms of the multiplicities
+of its occupied offsets. For each positive offset \(j\), put
+\(n_j=|s^{-1}(j)|\), and put \(m=\sum_{j>0}n_j\). Then its actual knot,
+guard and ordinary stations have a sphere mesh of size
+
+\[
+             O\left(h+\sum_{j:n_j>0}n_j\log\frac{m}{n_j}\right).       \tag{8}
+\]
+
+The sum is zero when \(m=0\). In particular, if \(r\) positive offset values
+occur, the size is \(O(h+m\log(r+1))\), independently of the largest offset.
+One can use the smaller of this bound and (2). The improvement comes from
+retaining each class's circular order and meshing its annular winding
+directly.
+
+### The two groupings have zero lifted winding
+
+Fix an angular cut bar in a gap between old sites, and use coordinates
+\(0,\ldots,h-1\) after that gap. Stably extract the positive-offset sources
+from the zero-offset sources at linear cost, putting the positive-offset
+class above the stationary class at each crossing. Group the active
+sources by increasing offset. Each individual group retains increasing
+source order.
+
+At the other end first specify the final circular list: sort ports by
+destination modulo \(h\), with repeated destinations in decreasing offset
+order. This is the order needed by the common-target event collars. Group
+that list by increasing offset, retaining its order within each class.
+The output part of the router is the inverse of this second grouping.
+
+Both groupings are performed in the rectangle obtained by cutting the
+annulus at the chosen bar. All their angular coordinates stay strictly
+between its two sides. Thus their integer lifted winding is zero for
+every individual strand. Their source and destination packet intervals
+can be chosen to be the same consecutive intervals in offset order.
+These intervals include a separate zero-offset packet when it is present.
+The two fixed bar copies and the terminal frames are included in the
+relative charts.
+
+In every binary grouping partition, put the larger-offset class above.
+The inverse partitions have this same height priority. These stages can
+produce extra projected crossings, but each agrees with the global
+priority \(t_j\). They never cross two strands of the same offset.
+
+### Exact class rotation and individual winding
+
+For one occupied class \(j\), list its sources after the cut as
+
+\[
+                 v_0<v_1<\cdots<v_{n_j-1},\qquad
+                 w_j=|\{i:v_i+j\ge h\}|.                 \tag{9}
+\]
+
+The wrapped sources are precisely the last \(w_j\) entries. The increasing
+list of destination representatives \((v_i+j)\bmod h\) starts with those
+entries and then the others. Consequently source rank \(i\) must go to
+target rank
+
+\[
+ k_i=(i+w_j)\bmod n_j,\qquad
+ \epsilon_i=\left\lfloor\frac{i+w_j}{n_j}\right\rfloor
+            =\mathbf 1_{\{v_i+j\ge h\}}.                  \tag{10}
+\]
+
+The required middle transport is the positive annular rotation through
+\(w_j\) positions, including its integer lift. In the packed charts, if
+\(z_0<\cdots<z_{n_j-1}\) are the angular packet sites in \((0,h)\), it sends
+the lift \(z_i\) to \(z_{k_i}+\epsilon_i h\). After the inverse destination
+grouping the endpoint is exactly
+
+\[
+          ((v_i+j)\bmod h)+\epsilon_i h=v_i+j.              \tag{11}
+\]
+
+This formula includes \(w_j=0\), \(w_j=n_j\), and singleton classes. In
+particular, a class all of whose sources wrap makes one full annular turn
+even though its finite packet permutation is the identity. Changing the
+cut changes (9) and its packet starting ranks together. Equations
+(10)--(11) give the corresponding registered lift at the new cut.
+
+### A linear joint mesh for the class annuli
+
+Put class \(j\)'s middle transport on a horizontal annulus at its actual
+height \(t_j\), between two fixed radial walls. For the standard model
+with \(n=n_j\) equally spaced sites, its cores are
+
+\[
+                  x_i(y)=h\frac{i+\eta+w_j y}{n}\pmod h,
+                  \qquad 0<\eta<1,                        \tag{12}
+\]
+
+with a generic small common \(\eta\). They are disjoint proper arcs in the
+annulus. A radial cut bar misses their end sites and meets exactly \(w_j\)
+cores, counted with their lifted orientation. Cutting there gives a disk
+with a noncrossing arc system and \(O(n_j+w_j+1)\) boundary and arc flags.
+Triangulate its complementary polygons, then reidentify the two bar
+copies. This gives a triangulated annulus carrying all its cores at cost
+\(O(n_j+w_j+1)=O(n_j+1)\).
+
+An orientation-preserving circle map fixing the bar sends the model end
+sites to the prescribed clustered packet sites. Make this map separately
+on the two end circles and interpolate their increasing lifts across the
+annulus. It is a degree-one annulus homeomorphism, fixes the cut bar, and
+preserves the integer lift in (10). The transported triangulation gives
+the required actual end charts at the same cost. No relative cyclic
+registration of a class is discarded.
+
+Now mesh the region between each two consecutive horizontal annuli.
+Cut it along the common bar rectangle. It is a disk product, hence a ball.
+Its top and bottom disks have the just-constructed charts. Each vertical
+side rectangle has a triangulation linear in its two boundary chains.
+Use the same triangulation on the two copies of the bar rectangle.
+Coning this entire boundary gives a relative mesh of size
+\(O(n_j+n_{j'}+1)\) for consecutive classes \(j,j'\). Reidentifying the bar
+rectangles restores the actual annulus product and its frames. The two
+end regions are treated in the same way.
+
+Each class chart is charged at most twice. Thus the entire middle stage,
+its complementary regions and both radial walls cost \(O(h+r)\). The
+zero-offset class, if present, has rotation zero and contributes only its
+own site count. In particular, the other \(h-n_j\) sites are not installed
+on the height-\(t_j\) annulus.
+
+On a radial wall the class packets occur on disjoint height levels and
+in their common angular packet order. In the cut wall rectangle connect
+successive packet intervals through their intervening empty angular gaps.
+This gives a simple staircase interval through all the ports. It has
+\(O(h+r)\) flags. Its disk neighbourhood and the ordinary two-sided disk
+collar identify it with the grouping port's terminal diameter. These
+collars stay in the cut wall and have zero angular winding. Refine each
+adjacent product rectangle only at its incident staircase segment, so
+the total interface cost remains \(O(h+r)\). This specifies the gluing of
+the differently registered class annuli to both grouping stages.
+
+All cores remain graphs over the radial coordinate. The frame supplied
+by the height direction therefore continues through these attachments.
+After setting each class to its constant event height, its middle arcs
+and the affine arcs (3) have the same endpoints and the same individual
+integer windings. Within one class they preserve the same circular order.
+Choose coherent lifts, including their translates by \(h\). For two
+consecutive such lifts the angular difference lies strictly between
+\(0\) and \(h\) in both drawings, and convex interpolation retains that
+inequality. Different classes remain separated by height. The isotopy
+(7) thus applies to this grouped router as well. The original half-twist
+bands, fork bypasses and guard page are retained with their actual frames.
+
+### Cost of grouping unequal classes
+
+For the active classes in increasing offset order, partition \([0,1]\)
+into intervals of lengths \(n_j/m\). Take the midpoint of each interval
+and a binary prefix of length
+
+\[
+                     \ell_j=\left\lceil\log_2(m/n_j)\right\rceil+1.
+\]
+
+Its dyadic interval lies inside that class interval: its width is at most
+half the class width. These prefixes are disjoint and alphabetically
+ordered. Their binary trie supplies the stable grouping tree. Suppress
+empty and unary nodes. At every remaining node perform the linear
+two-class partition on its actual list. The sum of list lengths is at
+most
+
+\[
+       \sum_j n_j\ell_j
+          \le 2m+\sum_j n_j\log_2(m/n_j).                 \tag{13}
+\]
+
+The destination grouping has the same multiplicities and the same tree.
+The initial extraction, final stationary merge, middle annuli and
+remaining sphere stock cost \(O(h)\). Equations (12)--(13) prove (8).
+The fixed complementary solid-torus core can also be retained at this
+cost. This refinement charges the entropy of the actual colour
+multiplicities. A further saving for a sufficiently numerous source is
+still required for superexponential growth.
+
 ## Reading an individual offset from the braid axis
 
 Suppose \(f(v)=v+s(v)\pmod h\) is bijective. Retain the core \(Z\) of the complementary solid torus, the lifted knot \(K\), and any nonempty subset of the page guards. This gives a spatial graph with one separate circle component \(Z\). Each retained guard determines its own offset, even if all old stations and the other guards are erased.
@@ -297,7 +475,9 @@ python3 -B worklogs/verify_radial_offset_routes.py
 
 The default run passes 72,486 inputs, including 70,144 wrapped inputs and
 71,174 inputs with repeated destinations. It also checks the active-list
-restriction used in the sparse construction.
+restriction used in the sparse construction and the exact class-rotation
+and individual-winding formulas (10)--(11), using two cut bars on every
+input.
 
 The existing
 [literal word and packet verifier](verify_cyclic_offset_cover_records.py)
