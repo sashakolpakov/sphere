@@ -21,6 +21,8 @@ The final list can be omitted when every letter occurs in \(w\), in particular f
 
 The decoder needs no chosen vertex, orientation, knot type, or outside indexing. In particular on \(2p+1\) components the permutation version has exactly \(p!\) different unlabelled graphs.
 
+A separate construction records pairs of permutations up to simultaneous conjugation using only the intersection circles of two embedded spheres. Its four region-incidence graphs give a size estimate for independent complementary fillings. [Paired sphere trees and chamber fillings](paired-sphere-trees-and-independent-chamber-fillings.md)
+
 The [integer verifier](verify_word_linking_modulo_four.py) checks the decoder after relabelling all vertices. It tests the signed four-pass formula with randomized order within each packet and even perturbations of the input crossing sums, exhaustively over the specified small words and permutations. It checks the run ranks proved below and separately follows the physical strand swaps through 200 four-pass braid diagrams, including the packet twists, to compute the closure linking numbers. The sphere and size assertions use the constructions below.
 
 ## Four passes through a registered tangle
