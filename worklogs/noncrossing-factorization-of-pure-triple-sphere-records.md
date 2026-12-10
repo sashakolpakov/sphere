@@ -191,3 +191,5 @@ inequality. The construction of a recoding with this cost remains open.
 The [four-colour atomization criterion](sphere-atomization-and-the-strict-radius-gap.md)
 treats cuts of all four colours. Here cuts in the reference colour
 are allowed, and the full product permutation must stay a single cycle.
+
+The [Euler-tour construction](reference-splices-and-directed-euler-tours.md) retains every directed tour of a sphere atom as a crossing-connected sphere record. For independent exchanges, the [weighted tree identity](reference-face-switches-and-the-sphere-fraction.md) gives the exact successful fraction. The [pointed two-triple insertion](pointed-two-triple-insertions-and-colour-switches.md) retains an indicated second site without an inverse loss. Moving only the attachments onto reference edges of an unchanged host incurs an [exponential loss at sparse fixed density](reference-port-volume-for-pure-triple-spheres.md).
