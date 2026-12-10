@@ -38,6 +38,8 @@ There is also a sequential version when the initial ambiguity graph is dense. Fr
 
 ## Where a lower count could enter
 
+There is now a sphere-intersection construction in which the single-cycle test succeeds for every input matching separately. Given a fixed-point-free involution on \(p\) sites, distinguish one occurrence at the cut of a doubled word. The resulting first-return map is conjugate to the full \(p\)-cycle. The unlabelled cyclic word determines the input chord diagram up to rotations and reversal. Consequently, for any selected family of \(M\) involutions whose ordered tangles cost at most \(t\), there are at least \(M/(2p)\) unlabelled cyclic patterns, all with sphere realizations of size \(O(p+t)\). The remaining lower-bound question is whether \((\log M)/(p+t)\) can tend to infinity. [Shifted runs, decoding and sphere cost](doubled-circle-words-and-shifted-run-returns.md)
+
 On a fixed cubic plane map \(G_n\) with \(6n\) edges, PR 1 bounds the number of full-mod-two-rank planar-dipole tables by \(\exp((8/15)n\log n+O(n))\). The [shortest-cycle seed and component argument](half-seeds-and-component-localization-in-planar-dipoles.md) improves that coefficient to \(1/2\). At most an \(\exp(-\tfrac12 n\log n+O(n))\) fraction of all raw face matchings can support one of these tables. The rational-rank coefficient is \(2/3\). These are upper estimates on candidate populations. A full-rank fixture can have nontrivial facial group. In the seed-zero chart, the first non-native determinant-seven fixture has signed facial relators
 \[
  ad,\ c^{-1}b^2,\ cd^2a^{-1},\ d^{-1}a^{-1},\
