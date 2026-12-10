@@ -68,3 +68,5 @@ Consequently, if $L_{n,g}(t)$ counts the rooted genus-$g$ partial matchings with
 This identifies the exact cubic size at which a large family in one genus must survive. The estimate and (1) leave the actual cheap fraction open.
 
 As a finite check, enumerating all configurations on two and four cubic vertices gave respectively 15 and 9,720 connected pairings, in two and five unlabelled classes. Reconstructing the graph via its tree contour and checking the flag-automorphism weights succeeded for every connected input at those sizes.
+
+One may also sample cubic graphs for which all three pairs of named edge matchings form a Hamiltonian circle. At essentially the original sheet count, a construction using the existing circle strands gives the same small-host threshold and a uniformly expanding family. [Three full returns, monodromy and the expanding fraction](three-full-returns-at-nearly-the-original-schreier-degree.md)

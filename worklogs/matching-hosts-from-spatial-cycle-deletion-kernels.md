@@ -95,6 +95,51 @@ stated supplied host. Constant local role marks suffice to read the
 circle, the sites, and the chords in the output. Forgetting those marks
 has at most exp(O(H+n)) fibres.
 
+## A handlebody exterior is preserved when supplied
+
+There is a stronger relative conclusion under an additional input
+promise. If the supplied spatial Gamma has handlebody exterior E, the
+restored circle-and-matching graph can also be chosen with handlebody
+exterior, at the same O(H+n) cost.
+
+Write N(Gamma) as vertex balls and edge tubes. On each vertex-ball
+frontier, remove its incident tube mouths and mark one small distinct
+foot disk for each deleted-edge endpoint. The number of relevant
+mouths and feet together is at most four, including both physical ends
+of a loop. The partial pi continuation gives a matching of these slots.
+Every retained half-edge is used just once. Any such local matching
+can be realized by disjoint proper arcs on this punctured sphere:
+connect a paired pair of distinct boundary components and cut along
+that arc. The cut stays connected and planar, so the next pair can be
+joined disjointly. Iterate. There are only boundedly many slots and
+patterns, so fixed local charts suffice. No additional prescribed
+vertex-ribbon boundary chart is imposed here.
+
+On each edge tube join the two selected positions by one longitudinal
+strip. Since every retained edge has just one return passage, these
+local arcs and strips give disjoint boundary arcs for ALL the retained
+trail paths simultaneously. A trail revisiting a vertex uses distinct
+slots there. A singleton deleted loop has its two private feet in one
+vertex chart and requires no edge strip.
+
+Push these boundary arcs slightly into E. Each pushed arc cobounds an
+embedded bridge disk with its boundary arc, and all these disks are
+disjoint. Drilling regular neighbourhoods of the pushed arcs therefore
+adds ordinary one-handles to E; cutting the new handlebody along the
+bridge disks returns E. This is the standard boundary-parallel-arc
+operation, with actual simultaneous bridge disks, not a conclusion
+from algebraic linking numbers. The final vertex-to-tree split is
+relative to the original ports and preserves the regular neighbourhood
+of the graph. It preserves the exterior handlebody as well.
+
+All bridge strips follow the already bounded-load chart, so they have
+O(H+n) total incidence size. The tree restoration below likewise
+preserves the regular neighbourhood up to the added contractible
+fingers. Thus a free spatial host of the small core suffices for a
+free spatial host of the original cyclic matching. This does not
+supply a disk capping any prescribed ribbon boundary or a prescribed
+standard Heegaard surface.
+
 ## The core has only O(g) vertices
 
 Prune degree-one trees from Gamma and suppress degree-two paths. For
@@ -163,3 +208,12 @@ The supplied host premise in (3) is an actual embedded graph in an
 actual triangulated sphere; an abstract graph drawing or a homology
 calculation does not satisfy it. No improved universal host bound, and
 no superexponential sphere lower bound, is asserted.
+
+An independent read-only review checked the physical-dart inverse,
+the bounded-load restoration, and the core inequalities. It also
+checked the handlebody-exterior extension via the local distinct-slot
+matching and simultaneous bridge disks. As a supplementary finite
+arithmetic check, all 13,231 partial matchings on 1 through 10 sites
+passed connectivity, rank, loop, return-path-load, and core-size tests.
+Those checks are not a native mesh construction and do not replace
+the all-size parameter arguments.
