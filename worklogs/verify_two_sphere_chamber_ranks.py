@@ -271,11 +271,155 @@ def check_star_arm_family(arm_count: int) -> tuple[int, list[int]]:
     return total, expected
 
 
+def assert_apex_pseudoforest_chambers(first: Tree, second: Tree) -> None:
+    """Certify abstract planarity, without asserting compatible port charts.
+
+    A pseudoforest is outerplanar.  Adding one universal vertex to an
+    outerplanar graph is planar; parallel edges can be drawn alongside
+    their originals.  Thus the condition checked here suffices.
+    """
+    for first_colour in (0, 1):
+        for second_colour in (0, 1):
+            neighbours: dict[tuple[int, int], list[tuple[int, int]]] = {}
+            for first_edge, second_edge in zip(first.edges, second.edges):
+                left = (
+                    0,
+                    next(v for v in first_edge if first.colours[v] == first_colour),
+                )
+                right = (
+                    1,
+                    next(v for v in second_edge if second.colours[v] == second_colour),
+                )
+                neighbours.setdefault(left, []).append(right)
+                neighbours.setdefault(right, []).append(left)
+            remaining = set(neighbours)
+            while remaining:
+                start = next(iter(remaining))
+                component = {start}
+                stack = [start]
+                while stack:
+                    for other in neighbours[stack.pop()]:
+                        if other not in component:
+                            component.add(other)
+                            stack.append(other)
+                remaining.difference_update(component)
+                certified = False
+                for hub in component:
+                    unvisited = component - {hub}
+                    valid_hub = True
+                    while unvisited:
+                        start = unvisited.pop()
+                        stack = [start]
+                        vertex_count = 0
+                        degree_sum = 0
+                        while stack:
+                            vertex = stack.pop()
+                            vertex_count += 1
+                            for other in neighbours[vertex]:
+                                if other == hub:
+                                    continue
+                                degree_sum += 1
+                                if other in unvisited:
+                                    unvisited.remove(other)
+                                    stack.append(other)
+                        assert degree_sum % 2 == 0
+                        if degree_sum // 2 > vertex_count:
+                            valid_hub = False
+                            break
+                    if valid_hub:
+                        certified = True
+                        break
+                assert certified, (first_colour, second_colour, component)
+
+
+def perfect_matchings(sites: tuple[int, ...]):
+    if not sites:
+        yield ()
+        return
+    first = sites[0]
+    for partner in sites[1:]:
+        rest = tuple(site for site in sites[1:] if site != partner)
+        for pairs in perfect_matchings(rest):
+            yield ((first, partner),) + pairs
+
+
+def full_cycles(size: int):
+    for tail in permutations(range(1, size)):
+        order = (0,) + tail
+        cycle = [0] * size
+        for first, second in zip(order, order[1:] + order[:1]):
+            cycle[first] = second
+        yield tuple(cycle)
+
+
+def refined_arm_pair(sigma: tuple[int, ...], pairs: tuple[tuple[int, int], ...]):
+    arm_count = len(sigma)
+    block_count = len(pairs)
+    assert 2 * block_count == arm_count
+    tau = [0] * arm_count
+    block_of = {}
+    for block, (first, second) in enumerate(pairs):
+        tau[first] = second
+        tau[second] = first
+        block_of[first] = block
+        block_of[second] = block
+
+    # Blocks q_0,...,q_(c-1), connector middles r_0,...,r_(c-2), then arms.
+    first_edges = []
+    first_arm_vertex = 2 * block_count - 1
+    for arm in range(arm_count):
+        start = first_arm_vertex + 6 * arm
+        x, y, z, w, x_leaf, y_leaf = range(start, start + 6)
+        first_edges.extend(
+            ((block_of[arm], x), (x, y), (y, z), (z, w), (x, x_leaf), (y, y_leaf))
+        )
+    second_edges = list(star_of_arms(arm_count).edges)
+    for connector in range(block_count - 1):
+        middle = block_count + connector
+        first_edges.extend(((connector, middle), (middle, connector + 1)))
+        leaf = 6 * arm_count + 1 + 2 * connector
+        second_edges.extend(((0, leaf), (0, leaf + 1)))
+
+    correspondence = list(range(len(first_edges)))
+    for arm in range(arm_count):
+        correspondence[6 * arm + 4] = 6 * sigma[arm] + 5
+        correspondence[6 * arm + 5] = 6 * tau[arm] + 4
+    first = make_tree(tuple(first_edges))
+    second = make_tree(tuple(second_edges[index] for index in correspondence))
+    assert max(map(len, first.neighbours)) <= 4
+    assert len(second.neighbours[0]) == 2 * arm_count - 2
+    assert max(map(len, second.neighbours[1:])) <= 3
+    return first, second
+
+
+def check_refined_arm_family(arm_count: int) -> tuple[int, list[int]]:
+    assert arm_count >= 2 and arm_count % 2 == 0
+    block_count = arm_count // 2
+    expected = sorted(
+        [0] * (3 * arm_count + block_count - 1)
+        + [1] * (3 * arm_count)
+        + [2] * block_count
+        + [arm_count + block_count - 2, arm_count + block_count - 1]
+    )
+    total = 0
+    for sigma in full_cycles(arm_count):
+        for pairs in perfect_matchings(tuple(range(arm_count))):
+            first, second = refined_arm_pair(sigma, pairs)
+            realizable, ranks = check_pair(first, second)
+            assert realizable and ranks == expected, (sigma, pairs, ranks)
+            assert_apex_pseudoforest_chambers(first, second)
+            total += 1
+    matching_count = factorial(arm_count) // (2**block_count * factorial(block_count))
+    assert total == factorial(arm_count - 1) * matching_count
+    return total, expected
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-edges", type=int, default=5)
     parser.add_argument("--max-comb-m", type=int, default=4)
     parser.add_argument("--max-star-arms", type=int, default=4)
+    parser.add_argument("--max-refined-arms", type=int, default=4)
     args = parser.parse_args()
     assert args.max_edges >= 1 and args.max_comb_m >= 1 and args.max_star_arms >= 1
     started = perf_counter()
@@ -312,6 +456,13 @@ def main() -> None:
         cases, ranks = check_star_arm_family(arm_count)
         print(
             f"star arms={arm_count}, edges={6 * arm_count}: bijections={cases}, "
+            f"cycle-rank profile={dict(Counter(ranks))}"
+        )
+    for arm_count in range(2, args.max_refined_arms + 1, 2):
+        cases, ranks = check_refined_arm_family(arm_count)
+        print(
+            f"refined arms={arm_count}, edges={7 * arm_count - 2}: "
+            f"bijections={cases}, all chambers abstractly planar, "
             f"cycle-rank profile={dict(Counter(ranks))}"
         )
     print(
