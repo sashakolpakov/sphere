@@ -513,3 +513,8 @@ of a plane graph in threes and requiring normal generation, with the
 two explicit extreme-link sphere tests. The finite census establishes
 genuine multiplicity on one diagram. It does not bound this multiplicity
 from below as \(n\) tends to infinity.
+
+The slot experiment on many copies of each extreme sphere prices the
+component symmetries explicitly. It gives an integer potential for
+folding and an unsigned sum over registrations that remain planar at
+every step. [Fold potential and positive count](fold-potential-and-positive-count-for-sphere-link-slots.md)
