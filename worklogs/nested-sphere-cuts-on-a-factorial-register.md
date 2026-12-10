@@ -52,3 +52,5 @@ Keeping every cut equator interval also admits an explicit check. Denote the out
 The [finite verifier](verify_sparse_return_packets.py) reads the old and new lens intervals, omitted arrows and chamber incidences directly from the expanded slot tables. It checks the intersection rank and the doubled edge formula on all 5,913 permutations through seven stations, including 874 full cycles.
 
     python3 -B worklogs/verify_sparse_return_packets.py --nested-max 7
+
+The [exact count of retained orders](counting-the-orders-retained-by-nested-sphere-cuts.md) determines the fibre when every surviving piece of the old order is used. The [block construction](sphere-cuts-that-preserve-block-registrations.md) moves the surgery spheres onto auxiliary stations and keeps the real port lists and their edge pairing.
