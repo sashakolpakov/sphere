@@ -6,7 +6,7 @@ Fix a closed orientable triangulated three-manifold with a tame embedded branch 
 * These estimates apply to **every tower of regular steps whose final domain is \(S^3\)**, allowing arbitrary intermediate manifolds. Additional steps of arbitrary monodromy and uniformly bounded degree preserve the \(\exp(O(D))\) bound.
 * For any fixed unlink of \(m\ge2\) components, there are \(\exp((\log D)^2/(2\log 2)+O_m(\log D))\) distinct sphere covers in an explicit construction for \(D\) a power of two. Each step is a regular double cover between spheres. The final Schreier action recovers the entire tower.
 
-A superexponential family from one fixed branch locus must therefore use unbounded-degree irregular factors outside the spherical Galois-closure case.
+A superexponential family of covers with sphere domain over one fixed branch locus must therefore use unbounded-degree irregular factors outside the spherical Galois-closure case.
 
 ## Uniform data for actions on the sphere
 
@@ -27,7 +27,7 @@ Two further estimates apply to a subgroup \(H\le F\) of index \(a\).
 
 ## Counting steps over a fixed marked space
 
-Let \(M\to Y\) be a degree-\(a\) step whose completed regular closure \(W\) is a closed manifold with finite fundamental group. Its ordinary universal cover is \(S^3\) by Poincaré. Every deck transformation of \(W\to Y\) lifts to the universal cover. The composite \(S^3\to Y\) is regular with finite deck group \(F\). The subgroup giving \(M\) has index \(a\). The faithful coset action of \(F\) is the monodromy of \(W\to Y\), by the defining minimality of the regular closure on the complement. The universal cover is ordinary, so the generic edge orders of \(S^3\to Y\) equal those of \(W\to Y\). All are at most \(Ja^J\).
+Let \(M\to Y\) be a degree-\(a\) step whose completed regular closure \(W\) is a closed manifold with finite fundamental group. Its ordinary universal cover is \(S^3\) by Poincaré. Every deck transformation of \(W\to Y\) lifts to the universal cover. The composite \(S^3\to Y\) is regular with finite deck group \(F\). The subgroup giving \(M\) has index \(a\). The coset action of \(F\) on the \(a\) sheets is the monodromy action of \(M\to Y\). Its image is the deck group of \(W\to Y\) by the defining minimality of the regular closure on the complement. The universal cover is ordinary, so the generic edge orders of \(S^3\to Y\) equal those of \(W\to Y\). All are at most \(Ja^J\).
 
 The allowed embedded graph and its generic edge orders determine \(S^3\to Y\) over \(Y\). Remove the entire graph upstairs and downstairs, including inactive edges. In the group of the downstairs complement the covering subgroup is the normal closure of the powers \(\mu_e^{m_e}\), one meridian per edge with \(m_e=1\) allowed. Indeed, these powers lift to edge meridians upstairs. Such meridians normally generate the upstairs complement group because a disk in \(S^3\) contracting a loop can be made transverse to the graph and disjoint from its vertices. Regularity gives all lifts by conjugation. The kernel determines the ordinary covering of the complement and hence its tame completion. Choosing \(H\) within its deck group specifies \(M\to Y\).
 
