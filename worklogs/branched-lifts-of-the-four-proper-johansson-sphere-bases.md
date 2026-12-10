@@ -92,8 +92,10 @@ all the edge names. For each such tree the remaining equation is
 Every solution specifies \(y=x^{-1}u\). Its \(H\)-action is transitive
 and its lifted normalization is a sphere. The normal-generation test above
 still applies to the output. The number of sphere-producing solutions to
-this equation, and the case of intransitive \(L\) with transitive \(H\),
-remain open.
+this equation remains open in general. Noncrossing partial matchings
+on alternating sites give an exponential lower count with noncyclic
+monodromy. The case of intransitive \(L\) with transitive \(H\) also
+remains open. [Partial-matching sphere lifts and their unmarked count](noncyclic-sphere-lifts-from-disjoint-partial-matchings.md)
 
 ## Counting the trefoil sector
 
