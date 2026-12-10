@@ -26,6 +26,8 @@ where \(r_a\) is the number of runs of letter \(a\). For the latter bound choose
 
 ## A shifted equal-width cable without cancellation
 
+For an arbitrary last column there is also a linear operation at the sorted bank that joins its cycles in Lyndon-factor order. Adding an alphabet reference retains the entire named last column in the bare sphere trees, even when the original stable sort has many cycles. The shifted cable below retains its explicit alternating formula for involutions. [All last columns on a path sphere](all-last-columns-in-a-sphere-by-lyndon-factorization.md)
+
 Use block indices \(i=0,\ldots,p-1\), put \(c(i)=i+1\bmod p\), and let \(\rho\in S_p\). Begin with the last-column list
 \[
 \rho(0)^d\,\rho(1)^d\,\cdots\,\rho(p-1)^d,\qquad d\ge2,
