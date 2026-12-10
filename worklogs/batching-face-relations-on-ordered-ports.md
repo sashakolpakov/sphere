@@ -66,6 +66,8 @@ At the singleton end, cap the sphere around each edge by a ball. Read the cobord
 
 For this unrestricted test the counting target is explicit. If \(H\) different rooted matchings have retained row schedules with trivial group and native budget at most \(L\), then \(\sum_{N\le CL}S_N\ge H\exp(-O(L))\). The exponential loss counts fixed-palette markings of the output triangulation. The unresolved step is to obtain \(\log H/L\) unbounded using relations that carry less recoverable scheduling information than in the synchronized construction.
 
+A [direct triangulation of the two fillings](complementary-band-fillings-with-polygon-caps.md) prices the actual polygons crossed by the compression bands. This replaces the repeated slot charge and retains the original surface between the two handlebodies.
+
 The [signed-word verifier](verify_batched_rotation_faces.py) checks planar intervals and complementary orders using explicit free words. It also compiles the actual vertex-split rows on all 873 rooted dipole matchings of sizes one through six, checks each local chart's transposition variation, decodes the middle rotation, and eliminates every generator in the normalized presentation by signed Tietze substitutions. The greedy batching rule combined both handles into one batch for 241 of the 504 genus-two six-port matchings. This is a count for the specified algorithm.
 
     python3 -B worklogs/verify_batched_rotation_faces.py --dipole-max 6
