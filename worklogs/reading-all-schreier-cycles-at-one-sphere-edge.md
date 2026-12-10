@@ -41,6 +41,29 @@ For a quantitative form, let \(q_{k,d}(t)\) be the **unconditional** fraction of
 \]
 This charges every unmarked reading, including parallel edges and inverse orientations. At fixed \(k\ge2\), \(t=O(d)\) and a surviving fraction with \(((k-1)\log(d!)+\log q_{k,d}(t))/d\) unbounded imply superexponential sphere growth. The inequality supplies the full survival and inverse factors after a graph has been hosted. The size distribution of those graph hosts remains unresolved. The same coefficient \(D/(12N)\) applies to any selected family of distinct unbased named actions at this cutoff, without a sampling assumption.
 
+For example, at \(k=2\) a fraction as small as \((\log\log d)^d/d!\) at \(t=O(d)\) would give \(\sum_{j\le Cd}S_j\ge c(\log\log d)^d\) along the same sequence, for absolute constants at that fixed cutoff. More generally the same implication holds with any unbounded positive \(g(d)\) replacing \(\log\log d\). This specifies how small an advantage over the inverse factorial would suffice.
+
+## Growing generator rank and parallel occurrences
+
+There is a different construction with an **absolute** cost constant when \(k\) grows. It needs a material sphere host of size \(t_0\) only for the *simple loopless support* of the action. At fixed known \(k\) the directed generator data can be packed along each physical support edge. For every present pair \(e=\{u,v\}\), choose one of its two orders and let
+\[
+ S_e=\{j:\sigma_j(u)=v\},\qquad T_e=\{j:\sigma_j(v)=u\}.
+\]
+The sets may overlap. Write \(s_e=|S_e|\), \(t_e=|T_e|\). For a transitive action on \(d\ge2\), a sphere reading of the action costs at most
+\[
+ C\!\left(t_0+d+\sum_e\left[1+s_e+t_e+
+     \log\binom{k}{s_e}+\log\binom{k}{t_e}\right]\right).
+\]
+Fixed points require no sites. In particular this is \(O(t_0+d+m\log(k+1))\) for \(m=\sum_e(s_e+t_e)\) nonfixed directed generator occurrences. The bound permits large degrees, many parallel occurrences, and any knotting of the simple support. The interpretation of a missing generator uses the fixed rank \(k\); it is not possible to deduce trailing identity generators from support alone.
+
+For the encoding on \(e\), write the two set sizes in unary with terminators, followed by the binary ranks of the sets in the lexicographic lists of subsets of those sizes. Each rank uses exactly \(\lceil\log_2\binom{k}{s_e}\rceil\) or \(\lceil\log_2\binom{k}{t_e}\rceil\) bits, allowing zero bits for a singleton list. Denote the resulting bits by \(\beta_1,\ldots,\beta_\ell\), with \(\ell\ge2\). Make one oriented necklace
+\[
+  u^4 v\,u^3 v\,u^{1+\beta_1}v\cdots u^{1+\beta_\ell}v .
+\]
+The unique run of four names \(u\); the direction in which the next \(u\)-run has length three fixes orientation even on an unoriented necklace. The bits then recover the two directed sets. Thus support edges can be decoded independently after removing the common delimiter. Every sheet occurs somewhere by transitivity, and a generator with no outgoing arrow recorded at a sheet fixes it.
+
+To place the necklaces, take disjoint vertex balls and a tube along each entire support edge. For \(q=2+\ell\) excursions use \(2q\) parallel tracks in that edge tube. In one end disk turn successive lane pairs \((0,1),(2,3),\ldots\); in the other turn \((1,2),(3,4),\ldots,(2q-1,0)\). Both pairings are noncrossing in their own disks and together make one circle with alternating visits to the two ends. Put the specified stations on the respective turns. Take each vertex ball as a cone on its boundary, with the turns in the disjoint foot disks. Radial edges to all the stations form one class tree. The cap turns and the union of the cones have linear size in their boundary inventories, with no prescribed map between the germs at a vertex. For a long subdivided edge use one product disk with \(2q\) interior sites and bounded outer rim throughout the replacement tube. Its linear end charts place the sites on a diameter in lane order, leaving room for the turns on the vertex side. The old lateral frontier is attached by a collar with a longitudinal seam. This costs the size of that frontier plus \(O(q)\) for the **entire** tube; no old subdivided segment is charged \(q\) times. The total original frontier inventory is \(O(t_0)\). Pool all these nonempty necklaces with one delimiter, as above. [Whole-strand preparation and cabling](prepared-strands-for-composition-and-cabling.md)
+
 ## Unordered incidence triples, including Latin squares
 
 The same construction records a Latin square from any material host of its incidence graph at cost \(O(t+p^2)\), with no upper bound on the degrees of the value vertices. For every triple \((a,b,c)\) make a private cyclic word \(abbccc\), using three disjoint sets of value symbols. To realize this word start at the degree-three triple vertex. Run two parallel strands down each of its incidence tubes, join the two at the value end with one, two or three consecutive stations, and connect the three excursions in a cycle at the triple end. In each value ball one common tree attaches to all its stations. Indeed each germ needs only a small cap at its own boundary spot to turn its two strands. From the interior of the ball radial arms to these caps attach a common star, with bounded branching inside each cap. Coning the actual chart costs linearly even at degree \(p\). Every incidence tube carries only two strands. The original graph and all relative charts therefore cost \(O(t+p^2)\).
