@@ -256,6 +256,15 @@ general lower-bound problem still requires removing the remaining
 2g handles at a sufficiently low cost. No superexponential sphere
 count follows from (4) alone.
 
+Words independently checked the capped-time event proof, including
+the s-1 A balls, single B ball, 2s-2 disk walls, every normal-generator
+kill in the doubled star, and the four-holed sphere conclusion. A
+separate exact arithmetic check tested the state, exit conjugation,
+and unchanged-outside-support identities in 32,716 cases (all
+involutions, prefixes and next transpositions through n=5). That
+finite check concerns the sheet frames; the topology and cost claims
+above use the all-size geometric arguments.
+
 ## What a cut at the existing sphere interfaces retains
 
 Suppose the remaining cycles are removed solely by cutting at the bounded

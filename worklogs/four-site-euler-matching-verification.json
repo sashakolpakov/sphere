@@ -1,0 +1,55 @@
+{
+  "complete": true,
+  "facet_symbols_checked": 6,
+  "fixtures": [
+    {
+      "doubled_slots": 20,
+      "exact_face_table_inverse": true,
+      "isosig": "bkaagj",
+      "matching_chords": 5,
+      "one_boundary_and_simple_cubic_checks": true,
+      "renamed_rooted_inverse": true,
+      "tetrahedra": 1
+    },
+    {
+      "doubled_slots": 84,
+      "exact_face_table_inverse": true,
+      "isosig": "fvPQccdedeegovcfb",
+      "matching_chords": 21,
+      "one_boundary_and_simple_cubic_checks": true,
+      "renamed_rooted_inverse": true,
+      "tetrahedra": 5
+    },
+    {
+      "doubled_slots": 324,
+      "exact_face_table_inverse": true,
+      "isosig": "uLvwPvALALPQPQcbehfkjnolrrqqrssttstqaaaaaaaaaaaaaaaaaaaaa",
+      "matching_chords": 81,
+      "one_boundary_and_simple_cubic_checks": true,
+      "renamed_rooted_inverse": true,
+      "tetrahedra": 20
+    },
+    {
+      "doubled_slots": 644,
+      "exact_face_table_inverse": true,
+      "isosig": "OvvLzLvvAwALPPwvAwPMQQQAwQQkfgjpropqxvqwrzDFBICDFJCJCEBKHHKBLMLNMNMNLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "matching_chords": 161,
+      "one_boundary_and_simple_cubic_checks": true,
+      "renamed_rooted_inverse": true,
+      "tetrahedra": 40
+    },
+    {
+      "doubled_slots": 964,
+      "exact_face_table_inverse": true,
+      "isosig": "8vvLvPvvwMLLPPvvLPzAMvwwQQwAMLzAQAQPQQQAQfhjpovqxyAtwHIKGGDFORQESEDMPNWXYZY203Y1Z2W32X655W4X010Z641777aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "matching_chords": 241,
+      "one_boundary_and_simple_cubic_checks": true,
+      "renamed_rooted_inverse": true,
+      "tetrahedra": 60
+    }
+  ],
+  "geometric_scope": "relative ball charts proved in the companion note; no new native geometry recognition run",
+  "regina_version": "7.4",
+  "synthetic_records_checked": 600,
+  "synthetic_scope": "arbitrary station involutions and face symbols, not asserted sphere tables"
+}
