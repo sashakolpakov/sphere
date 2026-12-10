@@ -44,4 +44,41 @@ Take both meridians to be $d$-cycles. Every resulting triangulation has **two ve
 | 3 | 5, 6, 2 |
 | 4 | 14, 29, 22, 6 |
 
+## Recovering the monodromy from the unlabelled triangulation
+
+For this particular three-tetrahedron base, forgetting the projection induces a **bijection** between unbased cover classes and uncoloured lifted triangulations, at every degree and every Betti number. The following inverse sharpens the flag-count inequalities above.
+
+Use local edge order \(01,02,03,12,13,23\). Tracing the [six base face identifications](branched-lower-bound.md) gives the following degrees in the lift. Here \(a\) and \(b\) are the cycle lengths of \(x\) and \(y\) on the sheet in question. The branch edges \(A23\) and \(B01\) have base degrees one and two. The other base edges have degrees five, nine and one; their local degrees are preserved.
+
+| Tetrahedron | 01 | 02 | 03 | 12 | 13 | 23 |
+|---|---:|---:|---:|---:|---:|---:|
+| \(A\) | 5 | 9 | 9 | 9 | 9 | \(a\) |
+| \(B\) | \(2b\) | 9 | 5 | 9 | 5 | 9 |
+| \(C\) | 1 | 9 | 9 | 5 | 5 | \(2b\) |
+
+Read the degrees on the six edge **occurrences of each parameter tetrahedron**. Two degree-five occurrences share a local corner in \(B\) and \(C\). In \(A\) the only possible second degree-five edge is opposite the first. This identifies every \(A\), including \(a=5\). Among the others precisely the \(C\)'s contain a degree-one edge. The following steps now use just the original affine face maps.
+
+1. In \(B\), the common corner of the two degree-five edges is corner 3. Exactly two faces go to \(C\). They are opposite corners 2 and 3, which distinguishes corner 2.
+2. The two faces from an \(A\) to its \(B\) neighbour pick out the same \(B\) tetrahedron. On either of these faces the preimage of \(B3\) is \(A1\), as the base maps \(1302\) and \(0321\) show. The two faces from \(A\) to tetrahedra of type \(A\) are opposite corners 0 and 1. This distinguishes \(A0\), even for a self-gluing.
+3. Make one sheet per \(A\), pair it with this \(B\), and then with the \(C\) across the face opposite \(B2\). These triples partition the tetrahedra. The face opposite \(A0\) leads to the \(A\) on sheet \(x(i)\). The face opposite \(B3\) leads to the \(C\) on sheet \(y(i)\). Both generator names and both directions are determined.
+
+Thus any combinatorial isomorphism induces a simultaneous conjugacy of the two permutations. Conversely such a conjugacy relabels the sheets of all three tetrahedra and preserves every gluing. The argument uses local corners even when several of them represent the same manifold vertex. It allows automorphisms within a triple that act trivially on the sheet set.
+
+### Exact unlabelled sphere count in this family
+
+Let \(U_d^{\rm unlink}\) count the bare sphere triangulations coming from this base, at exactly \(3d\) tetrahedra. In the sphere sector the bipartite map is a tree, so its face permutation \(xy\) is a full cycle. Fix \(c=(0\ 1\ \ldots\ d-1)\) as this product. Now \(y=x^{-1}c\) and the sphere condition is \(|x|+|x^{-1}c|=d-1\), where length counts transpositions. The permitted \(x\)'s correspond to the noncrossing partitions in the order of \(c\). The centralizer of \(c\) consists of rotations. By the inverse just proved, its orbits are exactly the unlabelled triangulations. [Biane's geodesic characterization](https://doi.org/10.1016/S0012-365X(96)00139-2)
+
+Write \(\varphi\) for Euler's totient. Burnside's lemma gives
+
+\[
+ U_d^{\rm unlink}=\frac{1}{d}
+ \left({\rm Cat}_d+\sum_{\substack{q\mid d\\q>1}}
+ \varphi(q)\binom{2d/q}{d/q}\right)
+ \ \sim\ \frac{4^d}{\sqrt{\pi}\,d^{5/2}}.
+\]
+
+Indeed the rotation of order \(q>1\) fixes \(\binom{2d/q}{d/q}\) noncrossing partitions. By cyclic sieving this is the value of the \(q\)-Catalan polynomial at a primitive root of order \(q\): the Gaussian binomial specializes to the ordinary binomial and the denominator \([d+1]\) specializes to one. All nonidentity terms together are \(O(d\,4^{d/2})\) before division by \(d\). [Reiner–Stanton–White, §7.2](https://www-users.cse.umn.edu/~white004/papers/cycsieve.pdf#page=20)
+
+For \(d=1,\ldots,8\), the unlabelled counts are **1, 2, 3, 6, 10, 28, 63, 190**. The Regina check constructs the actual lifts, compares their isomorphism signatures and recognizes all 303 distinct outputs as spheres. [Reproducible verifier](worklogs/verify_unlink_sphere_isomorphism_counts.py) · [Results](worklogs/unlink-sphere-isomorphism-counts.json)
+
 The [verifier](verify_branched_base.py) builds all transitive labelled covers through degree four, checks their vertex links, and checks the predicted rank against the abelianized dual presentation of each lifted triangulation.

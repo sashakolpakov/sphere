@@ -1,0 +1,232 @@
+[
+  {
+    "q": 8,
+    "native_forward_checks": true,
+    "first_order": [
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      6,
+      7
+    ],
+    "first_block_writes": 16,
+    "first_block_tetrahedra": 138,
+    "column_rail_degree": 26,
+    "contracted_tetrahedra": 112,
+    "contraction_equals_turn_only_table": true,
+    "every_a_carrier_keeps_its_original_page_partition": true,
+    "first_row_spoke_degree": 6,
+    "retired_row_tetrahedra": 106,
+    "retirement_equals_early_owner_merge_and_parallel_turns": true,
+    "second_owner_commutes_past_all_retained_turns": true,
+    "same_order_second_block_tetrahedra": 170,
+    "alternative_order": [
+      4,
+      5,
+      10,
+      11,
+      8,
+      9,
+      6,
+      7
+    ],
+    "blocked_turn": {
+      "row": 2,
+      "target": [
+        10,
+        15
+      ],
+      "axis": [
+        4,
+        5
+      ],
+      "physical_carrier_words": [
+        [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          13,
+          12,
+          0,
+          14,
+          15,
+          14
+        ],
+        [
+          0,
+          11,
+          10,
+          9,
+          8,
+          13,
+          12
+        ]
+      ]
+    },
+    "blocked_turn_after_contraction": {
+      "row": 2,
+      "target": [
+        10,
+        15
+      ],
+      "axis": [
+        4,
+        5
+      ],
+      "physical_carrier_words": [
+        [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          13,
+          0,
+          14,
+          15,
+          14
+        ],
+        [
+          0,
+          11,
+          10,
+          9,
+          8,
+          13
+        ]
+      ]
+    }
+  },
+  {
+    "q": 12,
+    "native_forward_checks": true,
+    "first_order": [
+      4,
+      5,
+      8,
+      9,
+      10,
+      11,
+      6,
+      7,
+      12,
+      13,
+      14,
+      15
+    ],
+    "first_block_writes": 24,
+    "first_block_tetrahedra": 254,
+    "column_rail_degree": 38,
+    "contracted_tetrahedra": 216,
+    "contraction_equals_turn_only_table": true,
+    "every_a_carrier_keeps_its_original_page_partition": true,
+    "first_row_spoke_degree": 6,
+    "retired_row_tetrahedra": 210,
+    "retirement_equals_early_owner_merge_and_parallel_turns": true,
+    "second_owner_commutes_past_all_retained_turns": true,
+    "same_order_second_block_tetrahedra": 302,
+    "alternative_order": [
+      4,
+      5,
+      10,
+      11,
+      8,
+      9,
+      6,
+      7,
+      12,
+      13,
+      14,
+      15
+    ],
+    "blocked_turn": {
+      "row": 2,
+      "target": [
+        10,
+        19
+      ],
+      "axis": [
+        4,
+        5
+      ],
+      "physical_carrier_words": [
+        [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          17,
+          16,
+          0,
+          18,
+          19,
+          18
+        ],
+        [
+          0,
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9,
+          8,
+          17,
+          16
+        ]
+      ]
+    },
+    "blocked_turn_after_contraction": {
+      "row": 2,
+      "target": [
+        10,
+        19
+      ],
+      "axis": [
+        4,
+        5
+      ],
+      "physical_carrier_words": [
+        [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7,
+          8,
+          17,
+          0,
+          18,
+          19,
+          18
+        ],
+        [
+          0,
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9,
+          8,
+          17
+        ]
+      ]
+    }
+  }
+]

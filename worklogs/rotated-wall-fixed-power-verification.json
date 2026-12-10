@@ -1,0 +1,168 @@
+{
+  "scope": "Exact permutation and ribbon-boundary arithmetic; no sphere census",
+  "max_k": 6,
+  "total_wall_rotation_and_endpoint_checks": 1025,
+  "degrees": [
+    {
+      "k": 2,
+      "q": 5,
+      "full_cycles": 1,
+      "wall_rotation_and_endpoint_checks": 3,
+      "boundary_count_histogram": {
+        "1": 2,
+        "3": 1
+      },
+      "uniform_power_root_counts": [
+        {
+          "cycle_length": 1,
+          "number_of_cycles": 2,
+          "observed_full_roots": 1,
+          "formula_full_roots": 1,
+          "reflected_F2_kernel_dimension": 1
+        },
+        {
+          "cycle_length": 2,
+          "number_of_cycles": 1,
+          "observed_full_roots": 1,
+          "formula_full_roots": 1,
+          "reflected_F2_kernel_dimension": 1
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "k": 3,
+      "q": 7,
+      "full_cycles": 2,
+      "wall_rotation_and_endpoint_checks": 8,
+      "boundary_count_histogram": {
+        "1": 4,
+        "3": 4
+      },
+      "uniform_power_root_counts": [
+        {
+          "cycle_length": 1,
+          "number_of_cycles": 3,
+          "observed_full_roots": 2,
+          "formula_full_roots": 2,
+          "reflected_F2_kernel_dimension": 2
+        },
+        {
+          "cycle_length": 3,
+          "number_of_cycles": 1,
+          "observed_full_roots": 1,
+          "formula_full_roots": 1,
+          "reflected_F2_kernel_dimension": 0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "k": 4,
+      "q": 9,
+      "full_cycles": 6,
+      "wall_rotation_and_endpoint_checks": 30,
+      "boundary_count_histogram": {
+        "1": 14,
+        "3": 8,
+        "5": 8
+      },
+      "uniform_power_root_counts": [
+        {
+          "cycle_length": 1,
+          "number_of_cycles": 4,
+          "observed_full_roots": 6,
+          "formula_full_roots": 6,
+          "reflected_F2_kernel_dimension": 3
+        },
+        {
+          "cycle_length": 2,
+          "number_of_cycles": 2,
+          "observed_full_roots": 2,
+          "formula_full_roots": 2,
+          "reflected_F2_kernel_dimension": 2
+        },
+        {
+          "cycle_length": 4,
+          "number_of_cycles": 1,
+          "observed_full_roots": 1,
+          "formula_full_roots": 1,
+          "reflected_F2_kernel_dimension": 1
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "k": 5,
+      "q": 11,
+      "full_cycles": 24,
+      "wall_rotation_and_endpoint_checks": 144,
+      "boundary_count_histogram": {
+        "1": 56,
+        "3": 40,
+        "5": 48
+      },
+      "uniform_power_root_counts": [
+        {
+          "cycle_length": 1,
+          "number_of_cycles": 5,
+          "observed_full_roots": 24,
+          "formula_full_roots": 24,
+          "reflected_F2_kernel_dimension": 4
+        },
+        {
+          "cycle_length": 5,
+          "number_of_cycles": 1,
+          "observed_full_roots": 1,
+          "formula_full_roots": 1,
+          "reflected_F2_kernel_dimension": 0
+        }
+      ],
+      "status": "pass"
+    },
+    {
+      "k": 6,
+      "q": 13,
+      "full_cycles": 120,
+      "wall_rotation_and_endpoint_checks": 840,
+      "boundary_count_histogram": {
+        "1": 252,
+        "3": 272,
+        "5": 260,
+        "7": 56
+      },
+      "uniform_power_root_counts": [
+        {
+          "cycle_length": 1,
+          "number_of_cycles": 6,
+          "observed_full_roots": 120,
+          "formula_full_roots": 120,
+          "reflected_F2_kernel_dimension": 5
+        },
+        {
+          "cycle_length": 2,
+          "number_of_cycles": 3,
+          "observed_full_roots": 8,
+          "formula_full_roots": 8,
+          "reflected_F2_kernel_dimension": 3
+        },
+        {
+          "cycle_length": 3,
+          "number_of_cycles": 2,
+          "observed_full_roots": 3,
+          "formula_full_roots": 3,
+          "reflected_F2_kernel_dimension": 1
+        },
+        {
+          "cycle_length": 6,
+          "number_of_cycles": 1,
+          "observed_full_roots": 1,
+          "formula_full_roots": 1,
+          "reflected_F2_kernel_dimension": 1
+        }
+      ],
+      "status": "pass"
+    }
+  ],
+  "status": "pass"
+}

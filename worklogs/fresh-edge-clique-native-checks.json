@@ -1,0 +1,77 @@
+[
+  {
+    "q": 8,
+    "seed": 0,
+    "seed_type": "cliques",
+    "policy": "lookahead",
+    "one_pole": false,
+    "native": true,
+    "writes": 46,
+    "maximum_fresh_edges": 64,
+    "stopped_no_extension": true,
+    "initial_tetrahedra": 106,
+    "tetrahedra": 198,
+    "branch_histogram": {
+      "0": 1,
+      "2": 2,
+      "3": 1,
+      "6": 3,
+      "7": 3,
+      "8": 6,
+      "9": 5,
+      "10": 4,
+      "11": 8,
+      "12": 7,
+      "13": 3,
+      "14": 1,
+      "16": 2
+    },
+    "max_extensions": 16,
+    "sampler_information_nats": 14.609335306277664,
+    "information_per_write": 0.31759424578864487,
+    "outside_helper_phases": {
+      "0": 42,
+      "1": 3,
+      "2": 1
+    },
+    "max_selected_axis_degree": 20,
+    "seconds": 6.9434
+  },
+  {
+    "q": 8,
+    "seed": 1,
+    "seed_type": "cliques",
+    "policy": "lookahead",
+    "one_pole": false,
+    "native": true,
+    "writes": 42,
+    "maximum_fresh_edges": 64,
+    "stopped_no_extension": true,
+    "initial_tetrahedra": 106,
+    "tetrahedra": 190,
+    "branch_histogram": {
+      "0": 1,
+      "2": 1,
+      "5": 4,
+      "7": 2,
+      "8": 1,
+      "9": 6,
+      "10": 3,
+      "11": 11,
+      "12": 8,
+      "13": 2,
+      "14": 2,
+      "16": 1
+    },
+    "max_extensions": 16,
+    "sampler_information_nats": 18.37517580152773,
+    "information_per_write": 0.4375041857506602,
+    "outside_helper_phases": {
+      "0": 37,
+      "1": 4,
+      "2": 1
+    },
+    "max_selected_axis_degree": 18,
+    "seconds": 5.7607
+  }
+]

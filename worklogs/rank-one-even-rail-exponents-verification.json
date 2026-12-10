@@ -1,0 +1,64 @@
+{
+  "method": "Actual middle-monodromy disk cycles, then rank-indexed inverse",
+  "max_n": 8,
+  "orders_checked": 46233,
+  "all_checks_passed": true,
+  "sizes": [
+    {
+      "n": 1,
+      "orders": 1,
+      "distinct_indexed_vectors": 1,
+      "gcd_one_vectors": 1,
+      "last_target_n_vectors": 1
+    },
+    {
+      "n": 2,
+      "orders": 2,
+      "distinct_indexed_vectors": 2,
+      "gcd_one_vectors": 2,
+      "last_target_n_vectors": 1
+    },
+    {
+      "n": 3,
+      "orders": 6,
+      "distinct_indexed_vectors": 6,
+      "gcd_one_vectors": 5,
+      "last_target_n_vectors": 2
+    },
+    {
+      "n": 4,
+      "orders": 24,
+      "distinct_indexed_vectors": 24,
+      "gcd_one_vectors": 23,
+      "last_target_n_vectors": 6
+    },
+    {
+      "n": 5,
+      "orders": 120,
+      "distinct_indexed_vectors": 120,
+      "gcd_one_vectors": 118,
+      "last_target_n_vectors": 24
+    },
+    {
+      "n": 6,
+      "orders": 720,
+      "distinct_indexed_vectors": 720,
+      "gcd_one_vectors": 716,
+      "last_target_n_vectors": 120
+    },
+    {
+      "n": 7,
+      "orders": 5040,
+      "distinct_indexed_vectors": 5040,
+      "gcd_one_vectors": 4997,
+      "last_target_n_vectors": 720
+    },
+    {
+      "n": 8,
+      "orders": 40320,
+      "distinct_indexed_vectors": 40320,
+      "gcd_one_vectors": 40208,
+      "last_target_n_vectors": 5040
+    }
+  ]
+}

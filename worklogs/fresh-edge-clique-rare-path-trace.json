@@ -1,0 +1,3770 @@
+[
+  {
+    "q": 16,
+    "seed": 0,
+    "seed_type": "cliques",
+    "policy": "lookahead",
+    "slack": 0,
+    "one_pole": false,
+    "native": false,
+    "writes": 169,
+    "maximum_fresh_edges": 256,
+    "stopped_no_extension": true,
+    "initial_tetrahedra": 338,
+    "tetrahedra": 676,
+    "branch_histogram": {
+      "0": 1,
+      "1": 1,
+      "4": 1,
+      "5": 1,
+      "7": 1,
+      "8": 2,
+      "9": 4,
+      "10": 6,
+      "11": 4,
+      "12": 6,
+      "13": 8,
+      "14": 10,
+      "15": 9,
+      "16": 8,
+      "17": 9,
+      "18": 8,
+      "19": 10,
+      "20": 11,
+      "21": 13,
+      "22": 9,
+      "23": 9,
+      "24": 7,
+      "25": 7,
+      "26": 6,
+      "27": 5,
+      "28": 4,
+      "29": 3,
+      "30": 2,
+      "31": 1,
+      "32": 2,
+      "34": 1
+    },
+    "max_extensions": 34,
+    "sampler_information_nats": 14.386191754963454,
+    "information_per_write": 0.08512539499978375,
+    "outside_helper_phases": {
+      "0": 157,
+      "1": 11,
+      "2": 1
+    },
+    "max_selected_axis_degree": 42,
+    "seconds": 0.2092,
+    "history": [
+      {
+        "edge": [
+          19,
+          35
+        ],
+        "quartet": [
+          0,
+          1,
+          19,
+          35
+        ],
+        "previous": null
+      },
+      {
+        "edge": [
+          19,
+          34
+        ],
+        "quartet": [
+          0,
+          19,
+          34,
+          35
+        ],
+        "previous": [
+          19,
+          35
+        ],
+        "axis": [
+          0,
+          35
+        ],
+        "raw_options": 32,
+        "selected_options": 2
+      },
+      {
+        "edge": [
+          19,
+          33
+        ],
+        "quartet": [
+          0,
+          19,
+          33,
+          34
+        ],
+        "previous": [
+          19,
+          34
+        ],
+        "axis": [
+          0,
+          34
+        ],
+        "raw_options": 30,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          19,
+          32
+        ],
+        "quartet": [
+          0,
+          19,
+          32,
+          33
+        ],
+        "previous": [
+          19,
+          33
+        ],
+        "axis": [
+          0,
+          33
+        ],
+        "raw_options": 29,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          19,
+          31
+        ],
+        "quartet": [
+          0,
+          19,
+          31,
+          32
+        ],
+        "previous": [
+          19,
+          32
+        ],
+        "axis": [
+          0,
+          32
+        ],
+        "raw_options": 28,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          19,
+          30
+        ],
+        "quartet": [
+          0,
+          19,
+          30,
+          31
+        ],
+        "previous": [
+          19,
+          31
+        ],
+        "axis": [
+          0,
+          31
+        ],
+        "raw_options": 27,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          19,
+          29
+        ],
+        "quartet": [
+          0,
+          19,
+          29,
+          30
+        ],
+        "previous": [
+          19,
+          30
+        ],
+        "axis": [
+          0,
+          30
+        ],
+        "raw_options": 26,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          19,
+          28
+        ],
+        "quartet": [
+          0,
+          19,
+          28,
+          29
+        ],
+        "previous": [
+          19,
+          29
+        ],
+        "axis": [
+          0,
+          29
+        ],
+        "raw_options": 25,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          19,
+          27
+        ],
+        "quartet": [
+          0,
+          19,
+          27,
+          28
+        ],
+        "previous": [
+          19,
+          28
+        ],
+        "axis": [
+          0,
+          28
+        ],
+        "raw_options": 24,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          19,
+          26
+        ],
+        "quartet": [
+          0,
+          19,
+          26,
+          27
+        ],
+        "previous": [
+          19,
+          27
+        ],
+        "axis": [
+          0,
+          27
+        ],
+        "raw_options": 23,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          19,
+          25
+        ],
+        "quartet": [
+          0,
+          19,
+          25,
+          26
+        ],
+        "previous": [
+          19,
+          26
+        ],
+        "axis": [
+          0,
+          26
+        ],
+        "raw_options": 22,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          18,
+          25
+        ],
+        "quartet": [
+          0,
+          18,
+          19,
+          25
+        ],
+        "previous": [
+          19,
+          25
+        ],
+        "axis": [
+          0,
+          19
+        ],
+        "raw_options": 21,
+        "selected_options": 2
+      },
+      {
+        "edge": [
+          18,
+          26
+        ],
+        "quartet": [
+          18,
+          19,
+          25,
+          26
+        ],
+        "previous": [
+          18,
+          25
+        ],
+        "axis": [
+          19,
+          25
+        ],
+        "raw_options": 20,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          18,
+          27
+        ],
+        "quartet": [
+          18,
+          19,
+          26,
+          27
+        ],
+        "previous": [
+          18,
+          26
+        ],
+        "axis": [
+          19,
+          26
+        ],
+        "raw_options": 29,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          18,
+          28
+        ],
+        "quartet": [
+          18,
+          19,
+          27,
+          28
+        ],
+        "previous": [
+          18,
+          27
+        ],
+        "axis": [
+          19,
+          27
+        ],
+        "raw_options": 28,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          18,
+          29
+        ],
+        "quartet": [
+          18,
+          19,
+          28,
+          29
+        ],
+        "previous": [
+          18,
+          28
+        ],
+        "axis": [
+          19,
+          28
+        ],
+        "raw_options": 27,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          18,
+          30
+        ],
+        "quartet": [
+          18,
+          19,
+          29,
+          30
+        ],
+        "previous": [
+          18,
+          29
+        ],
+        "axis": [
+          19,
+          29
+        ],
+        "raw_options": 26,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          18,
+          31
+        ],
+        "quartet": [
+          18,
+          19,
+          30,
+          31
+        ],
+        "previous": [
+          18,
+          30
+        ],
+        "axis": [
+          19,
+          30
+        ],
+        "raw_options": 25,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          18,
+          32
+        ],
+        "quartet": [
+          18,
+          19,
+          31,
+          32
+        ],
+        "previous": [
+          18,
+          31
+        ],
+        "axis": [
+          19,
+          31
+        ],
+        "raw_options": 24,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          18,
+          33
+        ],
+        "quartet": [
+          18,
+          19,
+          32,
+          33
+        ],
+        "previous": [
+          18,
+          32
+        ],
+        "axis": [
+          19,
+          32
+        ],
+        "raw_options": 23,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          18,
+          34
+        ],
+        "quartet": [
+          18,
+          19,
+          33,
+          34
+        ],
+        "previous": [
+          18,
+          33
+        ],
+        "axis": [
+          19,
+          33
+        ],
+        "raw_options": 22,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          18,
+          35
+        ],
+        "quartet": [
+          18,
+          19,
+          34,
+          35
+        ],
+        "previous": [
+          18,
+          34
+        ],
+        "axis": [
+          19,
+          34
+        ],
+        "raw_options": 21,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          17,
+          35
+        ],
+        "quartet": [
+          17,
+          18,
+          19,
+          35
+        ],
+        "previous": [
+          18,
+          35
+        ],
+        "axis": [
+          19,
+          18
+        ],
+        "raw_options": 19,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          17,
+          34
+        ],
+        "quartet": [
+          17,
+          18,
+          34,
+          35
+        ],
+        "previous": [
+          17,
+          35
+        ],
+        "axis": [
+          18,
+          35
+        ],
+        "raw_options": 17,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          17,
+          33
+        ],
+        "quartet": [
+          17,
+          18,
+          33,
+          34
+        ],
+        "previous": [
+          17,
+          34
+        ],
+        "axis": [
+          18,
+          34
+        ],
+        "raw_options": 28,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          17,
+          32
+        ],
+        "quartet": [
+          17,
+          18,
+          32,
+          33
+        ],
+        "previous": [
+          17,
+          33
+        ],
+        "axis": [
+          18,
+          33
+        ],
+        "raw_options": 27,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          17,
+          31
+        ],
+        "quartet": [
+          17,
+          18,
+          31,
+          32
+        ],
+        "previous": [
+          17,
+          32
+        ],
+        "axis": [
+          18,
+          32
+        ],
+        "raw_options": 26,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          17,
+          30
+        ],
+        "quartet": [
+          17,
+          18,
+          30,
+          31
+        ],
+        "previous": [
+          17,
+          31
+        ],
+        "axis": [
+          18,
+          31
+        ],
+        "raw_options": 25,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          17,
+          29
+        ],
+        "quartet": [
+          17,
+          18,
+          29,
+          30
+        ],
+        "previous": [
+          17,
+          30
+        ],
+        "axis": [
+          18,
+          30
+        ],
+        "raw_options": 24,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          17,
+          28
+        ],
+        "quartet": [
+          17,
+          18,
+          28,
+          29
+        ],
+        "previous": [
+          17,
+          29
+        ],
+        "axis": [
+          18,
+          29
+        ],
+        "raw_options": 23,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          17,
+          27
+        ],
+        "quartet": [
+          17,
+          18,
+          27,
+          28
+        ],
+        "previous": [
+          17,
+          28
+        ],
+        "axis": [
+          18,
+          28
+        ],
+        "raw_options": 22,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          17,
+          26
+        ],
+        "quartet": [
+          17,
+          18,
+          26,
+          27
+        ],
+        "previous": [
+          17,
+          27
+        ],
+        "axis": [
+          18,
+          27
+        ],
+        "raw_options": 21,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          17,
+          25
+        ],
+        "quartet": [
+          17,
+          18,
+          25,
+          26
+        ],
+        "previous": [
+          17,
+          26
+        ],
+        "axis": [
+          18,
+          26
+        ],
+        "raw_options": 20,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          16,
+          25
+        ],
+        "quartet": [
+          16,
+          17,
+          18,
+          25
+        ],
+        "previous": [
+          17,
+          25
+        ],
+        "axis": [
+          18,
+          17
+        ],
+        "raw_options": 18,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          16,
+          26
+        ],
+        "quartet": [
+          16,
+          17,
+          25,
+          26
+        ],
+        "previous": [
+          16,
+          25
+        ],
+        "axis": [
+          17,
+          25
+        ],
+        "raw_options": 16,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          16,
+          27
+        ],
+        "quartet": [
+          16,
+          17,
+          26,
+          27
+        ],
+        "previous": [
+          16,
+          26
+        ],
+        "axis": [
+          17,
+          26
+        ],
+        "raw_options": 27,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          16,
+          28
+        ],
+        "quartet": [
+          16,
+          17,
+          27,
+          28
+        ],
+        "previous": [
+          16,
+          27
+        ],
+        "axis": [
+          17,
+          27
+        ],
+        "raw_options": 26,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          16,
+          29
+        ],
+        "quartet": [
+          16,
+          17,
+          28,
+          29
+        ],
+        "previous": [
+          16,
+          28
+        ],
+        "axis": [
+          17,
+          28
+        ],
+        "raw_options": 25,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          16,
+          30
+        ],
+        "quartet": [
+          16,
+          17,
+          29,
+          30
+        ],
+        "previous": [
+          16,
+          29
+        ],
+        "axis": [
+          17,
+          29
+        ],
+        "raw_options": 24,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          16,
+          31
+        ],
+        "quartet": [
+          16,
+          17,
+          30,
+          31
+        ],
+        "previous": [
+          16,
+          30
+        ],
+        "axis": [
+          17,
+          30
+        ],
+        "raw_options": 23,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          16,
+          32
+        ],
+        "quartet": [
+          16,
+          17,
+          31,
+          32
+        ],
+        "previous": [
+          16,
+          31
+        ],
+        "axis": [
+          17,
+          31
+        ],
+        "raw_options": 22,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          16,
+          33
+        ],
+        "quartet": [
+          16,
+          17,
+          32,
+          33
+        ],
+        "previous": [
+          16,
+          32
+        ],
+        "axis": [
+          17,
+          32
+        ],
+        "raw_options": 21,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          16,
+          34
+        ],
+        "quartet": [
+          16,
+          17,
+          33,
+          34
+        ],
+        "previous": [
+          16,
+          33
+        ],
+        "axis": [
+          17,
+          33
+        ],
+        "raw_options": 20,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          16,
+          35
+        ],
+        "quartet": [
+          16,
+          17,
+          34,
+          35
+        ],
+        "previous": [
+          16,
+          34
+        ],
+        "axis": [
+          17,
+          34
+        ],
+        "raw_options": 19,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          15,
+          35
+        ],
+        "quartet": [
+          15,
+          16,
+          17,
+          35
+        ],
+        "previous": [
+          16,
+          35
+        ],
+        "axis": [
+          17,
+          16
+        ],
+        "raw_options": 17,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          15,
+          34
+        ],
+        "quartet": [
+          15,
+          16,
+          34,
+          35
+        ],
+        "previous": [
+          15,
+          35
+        ],
+        "axis": [
+          16,
+          35
+        ],
+        "raw_options": 15,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          15,
+          33
+        ],
+        "quartet": [
+          15,
+          16,
+          33,
+          34
+        ],
+        "previous": [
+          15,
+          34
+        ],
+        "axis": [
+          16,
+          34
+        ],
+        "raw_options": 26,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          15,
+          32
+        ],
+        "quartet": [
+          15,
+          16,
+          32,
+          33
+        ],
+        "previous": [
+          15,
+          33
+        ],
+        "axis": [
+          16,
+          33
+        ],
+        "raw_options": 25,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          15,
+          31
+        ],
+        "quartet": [
+          15,
+          16,
+          31,
+          32
+        ],
+        "previous": [
+          15,
+          32
+        ],
+        "axis": [
+          16,
+          32
+        ],
+        "raw_options": 24,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          15,
+          30
+        ],
+        "quartet": [
+          15,
+          16,
+          30,
+          31
+        ],
+        "previous": [
+          15,
+          31
+        ],
+        "axis": [
+          16,
+          31
+        ],
+        "raw_options": 23,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          15,
+          29
+        ],
+        "quartet": [
+          15,
+          16,
+          29,
+          30
+        ],
+        "previous": [
+          15,
+          30
+        ],
+        "axis": [
+          16,
+          30
+        ],
+        "raw_options": 22,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          15,
+          28
+        ],
+        "quartet": [
+          15,
+          16,
+          28,
+          29
+        ],
+        "previous": [
+          15,
+          29
+        ],
+        "axis": [
+          16,
+          29
+        ],
+        "raw_options": 21,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          15,
+          27
+        ],
+        "quartet": [
+          15,
+          16,
+          27,
+          28
+        ],
+        "previous": [
+          15,
+          28
+        ],
+        "axis": [
+          16,
+          28
+        ],
+        "raw_options": 20,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          15,
+          26
+        ],
+        "quartet": [
+          15,
+          16,
+          26,
+          27
+        ],
+        "previous": [
+          15,
+          27
+        ],
+        "axis": [
+          16,
+          27
+        ],
+        "raw_options": 19,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          15,
+          25
+        ],
+        "quartet": [
+          15,
+          16,
+          25,
+          26
+        ],
+        "previous": [
+          15,
+          26
+        ],
+        "axis": [
+          16,
+          26
+        ],
+        "raw_options": 18,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          14,
+          25
+        ],
+        "quartet": [
+          14,
+          15,
+          16,
+          25
+        ],
+        "previous": [
+          15,
+          25
+        ],
+        "axis": [
+          16,
+          15
+        ],
+        "raw_options": 16,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          14,
+          26
+        ],
+        "quartet": [
+          14,
+          15,
+          25,
+          26
+        ],
+        "previous": [
+          14,
+          25
+        ],
+        "axis": [
+          15,
+          25
+        ],
+        "raw_options": 14,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          14,
+          27
+        ],
+        "quartet": [
+          14,
+          15,
+          26,
+          27
+        ],
+        "previous": [
+          14,
+          26
+        ],
+        "axis": [
+          15,
+          26
+        ],
+        "raw_options": 25,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          14,
+          28
+        ],
+        "quartet": [
+          14,
+          15,
+          27,
+          28
+        ],
+        "previous": [
+          14,
+          27
+        ],
+        "axis": [
+          15,
+          27
+        ],
+        "raw_options": 24,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          14,
+          29
+        ],
+        "quartet": [
+          14,
+          15,
+          28,
+          29
+        ],
+        "previous": [
+          14,
+          28
+        ],
+        "axis": [
+          15,
+          28
+        ],
+        "raw_options": 23,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          14,
+          30
+        ],
+        "quartet": [
+          14,
+          15,
+          29,
+          30
+        ],
+        "previous": [
+          14,
+          29
+        ],
+        "axis": [
+          15,
+          29
+        ],
+        "raw_options": 22,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          14,
+          31
+        ],
+        "quartet": [
+          14,
+          15,
+          30,
+          31
+        ],
+        "previous": [
+          14,
+          30
+        ],
+        "axis": [
+          15,
+          30
+        ],
+        "raw_options": 21,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          14,
+          32
+        ],
+        "quartet": [
+          14,
+          15,
+          31,
+          32
+        ],
+        "previous": [
+          14,
+          31
+        ],
+        "axis": [
+          15,
+          31
+        ],
+        "raw_options": 20,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          14,
+          33
+        ],
+        "quartet": [
+          14,
+          15,
+          32,
+          33
+        ],
+        "previous": [
+          14,
+          32
+        ],
+        "axis": [
+          15,
+          32
+        ],
+        "raw_options": 19,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          14,
+          34
+        ],
+        "quartet": [
+          14,
+          15,
+          33,
+          34
+        ],
+        "previous": [
+          14,
+          33
+        ],
+        "axis": [
+          15,
+          33
+        ],
+        "raw_options": 18,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          14,
+          35
+        ],
+        "quartet": [
+          14,
+          15,
+          34,
+          35
+        ],
+        "previous": [
+          14,
+          34
+        ],
+        "axis": [
+          15,
+          34
+        ],
+        "raw_options": 17,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          13,
+          35
+        ],
+        "quartet": [
+          13,
+          14,
+          15,
+          35
+        ],
+        "previous": [
+          14,
+          35
+        ],
+        "axis": [
+          15,
+          14
+        ],
+        "raw_options": 15,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          13,
+          34
+        ],
+        "quartet": [
+          13,
+          14,
+          34,
+          35
+        ],
+        "previous": [
+          13,
+          35
+        ],
+        "axis": [
+          14,
+          35
+        ],
+        "raw_options": 13,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          13,
+          33
+        ],
+        "quartet": [
+          13,
+          14,
+          33,
+          34
+        ],
+        "previous": [
+          13,
+          34
+        ],
+        "axis": [
+          14,
+          34
+        ],
+        "raw_options": 24,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          13,
+          32
+        ],
+        "quartet": [
+          13,
+          14,
+          32,
+          33
+        ],
+        "previous": [
+          13,
+          33
+        ],
+        "axis": [
+          14,
+          33
+        ],
+        "raw_options": 23,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          13,
+          31
+        ],
+        "quartet": [
+          13,
+          14,
+          31,
+          32
+        ],
+        "previous": [
+          13,
+          32
+        ],
+        "axis": [
+          14,
+          32
+        ],
+        "raw_options": 22,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          13,
+          30
+        ],
+        "quartet": [
+          13,
+          14,
+          30,
+          31
+        ],
+        "previous": [
+          13,
+          31
+        ],
+        "axis": [
+          14,
+          31
+        ],
+        "raw_options": 21,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          13,
+          29
+        ],
+        "quartet": [
+          13,
+          14,
+          29,
+          30
+        ],
+        "previous": [
+          13,
+          30
+        ],
+        "axis": [
+          14,
+          30
+        ],
+        "raw_options": 20,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          13,
+          28
+        ],
+        "quartet": [
+          13,
+          14,
+          28,
+          29
+        ],
+        "previous": [
+          13,
+          29
+        ],
+        "axis": [
+          14,
+          29
+        ],
+        "raw_options": 19,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          13,
+          27
+        ],
+        "quartet": [
+          13,
+          14,
+          27,
+          28
+        ],
+        "previous": [
+          13,
+          28
+        ],
+        "axis": [
+          14,
+          28
+        ],
+        "raw_options": 18,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          13,
+          26
+        ],
+        "quartet": [
+          13,
+          14,
+          26,
+          27
+        ],
+        "previous": [
+          13,
+          27
+        ],
+        "axis": [
+          14,
+          27
+        ],
+        "raw_options": 17,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          13,
+          25
+        ],
+        "quartet": [
+          13,
+          14,
+          25,
+          26
+        ],
+        "previous": [
+          13,
+          26
+        ],
+        "axis": [
+          14,
+          26
+        ],
+        "raw_options": 16,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          12,
+          25
+        ],
+        "quartet": [
+          12,
+          13,
+          14,
+          25
+        ],
+        "previous": [
+          13,
+          25
+        ],
+        "axis": [
+          14,
+          13
+        ],
+        "raw_options": 14,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          12,
+          26
+        ],
+        "quartet": [
+          12,
+          13,
+          25,
+          26
+        ],
+        "previous": [
+          12,
+          25
+        ],
+        "axis": [
+          13,
+          25
+        ],
+        "raw_options": 12,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          12,
+          27
+        ],
+        "quartet": [
+          12,
+          13,
+          26,
+          27
+        ],
+        "previous": [
+          12,
+          26
+        ],
+        "axis": [
+          13,
+          26
+        ],
+        "raw_options": 23,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          12,
+          28
+        ],
+        "quartet": [
+          12,
+          13,
+          27,
+          28
+        ],
+        "previous": [
+          12,
+          27
+        ],
+        "axis": [
+          13,
+          27
+        ],
+        "raw_options": 22,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          12,
+          29
+        ],
+        "quartet": [
+          12,
+          13,
+          28,
+          29
+        ],
+        "previous": [
+          12,
+          28
+        ],
+        "axis": [
+          13,
+          28
+        ],
+        "raw_options": 21,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          12,
+          30
+        ],
+        "quartet": [
+          12,
+          13,
+          29,
+          30
+        ],
+        "previous": [
+          12,
+          29
+        ],
+        "axis": [
+          13,
+          29
+        ],
+        "raw_options": 20,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          12,
+          31
+        ],
+        "quartet": [
+          12,
+          13,
+          30,
+          31
+        ],
+        "previous": [
+          12,
+          30
+        ],
+        "axis": [
+          13,
+          30
+        ],
+        "raw_options": 19,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          12,
+          32
+        ],
+        "quartet": [
+          12,
+          13,
+          31,
+          32
+        ],
+        "previous": [
+          12,
+          31
+        ],
+        "axis": [
+          13,
+          31
+        ],
+        "raw_options": 18,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          12,
+          33
+        ],
+        "quartet": [
+          12,
+          13,
+          32,
+          33
+        ],
+        "previous": [
+          12,
+          32
+        ],
+        "axis": [
+          13,
+          32
+        ],
+        "raw_options": 17,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          12,
+          34
+        ],
+        "quartet": [
+          12,
+          13,
+          33,
+          34
+        ],
+        "previous": [
+          12,
+          33
+        ],
+        "axis": [
+          13,
+          33
+        ],
+        "raw_options": 16,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          12,
+          35
+        ],
+        "quartet": [
+          12,
+          13,
+          34,
+          35
+        ],
+        "previous": [
+          12,
+          34
+        ],
+        "axis": [
+          13,
+          34
+        ],
+        "raw_options": 15,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          11,
+          35
+        ],
+        "quartet": [
+          11,
+          12,
+          13,
+          35
+        ],
+        "previous": [
+          12,
+          35
+        ],
+        "axis": [
+          13,
+          12
+        ],
+        "raw_options": 13,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          11,
+          34
+        ],
+        "quartet": [
+          11,
+          12,
+          34,
+          35
+        ],
+        "previous": [
+          11,
+          35
+        ],
+        "axis": [
+          12,
+          35
+        ],
+        "raw_options": 11,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          11,
+          33
+        ],
+        "quartet": [
+          11,
+          12,
+          33,
+          34
+        ],
+        "previous": [
+          11,
+          34
+        ],
+        "axis": [
+          12,
+          34
+        ],
+        "raw_options": 22,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          11,
+          32
+        ],
+        "quartet": [
+          11,
+          12,
+          32,
+          33
+        ],
+        "previous": [
+          11,
+          33
+        ],
+        "axis": [
+          12,
+          33
+        ],
+        "raw_options": 21,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          11,
+          31
+        ],
+        "quartet": [
+          11,
+          12,
+          31,
+          32
+        ],
+        "previous": [
+          11,
+          32
+        ],
+        "axis": [
+          12,
+          32
+        ],
+        "raw_options": 20,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          11,
+          30
+        ],
+        "quartet": [
+          11,
+          12,
+          30,
+          31
+        ],
+        "previous": [
+          11,
+          31
+        ],
+        "axis": [
+          12,
+          31
+        ],
+        "raw_options": 19,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          11,
+          29
+        ],
+        "quartet": [
+          11,
+          12,
+          29,
+          30
+        ],
+        "previous": [
+          11,
+          30
+        ],
+        "axis": [
+          12,
+          30
+        ],
+        "raw_options": 18,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          11,
+          28
+        ],
+        "quartet": [
+          11,
+          12,
+          28,
+          29
+        ],
+        "previous": [
+          11,
+          29
+        ],
+        "axis": [
+          12,
+          29
+        ],
+        "raw_options": 17,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          11,
+          27
+        ],
+        "quartet": [
+          11,
+          12,
+          27,
+          28
+        ],
+        "previous": [
+          11,
+          28
+        ],
+        "axis": [
+          12,
+          28
+        ],
+        "raw_options": 16,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          11,
+          26
+        ],
+        "quartet": [
+          11,
+          12,
+          26,
+          27
+        ],
+        "previous": [
+          11,
+          27
+        ],
+        "axis": [
+          12,
+          27
+        ],
+        "raw_options": 15,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          11,
+          25
+        ],
+        "quartet": [
+          11,
+          12,
+          25,
+          26
+        ],
+        "previous": [
+          11,
+          26
+        ],
+        "axis": [
+          12,
+          26
+        ],
+        "raw_options": 14,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          10,
+          25
+        ],
+        "quartet": [
+          10,
+          11,
+          12,
+          25
+        ],
+        "previous": [
+          11,
+          25
+        ],
+        "axis": [
+          12,
+          11
+        ],
+        "raw_options": 12,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          10,
+          26
+        ],
+        "quartet": [
+          10,
+          11,
+          25,
+          26
+        ],
+        "previous": [
+          10,
+          25
+        ],
+        "axis": [
+          11,
+          25
+        ],
+        "raw_options": 10,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          10,
+          27
+        ],
+        "quartet": [
+          10,
+          11,
+          26,
+          27
+        ],
+        "previous": [
+          10,
+          26
+        ],
+        "axis": [
+          11,
+          26
+        ],
+        "raw_options": 21,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          10,
+          28
+        ],
+        "quartet": [
+          10,
+          11,
+          27,
+          28
+        ],
+        "previous": [
+          10,
+          27
+        ],
+        "axis": [
+          11,
+          27
+        ],
+        "raw_options": 20,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          10,
+          29
+        ],
+        "quartet": [
+          10,
+          11,
+          28,
+          29
+        ],
+        "previous": [
+          10,
+          28
+        ],
+        "axis": [
+          11,
+          28
+        ],
+        "raw_options": 19,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          10,
+          30
+        ],
+        "quartet": [
+          10,
+          11,
+          29,
+          30
+        ],
+        "previous": [
+          10,
+          29
+        ],
+        "axis": [
+          11,
+          29
+        ],
+        "raw_options": 18,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          10,
+          31
+        ],
+        "quartet": [
+          10,
+          11,
+          30,
+          31
+        ],
+        "previous": [
+          10,
+          30
+        ],
+        "axis": [
+          11,
+          30
+        ],
+        "raw_options": 17,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          10,
+          32
+        ],
+        "quartet": [
+          10,
+          11,
+          31,
+          32
+        ],
+        "previous": [
+          10,
+          31
+        ],
+        "axis": [
+          11,
+          31
+        ],
+        "raw_options": 16,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          10,
+          33
+        ],
+        "quartet": [
+          10,
+          11,
+          32,
+          33
+        ],
+        "previous": [
+          10,
+          32
+        ],
+        "axis": [
+          11,
+          32
+        ],
+        "raw_options": 15,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          10,
+          34
+        ],
+        "quartet": [
+          10,
+          11,
+          33,
+          34
+        ],
+        "previous": [
+          10,
+          33
+        ],
+        "axis": [
+          11,
+          33
+        ],
+        "raw_options": 14,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          10,
+          35
+        ],
+        "quartet": [
+          10,
+          11,
+          34,
+          35
+        ],
+        "previous": [
+          10,
+          34
+        ],
+        "axis": [
+          11,
+          34
+        ],
+        "raw_options": 13,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          35
+        ],
+        "quartet": [
+          9,
+          10,
+          11,
+          35
+        ],
+        "previous": [
+          10,
+          35
+        ],
+        "axis": [
+          11,
+          10
+        ],
+        "raw_options": 11,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          34
+        ],
+        "quartet": [
+          9,
+          10,
+          34,
+          35
+        ],
+        "previous": [
+          9,
+          35
+        ],
+        "axis": [
+          10,
+          35
+        ],
+        "raw_options": 9,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          33
+        ],
+        "quartet": [
+          9,
+          10,
+          33,
+          34
+        ],
+        "previous": [
+          9,
+          34
+        ],
+        "axis": [
+          10,
+          34
+        ],
+        "raw_options": 20,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          32
+        ],
+        "quartet": [
+          9,
+          10,
+          32,
+          33
+        ],
+        "previous": [
+          9,
+          33
+        ],
+        "axis": [
+          10,
+          33
+        ],
+        "raw_options": 19,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          31
+        ],
+        "quartet": [
+          9,
+          10,
+          31,
+          32
+        ],
+        "previous": [
+          9,
+          32
+        ],
+        "axis": [
+          10,
+          32
+        ],
+        "raw_options": 18,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          30
+        ],
+        "quartet": [
+          9,
+          10,
+          30,
+          31
+        ],
+        "previous": [
+          9,
+          31
+        ],
+        "axis": [
+          10,
+          31
+        ],
+        "raw_options": 17,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          29
+        ],
+        "quartet": [
+          9,
+          10,
+          29,
+          30
+        ],
+        "previous": [
+          9,
+          30
+        ],
+        "axis": [
+          10,
+          30
+        ],
+        "raw_options": 16,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          28
+        ],
+        "quartet": [
+          9,
+          10,
+          28,
+          29
+        ],
+        "previous": [
+          9,
+          29
+        ],
+        "axis": [
+          10,
+          29
+        ],
+        "raw_options": 15,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          27
+        ],
+        "quartet": [
+          9,
+          10,
+          27,
+          28
+        ],
+        "previous": [
+          9,
+          28
+        ],
+        "axis": [
+          10,
+          28
+        ],
+        "raw_options": 14,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          26
+        ],
+        "quartet": [
+          9,
+          10,
+          26,
+          27
+        ],
+        "previous": [
+          9,
+          27
+        ],
+        "axis": [
+          10,
+          27
+        ],
+        "raw_options": 13,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          25
+        ],
+        "quartet": [
+          9,
+          10,
+          25,
+          26
+        ],
+        "previous": [
+          9,
+          26
+        ],
+        "axis": [
+          10,
+          26
+        ],
+        "raw_options": 12,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          22
+        ],
+        "quartet": [
+          9,
+          22,
+          25,
+          26
+        ],
+        "previous": [
+          9,
+          25
+        ],
+        "axis": [
+          26,
+          25
+        ],
+        "raw_options": 10,
+        "selected_options": 6
+      },
+      {
+        "edge": [
+          10,
+          22
+        ],
+        "quartet": [
+          9,
+          10,
+          22,
+          25
+        ],
+        "previous": [
+          9,
+          22
+        ],
+        "axis": [
+          25,
+          9
+        ],
+        "raw_options": 8,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          8,
+          22
+        ],
+        "quartet": [
+          8,
+          9,
+          10,
+          22
+        ],
+        "previous": [
+          10,
+          22
+        ],
+        "axis": [
+          9,
+          10
+        ],
+        "raw_options": 21,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          7,
+          22
+        ],
+        "quartet": [
+          7,
+          8,
+          9,
+          22
+        ],
+        "previous": [
+          8,
+          22
+        ],
+        "axis": [
+          9,
+          8
+        ],
+        "raw_options": 19,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          6,
+          22
+        ],
+        "quartet": [
+          6,
+          7,
+          9,
+          22
+        ],
+        "previous": [
+          7,
+          22
+        ],
+        "axis": [
+          9,
+          7
+        ],
+        "raw_options": 16,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          5,
+          22
+        ],
+        "quartet": [
+          5,
+          6,
+          9,
+          22
+        ],
+        "previous": [
+          6,
+          22
+        ],
+        "axis": [
+          9,
+          6
+        ],
+        "raw_options": 15,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          5,
+          26
+        ],
+        "quartet": [
+          5,
+          9,
+          22,
+          26
+        ],
+        "previous": [
+          5,
+          22
+        ],
+        "axis": [
+          9,
+          22
+        ],
+        "raw_options": 14,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          5,
+          23
+        ],
+        "quartet": [
+          5,
+          22,
+          23,
+          26
+        ],
+        "previous": [
+          5,
+          26
+        ],
+        "axis": [
+          22,
+          26
+        ],
+        "raw_options": 13,
+        "selected_options": 2
+      },
+      {
+        "edge": [
+          6,
+          23
+        ],
+        "quartet": [
+          5,
+          6,
+          22,
+          23
+        ],
+        "previous": [
+          5,
+          23
+        ],
+        "axis": [
+          22,
+          5
+        ],
+        "raw_options": 20,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          7,
+          23
+        ],
+        "quartet": [
+          6,
+          7,
+          22,
+          23
+        ],
+        "previous": [
+          6,
+          23
+        ],
+        "axis": [
+          22,
+          6
+        ],
+        "raw_options": 34,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          8,
+          23
+        ],
+        "quartet": [
+          7,
+          8,
+          22,
+          23
+        ],
+        "previous": [
+          7,
+          23
+        ],
+        "axis": [
+          22,
+          7
+        ],
+        "raw_options": 32,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          8,
+          21
+        ],
+        "quartet": [
+          8,
+          21,
+          22,
+          23
+        ],
+        "previous": [
+          8,
+          23
+        ],
+        "axis": [
+          22,
+          23
+        ],
+        "raw_options": 31,
+        "selected_options": 2
+      },
+      {
+        "edge": [
+          7,
+          21
+        ],
+        "quartet": [
+          7,
+          8,
+          21,
+          22
+        ],
+        "previous": [
+          8,
+          21
+        ],
+        "axis": [
+          22,
+          8
+        ],
+        "raw_options": 21,
+        "selected_options": 2
+      },
+      {
+        "edge": [
+          6,
+          21
+        ],
+        "quartet": [
+          6,
+          7,
+          21,
+          22
+        ],
+        "previous": [
+          7,
+          21
+        ],
+        "axis": [
+          22,
+          7
+        ],
+        "raw_options": 30,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          5,
+          21
+        ],
+        "quartet": [
+          5,
+          6,
+          21,
+          22
+        ],
+        "previous": [
+          6,
+          21
+        ],
+        "axis": [
+          22,
+          6
+        ],
+        "raw_options": 29,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          5,
+          20
+        ],
+        "quartet": [
+          5,
+          20,
+          21,
+          22
+        ],
+        "previous": [
+          5,
+          21
+        ],
+        "axis": [
+          22,
+          21
+        ],
+        "raw_options": 26,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          6,
+          20
+        ],
+        "quartet": [
+          5,
+          6,
+          20,
+          21
+        ],
+        "previous": [
+          5,
+          20
+        ],
+        "axis": [
+          21,
+          5
+        ],
+        "raw_options": 15,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          7,
+          20
+        ],
+        "quartet": [
+          6,
+          7,
+          20,
+          21
+        ],
+        "previous": [
+          6,
+          20
+        ],
+        "axis": [
+          21,
+          6
+        ],
+        "raw_options": 28,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          8,
+          20
+        ],
+        "quartet": [
+          7,
+          8,
+          20,
+          21
+        ],
+        "previous": [
+          7,
+          20
+        ],
+        "axis": [
+          21,
+          7
+        ],
+        "raw_options": 27,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          20
+        ],
+        "quartet": [
+          7,
+          8,
+          9,
+          20
+        ],
+        "previous": [
+          8,
+          20
+        ],
+        "axis": [
+          7,
+          8
+        ],
+        "raw_options": 25,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          21
+        ],
+        "quartet": [
+          8,
+          9,
+          20,
+          21
+        ],
+        "previous": [
+          9,
+          20
+        ],
+        "axis": [
+          8,
+          20
+        ],
+        "raw_options": 14,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          9,
+          23
+        ],
+        "quartet": [
+          8,
+          9,
+          21,
+          23
+        ],
+        "previous": [
+          9,
+          21
+        ],
+        "axis": [
+          8,
+          21
+        ],
+        "raw_options": 14,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          11,
+          23
+        ],
+        "quartet": [
+          8,
+          9,
+          11,
+          23
+        ],
+        "previous": [
+          9,
+          23
+        ],
+        "axis": [
+          8,
+          9
+        ],
+        "raw_options": 12,
+        "selected_options": 8
+      },
+      {
+        "edge": [
+          12,
+          23
+        ],
+        "quartet": [
+          8,
+          11,
+          12,
+          23
+        ],
+        "previous": [
+          11,
+          23
+        ],
+        "axis": [
+          8,
+          11
+        ],
+        "raw_options": 10,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          13,
+          23
+        ],
+        "quartet": [
+          8,
+          12,
+          13,
+          23
+        ],
+        "previous": [
+          12,
+          23
+        ],
+        "axis": [
+          8,
+          12
+        ],
+        "raw_options": 14,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          14,
+          23
+        ],
+        "quartet": [
+          8,
+          13,
+          14,
+          23
+        ],
+        "previous": [
+          13,
+          23
+        ],
+        "axis": [
+          8,
+          13
+        ],
+        "raw_options": 13,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          15,
+          23
+        ],
+        "quartet": [
+          8,
+          14,
+          15,
+          23
+        ],
+        "previous": [
+          14,
+          23
+        ],
+        "axis": [
+          8,
+          14
+        ],
+        "raw_options": 12,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          15,
+          21
+        ],
+        "quartet": [
+          8,
+          15,
+          21,
+          23
+        ],
+        "previous": [
+          15,
+          23
+        ],
+        "axis": [
+          8,
+          23
+        ],
+        "raw_options": 11,
+        "selected_options": 3
+      },
+      {
+        "edge": [
+          16,
+          21
+        ],
+        "quartet": [
+          8,
+          15,
+          16,
+          21
+        ],
+        "previous": [
+          15,
+          21
+        ],
+        "axis": [
+          8,
+          15
+        ],
+        "raw_options": 10,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          17,
+          21
+        ],
+        "quartet": [
+          8,
+          16,
+          17,
+          21
+        ],
+        "previous": [
+          16,
+          21
+        ],
+        "axis": [
+          8,
+          16
+        ],
+        "raw_options": 15,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          18,
+          21
+        ],
+        "quartet": [
+          8,
+          17,
+          18,
+          21
+        ],
+        "previous": [
+          17,
+          21
+        ],
+        "axis": [
+          8,
+          17
+        ],
+        "raw_options": 13,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          19,
+          21
+        ],
+        "quartet": [
+          8,
+          18,
+          19,
+          21
+        ],
+        "previous": [
+          18,
+          21
+        ],
+        "axis": [
+          8,
+          18
+        ],
+        "raw_options": 12,
+        "selected_options": 2
+      },
+      {
+        "edge": [
+          19,
+          23
+        ],
+        "quartet": [
+          8,
+          19,
+          21,
+          23
+        ],
+        "previous": [
+          19,
+          21
+        ],
+        "axis": [
+          8,
+          21
+        ],
+        "raw_options": 10,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          18,
+          23
+        ],
+        "quartet": [
+          18,
+          19,
+          21,
+          23
+        ],
+        "previous": [
+          19,
+          23
+        ],
+        "axis": [
+          21,
+          19
+        ],
+        "raw_options": 9,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          18,
+          24
+        ],
+        "quartet": [
+          18,
+          21,
+          23,
+          24
+        ],
+        "previous": [
+          18,
+          23
+        ],
+        "axis": [
+          21,
+          23
+        ],
+        "raw_options": 9,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          17,
+          24
+        ],
+        "quartet": [
+          17,
+          18,
+          21,
+          24
+        ],
+        "previous": [
+          18,
+          24
+        ],
+        "axis": [
+          21,
+          18
+        ],
+        "raw_options": 10,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          16,
+          24
+        ],
+        "quartet": [
+          16,
+          17,
+          21,
+          24
+        ],
+        "previous": [
+          17,
+          24
+        ],
+        "axis": [
+          21,
+          17
+        ],
+        "raw_options": 23,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          15,
+          24
+        ],
+        "quartet": [
+          15,
+          16,
+          21,
+          24
+        ],
+        "previous": [
+          16,
+          24
+        ],
+        "axis": [
+          21,
+          16
+        ],
+        "raw_options": 21,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          13,
+          24
+        ],
+        "quartet": [
+          13,
+          15,
+          16,
+          24
+        ],
+        "previous": [
+          15,
+          24
+        ],
+        "axis": [
+          16,
+          15
+        ],
+        "raw_options": 17,
+        "selected_options": 4
+      },
+      {
+        "edge": [
+          12,
+          24
+        ],
+        "quartet": [
+          12,
+          13,
+          15,
+          24
+        ],
+        "previous": [
+          13,
+          24
+        ],
+        "axis": [
+          15,
+          13
+        ],
+        "raw_options": 8,
+        "selected_options": 2
+      },
+      {
+        "edge": [
+          11,
+          24
+        ],
+        "quartet": [
+          11,
+          12,
+          15,
+          24
+        ],
+        "previous": [
+          12,
+          24
+        ],
+        "axis": [
+          15,
+          12
+        ],
+        "raw_options": 14,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          14,
+          24
+        ],
+        "quartet": [
+          11,
+          14,
+          15,
+          24
+        ],
+        "previous": [
+          11,
+          24
+        ],
+        "axis": [
+          15,
+          11
+        ],
+        "raw_options": 13,
+        "selected_options": 2
+      },
+      {
+        "edge": [
+          14,
+          21
+        ],
+        "quartet": [
+          14,
+          15,
+          21,
+          24
+        ],
+        "previous": [
+          14,
+          24
+        ],
+        "axis": [
+          15,
+          24
+        ],
+        "raw_options": 11,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          10,
+          21
+        ],
+        "quartet": [
+          10,
+          14,
+          15,
+          21
+        ],
+        "previous": [
+          14,
+          21
+        ],
+        "axis": [
+          15,
+          14
+        ],
+        "raw_options": 9,
+        "selected_options": 1
+      },
+      {
+        "edge": [
+          13,
+          21
+        ],
+        "quartet": [
+          10,
+          13,
+          14,
+          21
+        ],
+        "previous": [
+          10,
+          21
+        ],
+        "axis": [
+          14,
+          10
+        ],
+        "raw_options": 7,
+        "selected_options": 2
+      },
+      {
+        "edge": [
+          11,
+          21
+        ],
+        "quartet": [
+          10,
+          11,
+          13,
+          21
+        ],
+        "previous": [
+          13,
+          21
+        ],
+        "axis": [
+          10,
+          13
+        ],
+        "raw_options": 5,
+        "selected_options": 2
+      },
+      {
+        "edge": [
+          12,
+          21
+        ],
+        "quartet": [
+          11,
+          12,
+          13,
+          21
+        ],
+        "previous": [
+          11,
+          21
+        ],
+        "axis": [
+          13,
+          11
+        ],
+        "raw_options": 4,
+        "selected_options": 3
+      },
+      {
+        "edge": [
+          4,
+          21
+        ],
+        "quartet": [
+          4,
+          12,
+          13,
+          21
+        ],
+        "previous": [
+          12,
+          21
+        ],
+        "axis": [
+          13,
+          12
+        ],
+        "raw_options": 1,
+        "selected_options": 1
+      }
+    ]
+  }
+]

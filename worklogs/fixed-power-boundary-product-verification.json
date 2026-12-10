@@ -1,0 +1,465 @@
+{
+  "scope": "Actual wall banks, exact free groups, and induced ribbon orders; no manifold census",
+  "status": "pass",
+  "cases": 15,
+  "roots": 636,
+  "wall_bank_and_region_checks": 1906,
+  "two_way_free_substitution_checks": 1078,
+  "details": [
+    {
+      "d": 1,
+      "cycle_length": 2,
+      "k": 2,
+      "full_roots": 1,
+      "expected_full_roots": 1,
+      "independent_full_cycle_filter": true,
+      "deletions_per_root": 1,
+      "all_admissible_deletions_checked": true,
+      "wall_bank_and_region_checks": 2,
+      "two_way_free_substitution_checks": 1,
+      "maximum_inverse_word_length": 3,
+      "fibre_bound": 1,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        }
+      ]
+    },
+    {
+      "d": 1,
+      "cycle_length": 3,
+      "k": 3,
+      "full_roots": 1,
+      "expected_full_roots": 1,
+      "independent_full_cycle_filter": true,
+      "deletions_per_root": 2,
+      "all_admissible_deletions_checked": true,
+      "wall_bank_and_region_checks": 2,
+      "two_way_free_substitution_checks": 2,
+      "maximum_inverse_word_length": 8,
+      "fibre_bound": 1,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        }
+      ]
+    },
+    {
+      "d": 1,
+      "cycle_length": 4,
+      "k": 4,
+      "full_roots": 1,
+      "expected_full_roots": 1,
+      "independent_full_cycle_filter": true,
+      "deletions_per_root": 3,
+      "all_admissible_deletions_checked": true,
+      "wall_bank_and_region_checks": 3,
+      "two_way_free_substitution_checks": 3,
+      "maximum_inverse_word_length": 14,
+      "fibre_bound": 1,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        }
+      ]
+    },
+    {
+      "d": 2,
+      "cycle_length": 2,
+      "k": 4,
+      "full_roots": 2,
+      "expected_full_roots": 2,
+      "independent_full_cycle_filter": true,
+      "deletions_per_root": 2,
+      "all_admissible_deletions_checked": true,
+      "wall_bank_and_region_checks": 6,
+      "two_way_free_substitution_checks": 4,
+      "maximum_inverse_word_length": 10,
+      "fibre_bound": 2,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 2
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 2
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 2
+        }
+      ]
+    },
+    {
+      "d": 1,
+      "cycle_length": 5,
+      "k": 5,
+      "full_roots": 1,
+      "expected_full_roots": 1,
+      "independent_full_cycle_filter": true,
+      "deletions_per_root": 4,
+      "all_admissible_deletions_checked": true,
+      "wall_bank_and_region_checks": 3,
+      "two_way_free_substitution_checks": 4,
+      "maximum_inverse_word_length": 20,
+      "fibre_bound": 1,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        }
+      ]
+    },
+    {
+      "d": 1,
+      "cycle_length": 6,
+      "k": 6,
+      "full_roots": 1,
+      "expected_full_roots": 1,
+      "independent_full_cycle_filter": true,
+      "deletions_per_root": 5,
+      "all_admissible_deletions_checked": true,
+      "wall_bank_and_region_checks": 3,
+      "two_way_free_substitution_checks": 5,
+      "maximum_inverse_word_length": 26,
+      "fibre_bound": 1,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        }
+      ]
+    },
+    {
+      "d": 2,
+      "cycle_length": 3,
+      "k": 6,
+      "full_roots": 3,
+      "expected_full_roots": 3,
+      "independent_full_cycle_filter": true,
+      "deletions_per_root": 6,
+      "all_admissible_deletions_checked": true,
+      "wall_bank_and_region_checks": 9,
+      "two_way_free_substitution_checks": 18,
+      "maximum_inverse_word_length": 18,
+      "fibre_bound": 3,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 3
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 3
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 2,
+          "maximum_fibre": 2
+        }
+      ]
+    },
+    {
+      "d": 3,
+      "cycle_length": 2,
+      "k": 6,
+      "full_roots": 8,
+      "expected_full_roots": 8,
+      "independent_full_cycle_filter": true,
+      "deletions_per_root": 4,
+      "all_admissible_deletions_checked": true,
+      "wall_bank_and_region_checks": 24,
+      "two_way_free_substitution_checks": 32,
+      "maximum_inverse_word_length": 14,
+      "fibre_bound": 4,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 2,
+          "maximum_fibre": 4
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 2,
+          "maximum_fibre": 4
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 4,
+          "maximum_fibre": 2
+        }
+      ]
+    },
+    {
+      "d": 1,
+      "cycle_length": 7,
+      "k": 7,
+      "full_roots": 1,
+      "expected_full_roots": 1,
+      "independent_full_cycle_filter": true,
+      "deletions_per_root": 6,
+      "all_admissible_deletions_checked": true,
+      "wall_bank_and_region_checks": 3,
+      "two_way_free_substitution_checks": 6,
+      "maximum_inverse_word_length": 32,
+      "fibre_bound": 1,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        }
+      ]
+    },
+    {
+      "d": 1,
+      "cycle_length": 8,
+      "k": 8,
+      "full_roots": 1,
+      "expected_full_roots": 1,
+      "independent_full_cycle_filter": true,
+      "deletions_per_root": 7,
+      "all_admissible_deletions_checked": true,
+      "wall_bank_and_region_checks": 3,
+      "two_way_free_substitution_checks": 7,
+      "maximum_inverse_word_length": 38,
+      "fibre_bound": 1,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 1
+        }
+      ]
+    },
+    {
+      "d": 2,
+      "cycle_length": 4,
+      "k": 8,
+      "full_roots": 4,
+      "expected_full_roots": 4,
+      "independent_full_cycle_filter": true,
+      "deletions_per_root": 12,
+      "all_admissible_deletions_checked": true,
+      "wall_bank_and_region_checks": 12,
+      "two_way_free_substitution_checks": 48,
+      "maximum_inverse_word_length": 26,
+      "fibre_bound": 4,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 1,
+          "maximum_fibre": 4
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 2,
+          "maximum_fibre": 3
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 2,
+          "maximum_fibre": 2
+        }
+      ]
+    },
+    {
+      "d": 4,
+      "cycle_length": 2,
+      "k": 8,
+      "full_roots": 48,
+      "expected_full_roots": 48,
+      "independent_full_cycle_filter": true,
+      "deletions_per_root": 8,
+      "all_admissible_deletions_checked": true,
+      "wall_bank_and_region_checks": 144,
+      "two_way_free_substitution_checks": 384,
+      "maximum_inverse_word_length": 18,
+      "fibre_bound": 8,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 6,
+          "maximum_fibre": 8
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 15,
+          "maximum_fibre": 4
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 18,
+          "maximum_fibre": 4
+        }
+      ]
+    },
+    {
+      "d": 3,
+      "cycle_length": 3,
+      "k": 9,
+      "full_roots": 18,
+      "expected_full_roots": 18,
+      "independent_full_cycle_filter": false,
+      "deletions_per_root": 1,
+      "all_admissible_deletions_checked": false,
+      "wall_bank_and_region_checks": 54,
+      "two_way_free_substitution_checks": 18,
+      "maximum_inverse_word_length": 24,
+      "fibre_bound": 9,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 2,
+          "maximum_fibre": 9
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 5,
+          "maximum_fibre": 5
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 3,
+          "maximum_fibre": 9
+        }
+      ]
+    },
+    {
+      "d": 4,
+      "cycle_length": 3,
+      "k": 12,
+      "full_roots": 162,
+      "expected_full_roots": 162,
+      "independent_full_cycle_filter": false,
+      "deletions_per_root": 1,
+      "all_admissible_deletions_checked": false,
+      "wall_bank_and_region_checks": 486,
+      "two_way_free_substitution_checks": 162,
+      "maximum_inverse_word_length": 30,
+      "fibre_bound": 27,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 6,
+          "maximum_fibre": 27
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 6,
+          "maximum_fibre": 27
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 12,
+          "maximum_fibre": 18
+        }
+      ]
+    },
+    {
+      "d": 4,
+      "cycle_length": 4,
+      "k": 16,
+      "full_roots": 384,
+      "expected_full_roots": 384,
+      "independent_full_cycle_filter": false,
+      "deletions_per_root": 1,
+      "all_admissible_deletions_checked": false,
+      "wall_bank_and_region_checks": 1152,
+      "two_way_free_substitution_checks": 384,
+      "maximum_inverse_word_length": 42,
+      "fibre_bound": 64,
+      "placements": [
+        {
+          "kind": "contiguous",
+          "distinct_rooted_top_charts": 6,
+          "maximum_fibre": 64
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 22,
+          "maximum_fibre": 32
+        },
+        {
+          "kind": "shuffled",
+          "distinct_rooted_top_charts": 22,
+          "maximum_fibre": 36
+        }
+      ]
+    }
+  ]
+}

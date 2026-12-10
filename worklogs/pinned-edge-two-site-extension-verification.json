@@ -1,0 +1,48 @@
+{
+  "scope": "Named permutations; no geometric host bound is tested",
+  "pinned_condition": "b(0)=2, with no additional condition inside U_L",
+  "maximum_degree": 9,
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "degree": 3,
+      "auxiliary_degree": 1,
+      "auxiliary_population": 1,
+      "global_population": 1,
+      "constructed_outputs": 1,
+      "independently_enumerated_pinned_outputs": 1,
+      "pinned_fraction": "1",
+      "inverse_and_surjectivity_passed": true
+    },
+    {
+      "degree": 5,
+      "auxiliary_degree": 3,
+      "auxiliary_population": 1,
+      "global_population": 8,
+      "constructed_outputs": 3,
+      "independently_enumerated_pinned_outputs": 3,
+      "pinned_fraction": "3/8",
+      "inverse_and_surjectivity_passed": true
+    },
+    {
+      "degree": 7,
+      "auxiliary_degree": 5,
+      "auxiliary_population": 8,
+      "global_population": 180,
+      "constructed_outputs": 40,
+      "independently_enumerated_pinned_outputs": 40,
+      "pinned_fraction": "2/9",
+      "inverse_and_surjectivity_passed": true
+    },
+    {
+      "degree": 9,
+      "auxiliary_degree": 7,
+      "auxiliary_population": 180,
+      "global_population": 8064,
+      "constructed_outputs": 1260,
+      "independently_enumerated_pinned_outputs": 1260,
+      "pinned_fraction": "5/32",
+      "inverse_and_surjectivity_passed": true
+    }
+  ]
+}

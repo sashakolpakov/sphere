@@ -1,0 +1,953 @@
+{
+  "scope": "Exhaustive permutation and literal ribbon-corner checks; no 3-manifold or sphere recognition.",
+  "canonical_Y": "Y(x)=x+1 mod k; powers a=0,...,k-1",
+  "helper": "verify_paired_four_cycle_banks.py",
+  "helper_sha256": "91fb6e7e6093ae396cb69082ea1cafb61ce71d8746c0666646af9d1ecd00e0e0",
+  "max_k": 5,
+  "cases": 74421,
+  "literal_end_pages": 148842,
+  "zero_excess_cases": 7523,
+  "sizes": [
+    {
+      "k": 1,
+      "permutations": 1,
+      "powers": [
+        {
+          "exponent": 0,
+          "P": [
+            0
+          ],
+          "d": 1,
+          "ell": 1,
+          "cases": 1,
+          "zero_bottom": 1,
+          "zero_top": 1,
+          "catalan_expected": 1,
+          "zero_delta_A": 1,
+          "zero_delta_B": 1,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "permutations": 2,
+      "powers": [
+        {
+          "exponent": 0,
+          "P": [
+            0,
+            1
+          ],
+          "d": 2,
+          "ell": 1,
+          "cases": 4,
+          "zero_bottom": 1,
+          "zero_top": 1,
+          "catalan_expected": 1,
+          "zero_delta_A": 1,
+          "zero_delta_B": 1,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 2
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 1
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 0,
+              "top_h": 2,
+              "top_g": 0,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "exponent": 1,
+          "P": [
+            1,
+            0
+          ],
+          "d": 1,
+          "ell": 2,
+          "cases": 4,
+          "zero_bottom": 4,
+          "zero_top": 4,
+          "catalan_expected": 4,
+          "zero_delta_A": 2,
+          "zero_delta_B": 2,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "permutations": 6,
+      "powers": [
+        {
+          "exponent": 0,
+          "P": [
+            0,
+            1,
+            2
+          ],
+          "d": 3,
+          "ell": 1,
+          "cases": 36,
+          "zero_bottom": 1,
+          "zero_top": 1,
+          "catalan_expected": 1,
+          "zero_delta_A": 1,
+          "zero_delta_B": 1,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 7
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 2,
+              "top_g": 1,
+              "count": 3
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 12
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 2,
+              "count": 4
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 0,
+              "top_h": 2,
+              "top_g": 0,
+              "count": 6
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 3
+            },
+            {
+              "bottom_h": 3,
+              "bottom_g": 0,
+              "top_h": 3,
+              "top_g": 0,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "exponent": 1,
+          "P": [
+            1,
+            2,
+            0
+          ],
+          "d": 1,
+          "ell": 3,
+          "cases": 36,
+          "zero_bottom": 25,
+          "zero_top": 25,
+          "catalan_expected": 25,
+          "zero_delta_A": 5,
+          "zero_delta_B": 5,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 25
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 10
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 2,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "exponent": 2,
+          "P": [
+            2,
+            0,
+            1
+          ],
+          "d": 1,
+          "ell": 3,
+          "cases": 36,
+          "zero_bottom": 25,
+          "zero_top": 25,
+          "catalan_expected": 25,
+          "zero_delta_A": 5,
+          "zero_delta_B": 5,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 25
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 10
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 2,
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 4,
+      "permutations": 24,
+      "powers": [
+        {
+          "exponent": 0,
+          "P": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "d": 4,
+          "ell": 1,
+          "cases": 576,
+          "zero_bottom": 1,
+          "zero_top": 1,
+          "catalan_expected": 1,
+          "zero_delta_A": 1,
+          "zero_delta_B": 1,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 44
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 2,
+              "top_g": 1,
+              "count": 40
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 156
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 2,
+              "top_g": 2,
+              "count": 18
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 2,
+              "count": 132
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 3,
+              "top_h": 1,
+              "top_g": 3,
+              "count": 36
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 0,
+              "top_h": 2,
+              "top_g": 0,
+              "count": 46
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 0,
+              "top_h": 3,
+              "top_g": 1,
+              "count": 6
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 40
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 1,
+              "top_h": 2,
+              "top_g": 1,
+              "count": 20
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 18
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 2,
+              "top_h": 2,
+              "top_g": 2,
+              "count": 1
+            },
+            {
+              "bottom_h": 3,
+              "bottom_g": 0,
+              "top_h": 3,
+              "top_g": 0,
+              "count": 12
+            },
+            {
+              "bottom_h": 3,
+              "bottom_g": 1,
+              "top_h": 2,
+              "top_g": 0,
+              "count": 6
+            },
+            {
+              "bottom_h": 4,
+              "bottom_g": 0,
+              "top_h": 4,
+              "top_g": 0,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "exponent": 1,
+          "P": [
+            1,
+            2,
+            3,
+            0
+          ],
+          "d": 1,
+          "ell": 4,
+          "cases": 576,
+          "zero_bottom": 196,
+          "zero_top": 196,
+          "catalan_expected": 196,
+          "zero_delta_A": 14,
+          "zero_delta_B": 14,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 196
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 280
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 2,
+              "count": 100
+            }
+          ]
+        },
+        {
+          "exponent": 2,
+          "P": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "d": 2,
+          "ell": 2,
+          "cases": 576,
+          "zero_bottom": 16,
+          "zero_top": 16,
+          "catalan_expected": 16,
+          "zero_delta_A": 4,
+          "zero_delta_B": 4,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 144
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 340
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 2,
+              "count": 72
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 3,
+              "top_h": 1,
+              "top_g": 3,
+              "count": 4
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 0,
+              "top_h": 2,
+              "top_g": 0,
+              "count": 16
+            }
+          ]
+        },
+        {
+          "exponent": 3,
+          "P": [
+            3,
+            0,
+            1,
+            2
+          ],
+          "d": 1,
+          "ell": 4,
+          "cases": 576,
+          "zero_bottom": 196,
+          "zero_top": 196,
+          "catalan_expected": 196,
+          "zero_delta_A": 14,
+          "zero_delta_B": 14,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 196
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 280
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 2,
+              "count": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "permutations": 120,
+      "powers": [
+        {
+          "exponent": 0,
+          "P": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "d": 5,
+          "ell": 1,
+          "cases": 14400,
+          "zero_bottom": 1,
+          "zero_top": 1,
+          "catalan_expected": 1,
+          "zero_delta_A": 1,
+          "zero_delta_B": 1,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 408
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 2,
+              "top_g": 1,
+              "count": 570
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 3,
+              "top_g": 2,
+              "count": 30
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 2400
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 2,
+              "top_g": 2,
+              "count": 720
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 2,
+              "count": 3740
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 2,
+              "top_h": 2,
+              "top_g": 3,
+              "count": 220
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 3,
+              "top_h": 1,
+              "top_g": 3,
+              "count": 2400
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 4,
+              "top_h": 1,
+              "top_g": 4,
+              "count": 576
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 0,
+              "top_h": 2,
+              "top_g": 0,
+              "count": 470
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 0,
+              "top_h": 3,
+              "top_g": 1,
+              "count": 150
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 570
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 1,
+              "top_h": 2,
+              "top_g": 1,
+              "count": 615
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 1,
+              "top_h": 3,
+              "top_g": 2,
+              "count": 25
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 720
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 2,
+              "top_h": 2,
+              "top_g": 2,
+              "count": 140
+            },
+            {
+              "bottom_h": 2,
+              "bottom_g": 3,
+              "top_h": 1,
+              "top_g": 2,
+              "count": 220
+            },
+            {
+              "bottom_h": 3,
+              "bottom_g": 0,
+              "top_h": 3,
+              "top_g": 0,
+              "count": 150
+            },
+            {
+              "bottom_h": 3,
+              "bottom_g": 0,
+              "top_h": 4,
+              "top_g": 1,
+              "count": 10
+            },
+            {
+              "bottom_h": 3,
+              "bottom_g": 1,
+              "top_h": 2,
+              "top_g": 0,
+              "count": 150
+            },
+            {
+              "bottom_h": 3,
+              "bottom_g": 1,
+              "top_h": 3,
+              "top_g": 1,
+              "count": 30
+            },
+            {
+              "bottom_h": 3,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 30
+            },
+            {
+              "bottom_h": 3,
+              "bottom_g": 2,
+              "top_h": 2,
+              "top_g": 1,
+              "count": 25
+            },
+            {
+              "bottom_h": 4,
+              "bottom_g": 0,
+              "top_h": 4,
+              "top_g": 0,
+              "count": 20
+            },
+            {
+              "bottom_h": 4,
+              "bottom_g": 1,
+              "top_h": 3,
+              "top_g": 0,
+              "count": 10
+            },
+            {
+              "bottom_h": 5,
+              "bottom_g": 0,
+              "top_h": 5,
+              "top_g": 0,
+              "count": 1
+            }
+          ]
+        },
+        {
+          "exponent": 1,
+          "P": [
+            1,
+            2,
+            3,
+            4,
+            0
+          ],
+          "d": 1,
+          "ell": 5,
+          "cases": 14400,
+          "zero_bottom": 1764,
+          "zero_top": 1764,
+          "catalan_expected": 1764,
+          "zero_delta_A": 42,
+          "zero_delta_B": 42,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 1764
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 5880
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 2,
+              "count": 5572
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 3,
+              "top_h": 1,
+              "top_g": 3,
+              "count": 1120
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 4,
+              "top_h": 1,
+              "top_g": 4,
+              "count": 64
+            }
+          ]
+        },
+        {
+          "exponent": 2,
+          "P": [
+            2,
+            3,
+            4,
+            0,
+            1
+          ],
+          "d": 1,
+          "ell": 5,
+          "cases": 14400,
+          "zero_bottom": 1764,
+          "zero_top": 1764,
+          "catalan_expected": 1764,
+          "zero_delta_A": 42,
+          "zero_delta_B": 42,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 1764
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 5880
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 2,
+              "count": 5572
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 3,
+              "top_h": 1,
+              "top_g": 3,
+              "count": 1120
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 4,
+              "top_h": 1,
+              "top_g": 4,
+              "count": 64
+            }
+          ]
+        },
+        {
+          "exponent": 3,
+          "P": [
+            3,
+            4,
+            0,
+            1,
+            2
+          ],
+          "d": 1,
+          "ell": 5,
+          "cases": 14400,
+          "zero_bottom": 1764,
+          "zero_top": 1764,
+          "catalan_expected": 1764,
+          "zero_delta_A": 42,
+          "zero_delta_B": 42,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 1764
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 5880
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 2,
+              "count": 5572
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 3,
+              "top_h": 1,
+              "top_g": 3,
+              "count": 1120
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 4,
+              "top_h": 1,
+              "top_g": 4,
+              "count": 64
+            }
+          ]
+        },
+        {
+          "exponent": 4,
+          "P": [
+            4,
+            0,
+            1,
+            2,
+            3
+          ],
+          "d": 1,
+          "ell": 5,
+          "cases": 14400,
+          "zero_bottom": 1764,
+          "zero_top": 1764,
+          "catalan_expected": 1764,
+          "zero_delta_A": 42,
+          "zero_delta_B": 42,
+          "component_genus_transitions": [
+            {
+              "bottom_h": 1,
+              "bottom_g": 0,
+              "top_h": 1,
+              "top_g": 0,
+              "count": 1764
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 1,
+              "top_h": 1,
+              "top_g": 1,
+              "count": 5880
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 2,
+              "top_h": 1,
+              "top_g": 2,
+              "count": 5572
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 3,
+              "top_h": 1,
+              "top_g": 3,
+              "count": 1120
+            },
+            {
+              "bottom_h": 1,
+              "bottom_g": 4,
+              "top_h": 1,
+              "top_g": 4,
+              "count": 64
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

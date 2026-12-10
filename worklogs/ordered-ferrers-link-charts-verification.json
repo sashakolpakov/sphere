@@ -1,0 +1,90 @@
+{
+  "cases": [
+    {
+      "columns": 1,
+      "row_widths": [],
+      "rows": 0,
+      "incidences": 0,
+      "empty_rows": 0,
+      "tetrahedra": 12,
+      "sphere": true,
+      "native_slit_comparisons": 0,
+      "column_order_checks": 1,
+      "immutable_old_and_row_links": true,
+      "isosig": "mvLzzQMMQdfhgijhkjkllloaaaaaoaoaaao"
+    },
+    {
+      "columns": 1,
+      "row_widths": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "rows": 5,
+      "incidences": 3,
+      "empty_rows": 2,
+      "tetrahedra": 22,
+      "sphere": true,
+      "native_slit_comparisons": 5,
+      "column_order_checks": 1,
+      "immutable_old_and_row_links": true,
+      "isosig": "wLMwPPvAvLzPAQMkccddgghhkknqsprttusuvvvaaaaaaaaaafaaaaafafaaaf"
+    },
+    {
+      "columns": 6,
+      "row_widths": [
+        1,
+        6,
+        2,
+        0,
+        5,
+        1,
+        4,
+        6,
+        3,
+        0,
+        2,
+        5
+      ],
+      "rows": 12,
+      "incidences": 35,
+      "empty_rows": 2,
+      "tetrahedra": 106,
+      "sphere": true,
+      "native_slit_comparisons": 12,
+      "column_order_checks": 6,
+      "immutable_old_and_row_links": true,
+      "isosig": "-cQbLLvALLwAzMvPPwMzzPzAPvwzLwALwMMwQzAMzPwPLzAzwAzzPzAMzPLzPwPQLMPzQAPQzQkcaeafahakamamalaoaqarasauawataxaxazaAaBaDaDaFaGaHaHaJaJaLaPaSaMaUaTaVaXaZaYaYa1a1a1a3a3a2a5aZa6a6a7a8a+a+abbabdbcbfbabgbhbibkbkbnbqbqbpbsbnbtbtbubvbxbxbzbybAbCbvbDbwbwbCbGbHbIbIbJbJbLbKbGbIbHbMbLbNbNbNbObPbObPbObPbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "columns": 8,
+      "row_widths": [
+        8,
+        1,
+        7,
+        2,
+        6,
+        3,
+        5,
+        4,
+        0,
+        4,
+        5,
+        3,
+        6,
+        2
+      ],
+      "rows": 14,
+      "incidences": 56,
+      "empty_rows": 1,
+      "tetrahedra": 154,
+      "sphere": true,
+      "native_slit_comparisons": 14,
+      "column_order_checks": 8,
+      "immutable_old_and_row_links": true,
+      "isosig": "-cAcLLvALLwAzMvPPwMzzPzMPvALMwMLwMLQzMLwzLAPvAPLMLALzPzwALAvMzPzvAMPvMAAzPzPzPzPvAwMLMPzQAwQzMzAPPQQzwMQMMkcaeafahakamamalaoaqarasauawataxaxazaAaBaDaDaFaGaHaIaJaJaLaLaNaPaQaQaSaTaTaVaWaYaYa0aXaXa1a2a3a3a5a8a9a-a8abbbbcbebfbfbgbibjbjblblbobobpbrbsbtbtbvbwbxbwbAbBbBbEbGbHbJbLbMbNbMbNbQbRbQbPbTbSbRbVbXbYbZbUb0b1b3b4b6b5b8b9b9b+b8bbcdcecfc+bgcgcdccchcccickcjckclcmcncncococmcrcscpcpcncqcscqcrctcucwcxcxcwcxcwcycyczczczcaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ]
+}

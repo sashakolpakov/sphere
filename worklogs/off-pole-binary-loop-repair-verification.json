@@ -1,0 +1,73 @@
+[
+  {
+    "q": 8,
+    "parents": [
+      0,
+      4
+    ],
+    "path": [
+      0,
+      9,
+      4
+    ],
+    "added_before_collapse": 12,
+    "vg_degree": 6,
+    "collapse_legal": true,
+    "after_tetrahedra": 54,
+    "rail_counts": {
+      "9": 2,
+      "11": 1
+    },
+    "w_has_surviving_cell": true,
+    "w_neighbours": [
+      0,
+      4
+    ],
+    "loops": [
+      {
+        "degree": 6,
+        "can20": false
+      }
+    ],
+    "initial_loop_word": [
+      11,
+      8,
+      11,
+      4,
+      13,
+      0
+    ],
+    "repair_moves": [
+      {
+        "target": 11,
+        "loop_degree_before": 6,
+        "legal": true
+      },
+      {
+        "target": 11,
+        "loop_degree_before": 5,
+        "legal": true
+      },
+      {
+        "target": 8,
+        "loop_degree_before": 4,
+        "legal": true
+      },
+      {
+        "last_loop_degree": 3,
+        "loop_32_legal": true
+      }
+    ],
+    "repair_rail_counts": {
+      "9": 2,
+      "11": 1
+    },
+    "repair_w_neighbours": [
+      0,
+      4
+    ],
+    "repair_size": 56,
+    "old_inputs_on_surviving_ux": 8,
+    "new_gate_on_ux": false
+  }
+]

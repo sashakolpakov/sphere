@@ -1,0 +1,190 @@
+{
+  "checks": [
+    {
+      "stride": 1,
+      "mixed_state": {
+        "UV": [
+          3,
+          15
+        ],
+        "aV": [
+          2,
+          4,
+          4
+        ],
+        "wB": [
+          2,
+          3
+        ],
+        "wC": [
+          2
+        ],
+        "aB": [
+          5
+        ],
+        "aC": [
+          3
+        ]
+      },
+      "after_old_copy_20": {
+        "UV": [
+          3,
+          15
+        ],
+        "aV": [
+          4,
+          4
+        ],
+        "wB": [
+          3
+        ],
+        "wC": [
+          2
+        ],
+        "aB": [
+          3
+        ],
+        "aC": [
+          3
+        ]
+      },
+      "after_B_ear_32": {
+        "UV": [
+          3,
+          15
+        ],
+        "aV": [
+          3,
+          3
+        ],
+        "wB": [
+          2
+        ],
+        "wC": [
+          2
+        ],
+        "aB": [],
+        "aC": [
+          3
+        ]
+      },
+      "after_spending_C": {
+        "UV": [
+          18
+        ],
+        "aV": [
+          2,
+          2
+        ],
+        "wB": [
+          2
+        ],
+        "wC": [],
+        "aB": [],
+        "aC": []
+      },
+      "tetrahedra_removed": 5,
+      "native_sphere": true,
+      "retained_targets": [
+        "B"
+      ],
+      "consumed_targets": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "stride": 3,
+      "mixed_state": {
+        "UV": [
+          5,
+          25
+        ],
+        "aV": [
+          2,
+          4,
+          4
+        ],
+        "wB": [
+          2,
+          3
+        ],
+        "wC": [
+          2
+        ],
+        "aB": [
+          5
+        ],
+        "aC": [
+          3
+        ]
+      },
+      "after_old_copy_20": {
+        "UV": [
+          5,
+          25
+        ],
+        "aV": [
+          4,
+          4
+        ],
+        "wB": [
+          3
+        ],
+        "wC": [
+          2
+        ],
+        "aB": [
+          3
+        ],
+        "aC": [
+          3
+        ]
+      },
+      "after_B_ear_32": {
+        "UV": [
+          5,
+          25
+        ],
+        "aV": [
+          3,
+          3
+        ],
+        "wB": [
+          2
+        ],
+        "wC": [
+          2
+        ],
+        "aB": [],
+        "aC": [
+          3
+        ]
+      },
+      "after_spending_C": {
+        "UV": [
+          30
+        ],
+        "aV": [
+          2,
+          2
+        ],
+        "wB": [
+          2
+        ],
+        "wC": [],
+        "aB": [],
+        "aC": []
+      },
+      "tetrahedra_removed": 5,
+      "native_sphere": true,
+      "retained_targets": [
+        "B"
+      ],
+      "consumed_targets": [
+        "A",
+        "C"
+      ]
+    }
+  ]
+}

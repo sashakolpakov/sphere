@@ -1,0 +1,658 @@
+{
+  "plain": [
+    {
+      "r": 3,
+      "tetrahedra": 51,
+      "aV_directions": 3,
+      "ay_degrees_before": [
+        [
+          3,
+          true
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          3,
+          true
+        ]
+      ],
+      "wy_degrees_after": [
+        1,
+        1,
+        1
+      ],
+      "V_loop_degrees_after": [
+        5,
+        5,
+        5
+      ],
+      "UV_directions": 3,
+      "native_sphere": true,
+      "fold_sequence": [
+        {
+          "UV_directions": 2,
+          "current_data_edge_survives": false,
+          "remaining_data_edges": 2
+        },
+        {
+          "UV_directions": 1,
+          "current_data_edge_survives": false,
+          "remaining_data_edges": 1
+        },
+        {
+          "final_cycle_fold_allowed": false
+        }
+      ],
+      "folded_tetrahedra": 49,
+      "full_uv_restored_with_one_data_edge": true,
+      "folded_targets_have_exact_original_face_tables": true
+    },
+    {
+      "r": 4,
+      "tetrahedra": 64,
+      "aV_directions": 4,
+      "ay_degrees_before": [
+        [
+          3,
+          true
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          3,
+          true
+        ]
+      ],
+      "wy_degrees_after": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "V_loop_degrees_after": [
+        4,
+        5,
+        5,
+        5,
+        5
+      ],
+      "UV_directions": 4,
+      "native_sphere": true,
+      "fold_sequence": [
+        {
+          "UV_directions": 3,
+          "current_data_edge_survives": false,
+          "remaining_data_edges": 3
+        },
+        {
+          "UV_directions": 2,
+          "current_data_edge_survives": false,
+          "remaining_data_edges": 2
+        },
+        {
+          "UV_directions": 1,
+          "current_data_edge_survives": false,
+          "remaining_data_edges": 1
+        },
+        {
+          "final_cycle_fold_allowed": false
+        }
+      ],
+      "folded_tetrahedra": 61,
+      "full_uv_restored_with_one_data_edge": true,
+      "folded_targets_have_exact_original_face_tables": true
+    },
+    {
+      "r": 6,
+      "tetrahedra": 90,
+      "aV_directions": 6,
+      "ay_degrees_before": [
+        [
+          3,
+          true
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          3,
+          true
+        ]
+      ],
+      "wy_degrees_after": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "V_loop_degrees_after": [
+        4,
+        4,
+        4,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "UV_directions": 6,
+      "native_sphere": true,
+      "fold_sequence": [
+        {
+          "UV_directions": 5,
+          "current_data_edge_survives": false,
+          "remaining_data_edges": 5
+        },
+        {
+          "UV_directions": 4,
+          "current_data_edge_survives": false,
+          "remaining_data_edges": 4
+        },
+        {
+          "UV_directions": 3,
+          "current_data_edge_survives": false,
+          "remaining_data_edges": 3
+        },
+        {
+          "UV_directions": 2,
+          "current_data_edge_survives": false,
+          "remaining_data_edges": 2
+        },
+        {
+          "UV_directions": 1,
+          "current_data_edge_survives": false,
+          "remaining_data_edges": 1
+        },
+        {
+          "final_cycle_fold_allowed": false
+        }
+      ],
+      "folded_tetrahedra": 85,
+      "full_uv_restored_with_one_data_edge": true,
+      "folded_targets_have_exact_original_face_tables": true
+    }
+  ],
+  "proxies": [
+    {
+      "proxy_leaves": 3,
+      "tetrahedra": 54,
+      "initial_ay": [
+        5,
+        5,
+        5
+      ],
+      "initial_ah": [
+        4,
+        4,
+        4
+      ],
+      "after_empty_ah": [
+        3,
+        3,
+        3
+      ],
+      "after_ah_ay": [
+        3,
+        3,
+        3
+      ],
+      "after_ay_wy": [
+        3,
+        3,
+        3
+      ],
+      "final_wh": [
+        1,
+        1,
+        1
+      ],
+      "final_hy": [
+        1,
+        1,
+        1
+      ],
+      "proxy_paths_retained": true,
+      "UV_directions": 3,
+      "native_sphere": true
+    },
+    {
+      "proxy_leaves": 4,
+      "tetrahedra": 68,
+      "initial_ay": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "initial_ah": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "after_empty_ah": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "after_ah_ay": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "after_ay_wy": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "final_wh": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "final_hy": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "proxy_paths_retained": true,
+      "UV_directions": 4,
+      "native_sphere": true
+    },
+    {
+      "proxy_leaves": 6,
+      "tetrahedra": 96,
+      "initial_ay": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "initial_ah": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "after_empty_ah": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "after_ah_ay": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "after_ay_wy": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "final_wh": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "final_hy": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "proxy_paths_retained": true,
+      "UV_directions": 6,
+      "native_sphere": true
+    }
+  ],
+  "old_indexed_proxies": [
+    {
+      "old_indexed_proxy_leaves": 3,
+      "initial_ay": [
+        3,
+        3,
+        3
+      ],
+      "initial_ah": [
+        4,
+        4,
+        4
+      ],
+      "wh_after_flips": [
+        1,
+        1,
+        1
+      ],
+      "hy_after_flips": [
+        5,
+        5,
+        5
+      ],
+      "first_folds": [
+        {
+          "Vy_directions": 1,
+          "UV_directions": 3,
+          "wh_retained": false,
+          "wy_degree": 1
+        },
+        {
+          "Vy_directions": 1,
+          "UV_directions": 3,
+          "wh_retained": false,
+          "wy_degree": 1
+        },
+        {
+          "Vy_directions": 1,
+          "UV_directions": 3,
+          "wh_retained": false,
+          "wy_degree": 1
+        }
+      ],
+      "UV_directions": 3,
+      "native_sphere": true
+    },
+    {
+      "old_indexed_proxy_leaves": 4,
+      "initial_ay": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "initial_ah": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "wh_after_flips": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "hy_after_flips": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "first_folds": [
+        {
+          "Vy_directions": 1,
+          "UV_directions": 4,
+          "wh_retained": false,
+          "wy_degree": 1
+        },
+        {
+          "Vy_directions": 1,
+          "UV_directions": 4,
+          "wh_retained": false,
+          "wy_degree": 1
+        },
+        {
+          "Vy_directions": 1,
+          "UV_directions": 4,
+          "wh_retained": false,
+          "wy_degree": 1
+        },
+        {
+          "Vy_directions": 1,
+          "UV_directions": 4,
+          "wh_retained": false,
+          "wy_degree": 1
+        }
+      ],
+      "UV_directions": 4,
+      "native_sphere": true
+    },
+    {
+      "old_indexed_proxy_leaves": 6,
+      "initial_ay": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "initial_ah": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "wh_after_flips": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hy_after_flips": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "first_folds": [
+        {
+          "Vy_directions": 1,
+          "UV_directions": 6,
+          "wh_retained": false,
+          "wy_degree": 1
+        },
+        {
+          "Vy_directions": 1,
+          "UV_directions": 6,
+          "wh_retained": false,
+          "wy_degree": 1
+        },
+        {
+          "Vy_directions": 1,
+          "UV_directions": 6,
+          "wh_retained": false,
+          "wy_degree": 1
+        },
+        {
+          "Vy_directions": 1,
+          "UV_directions": 6,
+          "wh_retained": false,
+          "wy_degree": 1
+        },
+        {
+          "Vy_directions": 1,
+          "UV_directions": 6,
+          "wh_retained": false,
+          "wy_degree": 1
+        },
+        {
+          "Vy_directions": 1,
+          "UV_directions": 6,
+          "wh_retained": false,
+          "wy_degree": 1
+        }
+      ],
+      "UV_directions": 6,
+      "native_sphere": true
+    }
+  ],
+  "mixed": [
+    {
+      "mixed_leaves": 3,
+      "sacrificial_site": 0,
+      "off_interval_target": 1,
+      "target_copies_before": 1,
+      "target_copies_after": 2,
+      "sacrificial_edge_deleted": true,
+      "UV_directions": 2,
+      "new_target_copy_survives_fusion": true,
+      "native_sphere": true,
+      "tetrahedra": 53,
+      "all_other_sites_are_ears": false,
+      "stride": 1,
+      "initial_tetrahedra": 40
+    },
+    {
+      "mixed_leaves": 4,
+      "sacrificial_site": 0,
+      "off_interval_target": 1,
+      "target_copies_before": 1,
+      "target_copies_after": 2,
+      "sacrificial_edge_deleted": true,
+      "UV_directions": 3,
+      "new_target_copy_survives_fusion": true,
+      "native_sphere": true,
+      "tetrahedra": 67,
+      "all_other_sites_are_ears": false,
+      "stride": 1,
+      "initial_tetrahedra": 48
+    },
+    {
+      "mixed_leaves": 6,
+      "sacrificial_site": 0,
+      "off_interval_target": 1,
+      "target_copies_before": 1,
+      "target_copies_after": 2,
+      "sacrificial_edge_deleted": true,
+      "UV_directions": 5,
+      "new_target_copy_survives_fusion": true,
+      "native_sphere": true,
+      "tetrahedra": 95,
+      "all_other_sites_are_ears": false,
+      "stride": 1,
+      "initial_tetrahedra": 64
+    }
+  ],
+  "mixed_with_other_ears": [
+    {
+      "mixed_leaves": 3,
+      "sacrificial_site": 0,
+      "off_interval_target": 1,
+      "target_copies_before": 1,
+      "target_copies_after": 2,
+      "sacrificial_edge_deleted": true,
+      "UV_directions": 2,
+      "new_target_copy_survives_fusion": true,
+      "native_sphere": true,
+      "tetrahedra": 53,
+      "all_other_sites_are_ears": true,
+      "stride": 1,
+      "initial_tetrahedra": 40
+    },
+    {
+      "mixed_leaves": 4,
+      "sacrificial_site": 0,
+      "off_interval_target": 1,
+      "target_copies_before": 1,
+      "target_copies_after": 2,
+      "sacrificial_edge_deleted": true,
+      "UV_directions": 3,
+      "new_target_copy_survives_fusion": true,
+      "native_sphere": true,
+      "tetrahedra": 67,
+      "all_other_sites_are_ears": true,
+      "stride": 1,
+      "initial_tetrahedra": 48
+    },
+    {
+      "mixed_leaves": 6,
+      "sacrificial_site": 0,
+      "off_interval_target": 1,
+      "target_copies_before": 1,
+      "target_copies_after": 2,
+      "sacrificial_edge_deleted": true,
+      "UV_directions": 5,
+      "new_target_copy_survives_fusion": true,
+      "native_sphere": true,
+      "tetrahedra": 95,
+      "all_other_sites_are_ears": true,
+      "stride": 1,
+      "initial_tetrahedra": 64
+    }
+  ],
+  "mixed_separated": [
+    {
+      "mixed_leaves": 3,
+      "sacrificial_site": 0,
+      "off_interval_target": 1,
+      "target_copies_before": 1,
+      "target_copies_after": 2,
+      "sacrificial_edge_deleted": true,
+      "UV_directions": 2,
+      "new_target_copy_survives_fusion": true,
+      "native_sphere": true,
+      "tetrahedra": 101,
+      "all_other_sites_are_ears": false,
+      "stride": 3,
+      "initial_tetrahedra": 88
+    },
+    {
+      "mixed_leaves": 3,
+      "sacrificial_site": 0,
+      "off_interval_target": 1,
+      "target_copies_before": 1,
+      "target_copies_after": 2,
+      "sacrificial_edge_deleted": true,
+      "UV_directions": 2,
+      "new_target_copy_survives_fusion": true,
+      "native_sphere": true,
+      "tetrahedra": 101,
+      "all_other_sites_are_ears": true,
+      "stride": 3,
+      "initial_tetrahedra": 88
+    }
+  ]
+}

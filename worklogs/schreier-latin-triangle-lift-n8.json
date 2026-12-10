@@ -1,0 +1,41 @@
+{
+  "all_construction_and_inverse_checks_passed": true,
+  "base_parallel_pair_histogram": {
+    "0": 111,
+    "1": 269,
+    "2": 419,
+    "3": 405,
+    "4": 278,
+    "5": 114,
+    "6": 34,
+    "7": 4,
+    "8": 1
+  },
+  "checkpoints_sha256": "e5b9517f281682e18e1dc0cf0ba0d51e4ec5fb35a9a804c7dabebd06e21ad4ce",
+  "class_fibre_histogram": {
+    "1": 1635
+  },
+  "collision_class_count": 0,
+  "collisions": [],
+  "cross_status_collision_class_count": 0,
+  "cross_status_collisions": [],
+  "deck_marked_classes": 1635,
+  "exhausted_source_only_classes": 19,
+  "generator_preserving_classes": 1635,
+  "input_status_counts": {
+    "exhausted": 19,
+    "supported": 1616
+  },
+  "input_supports": 1635,
+  "latin_triples": 32,
+  "lift_edges": 48,
+  "lift_vertices": 32,
+  "midpoint_degree": 2,
+  "midpoint_values_per_colour": 16,
+  "original_tetrahedra": 8,
+  "pairings_sha256": "b6c7df3ab08ac74efb212fa1339437444379366fc9f8f55c32240fb1d394706d",
+  "scope": "Exact finite graph verification using the completed support census; no face-gluing enumeration, manifold recognition, or sphere mesh construction. Exhausted refers to the original eight-vertex support only.",
+  "seconds": 3.5297952911350876,
+  "sphere_supported_classes": 1616,
+  "split_vertices": 16
+}
