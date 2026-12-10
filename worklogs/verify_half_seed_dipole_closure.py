@@ -399,6 +399,64 @@ def deterministic_stress_checks():
     return {"systems": checked, "maximum_vertices": 64, "random_seed": 20261209}
 
 
+def check_visible_components(module, A, U, T, cycle_mask, mod2):
+    """The graph from marked U-edges must locate the mates before their disclosure."""
+    _, faces, face_of = module.compute_faces(A, U)
+    graph = [set() for _ in faces]
+    edges = [(x, y) for x, y in enumerate(U) if x < y]
+    for active, (x, y) in zip(cycle_mask, edges, strict=True):
+        if active:
+            f, g = face_of[x], face_of[y]
+            graph[f].add(g)
+            graph[g].add(f)
+    component = {}
+    for f in range(len(faces)):
+        if f in component:
+            continue
+        todo = [f]
+        component[f] = f
+        while todo:
+            u = todo.pop()
+            for v in graph[u]:
+                if v not in component:
+                    component[v] = f
+                    todo.append(v)
+    for x, y in enumerate(T):
+        check(component[face_of[x]] == component[face_of[y]], "Mate outside visible component")
+    if not mod2:
+        return
+    dip = {face_of[x]: min(face_of[x], face_of[y]) for x, y in enumerate(T) if x != y}
+    parent = {}
+    triples = []
+    for packet in module.ut_components(U, T):
+        if any(T[x] == x for x in packet):
+            continue
+        rows = [dip[face_of[x]] for x in packet if x < T[x]]
+        check(len(rows) == 3, "Bad cycle triple")
+        if len(set(rows)) == 3:
+            triples.append(rows)
+            continue
+        child, = (v for v in set(rows) if rows.count(v) % 2)
+        check(child not in parent, "Binary unit row used twice")
+        parent[child] = next(v for v in rows if rows.count(v) >= 2)
+    roots = set()
+    for start in set(dip.values()):
+        walk = []
+        v = start
+        while v in parent and v not in walk:
+            walk.append(v)
+            v = parent[v]
+        roots.add(min(walk[walk.index(v):]) if v in walk else v)
+    triple_count = {}
+    for rows in triples:
+        j = component[rows[0]]
+        triple_count[j] = triple_count.get(j, 0) + 1
+    for j in set(component.values()):
+        num_seeds = sum(component[v] == j for v in roots)
+        check(1 <= num_seeds <= 2 * triple_count.get(j, 0) + 1,
+              "Functional components exceed the claimed seed budget")
+
+
 def run_pr_fixtures(path):
     path = Path(path).resolve()
     source = path.read_bytes()
@@ -420,6 +478,7 @@ def run_pr_fixtures(path):
     def stronger_encoder(A, U, T, mod2):
         result = old_encoder(A, U, T, mod2)
         check(len(A) % 12 == 0, "Invalid PR dart count")
+        check_visible_components(module, A, U, T, result[0][1], mod2)
         if mod2:
             check(result[1] <= (len(A) // 12 + 1) // 2,
                   "PR unnamed encoder exceeds the new half bound")

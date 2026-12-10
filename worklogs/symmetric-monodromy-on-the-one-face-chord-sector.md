@@ -52,4 +52,16 @@ In a fixed final \(j\)-tetrahedron sphere the tetrahedra of \(W\) form a connect
 
 All inputs have \(t=O(m\log(2+m))\): for example the [weighted bank merge](entropy-priced-recursive-merging-of-registered-tangle-banks.md) installs an arbitrary \(m\)-chord matching with this budget, and the graph conversion above is linear. Thus at that budget the logarithm of the number of **distinct unmarked sphere triangulations** is at least \(m\log m-O(m)\). This retains the full leading factorial term, but its ratio to the proved tetrahedron budget is only bounded below by a constant.
 
+There is an unconditional fraction estimate at every intermediate scale. For \(1\le b\le m\), write \(m=hb+r\), \(0\le r<b\). Split the rooted rim into consecutive intervals with \(2b\) sites in each full interval and \(2r\) in the last. Independently match inside each interval. The exact number of retained inputs is
+\[
+              ((2b-1)!!)^{h}(2r-1)!! .
+\]
+Each interval has a matching ball of size \(O(b\log(2+b))\), or \(O(r\log(2+r))\) for the last. To concatenate, join neighbouring balls along small boundary disks in endpoint-free rim gaps. The new boundary rim follows the two old circles with the common gap deleted; orient the joining maps to give the prescribed consecutive order. Prepare a bounded attachment chart at each gap, use separate gaps at the two ends of an intermediate ball, and keep all chord ports. A path of such disk joins is a ball. This costs the sum of the old sizes plus \(O(m)\). Thus for an absolute \(C_1\),
+\[
+       p_m(C_1m\log(2+b))\ \ge\
+       \frac{((2b-1)!!)^{h}(2r-1)!!}{(2m-1)!!}
+       \ \ge\ \exp(-O(m))(b/m)^m.                              \tag{2}
+\]
+The last bound uses \(\log((2s-1)!!)=s\log s+O(s)\) and \(r\log(b/r)\le b/e\) for \(r>0\). By (1) the logarithm of the distinct unmarked sphere count at this budget is at least \(m\log b-O(m)\). This is an actual preserved fraction for every \(b\), including growing \(b\). At \(b\) of order \(\sqrt m\) it retains a fraction \(m^{-m/2}\exp(-O(m))\) at \(O(m\log m)\) cost. At \(b=\lfloor\exp(\log m/\log\log m)\rfloor\) it pays the smaller \(O(m\log m/\log\log m)\) cost but retains only the correspondingly smaller guaranteed fraction.
+
 For a concrete fractional target, it would suffice that \(p_m(t)\ge m^{-(1-\delta)m}\) for any fixed \(\delta>0\) along a sequence at \(t=o(m\log m)\). The right side of (1) then has logarithm at least \(\delta m\log m-O(m)-O(\log(m+t))\). For instance a fraction \(m^{-m/2}\) at \(t=O(m\log m/\log\log m)\) would give logarithmic count per tetrahedron \(\Omega(\log\log m)\) along exact sizes, by pigeonholing. For \(t=Km\) with \(K\) fixed it suffices that \(m\,p_m(Km)^{1/m}\) be unbounded. Conversely the arbitrary-sphere encoding supplies an absolute \(K_0\) for which superexponential sphere growth forces the latter expression to be unbounded. The unresolved estimate is on \(p_m(t)\); the one-face and symmetric-group conditions hold throughout its sampling population.
