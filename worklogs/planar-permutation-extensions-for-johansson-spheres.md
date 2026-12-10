@@ -389,8 +389,12 @@ encoded in \(O(n+h\log(h+1))\) bits by contracting a primal spanning
 tree and deleting a dual spanning tree; the remaining \(2h\) edges
 hold the unmatched endpoint permutation. Thus a fixed-genus source
 cannot supply the desired growth. In particular (5) directs the
-search to growing numbers of extreme components *and* growing cycle
-rank in \(G\). [Surface-map count and representation](../surface-map-heegaard-embedding-cost.md)
+search **within the connected planar normalization class** to growing
+numbers of extreme components and growing cycle rank in \(G\). At
+positive normalization genus the facial words give a different
+criterion, and both splittings can grow with just two extreme vertices.
+[Surface-map count](../surface-map-heegaard-embedding-cost.md) ·
+[Sphere dipoles with growing genus](high-genus-normalizations-in-sphere-dipoles.md)
 
 Here is a positive criterion that works on arbitrary connected
 bipartite incidence graphs \(G\), allowing both of those quantities
