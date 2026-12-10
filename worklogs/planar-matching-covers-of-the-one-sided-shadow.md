@@ -222,11 +222,94 @@ are independent of processing order.
 If the original \(B\) has no fixed points, its old and inserted sheets
 are distinguished by this property, and suppressing the inserted
 sheets from the \(A\)-cycles recovers the original action. This gives
-a precise data-preserving extension beyond matching \(A\). The
-missing additional condition is a simultaneous geometric primitive
-system among the new and old \(b\)-seams. Initial eligibility of many
-separate splits is insufficient for that condition. No growing
+a precise data-preserving extension beyond matching \(A\). Using the
+new \(b\)-cusps as additional effective compressions still requires a
+simultaneous geometric primitive system. Initial eligibility of many
+separate splits is insufficient for that condition. The following
+closure lemma handles an inherited longitudinal filling. No growing
 entropy gain from these insertions is claimed.
+
+## Splitting an already compressed mixed seam preserves its filling
+
+Suppose an old mixed seam has been chosen for ordinary longitudinal
+filling on the half, and the insertion splits that seam. Choose
+longitudinal fillings on both daughter mixed seams and restore the
+new singleton \(b_z\)-seam by its transverse invariant filling. The
+resulting compressed half is homeomorphic to the old one, relative
+to all other marked seams and their peripheral collars. Consequently
+any inherited sphere filling survives. Each insertion adds one table
+block and bounded total cusp-grid length. The canonical coned filling
+construction therefore has total size \(O(d+s)\) after \(s\)
+insertions. A literal constant-cost modification of an existing
+filling mesh requires its chosen disk-fan chart.
+
+Here is the local physical chart. In the new tetrahedral 0-handle the
+two external feet are faces 0 and 1. The private 1-handle identifies
+face 2 with face 3 by \((01)(23)\). The seam passages from the first
+external foot to the second are
+
+| Incoming seam port | Outgoing seam port | Private-handle passages |
+| --- | --- | --- |
+| \(23\) | \(23\) | zero |
+| \(12\) | \(03\) | one, backwards |
+| \(13\) | \(02\) | one, forwards |
+
+The private \(01\)-seam goes around that handle once and reverses
+orientation. These statements follow by following the two faces
+incident to each displayed edge. For example \(12\) exits through
+face 3, becomes \(03\) on face 2, and then reaches external face 1.
+
+In the original straight passage the mixed ports were paired
+\(12\) with \(02\), and \(13\) with \(03\). The new pairing is the
+boundary band split of these two mixed traces. The clear gap on the
+first foot is the corner at vertex 1 between ports \(12,13\), and on
+the second it is the corner at vertex 0 between \(02,03\). Both avoid
+the third port \(23\). The corner disks and the two sides of the
+private handle give the split-band rectangle with these actual foot
+maps. Thus the straight \(a\)-trace and all external traces outside
+this rectangle stay fixed.
+
+The same old \(A\)-arrow is traversed as the first \(a\) passage at
+sheet \(x\) and as the second \(a\) passage at sheet
+\(u=A^{-1}Bx\). On their common old mixed cycle, each return segment
+between the midpoints of these two occurrences has an odd number of
+\(b\) passages. Full mixed steps contribute two, and changing from a
+first to a second occurrence contributes one. The statement includes
+\(u=x\), since the two physical occurrences are still different.
+Each daughter uses one of these old return segments and crosses the
+new twisted handle once. It is therefore two-sided and has the
+annulus required for an ordinary 2-handle.
+
+Attach both daughter 2-handles. Slide the second over the first
+using the band rectangle above. The second attaching curve becomes
+the old mixed curve, with its two actual sides, and avoids the
+private 1-handle. Now cancel the first daughter against that
+1-handle, which it crosses geometrically once. The remaining
+surface annulus is the old attaching annulus. This is a relative
+1/2-handle stabilization of the old 2-handle. There is no independent
+integer framing parameter for these three-dimensional surface
+2-handles. The new \(b_z\)-seam has already been restored, so it
+places no additional protected curve in the cancellation support.
+The straight \(a\)-trace and the old \(b\)-traces avoid that support.
+
+This argument applies inductively to any sequence in which each
+insertion splits a currently longitudinally filled mixed seam.
+The noncrossing batch criterion above supplies one permanent
+sufficient schedule. If there are \(s\) insertions, the total cost
+is \(O(d+s)\), with the same marked old filling outside their
+relative supports.
+
+For counting, fixed-sheet subdivision alone has an explicit limit.
+Over a fixed old action, any history of \(s\) insertions leaves one
+nonnegative chain length on each of its \(d\) old \(A\)-arrows.
+Inserted sites carry identical \(B\)-fixed loops. Their names and
+their birth times add no endpoint information. There are
+\(\binom{d+s-1}{s}\) such subdivision records before the splitting
+restriction, and at most this many unbased endpoints. The closure
+lemma therefore has bounded entropy per added total size. Its
+possible further use is in a completion of an independently large
+source, with additional operations or additional effective cusp
+fillings.
 
 ## Check
 
@@ -245,8 +328,15 @@ degrees eight, ten and twelve. It also checks the distinct remaining
 among 870 transitive actions. A separate test passes 2,717 insertion
 identities and genus changes, and 271 noncrossing batches in all
 774 processing orders. It checks suppression of the new fixed sheets
-when the source \(B\) has no fixed points.
+when the source \(B\) has no fixed points. The native open-module
+test verifies all three strip maps and their clear corner gaps.
+For all 1,346 splitting insertions in the individual test, it checks
+the odd old-return parity, one private-handle passage in each
+daughter, and exact recovery of the old mixed relator after
+elimination. The same check runs at every step of the batch tests.
 
 The checker does not run a Dehn-filling or sphere-recognition census.
 The physical handle-incidence argument and the mirror splitting-sphere
-argument were independently reviewed by Words.
+argument were independently reviewed by Words. Receipts independently
+checked the open-module strip trace and orientation parity. Both peers
+reviewed the relative stabilization criterion.

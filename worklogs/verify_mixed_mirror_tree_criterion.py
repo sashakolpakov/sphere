@@ -243,6 +243,9 @@ def check(edges, exceptional, kinds, gauge=0, fillings=True):
     deficit = sum(max(0, count - 1) for count in cones.values())
     assert width - rank_q == len(external)
     assert rank_q - rank_2 == deficit
+    # Each complete filling adds one row per external torus. Thus every
+    # slope choice leaves at least deficit mod-two generators.
+    assert width - (rank_2 + len(external)) == deficit
     for v, i in external:
         fibre, sections, _cone = columns[v]
         f = [0] * width
@@ -265,6 +268,8 @@ def check(edges, exceptional, kinds, gauge=0, fillings=True):
             row = [0] * width
             row[sections[i]], row[fibre] = p, q
             closed.append(row)
+        # This also extends the unfilled row lattice to a unimodular basis,
+        # certifying that its integral cokernel has no torsion.
         assert len(closed) == width and abs(determinant(closed)) == 1
     return deficit == 0
 

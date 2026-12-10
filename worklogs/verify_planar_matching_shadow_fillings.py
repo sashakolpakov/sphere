@@ -10,7 +10,13 @@ from collections import Counter
 from itertools import combinations, permutations
 from random import Random
 
-from verify_one_sided_shadow_cover import cycles, inverse, orbit_partition
+from verify_one_sided_shadow_cover import (
+    FACE_MAPS,
+    FACE_MATES,
+    cycles,
+    inverse,
+    orbit_partition,
+)
 
 
 def reduce_word(word):
@@ -191,6 +197,98 @@ def insert(a, b, x):
     return tuple(new_a), b + (z,)
 
 
+def canonical_word(word):
+    word = reduce_word(word)
+    if not word:
+        return ()
+    backward = [-x for x in reversed(word)]
+    return min(
+        tuple(candidate[i:] + candidate[:i])
+        for candidate in (word, backward)
+        for i in range(len(candidate))
+    )
+
+
+def mixed_word(a, b, orbit, inserted_x=None):
+    """Read literal seams after contracting only the first new a passage."""
+    old_size = len(a) if inserted_x is None else len(a) - 1
+    bi = inverse(b)
+
+    def a_passage(i):
+        if inserted_x is None:
+            return [i + 1]
+        if i == inserted_x:
+            return []
+        if i == old_size:
+            return [inserted_x + 1]
+        return [i + 1]
+
+    def b_passage(i):
+        return old_size + i + 1 if i < old_size else 2 * old_size + 1
+
+    word = []
+    for i in orbit:
+        j = bi[a[i]]
+        word += a_passage(i)
+        word.append(-b_passage(j))
+        word += a_passage(j)
+        word.append(b_passage(a[j]))
+    return word
+
+
+def check_split_stabilization(a, b, x):
+    size = len(a)
+    _c, w, _components, _genus = action_data(a, b)
+    aa, bb = insert(a, b, x)
+    _cc, ww, _new_components, _new_genus = action_data(aa, bb)
+    old_orbit = next(orbit for orbit in cycles(w) if x in orbit)
+    first = next(orbit for orbit in cycles(ww) if x in orbit)
+    second = next(orbit for orbit in cycles(ww) if size in orbit)
+    assert first != second
+    daughter_a = mixed_word(aa, bb, first, x)
+    daughter_b = mixed_word(aa, bb, second, x)
+    pivot = 2 * size + 1
+    for daughter in (daughter_a, daughter_b):
+        assert sum(abs(letter) == pivot for letter in daughter) == 1
+        assert sum(size < abs(letter) < pivot for letter in daughter) % 2 == 1
+    i = next(i for i, letter in enumerate(daughter_a) if abs(letter) == pivot)
+    rest = daughter_a[i + 1 :] + daughter_a[:i]
+    replacement = [-letter for letter in reversed(rest)] if daughter_a[i] > 0 else rest
+    restored = eliminate(daughter_b, pivot, replacement)
+    assert canonical_word(restored) == canonical_word(mixed_word(a, b, old_orbit))
+    for orbit in cycles(w):
+        if x not in orbit:
+            assert orbit in cycles(ww)
+            assert mixed_word(a, b, orbit) == mixed_word(aa, bb, orbit, x)
+
+
+def check_native_ports():
+    """Trace the open module before either external face is glued."""
+    result = {}
+    for original in ((2, 3), (1, 2), (1, 3)):
+        edge, incoming = original, 0
+        passages = []
+        while True:
+            outgoing = next(i for i in range(4) if i not in edge and i != incoming)
+            if outgoing == 1:
+                result[original] = edge, tuple(passages)
+                break
+            assert outgoing in (2, 3)
+            passages.append(1 if outgoing == 2 else -1)
+            edge = tuple(sorted(FACE_MAPS[outgoing][i] for i in edge))
+            incoming = FACE_MATES[outgoing]
+            assert len(passages) <= 1
+    assert result == {
+        (2, 3): ((2, 3), ()),
+        (1, 2): ((0, 3), (-1,)),
+        (1, 3): ((0, 2), (1,)),
+    }
+    assert {1, 2} & {1, 3} == {1}
+    assert {0, 3} & {0, 2} == {0}
+    assert FACE_MAPS[0][1] == 0
+    assert {1}.isdisjoint((2, 3)) and {0}.isdisjoint((2, 3))
+
+
 def check_insertion(a, b, x):
     size = len(a)
     c, w, components, genus = action_data(a, b)
@@ -213,6 +311,8 @@ def check_insertion(a, b, x):
     assert new_genus == genus - merge + (1 - delta) // 2
     if delta == 1 and genus == 0:
         assert new_genus == 0 and merge == 0
+    if delta == 1:
+        check_split_stabilization(a, b, x)
     return delta
 
 
@@ -293,11 +393,12 @@ def insertion_fixtures():
             if len(set(orbit_partition(a, b))) == 1:
                 actions.append((a, b))
     single_count = 0
+    split_count = 0
     batch_count = 0
     schedules = 0
     for a, b in actions:
         for x in range(len(a)):
-            check_insertion(a, b, x)
+            split_count += check_insertion(a, b, x) == 1
             single_count += 1
         for width in (2, 3):
             accepted = 0
@@ -309,10 +410,13 @@ def insertion_fixtures():
                     if accepted == 3:
                         break
     print(f"PASS {single_count} insertion identities and genus changes")
+    print(f"PASS {split_count} literal split-seam elimination and parity checks")
     print(f"PASS {batch_count} noncrossing batches in all {schedules} orders")
 
 
 def main():
+    check_native_ports()
+    print("PASS native open-module strip pairing and clear corner gaps")
     counts = Counter()
     for size in (2, 4, 6):
         for b in permutations(range(size)):
