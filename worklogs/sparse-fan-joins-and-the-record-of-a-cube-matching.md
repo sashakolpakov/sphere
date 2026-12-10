@@ -4,6 +4,8 @@ A prepared ball consists of a triangulated ball \(D_i\) with an embedded boundar
 
 There is a construction which joins arbitrary selected sites of these balls along a plane contact pattern at **zero net tetrahedron cost**. It retains every desired point identification and supplies one physical edge with a prepared fan per complementary region. For two balls joined at \(r\) sites in compatible cyclic orders it yields exactly \(r\) such edges. There is also a one-edge output recording any one specified contact, with the other formerly selected sites separated by child. The distinction concerns actual vertices and edges in the output triangulation.
 
+The later fold calculation shows that every history consisting of these single-pole tree writes and fixed binary connectors has a linear-length encoding. In particular the proposed sparse cube cost and entropy thresholds cannot hold together within that family. The relative ball construction below and the partial-record inequality still apply as components of a construction with additional operations. [Fold proof and ordered batches](single-pole-folds-and-ordered-receipts.md)
+
 ## The all-size construction
 
 Draw oriented closed disks on a two-sphere with disjoint interiors. Their boundary circles may touch in selected pairs of sites. Require that the resulting rim graph be connected, that each contact involve two distinct disks, and that different contacts use different sites of each input. Parametrize the boundaries by the polygons \(R_i\), retaining every rim edge. Thus there are no shared rim edges. The cyclic orders on each input rim must agree with this picture, up to a choice of orientation for that disk. This is an existence hypothesis on a plane drawing of the contacts, independent of the lengths of the intervening rim paths. For two disks, any equal cyclic lists on their facing sides work, with one list read backwards on the oriented two-sphere.
@@ -64,7 +66,7 @@ In particular, for any schedule of recorded sets and any supplied sequence of su
 \[
                  O\!\left(n+\sum_v |E(A_v)|\right)
 \]
-tetrahedra, including the address tree and the final closing ball. The sum runs over the actual writes. A node can skip the write when no witness is retained. There is no rescaling of earlier cores per ancestor. The cost to seek in this version is the **sum of actual connecting-tree sizes in the evolving planar disks**. Estimating that sum only in the initial disks would omit the sector splits after earlier writes. The special private lower rail supplies the one-use star instance of this bound.
+tetrahedra, including the address tree and the final closing ball. The sum runs over the actual writes. A node can skip the write when no witness is retained. There is no rescaling of earlier cores per ancestor. The size estimate uses the **sum of actual connecting-tree sizes in the evolving planar disks**. Estimating that sum only in the initial disks would omit the sector splits after earlier writes. The special private lower rail supplies the one-use star instance of this bound.
 
 ## How much of a cube matching has to survive
 
@@ -79,4 +81,4 @@ Here is a quantitative allowance for missing witnesses. Suppose a fraction \(p_h
 \]
 All counts are positive, and certificates from the two endpoints of the same edge count once. In particular, at \(T_h=O(n)\) and \(p_h\ge e^{-O(n)}\), it is enough to keep \(s_h=\omega(n/\log h)\) matches. The required fraction of matches can tend to zero. This lowers the demand on a future construction that restores the active fan while retaining only some stages.
 
-The two-disk construction can retain both selected lists while restoring the entire embedded upper fan by the reserved-edge join. A construction which supplies the next write at sufficiently low cumulative cost while retaining the older witnesses and their node identities would give the missing hypothesis of the inequality.
+The two-disk construction can retain both selected lists while restoring the entire embedded upper fan by the reserved-edge join. A different operation that supplies the writes at sufficiently low cumulative cost while retaining the older witnesses and their node identities would give the missing hypothesis of the inequality. The single-pole folds rule out reaching it by improving only the choice of trees in the lower disk.

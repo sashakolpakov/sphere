@@ -174,3 +174,32 @@ The words agent independently checked the repeated R' chart and exact
 8r-8 cost, and identified the working-link embedding hypothesis made
 explicit above. An abstract surface with arbitrarily aliased U-side
 boundaries would not suffice.
+
+## Two holes per anonymous component suffice for a subgroup source
+
+Take an even \(r\ge4\). In the two-cone chart on a sphere with \(2r\) holes, suppose the holes come in pairs \((A_i,B_i)\). Give \(A_i\) two distinguishable boundary ports \(a_i^-,a_i^+\) and \(B_i\) one port \(b_i\). Use distinct true port vertices. No numbering of the \(r\) pairs is needed. The needed registration is the ability to recover which \(A\) goes with which \(B\) and the two ports of each \(A\) after the interior has been recharted. A finite palette on retained cells with these properties suffices. One can also charge a bounded list of possible registrations in the count below.
+
+Choose an \(r\)-cycle \(\pi\) on the pairs and a fixed-point-free involution \(\tau\). Request the edges
+\[
+     a_i^- b_{\pi(i)}\quad(1\le i\le r),\qquad
+     a_i^+ a_{\tau(i)}^+\quad(i<\tau(i)).
+\]
+On the actual boundary components the requests are disjoint four-vertex paths
+\[
+             B_{\pi(i)}-A_i-A_{\tau(i)}-B_{\pi(\tau(i))}.
+\]
+Thus a request always joins two different current boundary components when one cuts along the previous arcs. In particular the receipt version above costs exactly \(12r\) added tetrahedra when specified needle receipts are desired.
+
+**No added cells are needed for the edges themselves.** Draw the arcs in the connected planar region, one at a time, with the indicated fixed endpoints. Cutting along a proper arc between distinct boundary components leaves the region connected and merges those two components. Because the request graph is a forest, the next endpoints still lie on different components. The arcs can all be included as edges of one triangulation of the original region. For example, triangulate the cut surface relative to its boundary and reglue its paired arc sides. Each boundary circle starts with at least three edges, and each cut joins two circles, so the cut surface admits a polygonal triangulation with the prescribed boundary vertices. One can cut it the rest of the way to a polygon along additional arcs to triangulate it with no interior vertices, then insert the original number of unmarked interior vertices by face subdivisions. Generalized triangle tables allow the prescribed edge identifications on regluing. With its boundary and number of interior vertices fixed, the triangulated region has the original number of triangles by Euler's formula. Apply this triangulation to both parameter cones. The relative two-cone homeomorphism preserves the sphere and all exterior attachments. The selected physical port-to-port edges in the common base can now be marked directly. This simultaneous construction has **zero net tetrahedra over the prepared input** and uses no intermediate receipts.
+
+Following the first kind of edge, using the retained hole pairing, reads \(\pi\). The second kind reads \(\tau\). These give a transitive action of \(\langle t,s\mid s^2=1\rangle=\mathbb Z*C_2\), with \(t\) acting by \(\pi\) and \(s\) by \(\tau\). Conjugacy of index-\(r\) stabilizers is isomorphism of these actions with both generators distinguished. Fixing the cycle leaves only its \(r\) rotations to identify the \((r-1)!!\) possible matchings. Hence the number of classes is at least \((r-1)!!/r\), of logarithm \(\tfrac12 r\log r-O(r)\). The count requires neither a root nor a name for one of the pairs.
+
+An absolute positive fraction of the matchings may also be required to give simple uniformly expanding cubic Schreier graphs. For a fixed cycle the probability that a uniform matching avoids its edges tends to \(e^{-1}\), by the factorial moments of the number of hits. Conditional on avoidance, the cycle-plus-matching model is contiguous for relabelling-invariant events to the uniform simple cubic model, whose edge expansion is bounded below with probability tending to one. Dividing this restricted count by the same \(r\) rotations preserves the leading logarithm. [Robinson and Wormald, Theorem 4](https://users.monash.edu.au/~nwormald/papers/hamedges.pdf#page=4) · [Kolesnik and Wormald](https://doi.org/10.1137/120891265)
+
+Let \(N_r\) be the full tetrahedron count of such a sphere initializer, including its port data. Suppose each output with its finite role markings admits at most \(D_r\) candidate associations, including any ambiguity recovering the three port roles. Applying the construction to one initial pairing gives
+\[
+  \log S_{N_r}\ \ge\ \log((r-1)!!/r)-\log D_r-O(N_r).
+\]
+The deduction is at the original exact size. For example \(N_r=O(r)\) and \(D_r\le (r-1)!!\exp(-r u_r)\), with \(u_r\to\infty\), suffice. Pairwise distinct binary tags repeated in the two cap balls of each pair give a concrete initializer of size \(O(r\log r)\). Tags can be chains of constant-size distinguished zero and one cells installed inside the caps, with a marked start and a connection to the local port frame. This names each pair at the same asymptotic scale as the counting gain. The desired cheaper association remains open.
+
+**Where a shared identity can run.** In the embedded two-cone model with distinct tips, shrink the planar region a little into its interior, keeping the same number of holes. Its suspension is embedded. The same shrink is available when the parameter chart has only boundary aliases: choose the shrunken rim in the collar interior, where all incident open sectors are the actual cone sectors. At each of the two tips thicken by a small vertex ball. The two balls are joined along a thickened copy of the shrunken planar region. On each vertex sphere the complement of that connected planar region consists of one disk per hole. Each pair of corresponding disks and the annulus along its rim form a boundary two-sphere of the thickened core. In \(S^3\) these \(2r\) disjoint boundary spheres separate the complementary components into one ball per hole. A port just outside each corresponding rim lies in its own component. A path between ports in different holes must therefore cross the thickened core. This is the geometric restriction on supplying the missing pairing by protected exterior arcs. It permits a registration read through another part of the triangulation, through the tip neighbourhoods, or from repeated private tags, provided the cost and persistence are checked.
