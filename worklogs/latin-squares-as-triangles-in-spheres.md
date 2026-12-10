@@ -15,6 +15,8 @@ Marking the selected triangles and the value classes in an N-tetrahedron sphere 
 
 ## The triangular complex and its sphere realization
 
+Pooling the triple cycles in a supplied incidence-graph host gives a second output with one native edge of degree \(7p^2\) at \(p\ge4\). Its cyclic third-vertex partition recovers the square up to independent renaming of rows, columns and values, in either orientation. This replaces the cost of forgetting marked triangles with at most \(6N/(7p^2)\) candidate edges in an unmarked sphere of size \(N\). [Native readout of the triples](reading-all-schreier-cycles-at-one-sphere-edge.md#unordered-incidence-triples-including-latin-squares)
+
 Take one abstract triangle per triple. Its one-skeleton is K_(p,p,p). Its triangles have pairwise disjoint edges, and each vertex link is a matching. Collapsing every triangle across its AB edge leaves K_(p,2p) on C versus A,B. This collapse describes the complex. The following ball substitutions give the ambient sphere and its size.
 
 Start with the circle join C_p * C_(2p), using p≥3. Its two axes have vertex sets C and A∪B, with all A followed by all B on the second axis. It costs 2p² tetrahedra. The edge from each c to each A or B value is available. Take disjoint small balls about the c vertices. This costs O(p²) including all exposed surfaces in a fixed derived refinement. On each cut sphere the 2p relevant feet occur in the two consecutive banks on its equatorial cycle. Its original link was the suspension of that cycle. The boundary chart, including the true foot locations, has size O(p).

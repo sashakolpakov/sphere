@@ -7,13 +7,15 @@ psi by the decreasing-root cycle means join = root_cycle o psi.
 
 The checks use actual stable sorting, actual permutation cycles, Duval
 factorization, and an independent periodic-rotation sort. They also check
-the distinct-letter Foata specialization and the alphabet-prefix kernel
-after forgetting letter names and the direction of the linear word.
+the distinct-letter Foata specialization and the alphabet-prefix kernel.
+A separate modest test constructs actual matched region trees T,U and
+recovers the named word exactly after forgetting both vertex numberings,
+edge names, tree order and path direction. This bare inverse requires a
+nonempty data word, but permits unused declared alphabet letters.
 
-No sphere, tree-pair, tangle, or tetrahedron construction is verified here.
-The proposed <=8 bare-tree readings require separate geometric proofs of
-the two sphere choices, two path directions and two inner-side choices.
-Here each fixed such linear-word reading has a unique algebraic inverse.
+The adjacent sphere-tree verifier supplies tree validation and its direct
+Avvakumov realizability test. No ambient filled tetrahedra, tangle cost or
+recognition algorithm for such triangulations is checked here.
 """
 
 from __future__ import annotations
@@ -22,7 +24,10 @@ import argparse
 from collections import Counter
 from functools import cmp_to_key
 from itertools import permutations, product
+from random import Random
 from time import perf_counter
+
+from verify_two_sphere_chamber_ranks import Tree, direct_avvakumov_test, make_tree
 
 
 Word = tuple[int, ...]
@@ -204,6 +209,120 @@ def decode_prefix_record(record: Word) -> set[Word]:
     return candidates
 
 
+def doubled_region_trees(word: Word, alphabet_size: int) -> tuple[Tree, Tree]:
+    """Actual doubled-circle trees; retain first component-joining transitions."""
+    assert word and all(0 <= letter < alphabet_size for letter in word)
+    linear = (-1,) + tuple(range(alphabet_size)) + word
+    symbols = {letter: index for index, letter in enumerate(dict.fromkeys(linear))}
+    parent = list(range(len(symbols)))
+
+    def root(vertex: int) -> int:
+        while parent[vertex] != vertex:
+            vertex = parent[vertex]
+        return vertex
+
+    # Initially each circle has its own outer cap. A selected transition
+    # merges the second cap of one doublet with the first of the next.
+    caps = list(range(2 * len(linear)))
+    joins = 0
+    for index, (left, right) in enumerate(zip(linear, linear[1:])):
+        first, second = root(symbols[left]), root(symbols[right])
+        if first != second:
+            parent[first] = second
+            caps[2 * index + 2] = caps[2 * index + 1]
+            joins += 1
+    assert joins == len(symbols) - 1
+    cap_names = {cap: len(symbols) + i for i, cap in enumerate(dict.fromkeys(caps))}
+    edges = tuple(
+        (symbols[linear[index // 2]], cap_names[cap])
+        for index, cap in enumerate(caps)
+    )
+    patches = make_tree(edges)
+    path = make_tree(tuple((index, index + 1) for index in range(len(edges))))
+    assert len(patches.neighbours) == len(symbols) + len(cap_names)
+    assert max(map(len, patches.neighbours)) >= 4
+    assert direct_avvakumov_test(patches, path)
+    assert direct_avvakumov_test(path, patches)
+    return patches, path
+
+
+def decode_bare_trees(first: Tree, second: Tree) -> tuple[Word, Word]:
+    """Use only two unordered trees and their common physical edge matching."""
+    is_path = [max(map(len, tree.neighbours)) <= 2 for tree in (first, second)]
+    assert sum(is_path) == 1
+    path, patches = (first, second) if is_path[0] else (second, first)
+    high = [v for v, neighbours in enumerate(patches.neighbours) if len(neighbours) >= 4]
+    assert high
+    symbol_colour = patches.colours[high[0]]
+    assert all(patches.colours[vertex] == symbol_colour for vertex in high)
+    symbols = {v for v, colour in enumerate(patches.colours) if colour == symbol_colour}
+    endpoints = [v for v, neighbours in enumerate(path.neighbours) if len(neighbours) == 1]
+    assert len(endpoints) == 2
+    readings = []
+    for start in endpoints:
+        previous, vertex, record = -1, start, []
+        while True:
+            onward = [(other, edge) for other, edge in path.neighbours[vertex] if other != previous]
+            if not onward:
+                break
+            assert len(onward) == 1
+            other, edge = onward[0]
+            corners = [v for v in patches.edges[edge] if v in symbols]
+            assert len(corners) == 1
+            record.append(corners[0])
+            previous, vertex = vertex, other
+        assert len(record) == len(path.edges)
+        assert record[::2] == record[1::2]
+        linear = tuple(record[::2])
+        # Unused letters may also be singleton symbols, but are INTERNAL
+        # in the reference. Only the diamond is a singleton at a path end:
+        # the other endpoint symbol occurs both in W and in the reference.
+        if linear.count(linear[0]) != 1:
+            continue
+        alphabet_size = len(symbols) - 1
+        reference = linear[1 : alphabet_size + 1]
+        assert len(set(reference)) == alphabet_size and linear[0] not in reference
+        names = {letter: index for index, letter in enumerate(reference)}
+        tail = linear[alphabet_size + 1 :]
+        assert tail and all(letter in names for letter in tail)
+        word = tuple(names[letter] for letter in tail)
+        readings.append((word, inverse_join(word)))
+    assert len(readings) == 1
+    return readings[0]
+
+
+def check_bare_tree_inverse(max_length: int, max_alphabet: int) -> tuple[int, int]:
+    """Independent vertex labels, common edge relabelling, endpoint flips, swap."""
+    random = Random(20261210)
+    cases = transformed = 0
+    for alphabet_size in range(1, max_alphabet + 1):
+        for length in range(1, max_length + 1):
+            for last in product(range(alphabet_size), repeat=length):
+                word, _ = join_last_column(last)
+                patches, path = doubled_region_trees(word, alphabet_size)
+                assert decode_bare_trees(patches, path) == (word, last)
+                cases += 1
+                for variant in range(3):
+                    edge_order = list(range(len(path.edges)))
+                    random.shuffle(edge_order)
+                    copies = []
+                    for tree in (patches, path):
+                        names = list(range(len(tree.neighbours)))
+                        if variant == 0:
+                            names.reverse()  # Explicitly reverse the path numbering.
+                        else:
+                            random.shuffle(names)
+                        edges = []
+                        for edge in edge_order:
+                            left, right = (names[v] for v in tree.edges[edge])
+                            edges.append((right, left) if random.randrange(2) else (left, right))
+                        copies.append(make_tree(tuple(edges)))
+                    for first, second in (copies, copies[::-1]):
+                        assert decode_bare_trees(first, second) == (word, last)
+                        transformed += 1
+    return cases, transformed
+
+
 def check_foata(last: Word) -> None:
     word, cycles = join_last_column(last)
     if not last:
@@ -246,9 +365,11 @@ def main() -> None:
     parser.add_argument("--max-length", type=int, default=8)
     parser.add_argument("--max-alphabet", type=int, default=3)
     parser.add_argument("--max-permutation-size", type=int, default=8)
+    parser.add_argument("--tree-max-length", type=int, default=5)
     args = parser.parse_args()
     assert args.max_length >= 0 and args.max_alphabet >= 1
     assert args.max_permutation_size >= 0
+    assert args.tree_max_length >= 1
     started = perf_counter()
 
     column_cases = prefix_cases = 0
@@ -293,9 +414,16 @@ def main() -> None:
         assert len(cycles) == repeats
         assert all(cycle[0] == min(cycle) for cycle in cycles)
     print("repeated identical primitive cycles and minimum roots: PASS")
+    tree_cases, transformed_cases = check_bare_tree_inverse(
+        args.tree_max_length, min(args.max_alphabet, 3)
+    )
     print(
-        "PASS: combinatorial identities only; the <=8 geometric reading bound "
-        f"is not a tetrahedron check. {perf_counter() - started:.3f}s"
+        f"actual matched T,U bare inverse: {tree_cases} realizable tables, "
+        f"{transformed_cases} relabelled/swapped readings, fibre 1 PASS"
+    )
+    print(
+        "PASS: algebra and actual tree-pair inverse; no ambient filled-tetrahedron "
+        f"recognition or mesh-cost check. {perf_counter() - started:.3f}s"
     )
 
 

@@ -21,7 +21,10 @@ giving expanding symmetric actions with linear-size sphere hosts.
 Here a material host includes every graph subdivision, its fixed finite
 roles and the full surrounding sphere mesh. This is a graph-host
 statement; forgetting the roles in an \(L\)-tetrahedron sphere can cost
-\(\exp(O(L))\) readings.
+\(\exp(O(L))\) readings. A further linear-size construction puts every
+generator cycle of a degree-\(d\) transitive action on one native edge of
+degree \(4d+1\) for \(d\ge3\). An unmarked output of size \(n\) then has
+at most \(12n/(4d+1)\) readings. [One-edge subgroup readout and its counting bound](reading-all-schreier-cycles-at-one-sphere-edge.md)
 
 ## The permutations
 
