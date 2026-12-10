@@ -56,6 +56,8 @@ One can also bound the number of elementary integral basis additions, allowing s
 
 The size estimates count formal additions. In particular the circuit reaches equal local types at arbitrary, interleaved physical sites. The construction gives neither an embedded path for such a wire nor disjoint complementary compressing disks. Even the resulting unimodular pairing on homology does not decide the fundamental group of a Heegaard gluing.
 
+For consecutive copies of the same chart, [tubing parallel closed Heegaard surfaces](tubed-copies-of-closed-heegaard-charts.md) does share both end handlebodies in an actual sphere and retains the ordered block graphs. That construction pays once per run of equal types. Here the arithmetic pays once per type independently of its runs.
+
 A geometric implementation of the universal construction with \(O(g\log g/\log\log g)\) tetrahedra, a sphere certificate, and at most exponentially many readings per tetrahedron would yield a superexponential sphere count. Indeed the \((2g-1)!!\) rooted endpoint matchings have logarithmic count \(g\log g+O(g)\). Dividing by the exponential reading loss and pigeonholing the possible tetrahedron counts still gives an unbounded logarithmic count per tetrahedron. For the independent-block construction a linear geometric implementation would suffice by its own count above. Both geometric estimates remain open.
 
 The [exact verifier](verify_batched_chord_corrections.py) applies the grid and suffix algorithms to independent basis inputs and compares the resulting skew part with signed endpoint interlacing. It exhausts the two specified fanouts through seven permutation points, checks all matchings through five chords and checks larger interspersed diagrams.
