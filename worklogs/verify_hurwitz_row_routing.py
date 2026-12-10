@@ -145,6 +145,60 @@ def verify_routes(n):
     return factorial(n)
 
 
+def check_disk_walls(width):
+    """Check the cut rectangle via its branch cycles, for all shortest words."""
+    q = 2*width + 1
+    identity = tuple(range(q))
+    c = successor(q)
+    c_inverse = inverse(c)
+    sites = range(1, q, 2)
+    swaps = []
+    for u in sites:
+        for v in sites:
+            if u < v:
+                t = list(identity)
+                t[u], t[v] = v, u
+                swaps.append((u, v, tuple(t)))
+
+    def visit(y, crossings):
+        length = len(crossings)//2
+        wall_boundary = identity
+        component = list(identity)
+        for branch in crossings:
+            i, j = [i for i in range(q) if branch[i] != i]
+            old, new = component[i], component[j]
+            assert old != new
+            component = [new if label == old else label for label in component]
+            wall_boundary = product(wall_boundary, branch)
+        a, b = row(c, y)
+        assert wall_boundary == product(c_inverse, a)
+        assert cycle_count(wall_boundary) == len(set(component)) == q-2*length
+        count = 1
+        for u, v, t in swaps:
+            next_y = product(y, t)
+            if cycle_count(next_y) >= cycle_count(y):
+                continue
+            z = product(t, b)
+            remaining = set(range(q))
+            lengths = []
+            while remaining:
+                i = next(iter(remaining))
+                size = 0
+                while i in remaining:
+                    remaining.remove(i)
+                    size += 1
+                    i = z[i]
+                lengths.append(size)
+            assert sorted(lengths) == sorted((v-u, q-(v-u)))
+            transported = product(y, product(t, inverse(y)))
+            exit_swap = product(c_inverse, product(transported, c))
+            count += visit(next_y, crossings + [t, exit_swap])
+        return count
+
+    return visit(identity, [])
+
+
 if __name__ == '__main__':
     print('Registered permutation transitions:', sum(check_hurwitz(m) for m in range(1, 6)))
     print('Mirror-switch routes:', sum(verify_routes(m) for m in range(1, 9)))
+    print('Disk walls of shortest words:', sum(check_disk_walls(m) for m in range(1, 6)))
