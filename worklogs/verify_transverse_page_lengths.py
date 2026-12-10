@@ -67,7 +67,41 @@ def verify(n):
     return sum(counts.values()), counts[1]
 
 
+def verify_doubling(n):
+    gamma = next(full_cycles(n))
+    disjoint = gamma + tuple(n + i for i in gamma)
+    splice = list(range(2 * n))
+    splice[0], splice[n] = splice[n], splice[0]
+    gamma_full = compose(disjoint, splice)
+    counts = Counter()
+    for c in full_cycles(n):
+        p = [0] * n
+        i = j = 0
+        for _ in range(n):
+            p[i] = j
+            i, j = c[i], gamma[j]
+        tau = tuple(n + i for i in p) + compose(gamma, inverse(p))
+        c_full = compose(inverse(tau), compose(gamma_full, tau))
+        faces = cycles(compose(inverse(c), gamma))
+        q = n - len(faces)
+        split = any(0 in face and gamma.index(0) in face for face in faces)
+        padded_length = 2 * n - len(cycles(compose(inverse(gamma_full), c_full)))
+        assert padded_length == 2 * q + 2 * int(not split)
+        counts[q] += 1
+    # Unsigned Stirling numbers for permutations of n+1 letters.
+    stirling = [1]
+    for size in range(1, n + 2):
+        stirling = [a + (size - 1) * b
+                    for a, b in zip([0] + stirling, stirling + [0])]
+    for q in range(n):
+        numerator = 0 if q % 2 else 2 * stirling[n - q]
+        assert n * (n + 1) * counts[q] == numerator
+    return sum(counts.values())
+
+
 if __name__ == "__main__":
     for size in range(2, 7):
         checked, shifted = verify(size)
         print(f"n={size}: {checked} pairs, {shifted} genus-one phase corrections")
+    for size in range(3, 9):
+        print(f"n={size}: doubled length and exact sector counts for {verify_doubling(size)} inputs")
