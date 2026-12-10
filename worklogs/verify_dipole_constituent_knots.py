@@ -46,22 +46,34 @@ def check_flag_books():
         if set.intersection(*(set(seed_flags[c]) for c in members))
     }
     assert books == {(0, 1, 2, 3), (0, 1, 4, 5), (2, 3, 4, 5)}
-    (common,) = set.intersection(*(set(seed_flags[c]) for c in (0, 1, 2, 3)))
-    incoming = seed_flags[0][common]
-    outgoing = seed_flags[1][common]
-    axes = tuple(incoming[outgoing.index(axis)] for axis in range(3))
+    page_sets = ((0, 1, 2, 3), (0, 1, 4, 5))
+    paths = [
+        set.intersection(*(set(seed_flags[c]) for c in pages)).pop()
+        for pages in page_sets
+    ]
+    axes = (0, 2, 1)
+    for path in paths:
+        assert tuple(axes[j] for j in seed_flags[1][path]) == seed_flags[0][path]
+    # The two paths have distinct intermediate vertices in the embedded cube 0.
+    assert paths[0][0] != paths[1][0] and paths[0][2] != paths[1][2]
     table, port = block, 1
-    members = {0, 1, 2, 3}
+    members = [set(pages) for pages in page_sets]
     for copies in range(1, 6):
         flags = boundary_flags(triangulate(table))
-        assert len(members) == 2 * copies + 2
-        assert set.intersection(*(set(flags[c]) for c in members))
+        assert set.union(*members) == set(range(4 * copies + 2))
+        assert all(len(group) == 2 * copies + 2 for group in members)
+        assert all(
+            set.intersection(*(set(flags[c]) for c in group)) for group in members
+        )
         if copies < 5:
             table, old, new = splice(table, port, block, 0, axes)
-            members = {old[c] for c in members - {port}} | {new[c] for c in (1, 2, 3)}
+            members = [
+                {old[c] for c in group - {port}} | {new[c] for c in pages if c != 0}
+                for group, pages in zip(members, page_sets)
+            ]
             port = new[1]
     print(
-        "15 unknotted seed pairs, three four-page books, chain books checked through 12 pages"
+        "15 unknotted seed pairs; two simultaneous books cover every edge through five blocks"
     )
 
 
@@ -122,6 +134,47 @@ def facial_words(a, b):
     }
 
 
+def check_relative_signature():
+    theta = tuple(3 * i + (k + 1) % 3 for i in range(len(FACETS)) for k in range(3))
+    a = vertex_rotation(FACETS, theta)
+    mate = tuple(
+        3 * j + (CORNER_PHASE[i] - k) % 3
+        for i, j in enumerate(FACE_MATCHING)
+        for k in range(3)
+    )
+    b = compose(inverse(mate), compose(a, mate))
+    a_back = inverse(a)
+    marked = tuple(range(1, 7)) + tuple(range(-1, -7, -1))
+
+    def successor(x):
+        return -(b[x - 1] + 1) if x > 0 else a_back[-x - 1] + 1
+
+    def slot(x):
+        return ((abs(x) - 1) // 3) * (1 if x > 0 else -1)
+
+    untouched = []
+    for face in cycles(compose(a_back, b)):
+        signed = [u for x in face for u in (x + 1, -(b[x] + 1))]
+        if not set(signed).intersection(marked):
+            untouched.append(tuple(map(slot, signed)))
+    assert set(untouched) == {(2, -3), (4, -5)}
+    next_marks, exponents = [], []
+    for start in marked:
+        x = successor(start)
+        exponent = 0
+        while x not in marked:
+            if abs(slot(x)) >= 4:
+                exponent += 1 if x > 0 else -1
+            x = successor(x)
+        next_marks.append(x)
+        exponents.append(exponent)
+    assert next_marks == [-4, -6, -5, 4, -3, 6, -1, -2, 5, 1, 3, 2]
+    assert exponents == [0, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0]
+    print(
+        "two untouched seed relators; 12 signed first-return words over one residual generator"
+    )
+
+
 def check_off_diagonal():
     for cross in (False, True):
         counts, spheres = Counter(), set()
@@ -161,4 +214,5 @@ def check_off_diagonal():
 
 if __name__ == "__main__":
     check_flag_books()
+    check_relative_signature()
     check_off_diagonal()

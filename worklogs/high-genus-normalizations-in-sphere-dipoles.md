@@ -262,3 +262,9 @@ eventually would suffice. Here the native volume increment and linear
 inverse loss are proved. The frequency of successful moves in the
 recursively reached family remains unknown. The unknot test for an
 individual pair and the phase count for the seed do not establish it.
+
+A separate cycle of \(p\) cubes has \(p(p-4)/4\) unordered pairs
+certified in every even size, establishing a quadratic supply for one
+step. At two shared middle edges the move separates the two intervals
+between the chosen cubes. This changes which pairs qualify on the
+next step. [Quadratic supply and what survives](quadratically-many-sphere-preserving-triangle-pairs.md)

@@ -3,8 +3,8 @@
 The six-cube bipyramid seed has an unknot for each of its 15 pairs of
 long diagonals. In an ordinary chain of these seeds, all \(\binom p2\)
 pairs are still unknots, where \(p=4r+2\) for \(r\) seeds. A choice of
-seam maps makes \(2r+2\) diagonals simultaneously parallel along one
-cubical boundary path. This gives a factorial number of *marked
+seam maps makes the entire \(p\)-edge spatial dipole planar. This gives
+a factorial number of *marked
 pairings* that admit unlink resolutions. The tetrahedron cost of
 retaining the pairing after all marks are erased remains open.
 [Seed, native cube table and ordinary splices](high-genus-normalizations-in-sphere-dipoles.md)
@@ -64,13 +64,33 @@ edges to the common book of disks. After \(r\) blocks there are
 \(2r+2\) distinct diagonals with disjoint disk interiors ending on
 the same three-edge path \(P\).
 
-A small product neighbourhood of the interior of \(P\) identifies the
-pages with radial strips. Indeed the cyclic order of the sheets of an
-embedded finite book is constant along the open spine, and the link
-at either endpoint is a planar star. Sliding each exterior edge
-along its page towards \(P\) therefore makes the chosen strands into
-parallel copies in a disk times an interval, with their endpoints
-rounded in the two end balls. For any prescribed perfect matching
+The same seam preserves the second four-page book. The flag orders of
+the two paths in port 0 are \((2,1,0)\) and \((1,0,2)\), while in port 1
+they are \((1,2,0)\) and \((2,0,1)\), respectively. The axis permutation
+\((0,2,1)\) takes the latter orders to the former. Both common paths
+\(P_1,P_2\) therefore persist all the way through the chain. Their
+interiors are disjoint, since in an embedded terminal cube their
+rank-01 and rank-23 edges differ and hence so do both intermediate
+vertices. The two books cover all \(4r+2\) long diagonals.
+
+To see that the entire spatial dipole is planar, fix one terminal
+diagonal \(e_*\) and take its two disk pages, one to each path. They
+meet just along \(e_*\), by radial projection from the midpoint of this
+embedded terminal cube. For each other diagonal keep one page to its
+corresponding path. The union is an embedded suspension of a tree.
+The tree has vertices \(P_1,P_2\) and all the diagonals, with one
+edge per retained page. Away from small balls about the two poles
+this suspension is a PL product of the tree with an interval. Its
+oriented regular neighbourhood there is a disk times an interval:
+thicken each tree vertex to a disk and each tree edge to a band in
+the transverse section. The cyclic orders of incident sheets are
+constant along the interval. In this product the diagonal strands
+are copies of the interval at distinct points of the transverse disk.
+A simple circle in its interior through all these points, times the
+interval and coned off inside the two end balls, is an embedded
+sphere containing the full dipole.
+
+For any prescribed perfect matching
 of \(2m\) such strands, join the corresponding points of a transverse
 disk by disjoint arcs. Such arcs exist inductively since a union of
 disjoint arcs with endpoints in the interior leaves the disk
@@ -133,3 +153,69 @@ first homology \(\mathbb Z^2\), and 42 have a nonspherical middle link.
 All 81 ways to pair the orphans within their own summands have a
 nonspherical middle link. These counts distinguish phase tuples.
 [Native verification and facial words](verify_dipole_constituent_knots.py)
+
+## A relative criterion for applying the move to an arbitrary host
+
+The same off-diagonal move gives a sphere on a pointed host satisfying
+the following twelve interval tests and a cyclic-generation condition.
+The host's extreme links must be spheres, and the selected triangular
+window on each of the two extreme links must be an embedded disk.
+
+Use the signed directed corner walks underlying the facial words. An
+occurrence \(+x\) crosses from the \(A\) side to the \(B\) side, while
+\(-x\) traverses the reverse direction. Number the corners from one.
+Their facial successor is
+\[
+       S(+x)=-B(x),\qquad S(-x)=+A^{-1}(x).
+\]
+Mark both signs of the six corners of the two selected slots,
+numbered \(1,\ldots,6\) in the oriented charts of the move. A marked
+traversal has an arrival end at one extreme and a departure end at
+the other. Starting just after a marked traversal \(v\), follow its
+face up to the next marked traversal \(t(v)\). Record the intervening
+word \(I_v\) over the other slot names, omitting both marks. A
+one-mark face returns to its starting mark. Faces with no marks are
+recorded separately.
+
+Contract any one unmarked slot. Let \(U_H\) be the free group on the
+remaining unmarked slots modulo the normal closure of the unmarked
+face words. Compute \(I_v\) in this group. In the seed, contracting
+slot 2, the two unmarked faces give \(e_2e_3^{-1},e_4e_5^{-1}\);
+thus \(U_{\rm seed}=\langle z\rangle\), where \(e_4=e_5=z\).
+For the seed with slots 0,1 selected the full interval table is
+
+| \(v\) | \(1\) | \(2\) | \(3\) | \(4\) | \(5\) | \(6\) | \(-1\) | \(-2\) | \(-3\) | \(-4\) | \(-5\) | \(-6\) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| \(t(v)\) | \(-4\) | \(-6\) | \(-5\) | \(4\) | \(-3\) | \(6\) | \(-1\) | \(-2\) | \(5\) | \(1\) | \(3\) | \(2\) |
+| exponent of \(z\) in \(I_v\) | 0 | 0 | 0 | 0 | 0 | \(-1\) | 0 | 1 | 0 | 0 | 0 | 0 |
+
+Suppose the host admits compatible oriented charts at the two slots
+with the same \(t(v)\). Suppose also that \(U_H\) is generated by an
+element \(u\) and that its interval values are the indicated powers
+of \(u\). The trivial group and finite cyclic groups are allowed.
+Adjoining the ordinary seed by the crossed-orphan splice at phases
+\((1,2,0,0)\) then gives \(S^3\).
+
+Indeed, cut each old marked directed crossing at its ends. On the
+hole side of an old marked corner the triangular boundary gluing
+reconnects the ends of its two turns to the opposite summand. On
+the surviving orphan side the two turns lead to opposite directions
+of a new labelled orphan edge. Every old turn between unmarked
+corners remains unchanged. Consequently the new faces that meet the
+seam are cyclic concatenations of the twelve host intervals, the
+fresh summand's intervals, and the new orphan crossings. Which
+intervals follow each other depends only on the signed endpoint
+names, their first-return permutation and the four prescribed
+phases. This description includes zero-length intervals.
+
+The final group thus comes from \(U_H\) by adjoining four unmarked
+fresh slot labels and two orphan labels, imposing the untouched
+fresh faces and the reconnected faces. The map \(z\mapsto u\) gives
+a surjection on old coefficients and fixes all six new labels.
+By the interval table it carries every seed-splice relator to its
+host-splice counterpart. The host-splice group is therefore a
+quotient of the trivial seed-splice group proved above. Both extreme
+links are ordinary connected sums of spheres, so the facial
+criterion proves the sphere assertion. Establishing how many
+pointed hosts pass the test is a further counting problem.
+[Verification of the interval table](verify_dipole_constituent_knots.py)
