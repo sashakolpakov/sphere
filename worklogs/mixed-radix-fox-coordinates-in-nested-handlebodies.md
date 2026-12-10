@@ -121,8 +121,9 @@ shift is \(\prod_i p_i(t^{s_i})\), of degree less than \(S\). The same
 initial and final conjugations produce the shift \(S+1\).
 At degrees \(u s_i\) for \(0\le u<m_i\) the coefficient is precisely
 \([t^u]p_i\), by uniqueness of the mixed-radix expansion and the
-constant terms of the other factors. The number of choices recoverable
-from one knot is consequently the product of the library sizes.
+constant terms of the other factors. For prescribed radices, choosing
+each multiplier from a library of distinct polynomials therefore gives
+as many distinct knot polynomials as the product of the library sizes.
 
 ## What the size estimate measures
 
