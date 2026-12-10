@@ -66,6 +66,8 @@ A marked output recovers its word, and a triangulation with \(j\) tetrahedra adm
 
 For example, it suffices to find \(\exp(\Omega(n\log h))\) of these words for which the displayed sum is \(o(n\log h)\) uniformly. More generally the logarithm of the word count need only dominate its common size budget by an unbounded factor. The numerator and the single-batch cost are explicit. No subentropy estimate for the sum of connecting tree sizes over many letters has been established. In particular, assigning every later letter the one-tile cost of the first omits the surviving shielding sectors.
 
+The [sparse-run ball splice](splicing-sparse-run-partitions-in-triangulated-balls.md) uses the disk preparation at the breaks between child runs. Its marked forest also permits all colour names to be forgotten in the count.
+
 ## Checks
 
 The [Regina verifier](verify_cap_subtree_promotion.py) constructs the old and new triangulated balls, including a fixed lower scaffold. It checks every affine gluing incident to that scaffold, the new peripheral fan balls, the promoted fan ball and the cyclic orientations of the external windows. The four fixtures include a branching six-tile tree with five exterior windows and give net tetrahedron increases of 10, 36, 74 and 148. The tree seams have guards on both sides of their single central window.
