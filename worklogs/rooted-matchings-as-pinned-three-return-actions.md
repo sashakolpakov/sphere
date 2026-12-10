@@ -54,3 +54,5 @@ In the matching model the insertion creates a new first endpoint and joins it to
 ## Finite verification
 
 The verifier enumerates the matchings and independently constructs the pinned actions by insertion. All 146,599 matchings for one through seven pairs pass the full-return test and round trip. For seven pairs the 135,135 actions project onto all 5,040 permutations, with multiplicities ranging from 1 to 429. The program compares every multiplicity to a separate count of admissible interleavings. [Verifier](verify_matching_to_iterated_pinned_returns.py) · [Results](matching-to-iterated-pinned-returns-verification.json)
+
+Independent row and column permutations give a complementary product rule for registered two-bank matchings. It has an additive shell cost, an exact inverse, and a weighted-count criterion for superexponential sphere growth. [Rectangular products and sparse switches](rectangular-permutation-products-in-sphere-tangles.md)

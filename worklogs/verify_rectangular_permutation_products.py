@@ -121,6 +121,36 @@ def check_rectangle(rows, columns):
     )
 
 
+def trace_active_slots(passes):
+    """Follow paired switch slots and the local chains on each address."""
+    size = len(passes[0])
+    partners = {}
+    next_slot = {}
+    for address in range(size):
+        previous = (-1, address)
+        for time, axis_pass in enumerate(passes):
+            other = axis_pass[address]
+            if other == address:
+                continue
+            slot = (time, address)
+            partners[slot] = (time, other)
+            next_slot[previous] = slot
+            previous = slot
+
+    result = []
+    used = set()
+    for address in range(size):
+        current = (-1, address)
+        while current in next_slot:
+            slot = next_slot[current]
+            assert slot[0] > current[0] and slot not in used
+            used.add(slot)
+            current = partners[slot]
+        result.append(current[1])
+    assert used == set(partners)
+    return tuple(result)
+
+
 def check_digit_passes(dimensions):
     size = prod(dimensions)
     groups = tuple(
@@ -137,6 +167,7 @@ def check_digit_passes(dimensions):
         images.add(image)
         assert recover_digit_passes(image, dimensions) == passes
         if all(base == 2 for base in dimensions):
+            assert trace_active_slots(passes) == image
             switch_count = sum(
                 sum(source != target for source, target in enumerate(axis_pass)) // 2
                 for axis_pass in passes
