@@ -43,6 +43,8 @@ This charges every unmarked reading, including parallel edges and inverse orient
 
 For example, at \(k=2\) a fraction as small as \((\log\log d)^d/d!\) at \(t=O(d)\) would give \(\sum_{j\le Cd}S_j\ge c(\log\log d)^d\) along the same sequence, for absolute constants at that fixed cutoff. More generally the same implication holds with any unbounded positive \(g(d)\) replacing \(\log\log d\). This specifies how small an advantage over the inverse factorial would suffice.
 
+For two generators, adding \(s\) sheets to an old transitive action requires one ordered matching on the new sheets. The resulting lower bound for \(q_{2,d}\) retains a factor \(1-o(1)\) after multiplying the old host fraction by the available matching fraction. Planar map seeds give \(\log(d!q_{2,d}(C(1+a)d))\ge(\log 8+a)d-o_a(d)\) for each fixed \(a>0\), with an absolute \(C\). [First-return extension estimates](first-return-sheet-insertions-in-sphere-hosts.md) · [Expanding full-symmetric families](sheet-insertion-expander-persistence.md)
+
 ## Growing generator rank and parallel occurrences
 
 There is a different construction with an **absolute** cost constant when \(k\) grows. It needs a material sphere host of size \(t_0\) only for the *simple loopless support* of the action. At fixed known \(k\) the directed generator data can be packed along each physical support edge. For every present pair \(e=\{u,v\}\), choose one of its two orders and let
