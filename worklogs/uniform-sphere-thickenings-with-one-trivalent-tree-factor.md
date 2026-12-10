@@ -22,6 +22,8 @@ Geometric cancellation in the collapse order gives a four-ball. A free edge carr
 
 If either factor has degree at most three, its bound on one of \(p_v,q_v\) makes the sum linear in \(N\). For unrestricted degrees, let \(c_v\) count the actual square corners at \(v\). Since \(\sum_v c_v=4f_2(X)\), the extra charge can equivalently be written \(\sum_v(p_vq_v-c_v)\). It counts the missing corners included in the join chart. In this model zero missing corners forces each \(H_e\) to equal both adjacent fibres. Starting at any vertex of \(H_e\), completeness propagates every incident fibre edge into \(H_e\), and each fibre is connected.
 
+When local neighbour sets are circular intervals in coherent orders, [native interval charts](circular-interval-links-in-tree-products.md) give an alternative linear charge at arbitrary degrees.
+
 ## A graph and its unrooted neighbour hulls
 
 Let a simple bipartite graph \(G\) with parts \(L,R\) have no isolated vertices. Choose a trivalent tree \(B\) with leaf set \(L\), allowing bounded subdivisions, and put \(H_y=\operatorname{Hull}_B(N_G(y))\) for each \(y\in R\). Take a star for \(T\), with root fibre \(B\) and a leaf fibre and strip on each \(H_y\). This gives a sphere containing a recoverable copy of the abstract incidence data at cost
