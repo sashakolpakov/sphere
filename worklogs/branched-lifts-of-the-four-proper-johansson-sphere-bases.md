@@ -97,6 +97,12 @@ on alternating sites give an exponential lower count with noncyclic
 monodromy. The case of intransitive \(L\) with transitive \(H\) also
 remains open. [Partial-matching sphere lifts and their unmarked count](noncyclic-sphere-lifts-from-disjoint-partial-matchings.md)
 
+For full-cycle \(u\), one fixed pair of plane trees supports at least
+\(2^{\lfloor d/8\rfloor}\) sphere-producing registrations. The triangular
+presentation gives an exact test for every registration on every such
+pair. [Count and group presentation](two-plane-trees-and-the-sphere-registration-group.md) ·
+[Construction on a fixed pair](fixed-peripheral-permutations-with-distinct-sphere-registrations.md)
+
 ## Counting the trefoil sector
 
 Let \(h=x^3=z^2\), the central element. Its sheet permutation commutes with
