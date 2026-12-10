@@ -7,7 +7,7 @@ and checks the one-tetrahedron S^3 example with Regina's sphere recognizer.
 """
 
 import argparse
-from itertools import permutations
+from itertools import permutations, product
 
 from verify_alternating_johansson_pairs import compose, cycles, inverse
 from verify_johansson_cube_fillings import orbit_count, regina
@@ -121,7 +121,62 @@ def decode_triangulation(matchings):
     return tri
 
 
-def main(native):
+def check_prime_flags(tri, matchings):
+    from verify_edge_orbit_sphere_registration import triangulation
+
+    n = len(matchings[0])
+    rows = (tuple(range(n)), *matchings)
+    mesh = triangulation(rows)
+    subdivided = regina.Triangulation3(tri)
+    subdivided.subdivide()
+    assert mesh.isoSig() == subdivided.isoSig()
+    folded_facets = 0
+    for tetra in tri.tetrahedra():
+        for f in range(4):
+            g = tetra.adjacentGluing(f)
+            if (
+                tetra.adjacentTetrahedron(f) == tetra
+                and f < g[f]
+                and all(g[i] == i for i in range(4) if i not in (f, g[f]))
+            ):
+                folded_facets += 1
+    simple_caps = sum(
+        len({t.adjacentTetrahedron(f).index() for f in range(4)}) == 4
+        for t in mesh.tetrahedra()
+    )
+    assert simple_caps == 24 * tri.size() - 4 * folded_facets
+    inverses = [inverse(row) for row in rows]
+    for a in range(4):
+        for b in range(a):
+            assert len(cycles(compose(inverses[a], rows[b]))) > 1
+    if tri.size() == 1:
+        # Each cut of odd black-plus-white cardinality and size four uses one
+        # edge of each colour. Check every candidate on the native fixtures.
+        adjacency = [[] for _ in range(2 * n)]
+        for c, row in enumerate(rows):
+            for i, j in enumerate(row):
+                edge = 1 << (c * n + i)
+                adjacency[i].append((n + j, edge))
+                adjacency[n + j].append((i, edge))
+        separating = 0
+        for selection in product(range(n), repeat=4):
+            cut = sum(1 << (c * n + i) for c, i in enumerate(selection))
+            seen, queue = {0}, [0]
+            for i in queue:
+                for j, edge in adjacency[i]:
+                    if not edge & cut and j not in seen:
+                        seen.add(j)
+                        queue.append(j)
+            if len(seen) != 2 * n:
+                assert len(seen) in (1, 2 * n - 1)
+                separating += 1
+        assert separating == 2 * n
+    print(
+        f"Native flag table with {2 * n} chambers and {simple_caps} simple caps verified"
+    )
+
+
+def main(native, prime_flags):
     examples = (
         regina.Example3.threeSphere(),
         regina.Example3.lens(5, 2),
@@ -130,6 +185,8 @@ def main(native):
     )
     for tri in examples:
         matchings = flag_matchings(tri)
+        if prime_flags:
+            check_prime_flags(tri, matchings)
         p, q = origami_tables(matchings)
         n = tri.size()
         assert len(p) == 36 * n and len(cycles(p)) == 16 * n
@@ -156,4 +213,10 @@ def main(native):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--native", action="store_true")
-    main(parser.parse_args().native)
+    parser.add_argument(
+        "--prime-flags",
+        action="store_true",
+        help="check native barycentric tables, caps and small four-edge cuts",
+    )
+    args = parser.parse_args()
+    main(args.native, args.prime_flags)

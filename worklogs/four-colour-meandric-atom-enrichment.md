@@ -7,6 +7,8 @@ Let \(S_N\) count unlabelled generalized triangulations of \(S^3\) on \(N\) tetr
 \]
 It uses infinitely many sphere atoms with a Hamiltonian colour pair, all sphere atoms through five sheets, and 12,204 additional rooted, colour-named six-sheet atoms from the pure-triple census. Gluing these recursively supplies a count at every sufficiently large size. The original stock is evaluated first. The [six-sheet enrichment](#adding-the-six-sheet-atoms) gives the stated bound.
 
+The [full six-pair census and recursive chamber replacements](odd-four-edge-cuts-and-recursive-chamber-replacements.md) subsequently raise the lower bound to 4.7195734814696.
+
 ## Atom stock
 
 Let \(i_j,m_j\) be the numbers of irreducible meandric systems and connected meanders of order \(j\), respectively. For \(j\ge2\) the exact count of rooted, colour-named sphere atoms having at least one Hamiltonian colour pair is \(a_j=6i_j-3m_j-3\). The interval-cut proof, incidence weighting and independent checks through \(j=9\) are in the [Hamiltonian atom count](hamiltonian-pair-atom-counts-and-interval-criterion.md). The inequality \(m_j\le i_j\) consequently supplies at least \(3i_j-3\) actual choices for every \(j\ge2\). There is one one-sheet atom.
