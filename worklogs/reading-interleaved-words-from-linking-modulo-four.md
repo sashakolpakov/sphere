@@ -90,6 +90,18 @@ The first row records comparisons made by anchor \(i\); the first entry of the s
 
 Arbitrary permutations can have isomorphic inversion graphs. Using the [two ordered lists with a selector and anchors](sphere-growth-from-permutation-graphs-of-linking-parity.md) gives at least \(n!/(2n)\) distinct inversion graphs on \(2n\) handlebodies. A choice of selector determines both original orders. For a lower bound it suffices to realize that many distinct rank graphs by disjoint handcuff edge subcomplexes of spheres with \(o(n\log n)\) tetrahedra. Each edge subset specifies its connected spines, hence its single rank graph, and there are at most \(2^{6N}\) subsets in an \(N\)-tetrahedron host. This criterion permits arbitrary knotting of the spines and arbitrary bases on each handlebody. The port construction above still pays for the original routing.
 
+### Entropy after forgetting every internal basis
+
+Keeping the full binary pairings instead of just their ranks handles repeated letters as well. Fix \(p\ge2\) and let each positive type occur exactly \(d\ge1\) times in the word. Use the header and omit the trailer. Join the \(k=d+1\) circles of each positive packet by \(k-1\) consecutive bridges at the grouped slice. Their regular neighbourhood is a genus-\(k\) handlebody. Discard the separator and record only the family of \(p\) binary first homology spaces with the pairings obtained from integral linking by dividing by two and reducing modulo two. Allow arbitrary permutations of the spaces and arbitrary changes of basis in each space.
+
+One isomorphism class of these systems comes from at most \(\lvert\mathrm{GL}(k,2)\rvert^p\) words. To see this, choose a representative and try an ordered basis in each of its spaces. Treat its first vector as the anchor and the remaining \(d\) as occurrences. For distinct spaces \(A,B\), the pairing of the anchor of \(A\) with any occurrence of \(B\) must be one precisely when \(A<B\). Thus a valid basis assignment already determines the names of all the spaces by their order. Given these names, pairings between occurrence vectors of different types specify their chronological comparisons. All linear extensions give the same word as in the decoder above. An invalid assignment gives no word, and transporting any original set of core bases to the fixed representative gives a valid assignment. There is no separate factorial charge for permuting the spaces.
+
+Consequently the number of distinct systems realized is at least
+\[
+\frac{(dp)!}{(d!)^p\,\lvert\mathrm{GL}(d+1,2)\rvert^p}.
+\]
+For \(d=1\) this gives \(p!/6^p\) systems on \(p\) genus-two handlebodies with no selector. More generally its logarithm is at least \(dp\log p-O(p(d+1)^2)\), by the factorial bounds and \(\lvert\mathrm{GL}(k,2)\rvert<2^{k^2}\). Thus even growing multiplicities \(d=o(\log p)\) retain \((1-o(1))dp\log p\) of log count as \(p\) tends to infinity. These estimates control collisions after forgetting bases. The general tetrahedron cost for realizing the family still includes the routing to its packets.
+
 ## Geometric cost for intervals with different active alphabets
 
 Partition the chronological list into consecutive intervals \(I\), with length \(\ell_I\) and \(s_I\ge1\) distinct types. Put \(q=p+1\) including the separator. There is a sphere host with
