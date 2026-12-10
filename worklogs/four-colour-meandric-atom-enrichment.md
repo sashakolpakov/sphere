@@ -1,11 +1,11 @@
-# A sphere family with exponential rate above 4.62035 per tetrahedron
+# A sphere family with exponential rate above 4.63755 per tetrahedron
 
 Let \(S_N\) count unlabelled generalized triangulations of \(S^3\) on \(N\) tetrahedra. The following explicit construction gives
 \[
                       \liminf_{N\to\infty} S_N^{1/N}
-                         \ \ge\ 4.620351020714\ldots .
+                         \ >\ 4.63755491315 .
 \]
-It uses infinitely many sphere atoms with a Hamiltonian colour pair, and all sphere atoms through five sheets. Gluing these recursively supplies a count at every sufficiently large size.
+It uses infinitely many sphere atoms with a Hamiltonian colour pair, all sphere atoms through five sheets, and 12,204 additional rooted, colour-named six-sheet atoms from the pure-triple census. Gluing these recursively supplies a count at every sufficiently large size. The original stock is evaluated first. The [six-sheet enrichment](#adding-the-six-sheet-atoms) gives the stated bound.
 
 ## Atom stock
 
@@ -41,3 +41,36 @@ The stock coefficients agree with the exact Hamilton-pair weighting, including t
 An independent calculation using Fraction arithmetic and the displayed rational enclosure of pi gave slope endpoints 0.9936982066113644558 and 0.9936982066113644743, and rate endpoints 4.6203510207143769541 and 4.6203510207143770070. Both claimed decimal intervals and the strict inequality rate squared >21 were asserted exactly. The atom-enumeration code's rooted canonicalization and physical cut test were also reviewed; no additional brute enumeration was run for this audit.
 
 The [cut reduction in permutation coordinates](cyclic-four-edge-cuts-and-the-sphere-registration-clock.md#a-test-directly-on-the-subgroups-coset-action) gives a complementary target for going beyond this finite constant.
+
+## Adding the six-sheet atoms
+
+The [pure-triple census](recoverable-mergers-and-the-pure-triple-sphere-fraction.md#census-after-forgetting-the-sheet-names) gives 730 distinct sphere triangulations on twelve tetrahedra. For each four-colour graph in the census, retain it if it has no two-edge cut and no pair of colours whose alternating circuit visits every chamber. The first condition is exactly the all-colour atom condition. The second makes the new stock disjoint from the 9,789 six-sheet choices in \(H\). Both properties are invariant under renaming the colours or changing the root.
+
+Regina recognizes 48 distinct unmarked spheres meeting both conditions. Their automorphism groups have the following orders.
+
+| Automorphism group order | Unmarked triangulations | Rooted, colour-named choices per triangulation |
+| ---: | ---: | ---: |
+| 1 | 38 | 288 |
+| 2 | 8 | 144 |
+| 4 | 1 | 72 |
+| 8 | 1 | 36 |
+
+Indeed, any of the twelve chambers can be the black root, and each of its 24 vertex orderings propagates uniquely across all the faces. Each gives a valid global assignment since one such colouring already exists. An automorphism fixing the root with its four named vertices is the identity by the same propagation. The rooted contribution is therefore exactly \(38\cdot288+8\cdot144+72+36=12{,}204\). The combined six-sheet coefficient is 21,993. [Census with isomorphism signatures and automorphism orders](verify_pure_triple_atom_enrichment.py)
+
+Set \(G(t)=H(t)+12{,}204t^6\). Uniqueness of the four-colour decomposition gives the rooted insertion series \(W=1+G(zW^4)\) with nonnegative coefficients. Write \(R\) for the radius of \(H\) as above. The reciprocal square root of the radius of \(W\), hence the rate per tetrahedron of this closure, is
+\[
+                 \beta=\min_{0<t\le R}\frac{(1+G(t))^2}{\sqrt{t}}.
+\]
+For a direct radius argument, a finite value of \(W(z)\) at positive \(z\) gives \(t=zW(z)^4\le R\). Conversely at \(z=t/(1+G(t))^4\), iteration of the rooted equation from 1 stays bounded by \(1+G(t)\). The growth limit and the passage to both parities of the tetrahedron count use the same injection, unmarking and stellar subdivision as for \(H\).
+
+The minimum now occurs **inside** \((0,R)\). The sign of the derivative is the sign of
+\[
+   4tG'(t)-1-G(t)=-1+\sum_{j\ge1}(4j-1)[t^j]G(t)\,t^j .
+\]
+This function increases strictly from \(-1\) and is positive at \(R\). To bracket its unique zero use \(t=uF(u)^2\), where \(F(u)=\sum_{j\ge0}\mathrm{Cat}(j)^2u^j\) and \(0<u<1/16\). The identity \(I(t)=F(u)-1\) gives both \(G(t)\) and \(tG'(t)\) using \(F(u)\) and \(uF'(u)\). The normalized coefficients \(\mathrm{Cat}(j)^2/16^j\le(j+1)^{-3}\) bound the tails of both positive series at the two endpoints. With outward rounding the resulting enclosure is
+\[
+                 4.637554913153\ \le\ \beta\ \le\ 4.637554913154.
+\]
+Run `python3 worklogs/verify_enriched_atom_growth.py 12204 --order 8192 --bits 60` for the enclosure. Setting the additional coefficient to zero recovers the earlier rate of 4.620351020714 to twelve decimal places. [Rational rate verifier](verify_enriched_atom_growth.py)
+
+A separate finite certificate suffices for the first five decimal places of the lower bound. Truncate \(G\) after degree 300, obtaining the polynomial \(P\) with nonnegative coefficients. The signs of \(4tP'(t)-1-P(t)\) at \(l=74288548786/10^{12}\) and \(h=74288548787/10^{12}\) are respectively negative and positive. The same radius formula and exact arithmetic give \((1+P(l))^4/h>(4.63755)^2\). All coefficients used here come from the original triangular Catalan-square recurrence and the disjoint atom counts above. This finite construction alone gives a lower bound of 4.63755.
