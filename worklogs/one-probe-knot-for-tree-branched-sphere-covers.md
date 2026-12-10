@@ -1,0 +1,56 @@
+# One probe knot distinguishes the labelled tree in sphere covers of an unlink
+
+Fix a tree \(T\) of bounded degree \(\Delta\) on \(d=m+1\) sheets. Assign its \(m\) edges bijectively to a named \(m\)-component unlink. The \(i\)-th meridian acts by the transposition on the endpoints of its assigned edge. Every total space is \(S^3\). The [reduced tree chart](minimal-tree-branched-balls-and-erased-branch-chronology.md) costs \(O(d)\) and can forget almost all of the assignment.
+
+There is a fixed probe knot in an \(O(m)\)-tetrahedron base for which **the complete preimage is a single knot in every one of these covers**. Together with the sheet tree and the ramification curves, its ordinary linking numbers distinguish the assignments. In fact an unlabelled multiset of integers measured against this one knot suffices once short bands are retained at the tree vertices. For a path on \(d\ge3\) vertices there are \(m!/2\) different records. The simultaneous size of the probe lift and the reduced chart is the outstanding cost in this construction.
+
+## A linear base and full-cycle monodromy
+
+Use nested zero-framed tori \(T_0\supset T_1\supset\cdots\supset T_m\); each child is a tube around the closed \((2,1)\) braid in its parent. Let \(K_i\) be the core of \(T_i\). On a chosen straight box of \(T_i\) take a meridian disk \(D_i\) at the \(i\)-th of \(m\) distinct longitudinal stations. Its rim \(\mu_i\) is a branch component. The disks are disjoint, and \(K_m\) has positive algebraic intersection \(2^{m-i}\) with \(D_i\). A single access arc visits the \(m\) rims in order. The rims, the access and the inner core have constant material chart size per shell. Only the rims of the disks are meshed. [Nested cable and access charts](ordinary-linking-numbers-recover-the-whole-euler-matching.md#linear-tetrahedron-cost-for-all-the-powers-of-two-together)
+
+For any transposition assignment, the monodromy of \(K_i\) in the complement of the first \(i\) branch components is a transposition. Read free meridian words by crossings of the disjoint \(D_j\), with basings off the cuts. The \(i\)-th core crosses \(D_i\) once. After cyclic basing, its word has the form \(u b_i v\), with \(u,v\) on the earlier meridians. Deleting \(b_i\) forgets the last branch component. In that complement \(K_i\) is freely homotopic to \(K_{i-1}^2\), by its winding in the interior of the parent solid torus. At the first step the previous monodromy is trivial; thereafter its square is trivial by induction. Thus \(uv\) acts trivially, and \(u b_i v\) acts as a conjugate of the \(i\)-th transposition. This argument does not assume that the conjugating word is short.
+
+Choose a fixed power of two \(M>\Delta\), with \(M\ge2\). A \((M,1)\)-cable of \(K_m\) in its last solid torus has trivial monodromy. In a thin ball about the access arc, make a second loop \(U\) that crosses each \(D_i\) once positively and avoids the disks elsewhere. For example put a small positively oriented meridian about each branch strand at its station and band-sum these meridians along a bank of the access away from the cut disks. This uses a constant chart per station. Its word visits each free meridian once. A product of all the tree-edge transpositions once, in any order, is a full \(d\)-cycle: at each prefix the installed edges form a forest and the permutation has one cycle per connected component. The next edge joins two different components and merges their cycles.
+
+Band-sum \(U\) to the even cable near the inner end of the access, away from the branch rims, respecting orientations. Call the resulting knot \(K\). The monodromy of a band sum is a product of conjugates of the two based words, so here it is again a full cycle. The band and even cable cost \(O_\Delta(1)\) in the last charts. Consequently \(\widetilde K=f^{-1}(K)\) is connected, and
+
+\[
+                    \operatorname{lk}(K,\mu_i)
+                         =1+M\,2^{m-i}.
+\]
+
+## Reading the assignment upstairs
+
+The branched cover of the unlink is the double of the tree-branched ball. Equivalently, split the unlink into trivial tangles and lift their common cuts; the surface covering the cut disk is a ribbon neighbourhood of the transposition tree and hence a disk. A ball about the access meets each branch rim in a trivial strand. The complementary parts of the spanning disks \(D_i\) are disjoint boundary-parallelism disks for the other tangle, giving the same ball-cover conclusion on the other side. Thus its double is a sphere. The probe changes none of these branch data.
+
+Above each \(\mu_i\) there is one ramified circle \(R_i\) of branching index two. It maps with longitudinal degree **one** to \(\mu_i\): the preferred longitude of this split unlink component is nullhomotopic in the exterior. Orient \(R_i\) by this map and orient the full preimage of \(K\) by pullback. Then
+
+\[
+          \operatorname{lk}_{S^3}(\widetilde K,R_i)
+                 =\operatorname{lk}_{S^3}(K,\mu_i).
+\]
+
+For example, take a Seifert surface for \(K\) transverse to the branches. Its preimage is an oriented Seifert surface for the full preimage of \(K\); at a transverse branch intersection the local disk pulls back to a disk, and its intersection with the ramified axis has the same sign. Equivalently the meridional cohomology class of \(K\) pulls back to that of its full preimage and is evaluated on \(f_*[R_i]=[\mu_i]\). Every degree-one regular lift of the same branch circle also has that linking number. The tree contact selects \(R_i\), and the number on the selected circle gives its edge label.
+
+In the access ball use a transverse disk with one branch point per strand. The active lifts of small access paths from a common regular point to those branch points give an embedded tree: the midpoint of its \(i\)-th edge lies on the ramification circle \(R_i\), and its endpoints are the two sheets of that transposition. Use only these active paths. The other sheet lifts of the paths are unnecessary for the record. Choose the paths or perturb their interiors away from the probe knot, which is disjoint from ramification.
+
+There is a scalar inverse from any supplied sphere mesh carrying that tree, the ramification circles with the indicated contacts, and \(\widetilde K\). Take two parallel oriented copies of each \(R_i\), one per endpoint of its tree edge. At each sheet vertex \(v\), band-sum its incident copies along its own half-edges and inside its vertex ball. The halves are disjoint away from their assigned contacts. At each midpoint use distinct local ports for the two copies, and choose the bands disjoint from the observer. With bounded tree degree these operations cost linear total incidence in the supplied mesh. The new component \(C_v\) has
+
+\[
+        |\operatorname{lk}(\widetilde K,C_v)|
+                = \deg(v)+M\sum_{\text{edge }i\ni v}2^{m-i}.
+\]
+
+The residue modulo \(M\) reads the degree. Subtract it and divide by \(M\) to read the set of incident edges in binary. Each edge bit occurs at exactly two vertices, so the multiset over the anonymous \(C_v\) determines the edge-labelled tree up to isomorphism. For \(d\ge3\) no two vertices of a tree have the same nonempty incident-edge set. The observer can keep one finite role. Neither sheet names nor the tree itself are needed after this band operation.
+
+An ordinary lift of the marked base chart costs \(O_\Delta(dm)\) tetrahedra after fixed local subdivisions. The lifted access and its tree can be retained at this budget: in the base access ball draw a disk with a star of disjoint paths to the branch points, of \(O(m)\) total size. A fan from a common point, lying on a parallel level to the longitudinal access and observer strands, gives such a chart for the ordered trivial tangle. Lifting the whole chart provides all candidates for the active paths. For the direct lower bound it would suffice to realize the combined lifted record, or just the displayed scalar multiset, at \(o(m\log m)\) on \(\exp(\Omega(m\log m))\) assignments. A cheap mesh for the sheet tree alone or a linear base alone does not establish this estimate.
+
+## A slowly growing number of branch components
+
+Take a path with \(d-1\) edges and properly colour them with \(3\le q\le d\) named colours, allowing unused colours. Use only \(q\) unlink components. The \(j\)-th meridian now acts by the product of the transpositions of colour \(j\). These are disjoint since the colouring is proper. In the slit-disk construction there is one active band per transposition, so the source page is still the disk thickening this same path, and the total space is \(S^3\). In the cable induction the \(j\)-th word now acts by a conjugate of the entire colour involution, possibly the identity. Its square is still trivial. The probe \(U\) expands to a product of all path-edge transpositions exactly once, giving one connected lift as before.
+
+Each ramified lift at a path edge of colour \(j\) has linking number \(1+M2^{q-j}\) with this knot. Retaining the material path and its incidence at the ramification points reads the entire colour word up to reversal. There are at least \(q(q-1)^{d-2}/2\) different words up to this symmetry. Repeated colours make the path registration important: a multiset of vertex degrees and pairs of colours need not recover that path. The base costs \(O(q)\) and the ordinary lifted chart \(O(dq)\). For any \(q=q(d)\to\infty\), a cost \(o(d\log q)\) on \(\exp(\Omega(d\log q))\) such records would suffice. This variant allows the potential surplus per path edge to grow arbitrarily slowly.
+
+The same linking numbers **with an ordered path readout**, allowing a different spatial link from the actual lift, can be realized in \(O(q+d\log(q+1))\) tetrahedra. In the base cable model take one parallel copy of \(\mu_j\) per occurrence of colour \(j\) after constructing the probe; each still has the same linking number. Bounded-size rim charts with these extra parallel circles cost linear total size in their multiplicities. Reserve a second access bank beside the first, disjoint from \(U\) and its joining band. In each shell run the two accesses to distinct nearby points of its rim, and use a short transverse row through the parallel copies on the second bank. The second access ball exposes the copies grouped by colour. Add a path with \(d-1\) stations in word order and route one spoke per station to its assigned circle, stably within each colour block. This is a stable grouping of \(q\) classes, meshed using at most \(\lceil\log_2 q\rceil\) linear-size binary grouping layers. The circle arcs throughout the access ball can stay in private collars at their grouped ends. The marked path, its spokes, the circles and the single probe recover the word. For \(q\le d\) this realizes the readout at its entropy scale, still without the required unbounded saving. [Relative binary grouping meshes](../fixed-scaffold-word-enrichment.md)
+
+For a concrete collision when the path is forgotten, number the colours by exponents \(0,1,2\) and take \(M=4\). The two words \(01021\) and \(01201\) are different up to reversal. Both give the same sorted vertex weights \(5,9,14,14,22,26\). In contrast, distinct edge labels make the multiset sufficient by the incidence inverse above.
