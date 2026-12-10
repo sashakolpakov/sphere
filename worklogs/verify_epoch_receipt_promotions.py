@@ -22,6 +22,12 @@ tetrahedra per request omit W. One two-cell bridge permits a SECOND
 arbitrary batch on the original source tokens, again at eight cells per
 request. No unlimited reset or asymptotic counting gain is asserted.
 
+A third, separate check repeats the handoff indefinitely when each batch
+selects from the COMPLETE PRECEDING OUTPUT LAYER. It uses a C5*C_n seed
+of size 5n+4, costs 8R+2(b-1) for b nonempty layers, and reads exactly a
+layered parent forest. It does not preserve an independent sibling order
+or provide two independent parents for each output.
+
 In a Python environment with Regina installed, run
     python -B worklogs/verify_epoch_receipt_promotions.py
 
@@ -609,6 +615,144 @@ def mixed_source_batch_check(sites, requests, second_requests=None):
                 scope="at most two batches; no unlimited reset asserted")
 
 
+def prior_layer_handoff_check(sites, selections):
+    """Parameterised native checker for the all-size preceding-layer rule.
+
+    A,C change after each batch; B,D and the index pole Q remain fixed.
+    Each selection is an index into the PRECEDING output list (the original
+    sites for the first layer). These lists supply test inputs, not an
+    intrinsically recovered ordering of siblings. The final inverse reads
+    the parent forest and layers from finite roles and the unchanged Q link.
+    """
+    assert sites >= 5 and selections and all(selections)
+    c = Complex(sites, extra_working_pole=True)
+    a, b, gate, d, q = c.U, c.A, c.C, c.B, c.V
+    index = c.link_table(q)
+
+    def actual_edges(u, v):
+        refs = [edge_ref(c, i, (u, v)) for i, cell in enumerate(c.cells)
+                if {u, v} <= set(cell)]
+        return {physical_root(c, ref): ref for ref in refs}
+
+    # Two native pillows initialise ABC and ACD without touching the Q star.
+    bx = next(iter(actual_edges(b, 0).values()))
+    t = pillow(c, bx, pages(c, bx)[a], pages(c, bx)[gate], native=True)
+    cx = edge_ref(c, t, (gate, 0))
+    t = pillow(c, cx, pages(c, cx)[a], pages(c, cx)[d], native=True)
+    assert len(c.cells) == 5*sites + 4
+    assert d in pages(c, edge_ref(c, t, (a, gate)))
+    assert c.link_table(q) == index
+    parents = list(range(sites))
+    gates, records = [gate], []
+    for layer, choices in enumerate(selections):
+        assert all(0 <= i < len(parents) for i in choices)
+        outputs, gate_output_refs, collector_refs = [], [], []
+        start = len(c.cells)
+        assert len(actual_edges(a, b)) == 1
+        source_bank = next(iter(actual_edges(a, b).values()))
+        assert set(parents + [gate]) <= pages(c, source_bank).keys()
+        for i in choices:
+            parent = parents[i]
+            bank = next(ref for ref in actual_edges(a, b).values()
+                        if parent in pages(c, ref))
+            face = pages(c, bank)[parent]
+            t, _ = face
+            rb = physical_root(c, edge_ref(c, t, (a, b)))
+            rp = physical_root(c, edge_ref(c, t, (a, parent)))
+            child = native_star(c, a, [(rb, rp, face)])
+            t = pillow(c, bank, pages(c, bank)[child], pages(c, bank)[gate], native=True)
+            gate_output_refs.append(edge_ref(c, t, (gate, child)))
+            ac = edge_ref(c, t, (a, gate))
+            assert d in pages(c, ac)
+            t = pillow(c, ac, pages(c, ac)[d], pages(c, ac)[child], native=True)
+            collector_refs.append(edge_ref(c, t, (d, gate)))
+            assert len({physical_root(c, ref) for ref in collector_refs}) == 1
+            outputs.append(child)
+            records.append((parent, child))
+            assert all(gate in pages(c, ref) for ref in actual_edges(a, b).values())
+            assert all(any(z in pages(c, ref) for ref in actual_edges(a, b).values())
+                       for z in parents)
+        closing = native_star(c, gate, c.star(gate, d, outputs))
+        assert len(c.cells) == start + 8*len(choices)
+        assert len(actual_edges(b, gate)) == 1
+        next_bank = next(iter(actual_edges(b, gate).values()))
+        assert set(outputs) <= pages(c, next_bank).keys()
+        for ref in gate_output_refs:
+            assert {b, closing} <= pages(c, ref).keys()
+        gates.append(closing)
+        if layer+1 < len(selections):
+            # A leaf's old CY survives, so this uses the ACTUAL two faces.
+            cy = gate_output_refs[-1]
+            t = pillow(c, cy, pages(c, cy)[b], pages(c, cy)[closing], native=True)
+            assert physical_root(c, next_bank) == physical_root(c, edge_ref(c, t, (b, gate)))
+            assert {b, d} <= pages(c, edge_ref(c, t, (gate, closing))).keys()
+            assert closing in pages(c, next_bank)
+            a, gate, parents = gate, closing, outputs
+        assert c.link_table(q) == index
+
+    entries = sum(map(len, selections))
+    expected = 5*sites + 4 + 8*entries + 2*(len(selections)-1)
+    assert len(c.cells) == expected and c.regina().isSphere()
+    outputs = {y for _, y in records}
+    data = set(range(sites)) | outputs
+    actual_data_edges = {frozenset((u, v)) for cell in c.cells for u, v in
+                         ((cell[i], cell[j]) for i, j in PAIRS)
+                         if u in data and v in data}
+    rim = {frozenset((i, (i+1) % sites)) for i in range(sites)}
+    assert actual_data_edges == rim | {frozenset(pair) for pair in records}
+
+    for shuffle_seed in (0, 7, 103):
+        names = list(range(c.next_vertex))
+        random.Random(shuffle_seed).shuffle(names)
+        rename = dict(enumerate(names))
+        neighbours, index_link = defaultdict(set), defaultdict(set)
+        for cell in c.cells:
+            for i, j in PAIRS:
+                u, v = rename[cell[i]], rename[cell[j]]
+                neighbours[u].add(v)
+                neighbours[v].add(u)
+            if q in cell:
+                others = [rename[x] for x in cell if x != q]
+                for i in range(3):
+                    for j in range(i):
+                        index_link[others[i]].add(others[j])
+                        index_link[others[j]].add(others[i])
+        hubs = {v for v in index_link if len(index_link[v]) == sites}
+        roots = set(index_link) - hubs
+        root_order = [rename[0], rename[1]]
+        while len(root_order) < sites:
+            nxt, = (index_link[root_order[-1]] & roots) - {root_order[-2]}
+            assert nxt not in root_order
+            root_order.append(nxt)
+        assert set(root_order) == roots and root_order[0] in index_link[root_order[-1]]
+        gate_roles = {rename[g] for g in gates}
+        gate_path = [rename[gates[0]]]
+        while len(gate_path) < len(gates):
+            candidates = neighbours[gate_path[-1]] & gate_roles
+            if len(gate_path) > 1:
+                candidates -= {gate_path[-2]}
+            nxt, = candidates
+            assert nxt not in gate_path
+            gate_path.append(nxt)
+        assert gate_path == [rename[g] for g in gates]
+        gate_number = {g: i for i, g in enumerate(gate_path)}
+        output_roles = {rename[y] for y in outputs}
+        level = {x: 0 for x in roots}
+        for y in output_roles:
+            level[y] = max(gate_number[g] for g in neighbours[y] & gate_roles)
+        recovered = set()
+        for y in output_roles:
+            parent, = {z for z in neighbours[y] & (roots | output_roles)
+                       if level[z] == level[y]-1}
+            recovered.add((parent, y))
+        assert recovered == {(rename[x], rename[y]) for x, y in records}
+    return dict(sites=sites, layer_widths=list(map(len, selections)), entries=entries,
+                seed_tetrahedra=5*sites+4, handoff_tetrahedra=2*(len(selections)-1),
+                tetrahedra=expected, native_sphere=True, immutable_index_link=True,
+                exact_induced_parent_forest=True, renumbered_forest_inverse_checks=3,
+                scope="previous-layer parents; no sibling order or second independent parent")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run without -O: this verifier requires assertions")
@@ -627,10 +771,15 @@ def main():
                      ((5, [3], [0, 4, 3, 0]),
                       (7, [6, 1, 6, 3, 0, 4, 2, 5, 1], [5, 0, 6, 5, 2, 1]),
                       (8, [0, 7, 0, 6, 1, 5, 2, 4, 3, 7, 6, 0], [3, 3, 7, 0, 6]))]
+    prior_layers = [prior_layer_handoff_check(n, selections) for n, selections in
+                    ((5, [[4, 0, 2], [1, 0, 2, 1, 1], [4, 0], [1, 0, 1, 0], [3, 1, 0]]),
+                     (6, [[5, 1], [1], [0, 0, 0], [2, 0]]),
+                     (5, [[0, 4, 0, 3]]))]
     result = dict(status="PASS", scope="finite native checks; no bound on promotions",
                   initialization="4n+2", private_production="2 cells per entry",
                   epoch_compiler="4R+2M", total="4n+2+6R+2M", fixtures=fixtures,
-                  separate_W_free_mixed_source_batches=mixed_batches)
+                  separate_W_free_mixed_source_batches=mixed_batches,
+                  repeatable_previous_layer_handoffs=prior_layers)
     encoded = json.dumps(result, indent=2)
     if args.output:
         with open(args.output, "w") as stream:

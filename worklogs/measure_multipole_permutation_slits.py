@@ -16,12 +16,22 @@ EDGE = {pair: j for j, pair in enumerate(PAIRS)}
 
 
 class Complex:
-    def __init__(self, sites):
+    def __init__(self, sites, *, extra_working_pole=False):
+        """Join the source cycle to four helpers, or five for mixed-pole tests.
+
+        The default labels and cyclic order remain U,A,V,B. With the extra
+        working pole the order is U,A,C,B,V: four consecutive working helpers
+        and an index pole V whose star can remain untouched.
+        """
         self.sites = sites
-        self.U, self.A, self.V, self.B = range(sites, sites+4)
-        poles = [self.U, self.A, self.V, self.B]
-        self.cells = [(poles[i], poles[(i+1) % 4], j, (j+1) % sites)
-                      for i in range(4) for j in range(sites)]
+        if extra_working_pole:
+            self.U, self.A, self.C, self.B, self.V = range(sites, sites+5)
+            poles = [self.U, self.A, self.C, self.B, self.V]
+        else:
+            self.U, self.A, self.V, self.B = range(sites, sites+4)
+            poles = [self.U, self.A, self.V, self.B]
+        self.cells = [(poles[i], poles[(i+1) % len(poles)], j, (j+1) % sites)
+                      for i in range(len(poles)) for j in range(sites)]
         self.mates = [[None]*4 for _ in self.cells]
         incidences = defaultdict(list)
         for i, vertices in enumerate(self.cells):
@@ -30,7 +40,7 @@ class Complex:
         for pair in incidences.values():
             assert len(pair) == 2
             self.attach(*pair)
-        self.next_vertex = sites+4
+        self.next_vertex = sites+len(poles)
         self.source_sets = {p: frozenset(range(sites)) for p in poles}
         self.cached = None
         self.moves = []
