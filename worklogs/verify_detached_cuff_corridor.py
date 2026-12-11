@@ -4,7 +4,7 @@ from collections import deque
 
 from verify_crossed_trunk_support_switch import sphere_component
 from verify_green_gap_limb_linking import signed_edge
-from verify_sparse_rear_hub_reset import detached_chart
+from verify_sparse_rear_hub_reset import detached_chart, grow
 
 
 def detached_cuff_corridor(n=24, green=12, *, clear_front=True):
@@ -75,6 +75,86 @@ def detached_cuff_corridor(n=24, green=12, *, clear_front=True):
     return sphere, tets, faces, cuffs, (stars[0][tets[0]], stars[1][tets[-1]]), rows
 
 
+def rear_pillow_faces(mesh, rows):
+    """Return the two true wMb merger faces and the single wb direction connecting both M copies."""
+    mount = mesh.tetrahedron(rows["mount 8"])
+    m, w = (mount.vertex(k).index() for k in (0, 1))
+    # The pillow is the final eight tetrahedra in the large component.
+    centres = {
+        mesh.tetrahedron(i).vertex(3).index()
+        for i in range(mesh.size() - 8, mesh.size())
+    }
+    (b,) = centres
+
+    def joining(u, v):
+        return [
+            edge
+            for edge in mesh.edges()
+            if {edge.vertex(i).index() for i in (0, 1)} == {u, v}
+        ]
+
+    (wb,) = joining(w, b)
+    (mb,) = joining(m, b)
+    faces = {
+        emb.tetrahedron().triangle(emb.vertices()[5 - k]).index()
+        for emb in mb.embeddings()
+        for k in (2, 3)
+        if emb.tetrahedron().vertex(emb.vertices()[k]).index() == w
+    }
+    assert len(faces) == 2 and wb.degree() == 8 and mb.degree() == 4
+    rays = {edge.index() for edge in joining(w, m)}
+    assert len(rays) == 2
+    hit = set()
+    for k in faces:
+        edges = {mesh.triangle(k).edge(j).index() for j in range(3)}
+        assert {wb.index(), mb.index()} <= edges
+        hit.update(edges & rays)
+    assert hit == rays
+    assert mesh.hasCollapseEdge(wb) and mesh.hasCollapseEdge(mb)
+    return faces, wb.index(), mb.index()
+
+
+def next_detached_lookup(sphere, n, green, rows):
+    """Install the next sparse terminal in-place; return (terminal vertex id, private start, remote slot).
+
+    rows maps original front/rear descriptions to surviving tetrahedron indices
+    with unchanged corner numbers, as returned by detached_cuff_corridor.
+    """
+    start = green + 2 if n - green >= 10 else 8
+    remote = 8 if start > green else green + 1
+    middle = start + 3
+    tree = [
+        ("w", middle),
+        ("w", remote),
+        (middle, middle - 1),
+        (middle - 1, middle - 2),
+        (middle - 2, start),
+        (middle, middle + 1),
+        (middle + 1, middle + 2),
+        (middle + 2, middle + 3),
+    ]
+    frozen = {}
+    for a, b in tree:
+        i = b if a == "w" else min(a, b)
+        tet = sphere.tetrahedron(rows[f"rear {i}"])
+        local_a = 1 if a == "w" else 2 + (a != i)
+        local_b = 2 + (b != i)
+        frozen[a, b] = tet, 0, local_a, local_b, 6 - local_a - local_b
+    size = sphere.size()
+    terminal = grow(sphere, tree, frozen).vertex(3).index()
+    assert (
+        sphere.size() == size + 2 * len(tree) and sphere.isValid() and sphere.isSphere()
+    )
+    for i in range(start, start + 6):
+        front = sphere.tetrahedron(rows[f"front {i}"])
+        cover = front.adjacentTetrahedron(0)
+        assert {cover.vertex(k).index() for k in range(4)} == {
+            terminal,
+            *(front.vertex(k).index() for k in (1, 2, 3)),
+        }
+    return terminal, start, remote
+
+
 if __name__ == "__main__":
     for n, green in ((24, 12), (36, 17), (40, 27), (64, 32), (128, 64), (256, 128)):
         for clear, expected in ((False, 7), (True, 10)):
@@ -86,4 +166,6 @@ if __name__ == "__main__":
                 assert cuffs[j][pos[j]][0] in {
                     sphere.tetrahedron(t).edge(i).index() for i in range(6)
                 }
+        rear_pillow_faces(sphere, rows)
+        next_detached_lookup(sphere, n, green, rows)
         print(n, green, "7 cells clear of dormant rows, 10 clear of both front poles")
