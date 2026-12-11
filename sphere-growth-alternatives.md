@@ -8,6 +8,8 @@ is finite or infinite. The connected-sum argument below proves that the extended
 
 The recent literature still states the exponential-bound question as open. Durhuus–Pavelka prove that the question for simplicial spheres is equivalent to the one for generalized one-vertex spheres; their theorem does not decide either outcome. [Durhuus–Pavelka, introduction and Theorems 7–8](https://arxiv.org/html/2611.16518v1#S3)
 
+By joining different sizes in one recoverable word, a proposed base \(q>1\) is beaten as soon as a finite sum of unlabelled counts \(\sum_{n\le K}S_n q^{-(n+9)}\) exceeds \(1-q^{-9/2}\). In particular a lower family of size \(q^n/(n\log n)\) at every sufficiently large size forces a strictly larger exponential base. [Word construction and critical sum](worklogs/stellar-slit-words-and-the-critical-sphere-series.md)
+
 ## Current quantitative and structural results
 
 In the one-face chord family all \((2m-1)!!\) inputs give distinct subgroup conjugacy classes with full symmetric monodromy and an intrinsic root. If a fraction \(p\) has spatial hosts of size at most \(t\), at least \((2m-1)!!\,p/((m+t+1)\exp(O(m+1)))\) ordinary sphere triangulations occur at size \(O(m+t+1)\). The original record fits in one connected small handlebody. Thus a surviving fraction \(m^{-m/2}\) with cost \(O(m\log m/\log\log m)\) would already prove superexponential growth. All inputs have cost \(O(m\log m)\). [Group marker, spatial transfer and unmarked count](worklogs/symmetric-monodromy-on-the-one-face-chord-sector.md) · [Four-site inverse on arbitrary input spheres](worklogs/four-site-euler-records-in-one-boundary-matchings.md)
