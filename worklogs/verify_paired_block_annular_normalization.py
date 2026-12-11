@@ -75,7 +75,7 @@ def check_small(d):
     return count, spheres
 
 
-def repaired_fixture():
+def repaired_fixture(*, return_diagram=False):
     k = 5
     r0 = rows_from_cycles([[0, 1, 2, 3, 4]], k)
     g0 = rows_from_cycles([[0, 3, 4, 1, 2]], k)
@@ -135,6 +135,8 @@ def repaired_fixture():
     assert len(oriented_faces(new_r, new_g, signs)) - len(signs) == -2
     _, _, tri = compile_diagram(new_r, new_g, signs)
     assert tri.size() == 80 and tri.isSphere()
+    if return_diagram:
+        return new_r, new_g, tuple(signs)
     return tri.size()
 
 
