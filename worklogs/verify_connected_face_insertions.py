@@ -96,7 +96,7 @@ def read_sequence(entry, frame, preceding, following):
             wires[b.index(), change[f]] = a, change.inverse()
         cells.extend((a,b))
     assert len(set(t.index() for t in cells)) == len(cells)
-    return cells, wires
+    return cells, wires, chain
 
 
 def chain_record(table, first, expected):
@@ -125,7 +125,7 @@ def chain_record(table, first, expected):
         assert active == active_again
         frame = local, passive, centre.index(p[3])
         preceding, following = j, len(chain)-1-j
-        cells, _ = read_sequence(entry, frame, preceding, following)
+        cells, _, _ = read_sequence(entry, frame, preceding, following)
         assert {t.index() for t in cells} == {idx for idx,(label,_,_) in owner.items() if label == i}
         outgoing = set()
         for idx, t in enumerate(cells):
@@ -143,16 +143,17 @@ def chain_record(table, first, expected):
 
 def decode_chain_record(table, first, record):
     waiting = deque([table.tetrahedron(first)])
-    result = {}
+    result, children = {}, []
     for frame, preceding, following, outgoing in record:
-        cells, wires = read_sequence(waiting.popleft(), frame, preceding, following)
+        cells, wires, chain = read_sequence(waiting.popleft(), frame, preceding, following)
+        children.extend(chain)
         assert set(result).isdisjoint(wires)
         result.update(wires)
         for slot in sorted(outgoing):
             idx, f = divmod(slot, 4)
             waiting.append(cells[idx].adjacentTetrahedron(f))
     assert not waiting
-    return result
+    return result, children
 
 
 def check(sig, chosen, root=0):
@@ -200,6 +201,13 @@ def check(sig, chosen, root=0):
     assert not cut_partitions(table)
     root_old, frame = next(site for (f, _), site in addresses.items() if f == root)
     root_tet, root_facet = root_old.index(), frame[3]
+    expected_sites = []
+    for e, _, children in stars:
+        for child in children:
+            original_tet, p = addresses[child, e]
+            t = original_tet.index()
+            j, old_change = old[t, p[3]]
+            expected_sites.extend(((child, t, p), (child, j, tuple(old_change[i] for i in p))))
     iso = table.randomiseLabelling(False)
     translated_routes = {}
     for (t, f), perm in marked_routes.items():
@@ -213,7 +221,22 @@ def check(sig, chosen, root=0):
                for t, p in chain] for chain in gold_chains]
     record = chain_record(table, first, chains)
     assert sum(len(outgoing) for _, _, _, outgoing in record) == len(chains)-1
-    compressed = decode_chain_record(table, first, record)
+    compressed, reported = decode_chain_record(table, first, record)
+    # Decode every birth site's parameter side; merely tracing physical edges
+    # would fail to distinguish repeated occurrences in a folded triangle.
+    expected_ids = {}
+    for child, k, frame in expected_sites:
+        change = iso.facetPerm(k)
+        key = iso.simpImage(k), change[frame[3]], tuple(sorted(change[i] for i in frame[:2]))
+        expected_ids[key] = child
+    found_children = []
+    for active in reported:
+        current, p = cross(active)
+        while (current.index(), p[3]) in compressed:
+            partner, change = compressed[current.index(), p[3]]
+            current, p = cross((partner, tuple(change[i] for i in p)))
+        found_children.append(expected_ids[current.index(), p[3], tuple(sorted(p[:2]))])
+    assert sorted(found_children) == sorted(chosen - {root})
     stack, seen = [first], {first}
     while stack:
         t = table.tetrahedron(stack.pop())
