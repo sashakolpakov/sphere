@@ -35,7 +35,7 @@ def grow(tri,shape,frozen):
     return l
 
 
-def access_chart(n=24,green=12,finish=attach_and_register):
+def access_chart(n=24,green=12,finish=attach_and_register,*,private_anchor=4,private_tip=5):
     assert n>=12 and 7<green<n-1
     f,z,w='front','maintained','rear'
     labels=[]; rows={}
@@ -58,7 +58,10 @@ def access_chart(n=24,green=12,finish=attach_and_register):
         return te,cell.index(t),cell.index(u),cell.index(v),next(k for k in range(4) if cell[k] not in (t,u,v))
     # Rear access through w from a remote green port to a bounded consecutive
     # interval. The interval includes both banks of the old spoke.
-    shape=[(w,4),(w,green),(4,3),(3,2),(2,1),(4,5),(5,6),(6,7)]
+    assert 1<=private_anchor<=7 and 2<=private_tip<=6
+    shape=[(w,private_anchor),(w,green),
+           *((x,x-1) for x in range(private_anchor,1,-1)),
+           *((x,x+1) for x in range(private_anchor,7))]
     frozen={}
     for x,y in shape:
         s=rows['rear',y] if x==w else rows['rear',min(x,y)]
@@ -83,8 +86,8 @@ def access_chart(n=24,green=12,finish=attach_and_register):
     assert len(zt)==1 and zt[0].degree()==2*len(shape)
     # Four physical triangles cut open the height-two sheet.
     wall=[]; values={}
-    for name in (f,z,t,green,5):values[name]=vertex(name)
-    for tip in (green,5):
+    for name in (f,z,t,green,private_tip):values[name]=vertex(name)
+    for tip in (green,private_tip):
         front=tri.tetrahedron(rows['front',tip]); loc=labels[rows['front',tip]]
         fza=front.triangle(loc.index((tip+1)%n))
         zslot=front.edge(R.Edge3.edgeNumber[loc.index(z)][loc.index(tip)])
@@ -106,15 +109,15 @@ def access_chart(n=24,green=12,finish=attach_and_register):
     for _,_,ports_here in wall:
         tet,omit,_=ports_here[0];tet.unjoin(omit)
     t_ids={name:{tet.vertex(look[name]).index() for _,_,cc in wall for tet,_,look in cc if name in look}
-           for name in (f,z,t,green,5)}
-    assert [len(t_ids[name]) for name in (f,z,t,green,5)]==[2,2,1,1,1],t_ids
+           for name in (f,z,t,green,private_tip)}
+    assert [len(t_ids[name]) for name in (f,z,t,green,private_tip)]==[2,2,1,1,1],t_ids
     # The two duplicated F-z directions give the two cap rails. Record all
     # interface gluing data before restoring their coned shape.
     frontpair={(tet.vertex(look[f]).index(),tet.vertex(look[z]).index())
                 for tip,role,cc in wall if role==f for tet,_,look in cc}
     assert len(frontpair)==2
     (fl,zl),(fr,zr)=frontpair
-    tv=t_ids[t].pop();a=t_ids[green].pop();b=t_ids[5].pop()
+    tv=t_ids[t].pop();a=t_ids[green].pop();b=t_ids[private_tip].pop()
     chain=(fl,zl,tv,zr,fr)
     face_slots={}
     for tip,role,cc in wall:
