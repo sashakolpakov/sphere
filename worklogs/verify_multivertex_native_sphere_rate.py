@@ -166,13 +166,17 @@ def main():
         assert sum(powers[:3]) == 2 * n and sum(powers[3:]) == n and flags > 0
     if args.census:
         regenerated = {}
-        for n in range(3, 7):
+        for n in range(3, 8):
             regenerated.update(census_profiles(n))
         assert regenerated == profiles
+    historical = {profile: flags for profile, flags in profiles.items() if profile[0] <= 6}
+    assert len(historical) == 20 and sum(historical.values()) == 149829
+    assert len(profiles) == 40 and sum(profiles.values()) == 2298843
     print(f"{len(profiles)} profiles, {sum(profiles.values())} flags")
-    certify(profiles, "8.99961765", "0.4881613", "0.0000015")
-    certify(profiles, "9.09339130", "0.4972224", "0.0000015", with_floor=True)
-    certify(profiles, "9.26718929", "0.50718742", "0.0000015", with_floor=True, with_moments=True)
+    certify(historical, "8.99961765", "0.4881613", "0.0000015")
+    certify(historical, "9.09339130", "0.4972224", "0.0000015", with_floor=True)
+    certify(historical, "9.26718929", "0.50718742", "0.0000015", with_floor=True, with_moments=True)
+    certify(profiles, "9.33367634", "0.46883388", "0.0000015", with_floor=True, with_moments=True)
 
 
 if __name__ == "__main__":
