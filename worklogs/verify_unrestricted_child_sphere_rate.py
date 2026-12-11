@@ -6,7 +6,7 @@ from math import isqrt
 from verify_slit_word_census_rate import flag_deficit, read_rows
 
 
-def one_vertex_stock(census, cutoff):
+def one_vertex_stock(census, cutoff, with_native_moves=False, with_marked_moments=False):
     counts = {
         n: (
             int(row["spheres_rooted"])
@@ -22,7 +22,32 @@ def one_vertex_stock(census, cutoff):
     # All split pairs below have n,m>=1; the independent single-split
     # 216(m+10)n estimate requires m>=2. No seed or split is needed at N=11.
     # The polynomial stops at cutoff by dropping other nonnegative terms.
-    for total in range(11, cutoff + 1):
+    degree_two_marks = {}
+    for total in range(1, cutoff + 1):
+        if with_marked_moments:
+            # Mass here is 24 times unrooted automorphism-weighted mass.
+            # Use a separate mark recurrence even at sizes with census data.
+            n = total - 2
+            marked_lower = 0
+            degree_two_marks[total] = 0
+            if n >= 1:
+                source_mass = Fraction(counts[n], n)
+                leaf_marks = 6 * counts.get(n - 2, 0)
+                centre_marks = degree_two_marks.get(n, 0)
+                pachner_marks = counts[n - 1] if n >= 3 else 0
+                for k in range(1, 13):
+                    base = (2 * k + 1) * 6 * n - k * (k + 1) * (n + 1)
+                    if base + 6 * n < 0:
+                        continue
+                    weighted = (base + 6 * n) * source_mass
+                    for d, marks in ((1, leaf_marks), (2, centre_marks), (3, pachner_marks)):
+                        weighted += (d - k) * (d - k - 1) * marks
+                    degree_two_marks[total] = max(degree_two_marks[total], weighted / Fraction(2))
+                marked_lower = degree_two_marks[total] + 6 * counts[n]
+                if total >= 3:
+                    marked_lower += counts[total - 1]
+        if total <= 10:
+            continue
         summed = 0
         best_split = 0
         for parent in range(1, total - 10):
@@ -32,6 +57,17 @@ def one_vertex_stock(census, cutoff):
             if child >= 2:
                 best_split = max(best_split, 216 * (child + 10) * product)
         counts[total] = (max(summed, best_split) + total - 1) // total
+        if with_native_moves:
+            # All marked inverse edges have degree at most three. At least
+            # one of the total+1 edges has higher degree, leaving total marks.
+            n = total - 2
+            quotient, remainder = divmod(6 * n, n + 1)
+            min_squares = (n + 1) * quotient**2 + remainder * (2 * quotient + 1)
+            lune_marks = (min_squares + 6 * n) // 2 + 6 * n
+            lower = counts[total - 1] + Fraction(lune_marks * counts[n], n)
+            counts[total] = max(counts[total], -(-lower.numerator // lower.denominator))
+        if with_marked_moments:
+            counts[total] = max(counts[total], -(-marked_lower.numerator // marked_lower.denominator))
     return counts
 
 
@@ -132,6 +168,9 @@ def main():
     stock = one_vertex_stock(census, 75)
     certify_native("8.52514922138", "0.62394816", "0.00000015", stock, 1, False)
     certify_native("8.64198706", "0.55235988", "0.0000015", stock, 8, True)
+    improved = one_vertex_stock(census, 75, with_native_moves=True)
+    assert [improved[n] for n in (11, 12, 13)] == [249019241164, 2636028505078, 9019976324010]
+    certify_native("8.89521489", "0.56310405", "0.00000075", improved, 8, True)
 
 
 if __name__ == "__main__":

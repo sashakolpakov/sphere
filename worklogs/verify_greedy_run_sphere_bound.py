@@ -1,0 +1,98 @@
+"""Exact certificate for the meridian seed bound using runs of greedy classes."""
+
+from fractions import Fraction as F
+
+from verify_postponed_sphere_seed_bound import p, postponed_count
+
+
+def check_original_run_bound():
+    A = F(1381207, 9574650)
+    C = F(214568, 4787325)
+    B = 3 * C / 2
+    planar18 = F(12542, 106385)
+    planar20 = F(81428, 106385)
+    greedy = F(11687, 106385)
+    order_weights = {2: F(140504, 39894375), 4: F(132496, 39894375)}
+    denominator = 67022550000
+    charges = [F(k, denominator) for k in
+               (3367000, 442260, 18019456, 2979626, 20346209, 7193654, 15060045)]
+    run_charge = F(21749, 12766200)
+    assert min(planar18, planar20, greedy, *order_weights.values(), *charges, run_charge) > 0
+    assert planar18 + planar20 + greedy + sum(order_weights.values()) == 1
+    assert planar18 / 18 + planar20 / 20 == C and A > 3 * C
+
+    for d, raw in ((4, 1), (8, 2)):
+        intercept18 = F(13, 180) if d == 4 else F(1, 12)
+        intercept20 = F(13, 180) if d == 4 else F(4, 45)
+        # For r >= 8 all constraints on the right are constant and all
+        # seed costs on the left decrease as r increases.
+        for r in range(1, 9):
+            cost = planar18 * intercept18 + planar20 * intercept20 + greedy * p(r)
+            cost += sum(w * p(postponed_count(d, r, s)) for s, w in order_weights.items())
+            allowance = raw * (A - 3 * C) + B
+            allowance += sum(w * ((d + s + 1 - 2 * r) * (r <= s) - (s + 1))
+                             for s, w in enumerate(charges, 1))
+            allowance += run_charge * (4 * (r == 1) + (r >= 5) - 2)
+            assert cost <= allowance, (d, r, cost, allowance)
+
+    for r in (1, 2, 3):
+        assert p(r) <= A + B - C * r and 0 <= A - C * r
+    assert F(1, 2) >= A + B
+    assert F(8191, 28380) - 2 * A == F(954961, 9057618900)
+    print(f"All local and global inequalities verified. Factorial exponent {2 * A}.")
+
+
+def priority_charge(mode, s, b, d, r):
+    single = d == 4
+    if mode == "all":
+        low, cap = r <= s, s + 1
+    elif mode == "single":
+        low, cap = single and r <= s, s + int(single)
+    else:
+        assert mode == "threshold"
+        low, cap = r < s or (r == s and single), s + int(single)
+    if b is None:
+        return max(d, r) - 2 * r if low else -min(r, cap)
+    if low:
+        return min(max(d - r, 0), b) - r
+    return int(r >= cap + b) - cap
+
+
+def check_priority_bound():
+    A, C = F(44167, 306315), F(13771, 306315)
+    B = 3 * C / 2
+    planar18, planar20, greedy = (F(x, 6807) for x in (958, 5056, 793))
+    charges = {
+        ("all", 1, None): F(39, 90760),
+        ("all", 2, 7): F(26, 183789),
+        ("all", 3, 7): F(14417, 36757800),
+        ("all", 5, None): F(793, 11435760),
+        ("all", 6, None): F(793, 17153640),
+        ("all", 7, None): F(793, 4901040),
+        ("single", 1, 3): F(364, 306315),
+        ("threshold", 2, None): F(1859, 3675780),
+        ("threshold", 3, 7): F(3497, 18378900),
+        ("threshold", 5, None): F(793, 7147350),
+    }
+    assert min(planar18, planar20, greedy, *charges.values()) > 0
+    assert planar18 + planar20 + greedy == 1
+    assert planar18 / 18 + planar20 / 20 == C and A > 3 * C
+    for d, raw in ((4, 1), (8, 2)):
+        intercept18 = F(13, 180) if d == 4 else F(1, 12)
+        intercept20 = F(13, 180) if d == 4 else F(4, 45)
+        for r in range(1, 12):
+            cost = planar18 * intercept18 + planar20 * intercept20 + greedy * p(r)
+            allowance = raw * (A - 3 * C) + B
+            allowance += sum(weight * priority_charge(mode, s, b, d, r)
+                             for (mode, s, b), weight in charges.items())
+            assert cost <= allowance, (d, r, cost, allowance)
+    for r in (1, 2, 3):
+        assert p(r) <= A + B - C * r and A >= C * r
+    assert F(1, 2) >= A + B
+    assert 2 * A == F(88334, 306315) < F(1381207, 4787325)
+    print(f"Priority and run inequalities verified. Factorial exponent {2 * A}.")
+
+
+if __name__ == "__main__":
+    check_original_run_bound()
+    check_priority_bound()
