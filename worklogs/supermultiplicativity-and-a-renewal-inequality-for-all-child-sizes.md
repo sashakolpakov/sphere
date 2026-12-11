@@ -28,6 +28,17 @@ A finite stock cannot yield an unbounded exponential rate by iterating this two-
 \]
 Take \(q\) large enough that \(h_n\) dominates every initial stock entry. Induction on a join tree bounds every certificate obtained by this inequality by \(h_N\). This comparison concerns what the inequality can prove from those inputs. Counting a disjoint union of outputs from different splits would supply an additional inequality.
 
+### The same rate holds at all sufficiently large sizes
+
+The limsup in the rate formula is a limit, even if its value is infinite. The census gives \(a_2,a_3>0\), so joining pieces of shifted sizes \(12\) and \(13\) supplies positive counts at all sufficiently large shifted sizes. Explicitly the integers \(132,\ldots,143\) can be written as \(12(11-j)+13j\), \(0\le j\le11\). Adding twelves covers every integer above them.
+
+Fix any child size \(m\ge2\) with \(a_m>0\) and set \(\mu_m=[216(m+10)a_m]^{1/(m+10)}\). For each residue \(r\) modulo \(m+10\), choose a positive seed \(a_{n_r}\) with \(n_r\equiv r\), using the interval \(122\le n_r\le m+131\). Every sufficiently large \(N\) of residue \(r\) is obtained by attaching \(k=(N-n_r)/(m+10)\) children. The telescoping inequality gives
+\[
+        a_N\ge {c_m\over N}\,\mu_m^{\,N},\qquad
+        c_m=\min_r n_r a_{n_r}\mu_m^{-n_r}>0 .
+\]
+Thus \(\liminf a_N^{1/N}\ge\mu_m\) for every stock size, and taking the supremum proves the claim. An unbounded sequence of certified stock rates would force growth faster than every fixed exponential at all sufficiently large sizes. Passing from a flagged one-vertex sphere to its unflagged triangulation costs at most \(24N\) flags, so the same conclusion would hold for the original sphere counts.
+
 ## The strongest two-piece bound for any list of unequal sizes
 
 Fix a list of \(k\) input sizes \(n_i\ge2\) and their counts. Put \(N=\sum_i(n_i+10)-10\). Among all orders, assignments of parent and child, and binary bracketings of these same inputs, the greatest lower bound obtained by iterating the displayed two-piece inequality is
