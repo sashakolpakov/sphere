@@ -1,0 +1,64 @@
+# Supermultiplicativity and a renewal inequality for children of all sizes
+
+Let \(a_n\) count one-vertex triangulations of \(S^3\) with a fully flagged tetrahedron, and let \(\lambda_1=\limsup a_n^{1/n}\). The [size-congruence join](size-congruences-for-unrestricted-one-vertex-sphere-centres.md) gives
+\[
+  (n+m+10)a_{n+m+10}\ge216(m+10)n a_n a_m \qquad(n\ge1,\ m\ge2).
+\]
+For \(b_{n+10}=216n a_n\), this is \(b_{(n+10)+(m+10)}\ge(1+10/m)b_{n+10}b_{m+10}\). Thus the normalized counts are supermultiplicative on shifted sizes at least 12. Log-convexity would assert \(a_n^2\le a_{n-1}a_{n+1}\), which is a different coefficient inequality.
+
+Put \(u_n=n a_n\). Attaching \(k\) children of one fixed size \(m\ge2\) gives
+\[
+ a_{n+k(m+10)}\ge \frac{n a_n}{n+k(m+10)}[216(m+10)a_m]^k .
+\]
+Here one iterates the numerical inequality, so no additional assertion about simultaneously reading the entire construction history is needed. Taking roots gives an exact supremum formula
+\[
+ \lambda_1=\sup_{m\ge2}[216(m+10)a_m]^{1/(m+10)} .
+\]
+Each term is a lower bound by the preceding iteration from a fixed positive stock; their limsup is \(\lambda_1\) by the definition of the rate. This also holds for an infinite rate. At the level of the two-piece inequality, finite exponential growth and failure of log-convexity are both possible. For example let \(c_n=4^{n+10}/(512\,2^{\lceil\log_2(n+10)\rceil})\). These positive integers lie between \(4^{n+10}/(1024(n+10))\) and \(4^{n+10}/(512(n+10))\). Substitution of the lower estimate on the left and the upper estimate on the right verifies the inequality for all \(n,m\), using \(216\cdot1024\le512^2\) and \(n(n+m+20)\le(n+10)(n+m+10)\). The adjacent ratios drop from four to two when \(n+10\) crosses a power of two. This example is a comparison sequence, independent of triangulation counts.
+
+## Giving every child size a geometric weight
+
+For a flagged child \(Q\) of size \(m\), install its two incoming pillows and keep the slit pairing closed. The resulting dual has \(m+4\) chambers. Root it at one of the two inner pillow chambers. In the dual call a pair of folds a candidate when it passes the [collar and arch-map tests](activating-old-folds-with-arbitrary-size-sphere-leaves.md) and deleting it leaves two components. Its away shore is the chamber set of the component missing the root. Each candidate avoids both inner pillow chambers. The choice between them does not affect a shore, since they have direct parallel edges.
+
+For a chamber \(x\) of the prepared child put \(j_Q(x)=\#\{\text{away shores containing }x\}\), with ordinary open component sets, excluding the two removed folds. Define
+\[
+ w_j(Q)=\#\{x:j_Q(x)=j\},\qquad W_{m,j}=\sum_{Q\text{ flagged of size }m}w_j(Q).
+\]
+Thus \(\sum_j w_j(Q)=m+4\), and \(w_0(Q)\ge4\). Every original fold pair leaves the four pillow chambers joined to one another. If the child has no folds then \(w_0(Q)=m+4\). Otherwise the score is still directly computable from its flagged table.
+
+For every \(j\ge0\), uniformly over unrestricted parent and child sizes, there is a coefficientwise renewal inequality
+\[
+        u_N\ \ge\ 432\sum_{n+m+10=N}u_n W_{m,j}.                     \tag{1}
+\]
+Prepare any of the \(2n\) faces in a flagged parent, join it to the incoming face of \(Q\) and insert the two arches. There are 216 registrations for each parent slot. Mark an additional chamber chosen among the \(w_j(Q)\) chambers. The original parent flag remains the root; unfolding it is part of the usual one-vertex inverse.
+
+In the output list the candidate shores away from the root that contain the additional mark. They are ordered by inclusion, by the [laminarity of the collared cuts](size-congruences-for-unrestricted-one-vertex-sphere-centres.md#a-test-on-the-entire-progression-with-no-size-cutoff-on-the-centre). The true pair is collared, and its away shore is the entire prepared child. The strictly smaller candidates containing the mark are precisely those counted by \(j_Q(x)\). To check this, any old pair in the parent can only retain or detach the entire mounted branch, since all its interior connections survive deletion of parent folds. A pair with just one true arch, or two old folds from different original bodies, cannot separate, by the [one-vertex join proof](arbitrary-size-leaves-on-one-vertex-sphere-centres.md). Finally, the local neighbours and maps of every two old child folds are the same as in the prepared child. The slit between the inner chambers is replaced by a network leading out to the parent. Its two ends already have two unaffected parallel connections, and none of its internal chambers is a neighbour of an old child fold. Thus the same pairs pass the collar and disconnection tests, with the same away chambers inside the child. In particular ties in cardinality require no choices. Taking the \((j+1)\)-st shore from the inside recovers the true pair even when \(j>0\) and earlier joins imitate it. Its arches and both pillows recover both full inputs and the registration. An output of size \(N\) has \(N\) choices for the extra chamber. This proves (1).
+
+For a finite or infinite stock, set \(K_j(z)=432\sum_m W_{m,j} z^{m+10}\). Multiplying (1) by \(z^N\) and summing gives \(U(z)\ge U(z)K_j(z)\) for \(U(z)=\sum_nu_nz^n\). At any finite positive radius \(R_1=1/\lambda_1\), monotone convergence gives \(K_j(R_1)\le1\). Therefore a finite stock with \(K_j(1/q)>1\) certifies \(\lambda_1>q\). All child sizes enter the same sum. The ranks are separate tests; a chamber marking does not also specify an unknown rank.
+
+More generally keep one marked chamber in each of \(k\) children, always using the same known rank. Take an unordered set of marks and decode at each one as above. Other branches are attached entirely on the parent side of its true seam. This gives
+\[
+ {N\choose k}a_N\ \ge\ 216^k
+ \sum_{n+m_1+\cdots+m_k+10k=N}
+     {2n\choose k}a_n\prod_{i=1}^k W_{m_i,j}.
+\]
+The canonical order of the occupied parent slots specifies which factor belongs to which leaf. A one-vertex sphere forgets its full flag in at most \(24N\) ways. These tests need geometric inventories with enough mass to exceed arbitrarily large proposed bases to prove superexponential growth for unflagged spheres.
+
+[Native rank checks on nested mixed-size stars](verify_mixed_leaf_shore_ranks.py)
+
+## Reading both pieces from the middle of the chain
+
+There is a joint estimate in which all depths can contribute to the very same output count. Let \(V_{m,j}\) be defined as \(W_{m,j}\) using only the \(m\) original child chambers for the mark. Thus \(u_m=\sum_j V_{m,j}\). Set \(N=n+m+10\). For each nonnegative integer \(s\) choose a pair of indices \(i_s+j_s=s\). Then
+\[
+ N a_N\ \ge\ 432
+ \sum_{n+m+10=N}\sum_{s\ge0} V_{n,i_s} V_{m,j_s}.                  \tag{2}
+\]
+One choice keeps \(i_{2r}=j_{2r}=r\), covering all the equal-depth products. The rule can use another pair for each odd total. At each fixed \(N\) the best right side selects a largest summed product on each diagonal.
+
+To see this, prepare the chosen exit face of the parent before mounting its child. Let \(i\) be the number of collared pairs separating the old root chamber from the inner pillow, excluding any pair deleting the root. Let \(j\) be the corresponding depth of the old marked chamber in the prepared child. The proof of (1) applies to each side separately. Both pairs of inner pillow chambers have parallel alternatives to their slit; replacing the slit by the opposite side changes neither the collar tests for old folds nor the partition of surviving old chambers. The entire output chain of candidate shores containing the extra mark therefore has length \(i+j+1\). Exactly \(j\) strictly smaller shores precede the true join. The decoder knows \(s\) by counting the chain and takes shore \(j_s+1\). It needs no index or size for either source.
+
+It remains to justify the symmetry factor in (2). In one unlabelled piece \(T\), fix an old chamber \(x\) and a physical face \(f\). The separation count between \(x\) and the inner pillow depends only on this incidence data and the original table. Changing the bank or corner order at \(f\) exchanges the guard names or parameter coordinates. It leaves the prepared dual graph up to an isomorphism fixing the old chambers, and the surviving old folded face maps do not change. The only candidate folds are in old chambers. A fold pair deleting \(x\) contributes zero in both readings. There are 24 flags on \(x\) for the parent interpretation and 12 flags designating \(f\) for the child interpretation. Dividing both counts by \(|\operatorname{Aut} T|\) is exact since flags rigidify a connected table. Thus there are \(2V_{n,i}\) flagged parent and exit choices at depth \(i\), and \(V_{m,j}\) flagged children bearing an original mark at depth \(j\). Multiplying by the 216 registrations gives (2). In particular for \(V_j(z)=\sum_m V_{m,j}z^m\) and \(0<z<R_1\),
+\[
+ U(z)\ \ge\ 432z^{10}\sum_{s\ge0}\max_{i+j=s} V_i(z)V_j(z).
+\]
+For each fixed \(z\) choose the maximizing indices before applying (2). The sum is bounded by the full convolution \(U(z)^2\). The gain depends on how much of the two stocks lies at jointly decodable depths. Establishing a diverging growth rate still requires controlling these inventories.
