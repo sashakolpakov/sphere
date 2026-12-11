@@ -1,10 +1,11 @@
 """Open native twin repairs before a rank cut; retain the two extremal transition fragments."""
 
+from collections import Counter
 from itertools import pairwise
 from random import Random
 
 from alternating_high_cuff_paths import cuff_trees
-from verify_rare_switch_window_repairs import Arc, stock, treeselect, visible
+from verify_rare_switch_window_repairs import Arc, stock, visible
 
 
 def run(chronology):
@@ -18,6 +19,8 @@ def run(chronology):
         return [Arc(chronology[a-1] if a else 0, chronology[b-1] if b else 0,
                     tuple(hits), j) for j, (a, b, hits) in enumerate(arcs, 1)]
     totals = dict(nodes=0, twins=0, hits=0, bridges=0, stub_deletions=0)
+    switch_owners, green_owners = set(), set()
+    red_material = Counter()
     def side(x, mid):
         rank = 2*x[1] if isinstance(x, tuple) else 2*x if x > 0 else -x if x < 0 else 2*n+2
         return rank > 2*mid+1
@@ -35,6 +38,9 @@ def run(chronology):
         assert [(r.a,r.b) for r in sorted(reals,key=lambda r:times.index(r.a))] == list(pairwise(times))
         switches = [r for r in reals if side(r.a,mid)!=side(r.b,mid)]
         assert switches
+        for r in switches:
+            assert r.name not in switch_owners
+            switch_owners.add(r.name)
         paid, hit_owners = {}, {h:r for r in reds for h in r.hits}
         for child in current:
             for a,b in pairwise(child):
@@ -42,7 +48,10 @@ def run(chronology):
                     continue
                 assert b==a+1 and a%2
                 green=next(g for g in greens if (g.a,g.b)==(a,b))
-                assert len(green.hits) <= 4
+                assert green.name not in green_owners
+                green_owners.add(green.name)
+                assert len(green.hits) <= 2
+                red_material.update(hit_owners[h].name for h in green.hits)
                 assert all(hit_owners[h] in switches for h in green.hits)
                 for x in (a,b,*green.hits):
                     assert x not in paid
@@ -106,11 +115,17 @@ def run(chronology):
                 green_halves[k].append(s)
         totals['nodes']+=1
         totals['bridges']+=len(bridges)
+        red_material.update(r.name for r in bridges)
+        midpoint_green=[g for g in gs if side(g.a,mid)!=side(g.b,mid)]
+        assert len(midpoint_green)==1
+        assert midpoint_green[0].name not in green_owners
+        green_owners.add(midpoint_green[0].name)
         for k,(l,h) in enumerate(((lo,mid),(mid+1,hi))):
             rr,gg=visible(red_halves[k],green_halves[k])
             assert len(rr)==len(gg)==len(atoms[k]) + len({x for a in gg for x in (a.a,a.b)}-set(atoms[k]))-1
             descend(l,h,atoms[k],rr,gg)
     descend(1,n,chronology,convert(red_native),convert(green_native))
+    assert max(red_material.values(),default=0)<=3
     return totals
 
 
