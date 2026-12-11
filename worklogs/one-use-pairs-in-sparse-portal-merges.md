@@ -36,3 +36,22 @@ For a low interruption take \(a_lW\) as the new private basis variable, so the n
 In particular the final word inventory is at most the sum of the displayed transformed leaf costs plus twice the number of interruptions. Substituting for \(y_l\) can lengthen both actives in its own leaf and the older private letters in later substitutions. The one-use property does not bound that sum. In the caterpillar an \(o(\log n)\) mean final geometric price per donor on factorially many distinct choices would suffice. The combinatorial inverse and the bounded detours alone do not give this estimate.
 
 The [one-use verifier](verify_one_use_portal_pairs.py) checks the exact counting recurrence through depth fourteen, all 24 orders and inverses for three donors chosen among four reservoir pairs, the two triangular requests and the final inventory inequality. It also compiles three of the jointly rebased certificates into physical sphere diagrams.
+
+## Exact price from the two ends of one prefix per donor
+
+In the unbalanced construction use an alternative starting certificate. Give the reservoir's 2n entries distinct unit actives. Give donor t two independent unit actives y_t,z_t. Start *all* suffixes empty. Each individual input has identical natural and outer products and its actives form a basis. Write p_t for the selected reservoir pair and put
+
+    G_t = product of y_s over s<t with p_s<p_t, in chronological order,
+    H_t = G_t y_t.
+
+For any common free-basis change β on the k letters y, extended by the identity on the other generators, the exact final physical word inventory is
+
+    W_β = 6n+3k + 4 Σ_t |β(y_t)| + Σ_t (|β(G_t)| + |β(H_t)|).
+
+To see this, write P_i for the chronological product over all s with p_s≤i. The suffixes on the first and second members of reservoir pair i are P_(i−1) and P_i. They acquire y_s on the right exactly when they are after the s-th insertion. At the first member of donor t, the suffix is F_t, the chronological product of later y_s with p_s<p_t. It starts empty and acquires exactly these later letters. For i=p_t we have P_(i−1)=G_t F_t and P_i=H_t F_t. Thus the two neutral costs at its selected pair are exactly |β(G_t)| and |β(H_t)|. Every other internal reservoir transition costs zero.
+
+The terminal donor entries have suffixes y_(t+1)…y_k. Including the transition out of the last reservoir pair and the final empty endpoint, the travel here is Σ|β(y_t)|. The active cost is 4n+2k+2Σ|β(y_t)|. The initial suffix is empty and the outer product starts with the 2n private reservoir letters followed by y_1 z_1 … y_k z_k. The private z_t separate the transformed y's, giving baseline 2n+k+Σ|β(y_t)|. This proves the formula, including arbitrary cancellations within the new basis. With β the identity this is 6n+8k plus twice the number of increasing pairs in the list p.
+
+The H_t themselves form a free basis by chronological triangularity. Also y_t=G_t⁻¹H_t, so the variable part of W_β lies between the total length of the 2k prefix endpoints β(G_t),β(H_t) and five times that total. All we need in this chart for the factorial family k=n is an unbounded ratio of log stock size to n plus the optimized endpoint length. This asks how cheaply a basis can lay out the two endpoints of each chronological prefix; there are no further terms from the earlier merges. The optimum of the exact weighted formula is computable by ordinary based Whitehead cuts, giving the original y words weight four and each endpoint weight one. [Based tuple minimization](minimal-portal-fillings-have-two-tree-contours.md)
+
+The [prefix checker](verify_single_use_donor_prefixes.py) compares the exact inventory in two bases with 409 successive native assemblies and compiles twelve disk systems.
