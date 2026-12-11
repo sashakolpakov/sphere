@@ -64,7 +64,7 @@ def spine(tree, axis):
     return length
 
 
-def expand(host, root, assignments):
+def expand(host, root, assignments, allow_loops=False):
     """Keep original site and tree roles as addresses before encoding to integers."""
     graph = {(v,): [(row[v],) for row in host] for v in range(len(host[0]))}
 
@@ -72,7 +72,8 @@ def expand(host, root, assignments):
         if tree is None:
             return
         succ = graph.pop(slot)
-        assert slot not in succ
+        assert allow_loops or slot not in succ
+        succ = [(*slot, 1 << i) if target == slot else target for i, target in enumerate(succ)]
         for row in graph.values():
             for i, target in enumerate(row):
                 if target == slot:
@@ -100,7 +101,7 @@ def groups(rows):
     return result
 
 
-def terminal_provenance(rows, root):
+def terminal_provenance(rows, root, allow_loops=False):
     """Follow every reduction order, recording final partitions and external arc IDs."""
     base = groups(rows)
     origins = tuple(tuple((v, i) if base[v] != base[y] else None
@@ -109,7 +110,7 @@ def terminal_provenance(rows, root):
 
     def descend(current, root_pos, weights, arc_ids):
         size = len(current[0])
-        options = [s for s in occurrences(current, True)
+        options = [s for s in occurrences(current, True, boundary_loops=allow_loops)
                    if root_pos not in s and size-len(s) >= 2]
         if not options:
             order, ids = [root_pos], {root_pos: 0}
@@ -126,9 +127,19 @@ def terminal_provenance(rows, root):
             cap = len(keep)
             next_rows, next_arcs = [], []
             for i, row in enumerate(current):
-                port, = [v for v in cut if row[v] not in cut]
-                next_rows.append(tuple([ids.get(row[v], cap) for v in keep] + [ids[row[port]]]))
-                next_arcs.append([arc_ids[i][v] for v in keep] + [arc_ids[i][port]])
+                ports = [v for v in cut if row[v] not in cut]
+                succ = [ids.get(row[v], cap) for v in keep]
+                ancestry = [arc_ids[i][v] for v in keep]
+                if ports:
+                    port, = ports
+                    succ.append(ids[row[port]])
+                    ancestry.append(arc_ids[i][port])
+                else:
+                    assert allow_loops and sum(row[v] == v for v in cut) == 1
+                    succ.append(cap)
+                    ancestry.append(None)
+                next_rows.append(tuple(succ))
+                next_arcs.append(ancestry)
             together = groups(next_rows)
             mass = [weights[v] for v in keep] + [frozenset.union(*(weights[v] for v in cut))]
             mass = [frozenset.union(*(mass[v] for v in g)) for g in together]

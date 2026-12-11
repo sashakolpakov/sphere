@@ -41,7 +41,7 @@ def splice(host, slot, donor, cap):
     return tuple(rows), ids
 
 
-def occurrences(moves, check_inverse):
+def occurrences(moves, check_inverse, boundary_loops=False):
     """Find induced Q_d minus its origin by propagating every possible chart."""
     size = len(moves[0])
     chart = range(1, 1 << len(moves))
@@ -66,7 +66,9 @@ def occurrences(moves, check_inverse):
                 if y:
                     if row[v] != address[y] or back[v] != address[y]:
                         break
-                elif row[v] in cells or back[v] in cells:
+                elif (row[v] in cells or back[v] in cells) and not (
+                    boundary_loops and row[v] == back[v] == v
+                ):
                     break
             else:
                 continue
