@@ -35,7 +35,7 @@ def grow(tri,shape,frozen):
     return l
 
 
-def access_chart(n=24,green=12):
+def access_chart(n=24,green=12,finish=attach_and_register):
     assert n>=12 and 7<green<n-1
     f,z,w='front','maintained','rear'
     labels=[]; rows={}
@@ -129,6 +129,9 @@ def access_chart(n=24,green=12):
             if key in face_slots:join(port,face_slots.pop(key))
             else:face_slots[key]=port
     assert set(face_slots)=={frozenset((a,b,fl)),frozenset((a,b,fr))}
+    te.setDescription('green final bank')
+    old_red=ports[frozenset((1,2,('sweep',1)))]
+    old_red[0].setDescription('archived red '+str(old_red[1].index(1))+' '+str(old_red[1].index(2)))
     assert tri.isBall()
     # Close the two original red spoke banks to their one native edge.
     left=ports[frozenset((1,2,('sweep',1)))];right=ports[frozenset((6,7,('sweep',6)))]
@@ -138,7 +141,7 @@ def access_chart(n=24,green=12):
     assert tri.isSolidTorus()
     edge=short_middle(tri,edge,3)
     out=[]
-    refill(tri,edge,2,check_rear_copies=lambda mesh,fixed:out.extend(attach_and_register(mesh,fixed)))
+    refill(tri,edge,2,check_rear_copies=lambda mesh,fixed:out.extend(finish(mesh,fixed)))
     return tuple(out)
 
 
