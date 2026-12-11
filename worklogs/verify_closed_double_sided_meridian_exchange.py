@@ -9,7 +9,8 @@ from verify_sparse_fan_towers import ladder
 from verify_local_meridian_fan_edits import R
 
 
-def cap_exterior(mesh,face_edge):
+def cap_exterior(mesh,face_edge,rim_words=((2,3,4,5),)):
+    capped_rows={row for word in rim_words for row in word}
     tri=R.Triangulation3(mesh)
     anchor=face_edge.embedding(0)
     e_mark=(anchor.tetrahedron().index(),anchor.vertices()[0],anchor.vertices()[1])
@@ -17,7 +18,7 @@ def cap_exterior(mesh,face_edge):
     for te in tri.tetrahedra():
         if not te.description().startswith('material '):continue
         a,_,u,v,_=map(int,te.description().split()[1:])
-        if a in (2,3,4,5):
+        if a in capped_rows:
             eid=te.edge(R.Edge3.edgeNumber[u][v]).index()
             rim[eid]=a,te.vertex(u).index(),te.vertex(v).index()
     old={};inc=defaultdict(list)
@@ -44,7 +45,7 @@ def cap_exterior(mesh,face_edge):
             else:orientation[g]=s;q.append(g)
     cones={}
     for f,(t,p,_) in old.items():
-        te=tri.newTetrahedron();te.setDescription(f'X face {f}')
+        te=tri.newTetrahedron();te.setDescription(f'X face {f} on {tri.tetrahedron(t).description()}')
         te.join(3,tri.tetrahedron(t),p);cones[f]=te
     cap={}
     for eid,pair in inc.items():
@@ -60,11 +61,13 @@ def cap_exterior(mesh,face_edge):
             assert nodes[b]==end
             side=orientation[f]*parity(i,a,b)
             te=tri.newTetrahedron();cap[side,key]=te
+            te.setDescription(f'private-cap {side} {key}')
             te.join(2,cones[f],R.Perm4(a,b,i,3))
-    for a,b in zip((2,3,4,5),(3,4,5,2),strict=True):
-        for side in (-1,1):
-            cap[side,a].join(0,cap[side,b],R.Perm4(1,0,2,3))
-        cap[-1,a].join(3,cap[1,a],R.Perm4())
+    for word in rim_words:
+        for a,b in pairwise([*word,word[0]]):
+            for side in (-1,1):
+                cap[side,a].join(0,cap[side,b],R.Perm4(1,0,2,3))
+            cap[-1,a].join(3,cap[1,a],R.Perm4())
     assert tri.isValid() and tri.isSphere()
     t,a,b=e_mark
     return tri,tri.tetrahedron(t).edge(R.Edge3.edgeNumber[a][b]),cones[min(cones)].vertex(3).index()
@@ -90,19 +93,27 @@ def old_chart(edge,X):
     return labels,names
 
 
-def refill_closed(tri,edge,X,h):
+def refill_closed(tri,edge,X,h,auxiliary=None,inspect=None,*,return_mesh=False):
     source,names=old_chart(edge,X)
     m=len(names)
-    assert m==2*h+4 and names[m-1]==X
+    if auxiliary is not None and names[0]==auxiliary:
+        convert=lambda j:(m-2-j)%m if isinstance(j,int) else j
+        source={i:[convert(v) for v in lab] for i,lab in source.items()}
+        names={convert(j):v for j,v in names.items()}
+    assert m==2*h+4+int(auxiliary is not None) and names[m-1]==X
+    if auxiliary is not None:assert names[m-2]==auxiliary
     left=list(range(h))
-    right=list(range(m-2,m-h-2,-1))
+    right=list(range(2*h+2,h+2,-1))
     t,s,tt=h,h+1,h+2
     assert names[t]==names[tt]
     polygon=ladder(left,right,t)+[(t,s,tt),(t,tt,right[-1]),(left[0],right[0],m-1)]
+    if auxiliary is not None:polygon.append((right[0],m-2,m-1))
     newcells=[(end,*f) for end in ('c','d') for f in polygon]
     new,ports=triangulation(newcells)
     outside={te.index():new.newTetrahedron() for te in tri.tetrahedra() if te.index() not in source}
-    for j,v in outside.items():v.setDescription(f'outside {j}')
+    for j,v in outside.items():
+        label=tri.tetrahedron(j).description()
+        v.setDescription(f'outside {j} {label}'.strip())
     def newface(t,i):
         if t in outside:return outside[t],i,list(range(4))
         old=source[t]
@@ -137,8 +148,27 @@ def refill_closed(tri,edge,X,h):
         rung,=[e for e in candidates if e.degree()==4 and all(not a.tetrahedron().description() for a in e.embeddings())]
         assert new.collapseEdge(rung)
     assert new.isValid() and new.isSphere()
-    assert len({te.edge(R.Edge3.edgeNumber[a][b]).index() for te,a,b in pre_external})==1
-    assert new.size()-tri.size()==-2*h
+    fx={te.edge(R.Edge3.edgeNumber[a][b]).index() for te,a,b in pre_external}
+    assert len(fx)==(1 if auxiliary is None else 2)
+    assert new.size()-tri.size()==-2*h+int(auxiliary is not None)
+    if inspect is not None:
+        amarks={}
+        for lab in ('c','d',m-2):
+            matched=None
+            if lab in ('c','d'):
+                for te in tri.tetrahedra():
+                    if te.index() in source:
+                        actual=te.vertex(source[te.index()].index(lab)).index();break
+            else:actual=auxiliary
+            for te in tri.tetrahedra():
+                if te.index() in outside:
+                    for k in range(4):
+                        if te.vertex(k).index()==actual:matched=outside[te.index()],k;break
+                if matched is not None:break
+            assert matched is not None
+            amarks[lab]=matched
+        inspect(new,fx,amarks)
+    if return_mesh:return new,fx
     return new.size(),len(pre_external)
 
 
@@ -153,3 +183,37 @@ if __name__=='__main__':
         size,count=refill_closed(mesh,edge,X,h)
         assert size-orig.size()==6
         print(h,orig.size(),mesh.size(),size,count,'unchanged outer fan incidences')
+
+
+def single_exterior_lane(h=2,depth=5):
+    """Return the closed postfold sphere, two FX edges and c,b,d lane witnesses."""
+    original,edge=fixture(h,archive_depth=depth,mark_terminal_rim=True)
+    edge=short_middle(original,edge,h+1)
+    tri,edge,X=cap_exterior(original,edge)
+    chart,positions=old_chart(edge,X)
+    last=len(positions)-1
+    target=next(te for te in tri.tetrahedra()
+                if te.index() in chart and {last-1,last}<=set(chart[te.index()]))
+    anchor=next(em for em in edge.embeddings() if em.tetrahedron()!=target)
+    bank,ca,da=anchor.tetrahedron(),anchor.vertices()[0],anchor.vertices()[1]
+    xrow,xi=next((te,i) for te in tri.tetrahedra() if te!=target for i in range(4) if te.vertex(i).index()==X)
+    assert tri.pachner(target)
+    newcells={te.index() for te in list(tri.tetrahedra())[-4:]}
+    b,=[v.index() for v in tri.vertices() if {em.tetrahedron().index() for em in v.embeddings()}==newcells]
+    result=[]
+    def record(mesh,fx,marks):
+        bi,=set(marks)-{'c','d'}
+        vertices=[marks[k][0].vertex(marks[k][1]).index() for k in ('c',bi,'d')]
+        lanes=[]
+        for u,v in pairwise(vertices):
+            e,=[edge for edge in mesh.edges() if {edge.vertex(j).index() for j in (0,1)}=={u,v}]
+            assert e.degree()==2
+            lanes.append(e.index())
+        result.extend((mesh,tuple(sorted(fx)),tuple(vertices),tuple(lanes)))
+    refill_closed(tri,bank.edge(R.Edge3.edgeNumber[ca][da]),xrow.vertex(xi).index(),h,b,record)
+    return tuple(result)
+
+
+if __name__=='__main__':
+    mesh,fx,_,_=single_exterior_lane()
+    print('upper red lane survives with two true FX directions of degrees',*[mesh.edge(i).degree() for i in fx])

@@ -4,7 +4,7 @@ from verify_folded_rear_meridian_seam import fixture, refill
 from verify_local_meridian_fan_edits import join
 
 
-def short_middle(tri,edge,h):
+def short_middle(tri,edge,h,*,genus=1):
     em=list(edge.embeddings()); m=len(em)
     ordered=[[e.vertices()[k] for k in range(4)] for e in em]
     if m>1 and em[0].tetrahedron().adjacentTetrahedron(ordered[0][2])!=em[1].tetrahedron():
@@ -53,7 +53,7 @@ def short_middle(tri,edge,h):
     assert top_edge.isBoundary() and not archive_edge.isBoundary()
     assert top_edge.degree()==2*h
     assert archive_edge.degree()==m-2*h+4
-    assert tri.isValid() and tri.isOrientable() and tri.isSolidTorus()
+    assert tri.isValid() and tri.isOrientable() and tri.recogniseHandlebody()==genus
     return top_edge
 
 
