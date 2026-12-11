@@ -71,3 +71,10 @@ if __name__=='__main__':
         assert final-old==4-2*h
         assert final-base.size()==4
         print(f'height {h}, original middle {old_middle}: {base.size()} -> {old} -> {tri.size()} -> {final}')
+        # Move the same pillow one angular slot farther back on both sides,
+        # leaving the two occurrences of the common owner visible to the fold.
+        tri,edge=fixture(h,archive_depth=depth)
+        e=short_middle(tri,edge,h+1)
+        middle,final=refill(tri,e,h,check_rear_copies=True)
+        assert middle==3 and final-base.size()==6
+        print(f'  Retained terminal-owner copies are distinct and adjacent in the surviving pole link; net +6.')

@@ -53,7 +53,7 @@ def fixture(h, do_split=True, archive_depth=0):
     return tri,left[0].edge(R.Edge3.edgeNumber[a][b])
 
 
-def refill(tri,edge,h,require_folded=True):
+def refill(tri,edge,h,require_folded=True,check_rear_copies=False):
     # Regina orders embeddings along the true interval link. Its third/fourth
     # local vertices run in the interval direction, up to one common reversal.
     embeddings=list(edge.embeddings())
@@ -136,6 +136,19 @@ def refill(tri,edge,h,require_folded=True):
         assert rung.degree()==(4 if j else 2)
         assert new.collapseEdge(rung)
         assert new.isSolidTorus()
+    if check_rear_copies:
+        # This actual tetrahedron survives the rung collapses. Two different
+        # edges to the same true owner meet one edge in the surviving pole link.
+        p,q=middle[0],middle[-1]
+        assert physical_link[p]==physical_link[q]
+        labels=('c',p,q,right[-1])
+        i=newcells.index(labels)
+        cell=next(t for t in new.tetrahedra() if t.description()==str(i))
+        assert cell.vertex(1)==cell.vertex(2)
+        assert cell.vertex(3)!=cell.vertex(1)
+        e0=cell.edge(R.Edge3.edgeNumber[3][1])
+        e1=cell.edge(R.Edge3.edgeNumber[3][2])
+        assert e0!=e1
     return len(middle), new.size()
 
 

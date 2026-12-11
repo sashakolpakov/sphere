@@ -18,3 +18,13 @@ The [checker](verify_short_middle_meridian_pillow.py) restores an actual meridia
  (254,260,264,258),\quad (574,584,588,578).
 \]
 The middle directions include genuinely repeated old vertices in all these examples. An all-depth sphere bound also needs the cost of the original and surviving towers and the physical realization of the complete edit sequence.
+
+## Retaining adjacency between the two directions of the common terminal pole
+
+Suppose the first and last middle occurrences have one true name \(t\) distinct from the bank endpoints and all private poles. Assume that the designated triangles \(cdt\) are distinct physical triangles. Place the four-cell pillow one position farther back on each side, at those two occurrences. In the parameter ball its two terminal names label different corners. The exterior identifications restore their common true name. Subdivision of the new parameter edge between them gives a fresh vertex \(s\), so each finished pillow tetrahedron meets just one of the two terminal corners. The same relative-ball proof holds. The retained front middle now reads \(t_{\mathrm L},s,t_{\mathrm R}\); the interior parallel edge takes the former middle. The supported slit, pillow and fold have total size change \(2h+4+(3-2h-1)=6\).
+
+In the front ladder with the first middle occurrence as pivot, the final triangle on its right side is
+\[
+   (t_{\mathrm L},t_{\mathrm R},R_{h-1}).
+\]
+Its two cones from the bank endpoints contain no contracted rung and survive. The deepest collapse identifies the old edge \(L_{h-1}t_{\mathrm L}\) with the new diagonal \(R_{h-1}t_{\mathrm L}\). The other edge \(R_{h-1}t_{\mathrm R}\) is the original right-bank edge. Consequently, if these bank directions remain different at the merged pole, they are joined by an edge in its true vertex link. The true edge under that link edge is a loop at \(t\). This incidence records both sector owners at distance one and preserves their distinction through an arbitrarily long intervening archive. It gives no shortcut from an arbitrary third sector. The checker above repeats all four solid-torus tests with this position of the pillow, verifies that the two surviving directions are physically distinct and adjacent, and checks the final increment of six.
