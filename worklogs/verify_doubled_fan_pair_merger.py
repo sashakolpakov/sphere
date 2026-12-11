@@ -1,6 +1,10 @@
 """Independent occurrence-level check of the doubled five-triangle merger."""
 from collections import defaultdict
-import regina as R
+
+try:
+    from regina import engine as R
+except ImportError:
+    import regina as R
 
 
 def join_named(tri, names, first, second, rename=None):
