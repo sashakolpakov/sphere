@@ -38,7 +38,11 @@ def conjugacy_classes(group, conjugation, size):
         yield p, stabilizer
 
 
-def count(n):
+def simple_cap(rows, i):
+    return len({p[i] for p in rows}) == 4
+
+
+def count(n, port_filter=simple_cap):
     perms = list(permutations(range(n)))
     ids = {p: i for i, p in enumerate(perms)}
     inverses = [inverse(p) for p in perms]
@@ -79,7 +83,7 @@ def count(n):
                 assert n % len(zabc) == 0
                 all_rooted += n // len(zabc)
                 all_unrooted += 1
-                ports = [i for i in range(n) if len({p[i] for p in rows}) == 4]
+                ports = [i for i in range(n) if port_filter(rows, i)]
                 if not ports:
                     continue
                 # A black-heavy shore with k black sites and k-1 whites has
