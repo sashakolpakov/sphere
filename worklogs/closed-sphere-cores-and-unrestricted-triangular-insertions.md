@@ -61,3 +61,23 @@ There is also a universal restriction from a fully simplicial subfamily. In a fi
                z^3(1+D(z))^6\le 27/256\qquad(0<z<R). \tag{5}
 \]
 This is an explicit necessary condition for a finite supersolution at the least fixed point.
+
+In fact the additive difference in (4) tends to zero:
+\[
+                         0\le T-Q=O(1/Q)\qquad (Q\to\infty). \tag{6}
+\]
+Two features improve the estimate. The [all-manifold count](../sharp-multiscale-planar-links.md) bounds \(b_n\le(Cn^{1/3})^n\), including the polynomial cost of a flag in \(C^n\). Also, no single-tetrahedron face qualifies for \(D\). In a single tetrahedron, the two paired faces have the same multiset of true vertices. Therefore the omitted corners in each pair represent the same vertex; there are at most two true vertices in all.
+
+Take \(u=K/Q^2\), \(w=(1-H\log Q/Q^3)/Q\), and \(z=w/(1+u)^2\), with absolute constants chosen large enough. Bound the positive-rim right side in (1) by \(\sum_{2\le n\le L}c_nw^n\). Sizes two through six contribute \(O(Q^{-2})\). Up to \(Q\), the terms from seven on are bounded by the tail of a geometric series with ratio \(C Q^{-2/3}\). From \(Q\) up to \((Q/(2C))^3\) use ratio \(1/2\). Above this threshold use \(c_n\le Q^n\); the geometric tail has size at most \(O(Q^3)\exp(-H\log Q/(8C^3))\). Choose \(H\) large enough to make this \(O(Q^{-3})\), then \(K\) to bound the sum by \(u\). The other right side in (1) has the additional \(n=1\) term and is still below 1. Consequently \(T\le1/z=Q+O(1/Q)\). The finite-cutoff estimate for the [smaller class defined using signed edge words](splitting-matched-singular-triangles-in-sphere-tables.md) also applies to one-vertex spheres.
+
+## Insertions on folded faces of highly connected dual graphs
+
+There is a separate lower inequality even on faces where all three corners agree. Let \(H_4\) count flagged sphere triangulations whose dual graph has no two-edge cut. Then
+\[
+                      B(z)\ \ge\ H_4\bigl(z(1+D(z))^2\bigr)
+\]
+coefficientwise. No restriction on the true vertices or physical edges of a parent face is needed. Insert a framed slit ball on each chosen face of the parent. To see sphere preservation at a folded site, first attach the incoming ball along one triangular bank of the *parameter* tetrahedron. This again gives a ball with the same parametrized four-triangle boundary; reapply the original face maps. Iterate at the other sites. This also allows self-adjacent tetrahedra.
+
+In the final dual graph find the class of the marked tetrahedron under inseparability by at most two edges. This is precisely the original set of tetrahedra. Between any two distinct original tetrahedra the parent supplies at least three edge-disjoint paths, since its dual is connected and every cut has even size. Each use of a replaced edge can follow a path through its own connected inserted ball from bank to bank. The lifted paths are still edge-disjoint. Conversely the two boundary face pairings separate each entire insertion from the marked tetrahedron. The components outside the recovered class are the individual balls. Read their two boundary charts in their own face tables, where the three boundary vertices and edges are distinct. Matching these charts restores every parent face and shows which framed ball it received. Canonical bank and corner orders from the recovered parent flag distinguish all choices, proving the inequality.
+
+When the parent has one true vertex, restrict the children to the series \(D_3\) of eligible flagged spheres with exactly three true vertices. Their slit balls have no interior vertex. The output still has one true vertex. Thus the same zero-cost insertion gives \(A_1(z)\ge H_{4,1}(z(1+D_3(z))^2)\) for the corresponding one-vertex series. These inequalities describe actual sphere counts; controlling the highly connected inputs under further composition remains necessary to obtain unbounded growth from this construction.
