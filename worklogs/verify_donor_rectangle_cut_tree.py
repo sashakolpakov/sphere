@@ -3,6 +3,7 @@
 from collections import defaultdict
 from heapq import heappop, heappush
 from itertools import combinations, permutations
+from random import Random
 
 from verify_dual_portal_cocore_words import evaluate
 from verify_portal_whitehead_orbits import best_move, images_for_move
@@ -110,6 +111,54 @@ def check(p, native=False):
         compile_certificate([j + 1 for j in order], changed)
 
 
+def check_inflation(depth, seed):
+    rng = Random(seed)
+    next_name = 0
+    weight = 1
+    tree = []
+
+    def build(level):
+        nonlocal next_name, weight
+        if not level or rng.randrange(5) == 0:
+            next_name += 1
+            return [next_name], [next_name], next_name
+        arity = rng.randint(2, 4)
+        children = [build(level - 1) for _ in range(arity)]
+        rank_order = rng.sample(range(arity), arity)
+        local_rank = {child: j for j, child in enumerate(rank_order)}
+        for b in range(1, arity):
+            a = rng.randrange(b)
+            tree.append((children[a][2], children[b][2]))
+            weight += 2 * (local_rank[a] > local_rank[b])
+            for j, (points, _, _) in enumerate(children):
+                above_a = a < j and local_rank[a] < local_rank[j]
+                above_b = b < j and local_rank[b] < local_rank[j]
+                if above_a != above_b:
+                    weight += 2 * len(points)
+        maxima = [
+            i
+            for i in range(arity)
+            if all(local_rank[j] < local_rank[i] for j in range(i + 1, arity))
+        ]
+        return (
+            [x for t, _, _ in children for x in t],
+            [x for j in rank_order for x in children[j][1]],
+            children[rng.choice(maxima)][2],
+        )
+
+    time, ranks, root = build(depth)
+    position = {x: i for i, x in enumerate(ranks)}
+    upper = {
+        x: {y for y in time[i + 1 :] if position[x] < position[y]}
+        for i, x in enumerate(time)
+    }
+    assert not upper[root] and len(tree) == len(time) - 1
+    actual = 1
+    for a, b in tree:
+        actual += len(upper[a] ^ upper[b]) + len((upper[a] | {a}) ^ (upper[b] | {b}))
+    assert actual == weight
+
+
 if __name__ == "__main__":
     total = native = 0
     for n in range(1, 7):
@@ -118,6 +167,9 @@ if __name__ == "__main__":
             check(p, physical)
             total += 1
             native += physical
+    for depth in range(1, 6):
+        for seed in range(40):
+            check_inflation(depth, seed)
     print(
         f"{total} Hamming trees checked on the grid and in free bases, {native} native disk compilations"
     )

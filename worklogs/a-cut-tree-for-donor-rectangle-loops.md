@@ -44,3 +44,17 @@ Along any ordering of all the point vectors starting at \(*\), the sum of the Ha
 For any stock \(\mathcal P_n\) with \(M(p)\le L_n\) throughout, the [inverse of the single-use construction](one-use-pairs-in-sparse-portal-merges.md) loses only polynomial multiplicity when flags are forgotten. Pigeonholing the output size also costs only a polynomial in \(n+L_n\). Thus \(\log |\mathcal P_n|/(n+L_n)\to\infty\) suffices for the requested sphere bound. The metric and its native realization hold for every permutation. An asymptotic count giving this diverging ratio remains to be established.
 
 The [checker](verify_donor_rectangle_cut_tree.py) reconstructs the exact tree weights through nearest-terminal regions on an embedded grid. It also obtains a based free-group change of coordinates meeting the stated length bound independently by Whitehead moves for every permutation through size six (873 in total), and compiles ten resulting native disk systems.
+
+## Unequal blocks at arbitrary depth
+
+An inflation replaces each point of a permutation by a nonempty block, contiguous in each coordinate order, whose internal permutation can be chosen separately. Suppose a hierarchy of such inflations has \(n\) final points. At each internal node \(v\), choose any tree \(T_v\) on its children. Let \(s_{v,j}\) denote the final size of child \(j\), let \(c_{v,j}\) count the edges of \(T_v\) with exactly one endpoint strictly below \(j\) in the local permutation, and let \(k_v\) count the edges with incomparable endpoints. Then one explicit spanning tree of the final membership vectors has weight
+
+\[
+             1+2\sum_v k_v+2\sum_{v,j} s_{v,j}c_{v,j}.
+\]
+
+To build it, choose a maximal representative of every block, starting with the leaves. At each node use the representative of a maximal child for the node's own representative. Realize every edge of \(T_v\) by joining the representatives of its two children. These edges give a tree on all original points. Join the final representative to the outside vertex at cost one.
+
+For representatives in different children at \(v\), all strict upper memberships outside the node coincide. Inside their respective blocks the representatives have no strict successors. The strict upper set of either representative inside the node is therefore exactly the union of all blocks above its child. Their Hamming distance is twice the sum of the sizes of the blocks present on just one side, plus two if the children are incomparable. Summing first over children proves the formula, with no factor from the depth of the hierarchy.
+
+One may minimize independently over the local trees. A child at a minimal point has \(c_{v,j}=0\) for every tree. Thus a block of arbitrary size can occupy that point without adding a size-dependent cost at this node. For the other children the multiplier is the cut of their strict predecessor set, whose size is known at that node. For a hierarchy with distinct recoverable permutations, inserting the resulting tree weight in the [square-root sphere bound](annular-sector-compression-for-donor-cut-trees.md) prices all these choices together.
