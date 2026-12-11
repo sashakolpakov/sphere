@@ -88,7 +88,7 @@ def shortest(graph, start, end):
     raise AssertionError("the old cut surface disconnected")
 
 
-def insert_history(perm, when=None):
+def build_insertions(perm, when=None):
     """Maintain actual disk chord matchings, and price fresh paths before insertion."""
     strands = {0: []}
     chords = [[], []]
@@ -163,6 +163,11 @@ def insert_history(perm, when=None):
             cur = partners[s][cur]
         assert (cur, s, read) == (pivot, 0, word)
     assert not unseen
+    return strands, chords, total, longest
+
+
+def insert_history(perm, when=None):
+    _, _, total, longest = build_insertions(perm, when)
     return total, longest
 
 
