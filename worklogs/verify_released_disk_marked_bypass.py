@@ -264,7 +264,9 @@ def disk_crush(tri, faces, watched):
     return crushed, images, survivors
 
 
-def bypass(tri, disk, fixed, arms, exit_index=None, *, rear_pillow=True):
+def bypass(
+    tri, disk, fixed, arms, exit_index=None, *, rear_pillow=True, pole_passage=False
+):
     """Return the sphere table, restored edge, private path and surviving old rows."""
     old_size = tri.size()
     cell = tri.tetrahedron(fixed[0])
@@ -353,7 +355,9 @@ def bypass(tri, disk, fixed, arms, exit_index=None, *, rear_pillow=True):
         avoid,
     )
 
-    if rear_pillow:
+    if pole_passage:
+        raw = exits[0][1] + [("v", cell.vertex(z).index())] + exits[1][1][::-1]
+    elif rear_pillow:
         # Store the physical labels at the old two support edges before the new pillow
         # changes native simplex indices. Every original edge/tetrahedron remains present.
         def native_marks():
@@ -415,9 +419,8 @@ def bypass(tri, disk, fixed, arms, exit_index=None, *, rear_pillow=True):
     assert all(len(v) == 2 for v in vertices)
     assert all(len(a & b) == 1 for a, b in pairwise(vertices))
     assert len(set.union(*vertices)) == len(vertices) + 1
-    assert set.union(*vertices).isdisjoint(
-        {unified.vertex(j).index() for j in range(2)}
-    )
+    common = set.union(*vertices) & {unified.vertex(j).index() for j in range(2)}
+    assert len(common) == int(pole_passage)
     assert all(e.component().index() == unified.component().index() for e in protected)
     largest = max(c.size() for c in crushed.triangulateComponents())
     assert unified.component().size() == largest
