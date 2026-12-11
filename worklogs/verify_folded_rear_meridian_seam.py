@@ -23,11 +23,12 @@ def triangulation(cells):
     return tri, {f: a[0] for f,a in faces.items() if len(a) == 1}
 
 
-def fixture(h):
+def fixture(h, do_split=True):
     rim = list(range(10))
     pole = [('pole',j) for j in range(h+1)]
     source = sparse_tower([h]*10,pole)
-    split(source,pole,0,5,1,'ear')
+    if do_split:
+        split(source,pole,0,5,1,'ear')
     back = [('bottom',)]
     for a,b in cycle_edges(rim):
         source.append([('mount',),pole[-1],a,b])
@@ -129,10 +130,15 @@ def refill(tri,edge,h):
         assert rung.degree()==(4 if j else 2)
         assert new.collapseEdge(rung)
         assert new.isSolidTorus()
-    return len(middle)
+    return len(middle), new.size()
 
 
 if __name__=='__main__':
     for h in (1,2,3,5):
+        unsplit,_=fixture(h,False)
         tri,edge=fixture(h)
-        print(h,refill(tri,edge,h))
+        assert tri.size()-unsplit.size()==2*h
+        k,finished=refill(tri,edge,h)
+        assert finished-tri.size()==k-2*h-1
+        assert finished-unsplit.size()==k-1
+        print(f'height {h}, middle {k}: {unsplit.size()} -> {tri.size()} -> {finished}')
