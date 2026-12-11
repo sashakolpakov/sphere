@@ -149,6 +149,8 @@ def refill(tri,edge,h,require_folded=True,check_rear_copies=False):
         e0=cell.edge(R.Edge3.edgeNumber[3][1])
         e1=cell.edge(R.Edge3.edgeNumber[3][2])
         assert e0!=e1
+        if callable(check_rear_copies):
+            check_rear_copies(new,cell)
     return len(middle), new.size()
 
 
