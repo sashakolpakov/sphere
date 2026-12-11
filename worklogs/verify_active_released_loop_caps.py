@@ -8,24 +8,20 @@ from verify_local_meridian_fan_edits import R, join
 from verify_terminal_star_cuff_refunds import cone_cell
 
 
-def attach_and_register(mesh,fixed,order=(2,3,4,5)):
+def attach_and_register(mesh,fixed,order=(2,3,4,5),*,extra_cuffs=(),all_caps=False,exterior_cone=False):
     """Return the filled sphere with D', its two arms, and the released pole directions.
 
     Each reference is a fixed tetrahedron index followed by its local face, edge or corner.
     """
     fixed_idx=fixed.index()
-    tri=R.Triangulation3(mesh)
+    tri=mesh
     fixed=tri.tetrahedron(fixed_idx)
     rows={}
     for te in tri.tetrahedra():
         if te.description().startswith('material '):
             a,ti,ui,vi,miss=map(int,te.description().split()[1:])
             rows[a]=te.index(),ti,ui,vi,miss
-    material={}
-    for a in order:
-        te,_,u,v,_=rows[a]
-        t=tri.tetrahedron(te); e=t.edge(R.Edge3.edgeNumber[u][v])
-        material[e.index()]=(a,t.vertex(u).index(),t.vertex(v).index())
+    active=[(rows[a][0], rows[a][2], rows[a][3]) for a in order]
     rim_start=tri.tetrahedron(rows[order[0]][0]).vertex(rows[order[0]][2])
     owner=fixed.vertex(1)
     loop=fixed.edge(R.Edge3.edgeNumber[1][2])
@@ -45,6 +41,36 @@ def attach_and_register(mesh,fixed,order=(2,3,4,5)):
     distinguished=(fc.index(),c,tl,tr,z)
     cap_disk=[(rows[a][0],rows[a][4]) for a in order]+[(fc.index(),z)]
 
+    closed,caps,all_arms=close_with_registered_cuffs(mesh,[active,*extra_cuffs],exterior_cone=exterior_cone)
+    assert closed.tetrahedron(fixed_idx).edge(R.Edge3.edgeNumber[1][2]).degree()==4
+    result=closed,cap_disk+caps[0],distinguished,all_arms[0]
+    return (*result,caps,all_arms) if all_caps else result
+
+
+def close_with_registered_cuffs(mesh,words,*,exterior_cone=False):
+    """Fill along a complete system of disjoint private cuff curves.
+
+    Each cyclic word lists (tetrahedron index, start corner, end corner).
+    Return the closed sphere, the cap-face references by word, and two
+    transverse arm references per cap. Original tetrahedron numbers persist.
+    With exterior_cone, confine collars to the two cones on each private cap.
+    """
+    tri=R.Triangulation3(mesh)
+    material={}
+    private_vertices=set()
+    for i,word in enumerate(words):
+        starts,ends=[],[]
+        for j,(index,a,b) in enumerate(word):
+            tet=tri.tetrahedron(index)
+            edge=tet.edge(R.Edge3.edgeNumber[a][b])
+            assert edge.isBoundary() and edge.index() not in material
+            start,end=tet.vertex(a).index(),tet.vertex(b).index()
+            material[edge.index()]=(i,j,start,end)
+            starts.append(start)
+            ends.append(end)
+        assert len(starts)>=2 and len(starts)==len(set(starts))
+        assert ends==starts[1:]+starts[:1] and private_vertices.isdisjoint(starts)
+        private_vertices.update(starts)
     boundary={}
     occurrences=defaultdict(list)
     for face in tri.triangles():
@@ -73,12 +99,12 @@ def attach_and_register(mesh,fixed,order=(2,3,4,5)):
             if k in orient: assert orient[k]==target
             else: orient[k]=target;queue.append(k)
     assert len(orient)==len(boundary)
-    # The cap sides belong to one outside solid torus. Give the entire
-    # parameter sphere of its cone a collar, before the two disks are paired.
-    apex=('outer cone',); centre=('material cap centre',)
+    # Collar the entire cut-and-capped parameter sphere before pairing the
+    # two sides of each private disk to recover the exterior handlebody.
+    apex=('outer cone',)
     blocks={}
     for i,(t,per,labels) in boundary.items():
-        data=cone_cell(tri,[*labels,apex],True,None)
+        data=cone_cell(tri,[*labels,apex],not exterior_cone,None)
         blocks[i]=data
         old_labels=[None]*4
         for k in range(3): old_labels[per[k]]=labels[k]
@@ -87,36 +113,52 @@ def attach_and_register(mesh,fixed,order=(2,3,4,5)):
     def patch(a,b):
         assert set(a)==set(b)
         for key,port in a.items(): join(port,b[key])
-    sleeves={}; arm_marks={}
+    sleeves={}; lateral={}; arm_marks=[{} for word in words]
     for eid,pair in occurrences.items():
         if eid not in material:
             (i,j,_,_),(k,l,_,_)=pair
             patch(blocks[i][1][j],blocks[k][1][l])
             continue
-        a,start,end=material[eid]
+        cuff,a,start,end=material[eid]
+        centre=("material cap centre",cuff)
         for i,j,u,v in pair:
             labels=boundary[i][2]
             if labels[u]!=start: u,v=v,u
             assert (labels[u],labels[v])==(start,end)
             sign=orient[i]*parity(j,u,v)
-            data=cone_cell(tri,[centre,start,end,apex],True,sign)
-            sleeves[sign,a]=data
-            patch(blocks[i][1][j],data[1][0])
-            if a==order[0]: arm_marks[sign]=data[2]
-    for j,a in enumerate(order):
-        b=order[(j+1)%len(order)]
-        for sign in (-1,1):
-            patch(sleeves[sign,a][1][1],sleeves[sign,b][1][2])
-        cap=sleeves[1,a][0]
-        join(cap,sleeves[-1,a][0])
-        cap_disk.append((cap[0].index(),cap[2]))
+            local_apex=("private cone",cuff,sign) if exterior_cone else apex
+            data=cone_cell(tri,[centre,start,end,local_apex],True,sign)
+            sleeves[cuff,sign,a]=data
+            if exterior_cone:
+                wall=cone_cell(tri,[apex,start,end,local_apex],True,None)
+                lateral[cuff,sign,a]=wall
+                patch(wall[1][0],data[1][0])
+                exterior_face,=blocks[i][1][j].values()
+                join(exterior_face,wall[0])
+            else:
+                patch(blocks[i][1][j],data[1][0])
+            if a==0: arm_marks[cuff][sign]=data[2]
+    caps=[]
+    arms=[]
+    for cuff,word in enumerate(words):
+        faces=[]
+        for a in range(len(word)):
+            b=(a+1)%len(word)
+            for sign in (-1,1):
+                patch(sleeves[cuff,sign,a][1][1],sleeves[cuff,sign,b][1][2])
+                if exterior_cone:
+                    patch(lateral[cuff,sign,a][1][1],lateral[cuff,sign,b][1][2])
+            cap=sleeves[cuff,1,a][0]
+            join(cap,sleeves[cuff,-1,a][0])
+            faces.append((cap[0].index(),cap[2]))
+        caps.append(faces)
+        arms.append([(te.index(),a,b) for te,a,b in arm_marks[cuff].values()])
     assert tri.isValid() and tri.isOrientable() and tri.isClosed() and tri.isSphere()
-    assert fixed.edge(R.Edge3.edgeNumber[1][2]).degree()==4
-    arms=[(te.index(),a,b) for te,a,b in arm_marks.values()]
-    aa=[tri.tetrahedron(j) for j,_,_ in arms]
-    assert aa[0].vertex(arms[0][1])==aa[1].vertex(arms[1][1])
-    assert aa[0].vertex(arms[0][2])!=aa[1].vertex(arms[1][2])
-    return tri,cap_disk,distinguished,arms
+    for pair in arms:
+        (t,a,b),(u,c,d)=pair
+        left,right=tri.tetrahedron(t),tri.tetrahedron(u)
+        assert left.vertex(a)==right.vertex(c) and left.vertex(b)!=right.vertex(d)
+    return tri,caps,arms
 
 
 def filled(h,depth=0):
@@ -180,3 +222,17 @@ if __name__=='__main__':
         mesh,disk,fixed,arms=filled(h,depth)
         result,merged,pair=direct_crush(mesh,disk,fixed,arms)
         print(f'  restored {merged.degree()}-tet owner edge, both marked arms in a sphere of size {merged.component().size()}')
+
+    from verify_star_tower_boundary_paths import original_handlebody
+    for genus,height in ((2,2),(3,2),(5,3)):
+        native,table,top,_,poles=original_handlebody(genus,height)
+        words=[
+            [(table[str((top[j],top[j+1],poles[0],poles[1]))].index(),0,1)
+             for j in range(6*i+1,6*i+4)] for i in range(genus)
+        ]
+        sphere,caps,arms=close_with_registered_cuffs(native,words)
+        assert len(arms)==len(caps)==genus and all(len(disk)==3 for disk in caps)
+        vertices=[{sphere.tetrahedron(t).triangle(k).vertex(j).index()
+                   for t,k in disk for j in range(3)} for disk in caps]
+        assert sum(map(len,vertices))==len(set().union(*vertices))
+        print(f"  genus {genus}: {sphere.size()} tetrahedra, {genus} disjoint registered caps")
