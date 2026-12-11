@@ -211,7 +211,8 @@ def path_pillow(tri,w,x,faces):
     return [pp[1,0].edge(R.Edge3.edgeNumber[1][3]),pp[1,len(faces)-1].edge(R.Edge3.edgeNumber[2][3])]
 
 
-def check_reset(n,green):
+def detached_chart(n,green):
+    """Return the closed mesh, named native rows, marked path and reusable slots after detachment."""
     from verify_released_disk_marked_bypass import bypass
     source,disk,fixed,arms=access_chart(n,green)
     tri,unified,path,kept=bypass(source,disk,fixed,arms,exit_index=0,rear_pillow=False)
@@ -291,6 +292,12 @@ def check_reset(n,green):
         a,b=rows[f'front {i}'],rows[f'rear {i}']
         assert a.adjacentTetrahedron(0)==b
         assert all(a.vertex(j)==b.vertex(j) for j in (2,3))
+    return tri,rows,marks,dormant
+
+
+def check_reset(n,green):
+    tri,rows,marks,dormant=detached_chart(n,green)
+    trail=mark_vertices(marks)
     # A second disjoint six-edge interval, with another independent remote
     # material port on the other shore of the first access.
     start=green+2 if n-green>=10 else 8
