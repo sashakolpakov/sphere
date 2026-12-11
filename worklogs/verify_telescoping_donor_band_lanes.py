@@ -94,6 +94,7 @@ def check(p, physical=False):
     if physical:
         with patch.object(portals, 'fill_faces', return_value=(rows, [first, second])):
             compile_certificate(tuple(i+1 for i in outer), words)
+    return (forward, backward), rows, (first, second)
 
 
 if __name__ == '__main__':
