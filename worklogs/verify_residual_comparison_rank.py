@@ -6,19 +6,19 @@ from math import factorial, prod
 from random import Random
 
 
-def rank(rows):
-    a = [[v % 3 for v in row] for row in rows]
+def rank(rows, prime=3):
+    a = [[v % prime for v in row] for row in rows]
     r = 0
     for col in range(len(a[0]) if a else 0):
         pivot = next((i for i in range(r, len(a)) if a[i][col]), None)
         if pivot is None:
             continue
         a[r], a[pivot] = a[pivot], a[r]
-        # Both nonzero scalars in F_3 are their own inverses.
-        base = [(v * a[r][col]) % 3 for v in a[r]]
+        inverse = pow(a[r][col], -1, prime)
+        base = [(v * inverse) % prime for v in a[r]]
         for i in range(r + 1, len(a)):
             if a[i][col]:
-                a[i] = [(v - a[i][col] * w) % 3 for v, w in zip(a[i], base)]
+                a[i] = [(v - a[i][col] * w) % prime for v, w in zip(a[i], base)]
         r += 1
     return r
 
@@ -55,13 +55,13 @@ def submatrix(b, rows, cols):
     return [[b[i][j] for j in cols] for i in rows]
 
 
-def largest_disjoint_minor(b):
+def largest_disjoint_minor(b, prime=3):
     n = len(b)
     for k in range(n // 2, 0, -1):
         for rows in combinations(range(n), k):
             rest = [j for j in range(n) if j not in rows]
             for cols in combinations(rest, k):
-                if rank(submatrix(b, rows, cols)) == k:
+                if rank(submatrix(b, rows, cols), prime) == k:
                     return rows, cols
     return (), ()
 
@@ -142,6 +142,45 @@ def check_extremal_example(m, r):
                    for i in range(m) for j in range(m))
 
 
+def check_unsigned_field(prime, rng):
+    def with_diagonal(b, diagonal):
+        return [[v if i != j else diagonal[i] for j, v in enumerate(row)]
+                for i, row in enumerate(b)]
+
+    for _ in range(25):
+        n = 4
+        matrix = [[rng.randrange(prime) for _ in range(n)] for _ in range(n)]
+        I, J = largest_disjoint_minor(matrix, prime)
+        mu = min(rank(with_diagonal(matrix, d), prime) for d in product(range(prime), repeat=n))
+        assert len(I) <= mu <= 3 * len(I)
+        E = [[rng.randrange(prime) for _ in range(n)] for _ in range(n)]
+        F = [[rng.randrange(prime) for _ in range(n)] for _ in range(n)]
+        planted = rng.sample(range(n), n)
+        A = [[(matrix[planted[i]][planted[l]] - E[planted[i]][l] - F[i][planted[l]]) % prime
+              for l in range(n)] for i in range(n)]
+        ti = [i for i in range(n) if planted[i] in I]
+        tj = [i for i in range(n) if planted[i] in J]
+        for phi in permutations(I):
+            profile = tuple(tuple((matrix[g][j] - F[i][j]) % prime for i, g in zip(ti, phi))
+                            for j in J)
+            for psi in permutations(J):
+                actual = all((matrix[g][h] - A[i][l] - E[g][l] - F[i][h]) % prime == 0
+                             for i, g in zip(ti, phi) for l, h in zip(tj, psi))
+                agrees = all(profile[J.index(h)] == tuple((A[i][l] + E[g][l]) % prime
+                             for i, g in zip(ti, phi)) for l, h in zip(tj, psi))
+                assert actual == agrees
+    for n in range(2, 9):
+        for k in range(n // 2 + 1):
+            g = [[int(i < 2 * k and i % 2 == 1 and j == i - 1)
+                  for j in range(n)] for i in range(n)]
+            I = list(range(1, 2 * k, 2))
+            J = list(range(0, 2 * k, 2))
+            assert rank(g, prime) == rank(submatrix(g, I, J), prime) == k
+            for tail in permutations(range(2 * k, n)):
+                perm = (*range(2 * k), *tail)
+                assert all(g[i][j] == g[perm[i]][perm[j]] for i in range(n) for j in range(n))
+
+
 if __name__ == '__main__':
     for coeff in product(range(3), repeat=6):
         b = alternating(4, coeff)
@@ -154,6 +193,8 @@ if __name__ == '__main__':
     rng = Random(381947)
     for _ in range(10):
         check_pfaffian_identity(alternating(8, [rng.randrange(3) for _ in range(28)]))
+    for prime in (2, 3):
+        check_unsigned_field(prime, rng)
     counts = Counter()
     for n in (6, 8, 10):
         b = alternating(n, [int(j == i + n // 2) for i, j in combinations(range(n), 2)])

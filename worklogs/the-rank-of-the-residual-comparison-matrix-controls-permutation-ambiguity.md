@@ -53,4 +53,20 @@ Its only nonzero block is the sign-order matrix on the first \(R\) labels, of ra
 
 In this example the log saving from \(m!\) is at most \(\log(m!/(m-R)!)\le R\log m\). If \(R\log(R+1)=O(m)\), this is \(O(m)\): for \(R\le\sqrt m\) the bound is \(o(m)\), and for larger \(R\) one has \(\log m\le2\log R\). Together with the theorem, this makes \(R\log(R+1)/m\to\infty\), equivalently \(R\log m/m\to\infty\), the sharp order of the threshold for a uniform superlinear saving based on residual rank alone. Equivalently, if this ratio fails to diverge, it has a bounded subsequence on which the displayed readings lose at most a linear amount. For a thin sufficient margin, the least even \(R\ge (m/\log m)\log^*m\) gives at least \((1/4-o(1))m\log^*m\) log saving. These are algebraic readings; realizing comparable rank and prefix data on an economical family of spheres remains a geometric requirement.
 
+### The original prefix equation over any field
+
+There is also a criterion for the original unsigned equation, including over \(\mathbf F_2\). Assume it holds for every two different donors with fixed red–red block \(A\), mixed blocks \(E,F\) and green–green block \(D\):
+\[
+   L_{\pi(i),\pi(l)}=A_{il}+E_{\pi(i),l}+F_{i,\pi(l)},\qquad L=U-D .
+\]
+Let \(k\) be the largest size of an invertible \(L_{I,J}\) on disjoint index sets. Once \(\phi:I'\to I\) is chosen, the profile matrix is \(P_\phi L_{I,J}-F_{I',J}\). The demanded column for \(l\in J'\) is \((A_{il}+E_{\phi(i),l})_{i\in I'}\). Both rank-stratified counts and their exact multinomial cancellation above apply unchanged, giving a log saving of at least \((k/2)\log(k+1)-O(k+1)\).
+
+A criterion independent of choices on the untested diagonal is
+\[
+          \mu=\min_{Z\ \mathrm{diagonal}}\operatorname{rank}(L+Z).
+\]
+Then \(k\le\mu\le3k\). The first inequality holds since every disjoint minor survives every diagonal change. If \(k=0\), all off-diagonal entries vanish. Otherwise set \(C=L_{*,J}L_{I,J}^{-1}L_{I,*}\) for a largest minor, and let \(T\) be the remaining indices. This rank-\(k\) matrix agrees with \(L\) on all rows \(I\) and columns \(J\). For distinct \(s,t\in T\), the larger disjoint minor on \(I\cup\{s\},J\cup\{t\}\) vanishes, so its Schur complement gives \(C_{st}=L_{st}\). Choose \(Z\) supported on the diagonal of \(T\) to match \(C_{tt}\) there. The remaining error \(L+Z-C\) is supported on the \(k\) rows \(J\) and the \(k\) columns \(I\), giving rank at most \(2k\). Consequently the log saving is at least \((\mu/6)\log(\mu+1)-O(\mu+1)\). This can apply when the alternating residual vanishes: a symmetric \(L\) with disjoint off-diagonal identity blocks of size \(k\) already supplies the indicated profiles.
+
+The threshold order in \(\mu\) is sharp for the original equation as well. For \(2k\le m\), take \(G\) to have ones precisely at \((2i,2i-1)\), \(1\le i\le k\), with one-based indexing. Its disjoint even-row/odd-column minor is the identity, and \(G\) itself has rank \(k\), so its minimum diagonal completion rank is exactly \(k\) over any field. Put \(A=G,D=U-G,E=F=0\). The \((m-2k)!\) permutations fixing these first \(2k\) labels all satisfy the full equation over the integers. When \(\mu=O(m/\log m)\), this family costs at most \(2\mu\log m=O(m)\) in log multiplicity.
+
 The [finite-field check](verify_residual_comparison_rank.py) verifies the disjoint-minor calculation, both counts and the cycle-distance identity on inputs with prescribed compatible permutations.
