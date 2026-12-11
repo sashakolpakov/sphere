@@ -10,7 +10,7 @@ TOTAL=32
 PAIRS=((1,20),(8,14))
 CUFFS=((*range(2,8),*range(15,20)),tuple(range(9,14)))
 
-def two_holes(h,*,with_slits=True):
+def two_holes(h,*,with_slits=True,archive_branch=True):
     rim=range(TOTAL)
     pole=[('pole',j) for j in range(h+1)]
     cells=sparse_tower([h]*TOTAL,pole)
@@ -27,6 +27,11 @@ def two_holes(h,*,with_slits=True):
         else:cells.append(['mount',a,b,'bottom'])
     tri,ports=triangulation(cells)
     for i,c in enumerate(cells):
+        sv=[v for v in c if isinstance(v,tuple) and v[0]=='sweep']
+        if sv:
+            start=sv[0][1]
+            tip=next(k for k in (start,start+1) if k in c)
+            tri.tetrahedron(i).setDescription(f'lower-branch {start} {c.index(sv[0])} {c.index(tip)}')
         for a in rim:
             b=(a+1)%TOTAL
             if 'mount' in c and pole[-1] in c and a in c and b in c:
@@ -46,8 +51,8 @@ def two_holes(h,*,with_slits=True):
     assert tri.recogniseHandlebody()==2
     if not with_slits:return cap_exterior(tri,edge_ref(refs[0]),CUFFS)[0]
     upper=[]
-    for ref in refs:
-        edge=short_middle(tri,edge_ref(ref),h+1,genus=2)
+    for k,ref in enumerate(refs):
+        edge=short_middle(tri,edge_ref(ref),h+1,genus=2) if k==0 or archive_branch else edge_ref(ref)
         em=edge.embedding(0);v=em.vertices()
         upper.append((em.tetrahedron(),v[0],v[1]))
     te,a,b=upper[1];te.setDescription(f'branch-bank {a} {b}')
@@ -79,7 +84,7 @@ def branch_ref(mesh):
     a,b=map(int,te.description().split()[-2:])
     return te,a,b
 
-def check(h):
+def check(h,*,return_mesh=False):
     orig=two_holes(h,with_slits=False)
     tri,trunk,X=two_holes(h)
     # All original front rows outside the two paired copies of P and J.
@@ -114,6 +119,7 @@ def check(h):
     l,m,r=partition(final)
     assert l==r and l!=m
     assert final.size()-orig.size()==16
+    if return_mesh:return final
     return orig.size(),tri.size(),final.size(),final.edge(l).degree(),final.edge(m).degree()
 
 if __name__=='__main__':
