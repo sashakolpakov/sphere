@@ -23,7 +23,7 @@ def triangulation(cells):
     return tri, {f: a[0] for f,a in faces.items() if len(a) == 1}
 
 
-def fixture(h, do_split=True, archive_depth=0):
+def fixture(h, do_split=True, archive_depth=0, mark_terminal_rim=False):
     rim = list(range(10))
     pole = [('pole',j) for j in range(h+1)]
     source = sparse_tower([h]*10,pole)
@@ -44,6 +44,14 @@ def fixture(h, do_split=True, archive_depth=0):
             source.append([('mount',),a,b,*back])
     tri,ports=triangulation(source)
     assert tri.isBall()
+    if mark_terminal_rim:
+        far=('long rear',0) if archive_depth else ('mount',)
+        for a,b in cycle_edges(rim):
+            if a in (1,6): continue
+            labels=(pole[-1],a,b,far)
+            j=next(i for i,cell in enumerate(source) if set(cell)==set(labels))
+            positions=[source[j].index(k) for k in labels]
+            tri.tetrahedron(j).setDescription('material '+' '.join(map(str,(a,*positions))))
     left=ports[frozenset((1,2,('sweep',1)))]
     right=ports[frozenset((6,7,('sweep',6)))]
     aa=[7 if x==1 else 6 if x==2 else ('sweep',6) if x==('sweep',1) else x for x in left[1]]
@@ -86,6 +94,8 @@ def refill(tri,edge,h,require_folded=True,check_rear_copies=False):
     newcells=[(end,*face) for end in (c,d) for face in polygon]
     new,ports=triangulation(newcells)
     outside={t.index():new.newTetrahedron() for t in tri.tetrahedra() if t.index() not in chart}
+    for old,t in outside.items():
+        t.setDescription(tri.tetrahedron(old).description())
     def new_face(t,i):
         if t in outside:
             return outside[t],i,list(range(4))
@@ -113,7 +123,8 @@ def refill(tri,edge,h,require_folded=True,check_rear_copies=False):
     assert new.isValid() and new.isOrientable() and new.isSolidTorus()
     # Mark persistent outside witnesses for every old vertex that is a pole.
     for t in new.tetrahedra():
-        t.setDescription(str(t.index()))
+        if not t.description():
+            t.setDescription(str(t.index()))
     witnesses={}
     for j in (*left,*right):
         for t,lab in enumerate(newcells):
