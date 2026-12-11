@@ -1,8 +1,8 @@
 """Check the two permutation counts for a disjoint minor over F_3."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import combinations, permutations, product
-from math import factorial
+from math import factorial, prod
 from random import Random
 
 
@@ -21,6 +21,34 @@ def rank(rows):
                 a[i] = [(v - a[i][col] * w) % 3 for v, w in zip(a[i], base)]
         r += 1
     return r
+
+
+def sign(seq):
+    return (-1) ** sum(x > y for i, x in enumerate(seq) for y in seq[i + 1:])
+
+
+def determinant(mat):
+    return sum(sign(p) * prod(row[j] for row, j in zip(mat, p))
+               for p in permutations(range(len(mat)))) % 3
+
+
+def pfaffian(b, indices):
+    if not indices:
+        return 1
+    i = indices[0]
+    return sum((-1) ** (j - 1) * b[i][indices[j]]
+               * pfaffian(b, indices[1:j] + indices[j + 1:])
+               for j in range(1, len(indices))) % 3
+
+
+def check_pfaffian_identity(b):
+    w = tuple(range(len(b)))
+    k = len(w) // 2
+    total = 0
+    for I in combinations(w, k):
+        J = tuple(j for j in w if j not in I)
+        total += sign(I + J) * determinant(submatrix(b, I, J))
+    assert ((-1) ** (k * (k - 1) // 2) * total - 2**k * pfaffian(b, w)) % 3 == 0
 
 
 def submatrix(b, rows, cols):
@@ -49,7 +77,7 @@ def audit_block(b, rng, align):
     n = len(b)
     I, J = largest_disjoint_minor(b)
     k, q = len(I), (len(I) + 2) // 3
-    assert 1 <= k <= rank(b) <= 4 * k
+    assert 1 <= k <= rank(b) <= 2 * k
     planted = rng.sample(range(n), n)
     red_i = [i for i in range(n) if planted[i] in I]
     red_j = [i for i in range(n) if planted[i] in J]
@@ -60,19 +88,18 @@ def audit_block(b, rng, align):
                 f[i][j] = b[planted[i]][j]
     a = [[(b[planted[i]][planted[l]] - f[i][planted[l]] + f[l][planted[i]]) % 3
           for l in range(n)] for i in range(n)]
-    low = []
+    strata = defaultdict(list)
     profiles_seen = Counter()
     for phi in permutations(I):
         u = [[(b[g][j] - f[i][j]) % 3 for j in J] for i, g in zip(red_i, phi)]
-        if rank(u) < q:
-            low.append(phi)
-        else:
-            profiles = Counter(zip(*u))
-            assert len(profiles) >= q
-            ways = 1
-            for mult in profiles.values():
-                ways *= factorial(mult)
-            assert ways <= factorial(k - q + 1)
+        s = rank(u)
+        strata[s].append(phi)
+        profiles = Counter(zip(*u))
+        assert len(profiles) >= s
+        ways = 1
+        for mult in profiles.values():
+            ways *= factorial(mult)
+        assert ways <= factorial(k - s + 1)
         actual = 0
         for psi in permutations(J):
             agrees = all(b[g][h] == (a[i][l] + f[i][h] - f[l][g]) % 3
@@ -83,9 +110,9 @@ def audit_block(b, rng, align):
             assert agrees == demanded
             actual += agrees
         profiles_seen['low' if rank(u) < q else 'high'] += actual
-    if low:
-        base = low[0]
-        for phi in low:
+    for s, group in strata.items():
+        base = group[0]
+        for phi in group:
             perm = [base.index(g) for g in phi]
             mat = [[int(perm[i] == j) - int(i == j) for j in range(k)] for i in range(k)]
             unvisited = set(range(k))
@@ -96,8 +123,8 @@ def audit_block(b, rng, align):
                 while i in unvisited:
                     unvisited.remove(i)
                     i = perm[i]
-            assert k - cycles == rank(mat) <= 2 * (q - 1)
-        assert len(low) <= 2**k * k**(2 * (q - 1))
+            assert k - cycles == rank(mat) <= 2 * s
+        assert len(group) <= min(factorial(k), 2**k * k**(2 * s))
     assert sum(profiles_seen.values()) >= 1  # The planted matching is included.
     return profiles_seen
 
@@ -105,9 +132,12 @@ def audit_block(b, rng, align):
 if __name__ == '__main__':
     for coeff in product(range(3), repeat=6):
         b = alternating(4, coeff)
+        check_pfaffian_identity(b)
         I, J = largest_disjoint_minor(b)
-        assert len(I) <= rank(b) <= 4 * len(I)
+        assert len(I) <= rank(b) <= 2 * len(I)
     rng = Random(381947)
+    for _ in range(10):
+        check_pfaffian_identity(alternating(8, [rng.randrange(3) for _ in range(28)]))
     counts = Counter()
     for n in (6, 8, 10):
         b = alternating(n, [int(j == i + n // 2) for i, j in combinations(range(n), 2)])
