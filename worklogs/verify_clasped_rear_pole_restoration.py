@@ -104,7 +104,16 @@ def check(n, green, swap=False, *, return_chart=False):
     return restore_clasped_state(state, dormant, swap=swap, return_chart=return_chart)
 
 
-def restore_clasped_state(state, dormant, *, watch=(), swap=True, return_chart=True):
+def restore_clasped_state(
+    state,
+    dormant,
+    *,
+    watch=(),
+    swap=True,
+    return_chart=True,
+    detach_mount=True,
+    record_turn=None,
+):
     """Restore the existing chart, transporting named rows and extra directed occurrences.
 
     With return_chart, return sphere, signed (red, green-zero, green-unit) walks,
@@ -180,8 +189,27 @@ def restore_clasped_state(state, dormant, *, watch=(), swap=True, return_chart=T
 
     pair = verify(loops, {p["m"], p["w"]})
     names = {k: t.index() for k, t in rows.items()}
-    ds = original_distance(mesh, names, dormant, raw[-2:], p["z"])
-    _, hpath, _ = directions(mesh, p["w"], {p["m"], p["z"]}, loops[1])
+    watched = []
+    for j, e in enumerate(tracked[sum(sizes) : -2]):
+        emb = e.embedding(0)
+        d = emb.vertices()
+        reverse = e.vertex(0).index() != p["watch", j]
+        watched.append((emb.tetrahedron(), d[int(reverse)], d[int(not reverse)]))
+    if not detach_mount:
+        assert return_chart and mesh.isSphere()
+        for family in ("front", "rear", "mount"):
+            assert len({rows[f"{family} {i}"].edge(0).index() for i in dormant}) == 1
+        assert all(
+            rows[f"front {i}"].adjacentTetrahedron(0) == rows[f"rear {i}"]
+            for i in dormant
+        )
+        out = mesh, loops[:3], {k: v for k, v in p.items() if isinstance(k, str)}, names
+        if watched:
+            return *out, [(t.index(), a, b) for t, a, b in watched]
+        return out
+    if not return_chart:
+        ds = original_distance(mesh, names, dormant, raw[-2:], p["z"])
+        _, hpath, _ = directions(mesh, p["w"], {p["m"], p["z"]}, loops[1])
     at, path, faces = directions(mesh, p["m"], {p["w"], p["z"]}, loops[1])
     other_at, other_path, other_faces = directions(
         mesh, p["m"], {p["w"], p["z"]}, loops[2]
@@ -197,12 +225,8 @@ def restore_clasped_state(state, dormant, *, watch=(), swap=True, return_chart=T
             q = emb.vertices()
             walk.append((emb.tetrahedron(), q[int(s < 0)], q[int(s > 0)]))
         hold.append(walk)
-    watched = []
-    for j, e in enumerate(tracked[sum(sizes) : -2]):
-        emb = e.embedding(0)
-        d = emb.vertices()
-        reverse = e.vertex(0).index() != p["watch", j]
-        watched.append((emb.tetrahedron(), d[int(reverse)], d[int(not reverse)]))
+    if record_turn is not None:
+        record_turn(len(faces))
     old_mount = (rear.embedding(0).tetrahedron(), rear.embedding(0).edge())
     replacement = path_pillow(mesh, p["m"], path, faces)
     assert mesh.size() == before + 2 * (len(path) - 1)
