@@ -51,6 +51,74 @@ def actual_dual(outer):
     return active, neutral
 
 
+def check_cartesian(outer, filtered):
+    """Price the actual reduced words against independent frontier displacements."""
+    children = {}
+
+    def build(seq):
+        if not seq:
+            return None
+        v = min(seq)
+        pivot = seq.index(v)
+        children[v] = build(seq[:pivot]), build(seq[pivot + 1 :])
+        return v
+
+    root = build(outer)
+    images = {}
+    for v, (left, right) in children.items():
+        images[v] = multiply((-right,) if right else (), (v,), (-left,) if left else ())
+    h = len(outer)
+    value = 2 * sum(map(len, images.values())) + sum(
+        len(evaluate(word, images)) for word in filtered.values()
+    )
+    assert sum(map(len, images.values())) == 2 * h - 1
+    left_root = children[root][0]
+    assert evaluate(filtered[0], images) == multiply(
+        (root,), (-left_root,) if left_root else ()
+    )
+    frontier = [root]
+    passed = leftward = 0
+    for i in range(1, h):
+        slot = frontier.index(i)
+        left, right = children[i]
+        frontier[slot : slot + 1] = [v for v in (left, right) if v is not None]
+        seam = slot + (left is not None)
+        target = frontier.index(i + 1)
+        child = children[i + 1][0]
+        if target >= seam:
+            between = frontier[seam:target]
+            expected = inverse(multiply((child,) if child else (), reversed(between)))
+        else:
+            between = frontier[target + 1 : seam]
+            expected = multiply(reversed(between), (i + 1,), (-child,) if child else ())
+            leftward += 1
+        assert evaluate(filtered[i], images) == expected
+        passed += len(between)
+    left_children = sum(left is not None for left, _ in children.values())
+    assert value == 4 * h - 1 + left_children + leftward + passed
+
+
+def check_conjugate_equation(outer, filtered):
+    """Read the product and its commutator coefficients in the same basis."""
+    h = len(outer)
+    positions = {label: index for index, label in enumerate(outer)}
+    suffix = {h + 1: ()}
+    for i in range(h, 0, -1):
+        suffix[i] = multiply(filtered[i], suffix[i + 1])
+    # In these coordinates the positively oriented active word A_i is -i.
+    product = tuple(-label for label in outer)
+    conjugates = [
+        multiply(inverse(suffix[i]), (-i,), suffix[i]) for i in range(1, h + 1)
+    ]
+    assert multiply(*conjugates) == product
+    assert filtered[0] == inverse(multiply(suffix[1], product))
+    for i in range(1, h):
+        for j in range(i + 1, h + 1):
+            q_ij = suffix[i].count(-j) - suffix[i].count(j)
+            q_ji = suffix[j].count(-i) - suffix[j].count(i)
+            assert q_ji - q_ij == (positions[j] < positions[i])
+
+
 def check(outer):
     h = len(outer)
     pos = {x: j for j, x in enumerate(outer)}
@@ -58,11 +126,7 @@ def check(outer):
     cuts = {0: (h,), h + 1: ()}
     for i in outer:
         cuts[i] = multiply(
-            *(
-                (j, 1 - j) if j > 1 else (1,)
-                for j in range(h, i, -1)
-                if pos[j] < pos[i]
-            )
+            *((j, 1 - j) if j > 1 else (1,) for j in range(h, i, -1) if pos[j] < pos[i])
         )
         own = (i, 1 - i) if i > 1 else (1,)
         assert active[i] == multiply(cuts[i], own, inverse(cuts[i]))
@@ -75,6 +139,8 @@ def check(outer):
         filtered[i] = inverse(mid) if pos[i] < pos[i + 1] else (*mid, i + 1)
     for i, word in filtered.items():
         assert evaluate(word, active) == neutral[i]
+    check_cartesian(outer, filtered)
+    check_conjugate_equation(outer, filtered)
     mass = 2 * h + sum(map(len, filtered.values()))
 
     suffix = list(outer)

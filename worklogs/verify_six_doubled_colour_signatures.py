@@ -114,7 +114,111 @@ def undo_seam(rows, x, y, S):
     return tuple(map(tuple, result))
 
 
+def puncture_good(rows, z):
+    live = set(range(len(rows[0]))) - {z}
+    edges = [
+        (i, j)
+        for i, q in enumerate(rows)
+        for j, k in enumerate(q)
+        if j < k and j in live and k in live
+    ]
+
+    def has_bridge(blocked):
+        discovered = {}
+
+        def dfs(v, parent):
+            discovered[v] = t = len(discovered)
+            low = t
+            for c, row in enumerate(rows):
+                w = row[v]
+                incidence = (c, min(v, w))
+                if w == z or incidence in (parent, blocked):
+                    continue
+                if w in discovered:
+                    low = min(low, discovered[w])
+                else:
+                    back = dfs(w, incidence)
+                    if back > t:
+                        raise StopIteration
+                    low = min(low, back)
+            return low
+
+        try:
+            dfs(min(live), None)
+        except StopIteration:
+            return True
+        return len(discovered) != len(live)
+
+    return not has_bridge(None) and all(not has_bridge(edge) for edge in edges)
+
+
+def nonrobust_example():
+    C = cube()
+    first = force(union(C, C), 0, 16, (0, 1))
+    rows = union(first, C)
+    # Delete station 16, one endpoint of the double, and station 32 from
+    # the third cube. Ordinary tetrahedral connected sum restores simplicity.
+    remaining = sorted(set(range(48)) - {16, 32})
+    names = {v: i for i, v in enumerate(remaining)}
+    output = []
+    for row in rows:
+        q = list(row)
+        a, b = q[16], q[32]
+        q[a], q[b] = b, a
+        output.append(tuple(names[q[i]] for i in remaining))
+    return tuple(output)
+
+
+def one_sided_checks():
+    C = cube()
+    bad = nonrobust_example()
+    assert triangulation(as_bipartite(bad)).isSphere() and not double_pairs(bad)
+    live = set(range(len(bad[0])))
+    for x, y in combinations(live, 2):
+        assert len(reachable(bad, min(live - {x, y}), (x, y))) == len(live) - 2
+    good = [z for z in live if puncture_good(bad, z)]
+    assert 0 not in good and len(good) >= 1 + (len(live) + 2) // 2
+    original = union(C, bad)
+    trials = ambiguous = 0
+    for S in COLOURS:
+        whole = force(original, 1, 16, S)
+        # The two endpoints of the true crossing pair have their prescribed
+        # labels, independent of how many internal child cuts also separate.
+        excluded = (1, 16)
+        other = next(i for i in range(4) if i not in S)
+        s, t = whole[other][1], whole[other][16]
+        live = set(range(len(whole[0]))) - set(excluded)
+        near = []
+        c, d = S
+        for i in live:
+            a = whole[c][i]
+            if a not in live or i > a:
+                continue
+            for j in live:
+                b = whole[d][j]
+                if b not in live or j > b:
+                    continue
+                reach = reachable(whole, 0, excluded, ((c, i), (d, j)))
+                if s in reach and t not in reach:
+                    near.append(reach)
+        assert min(near, key=len) == set(range(16)) - {1}
+        ambiguous += len(near) > 1
+        trials += 1
+    assert ambiguous
+    print(
+        "Nonrobust primitive",
+        len(bad[0]),
+        "chambers, robust stations",
+        len(good),
+        "signature tests",
+        trials,
+        "multiple same-colour candidate crossings",
+        ambiguous,
+    )
+
+
 def main():
+    one_sided_checks()
     primitive = cube()
     base = union(primitive, primitive)
     for signature in COLOURS:
