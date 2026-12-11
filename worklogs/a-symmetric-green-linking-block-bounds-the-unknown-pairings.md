@@ -1,5 +1,7 @@
 # A symmetric green linking block saves a fixed power of the factorial
 
+The comparison bound also applies within cosets of a Lagrangian over the field of three elements, or on random groups avoiding exceptional pairs. This permits increasing surface genus and a vanishing fraction of unreliable comparisons. [Genus and sparse-exception estimates](surface-genus-and-sparse-failures-in-green-linking-comparisons.md)
+
 Suppose a marked reading supplies two independently indexed families of probe halves and two independently indexed families of measuring limbs, all closed by specified auxiliary returns. Let \(A_{ik},B_{jk},C_{i\ell},D_{j\ell}\) be their linking numbers in red–red, green–red, red–green and green–green order. Require, for every distinct pair of true donors \((i,j),(k,\ell)\), the primitive [weighted-prefix identity](chronologically-weighted-prefixes-with-unpaired-probes.md)
 \[
          {\boldsymbol 1}_{\ell<j}=A_{ik}+B_{jk}+C_{i\ell}+D_{j\ell}.
