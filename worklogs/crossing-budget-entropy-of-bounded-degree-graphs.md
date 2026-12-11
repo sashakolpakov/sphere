@@ -110,3 +110,75 @@ $\exp(H-O(N))/(N+1)$ unmarked spheres at some exact size at most $N$.
 Graphs counted only via their aggregate crossing number are subject to the
 sharp stock estimate above. It places no lower bound on the size of an
 individual PL filling.
+
+## A sphere realization at the same order
+
+Every graph counted above embeds as a marked subdivision in a triangulated
+$S^3$ with
+$$
+                 O_\Delta\!\left(n\log(2+\min(C/n,n))\right)
+$$
+tetrahedra. The marks use a fixed finite palette. In particular the full
+$n\log n$ pair-crossing stock has a sphere realization costing
+$O_\Delta(n\log\log n)$. This is a size bound for each graph and supplies no
+assertion that the resulting unmarked spheres are all different.
+
+Take the balanced binary partition tree from the proof, extending each
+stopped leaf by a balanced binary tree on its at most $t$ vertices. It
+now has one leaf per vertex. Write $B$ for this tree and
+$L=\sum_{uv\in E(G)} d_B(u,v)$. For an edge first separated at a node
+of size $v$, its tree path has length $O(\log(2v))$. This follows by
+the constant-factor size decrease at each split, including below a stopped
+leaf. Charge each such edge once, to its first separating node. Edges internal
+to a stopped part contribute $O_\Delta(n\log(2t))$ in total. All other
+charges are bounded by exactly the Cauchy–Schwarz bucket sum above. Hence
+$$
+                         n+L=O_\Delta(n\log(2t)).
+$$
+
+For a direct topological transfer use a graph with one class the vertices
+of $G$ and the other class its edges, each incident to its two endpoints.
+Give its right-vertex names (the original vertices) the leaves of $B$.
+The hull of the neighbours of each left name (an original edge $uv$) is
+exactly the path from $u$ to $v$. Apply the existing bounded-valence
+triangulated tree-fibre carrier construction to these paths. It works for
+a trivalent tree $B$ of arbitrary shape. At a node $x$ the set $A_x$ of
+names active there consists of the paths containing $x$. Hence
+$\sum_x(1+|A_x|)=O_\Delta(n+L)$. Each fibre is trivalent and has
+$O(1+|A_x|)$ edges after suppressing unlabelled bivalent vertices.
+The variable-fibre rectangle triangulation, its simplicial collapse and its
+four-dimensional handle thickening have total size $O_\Delta(n+L)$.
+This produces a true sphere with a recoverable marked minor already.
+[Variable-fibre carrier and cancellation](bounded-degree-collapsible-expander-carriers.md).
+
+One can retain a literal subdivision of $G$ on the boundary of the
+four-dimensional handles. In the carrier one-skeleton an original edge
+$uv$ has its own simple track above the single path from $u$ to $v$.
+Different such tracks have disjoint vertex sets. At a leaf $y$ of $B$,
+the fibre tree has at most $\deg_G(y)+1$ named leaves, including the
+fixed extra name. It has $O_\Delta(1)$ cells. The terminal point of each
+incoming track has a pendant edge to the corresponding connected central
+part of the fibre tree, and the leaf fibres at different $y$ are disjoint.
+
+In the $0$/$1$-handlebody boundary reserve a separate copy of these
+tracks beside the polygon attaching curves. Over each old carrier vertex
+the new arcs lie in its $S^3$ vertex chamber, with its ball feet removed.
+Over an old edge they use a private parallel longitudinal strand in its
+$S^2\times I$ cylinder. All intersections to avoid are with finitely many
+arcs in dimension three. The original carrier has bounded valences,
+triangle incidences and face lengths, so there are only finitely many
+such local marked templates. Choose them before installing disjoint
+tubes for the attaching curves. At a leaf $y$ the vertex chambers and
+edge cylinders above the connected central part of its fibre give a
+connected three-dimensional region joining its at most $\Delta$ terminal
+strands. Draw an embedded star from one new interior vertex to their
+ends inside this region, avoiding all polygon curves and every other
+reserved strand. Path connectedness follows by passing along the fibre-tree
+edge cylinders. General position for finitely many arcs yields the star
+with the prescribed ends. Each region consists of $O_\Delta(1)$ bounded
+templates, and different leaf regions are disjoint. There are therefore
+only finitely many choices of local combinatorial type to triangulate
+relative to their incident feet, with a uniform size bound. Product
+attaching tubes disjoint from these graphs leave every track and star
+intact under the polygon surgeries. Their union is the asserted marked
+subdivision in the outgoing $S^3$.

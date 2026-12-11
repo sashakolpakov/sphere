@@ -13,6 +13,13 @@ of maximum degree $D$ is at most $\exp(O_D(s))$. More generally the bit
 bound is $O(s\log(2+D))$ with an absolute implied constant. A fixed finite
 palette on their simplices only contributes $O(s)$ extra bits.
 
+The repository previously proved this bound for general regular polygonal
+complexes by encoding boundary walks. The triangular port rule below is a
+special case. The separate compatible three-dimensional thickening theorem
+replaces the degree cost by recording the order of the sheets around every
+edge. [Polygonal carrier encoding](bounded-degree-collapsible-expander-carriers.md).
+[Compatible three-dimensional charts](relative-collapse-entropy-for-three-dimensional-spines.md).
+
 Choose an elementary collapse to a vertex. Reverse it into expansions.
 Every vertex except the initial vertex is born with one edge to an older
 vertex. All those edges form a spanning tree $T$. The other expansions
