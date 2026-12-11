@@ -3,9 +3,11 @@
 from itertools import combinations, pairwise, permutations
 from math import comb
 
+from verify_dual_portal_cocore_words import evaluate
 from verify_dynamic_portal_packets import inverse, multiply
-from verify_stable_portal_word_shuffles import child, price
+from verify_stable_portal_word_shuffles import child, make_words, price
 from verify_two_bank_portal_cohorts import assemble, trace
+from verify_two_face_portal_word_certificates import compile_certificate
 
 
 def distance(a, b):
@@ -111,6 +113,67 @@ def check_stock(d, copies):
     assert switches <= r and count ** 2 >= d ** r
 
 
+def check_common_basis(d, copies, choice):
+    leaves = [[(b, i) for i in range(copies)] for b in range(2 ** d)]
+    level = leaves
+    requests = {}
+    all_nodes = list(leaves)
+
+    def colour(e):
+        return 2 * e[0] + (1 - e[1] % 2)
+
+    while len(level) > 1:
+        merged = []
+        for low, high in zip(level[::2], level[1::2], strict=True):
+            gaps = []
+            for items, side in ((low, "L"), (high, "H")):
+                options = [i for i in range(1, len(items))
+                           if items[i - 1] not in requests and
+                           (side == "H" or colour(items[i - 1]) > colour(items[i]))]
+                gap = options[choice % len(options)]
+                requests[items[gap - 1]] = items, gap, side
+                gaps.append((gap,))
+            merged.append(interleave_runs(low, high, *gaps))
+        all_nodes.extend(merged)
+        level = merged
+    root = level[0]
+    clock = {e: t for t, e in enumerate(root, 1)}
+    change = {}
+    for e, t in clock.items():
+        if e not in requests:
+            change[t] = (t,)
+            continue
+        items, gap, side = requests[e]
+        last = {}
+        for p in items[:gap]:
+            last[colour(p)] = clock[p]
+        if side == "H":
+            wanted = inverse(tuple(last[b] for b in sorted(last) if b <= colour(e)))
+        else:
+            wanted = tuple(last[b] for b in sorted(last) if b > colour(items[gap]))
+        j = next(i for i, z in enumerate(wanted) if abs(z) == t)
+        a, b = evaluate(wanted[:j], change), evaluate(wanted[j + 1:], change)
+        change[t] = multiply(inverse(a), (t,), inverse(b)) if wanted[j] > 0 else multiply(b, (-t,), a)
+        assert evaluate(wanted, change) == (t,)
+    costs = []
+    for items in all_nodes:
+        act, suf, last = [], [], {}
+        for e in items:
+            b = colour(e)
+            a = multiply(inverse(last.get(b, ())), (clock[e],))
+            q = multiply(*(last[k] for k in sorted(last) if k > b))
+            act.append(evaluate(a, change))
+            suf.append(evaluate(q, change))
+            last[b] = (clock[e],)
+        perm = sorted(range(len(items)), key=lambda i: colour(items[i]))
+        words = make_words(act, suf)
+        words[0] = inverse(multiply(suf[0], *(act[i] for i in perm)))
+        costs.append(price(words))
+        if items is root:
+            compile_certificate(tuple(i + 1 for i in perm), words)
+    assert costs[-1] <= sum(costs[:len(leaves)]) + 2 * len(requests)
+
+
 def main():
     cases = 0
     for size in (2, 3):
@@ -126,8 +189,10 @@ def main():
                                 cases += 1
     for d in range(2, 7):
         check_stock(d, 2 * d + 2)
+    for choice in range(8):
+        check_common_basis(2, 6, choice)
     print(f"{cases} physical merge costs and all descendant-gap prices checked; "
-          "five full sparse-switch trees decoded from their final orders")
+          "five sparse-switch trees decoded and eight jointly rebased roots compiled")
 
 
 if __name__ == "__main__":
