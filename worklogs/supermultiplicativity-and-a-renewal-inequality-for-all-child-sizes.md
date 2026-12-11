@@ -18,6 +18,8 @@ Here one iterates the numerical inequality, so no additional assertion about sim
 \[
  \lambda_1=\sup_{m\ge2}[216(m+10)a_m]^{1/(m+10)} .
 \]
+For any proposed base \(q>0\), a single size with \(a_m>q^{m+10}/[216(m+10)]\) gives \(\lambda_1>q\), and if \(\lambda_1>q\) some size satisfies that test. In particular, a certified family of size at least \(q^m f(m)/m\) on a subsequence with \(f(m)\to\infty\) already forces a strictly larger exponential rate across all large sizes, even for \(f(m)=\log^*m\). To deduce an infinite rate this way the test must succeed for arbitrarily large \(q\).
+
 Each term is a lower bound by the preceding iteration from a fixed positive stock; their limsup is \(\lambda_1\) by the definition of the rate. This also holds for an infinite rate. At the level of the two-piece inequality, finite exponential growth and failure of log-convexity are both possible. For example let \(c_n=4^{n+10}/(512\,2^{\lceil\log_2(n+10)\rceil})\). These positive integers lie between \(4^{n+10}/(1024(n+10))\) and \(4^{n+10}/(512(n+10))\). Substitution of the lower estimate on the left and the upper estimate on the right verifies the inequality for all \(n,m\), using \(216\cdot1024\le512^2\) and \(n(n+m+20)\le(n+10)(n+m+10)\). The adjacent ratios drop from four to two when \(n+10\) crosses a power of two. This example is a comparison sequence, independent of triangulation counts.
 
 A finite stock cannot yield an unbounded exponential rate by iterating this two-piece inequality alone, even when all sizes and shapes of join trees are allowed. For \(q^{10}\ge216\), the comparison sequence \(h_n=q^n/(n+10)\) satisfies
