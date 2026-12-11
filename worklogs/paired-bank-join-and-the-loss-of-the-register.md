@@ -30,3 +30,16 @@ Take the four surviving rows 49, 53, 54 and 58 and all \(h\) levels. The [relati
 The isomorphism at the first stage locates the cancellation at the pocket repair, before any shortening of the tower. In particular, the incidence of a degree-four pole-to-green edge for every true pair does not distinguish the matchings. Both pairs of different endpoints are still available in the same marked mesh. The two sizes here test the relative maps; the replacement saves cells once \(bh>2b+2h\).
 
 For a growing family, successful compression has two distinct requirements. All the bulk rectangles and the uncompressed cells together must cost less than the logarithm of the number of distinguishable assignments. The final mesh must also retain enough registration to tell which assignment was used. With \(m!\) inputs and \(O(m)\) tetrahedra, even a fibre of size \(m!\exp(-m f(m))\) with \(f(m)\to\infty\) suffices if markings have only \(\exp(O(m))\) possibilities. An independently registered outside path or a recoverable primitive linking measurement could supply part of this information. A choice among all mixed edges supplied as a marking must be charged. These two tests do not settle the asymptotic growth.
+
+## A surviving four-edge path still loses the order
+
+A second repair installs a path from the public red site through an old archive tetrahedron, the support face, and its upper tetrahedron before closing the bank faces. Its three new internal vertices have protected neighborhoods. The two boundary pairings are a relative ball replacement. [Supported path and its two pairings](verify_crossed_trunk_support_switch.py) · [Relative ball proof](the-four-mouth-switch-is-a-relative-ball-replacement.md)
+
+Apply this switch to both releases in the same sphere, transporting the first path by actual edge occurrences across the second switch. The [two-path checker](verify_two_crossed_trunk_registers.py) marks all five vertices of each path in chronological order and both true green stations in spatial order. These are twelve distinct vertices. Before and after re-coning, the two endpoints of every individual marked edge determine that edge uniquely in the sphere.
+
+| Height | Switched sphere | After replacing the bank join | Isomorphisms preserving both ordered paths and both green stations, at each stage |
+| ---: | ---: | ---: | ---: |
+| 3 | 412 | 414 | 1 |
+| 4 | 430 | 430 | 1 |
+
+At each height and each stage this is also the only isomorphism of the unmarked spheres. The four-edge path genuinely survives, and its last vertex is distinct from either green station. Even its full edge-by-edge marking supplies the same reading in the two schedules. This rules out recovering their order from the protected paths in these charts.
