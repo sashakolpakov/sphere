@@ -183,15 +183,21 @@ def crush_private_caps(n, height, report=True):
         print(
             f"{n} pierced caps, height {height}: {tri.size()} tetrahedra to {main.size()}"
         )
-    spokes = []
-    for j in range(0, 6 * n, 6):
-        tetra = table[str((top[j], top[j + 1], pole[0], pole[1]))]
-        spokes.append(crushed.tetrahedron(survivors[tetra.index()]).edge(0).index())
-    return crushed, path_edges, spokes
+    def material(j):
+        tetra = table[str((top[j], top[(j + 1) % len(top)], pole[0], pole[1]))]
+        return crushed.tetrahedron(survivors[tetra.index()]).edge(0).index()
+
+    spokes = [material(6 * k) for k in range(n)]
+    bank = [material(6 * k + 5) for k in range(n)]
+    pole_rows = []
+    for i in range(height):
+        row = table[str((top[0], top[1], pole[i], pole[i + 1]))]
+        pole_rows.append(crushed.tetrahedron(survivors[row.index()]).edge(5).index())
+    return crushed, path_edges, spokes, bank, pole_rows
 
 
 def witness_link_distances(n, height):
-    crushed, paths, spokes = crush_private_caps(n, height, report=False)
+    crushed, paths, spokes, _, _ = crush_private_caps(n, height, report=False)
     results = []
     for (centre, first, second), spoke in zip(paths, spokes, strict=True):
         cap = crushed.vertex(centre)
