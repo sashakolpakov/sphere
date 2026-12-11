@@ -9,7 +9,9 @@ from itertools import pairwise
 N=64
 PAIRS=[(1,20),(8,14),(24,43),(31,37)]
 CUFFS=[(*range(2,8),*range(15,20)),tuple(range(9,14)),(*range(25,31),*range(38,43)),tuple(range(32,37))]
-def initial(h):
+def initial(h,*,second_height=None):
+ if second_height is None:second_height=h-1
+ assert 1<=second_height<h
  pole=[('pole',j) for j in range(h+1)];cells=sparse_tower([h]*N,pole)
  sweeps={x for pair in PAIRS for x in pair}
  for a in range(N):
@@ -43,7 +45,7 @@ def initial(h):
   join((l[0],labs,l[2]),rr);banks.append((l[0],l[1].index(a),l[1].index(a+1)))
  assert tri.recogniseHandlebody()==4
  roots=[]
- for i,height in ((0,h),(2,h-1)):
+ for i,height in ((0,h),(2,second_height)):
   top=short_middle(tri,edge_ref(banks[i]),height+1,genus=4)
   em=next(em for em in top.embeddings() if not em.tetrahedron().description())
   rr=em.vertices();em.tetrahedron().setDescription(f'new-root {i} {rr[0]} {rr[1]}')
@@ -108,17 +110,18 @@ def slit(tri,i,j,h):
    if key in slots:join(port,slots.pop(key))
    else:slots[key]=port
  assert not slots and tri.isValid() and tri.isSphere()
-def run(h,green1,green2):
- m=initial(h)
+def run(h,green1,green2,*,second_height=None):
+ if second_height is None:second_height=h-1
+ m=initial(h,second_height=second_height)
  size0=m.size()
- for off,gg,height,rt in ((0,green1,h,0),(23,green2,h-1,2)):
+ for off,gg,height,rt in ((0,green1,h,0),(23,green2,second_height,2)):
   slit(m,off+5,gg+3,height)
   slit(m,off+11,gg,height)
 
   outer=exterior_rows(m)[0];x=outer[0].vertex(outer[2]).index()
   m,_=refill_closed(m,roots(m)[rt],x,height,return_mesh=True)
 
- assert m.size()-size0==2*h+2*(h-1)+8
+ assert m.size()-size0==2*h+2*second_height+8
  return m
 
 from verify_paired_hole_cap_union import support
@@ -173,8 +176,9 @@ def coords(tri,verts,edges,faces):
 def facedata(tri,faces):
  ff={j:tri.triangle(j) for j in faces}
  return support(ff)[:3]
-def crush(m,h,gs):
- s=[section(m,h-i,23*i,g) for i,g in enumerate(gs)]
+def crush(m,h,gs,*,second_height=None):
+ if second_height is None:second_height=h-1
+ s=[section(m,(h if i==0 else second_height),23*i,g) for i,g in enumerate(gs)]
  assert not s[0][0]&s[1][0]
  bad=set()
  for v,e,f in s:
@@ -217,13 +221,14 @@ def pocket(C,pair):
   for j in range(4):
    if (s.index(),j) not in cut:stack.append(s.adjacentTetrahedron(j))
  return component
-def reconnect(C,origmap,T,gs,h):
+def reconnect(C,origmap,T,gs,h,*,second_height=None):
+ if second_height is None:second_height=h-1
  gates=[tower_pair(T,origmap,g,h) for g in gs]
  pockets=[];joins=[]
  for i,levels in enumerate(gates):
   for lev,(aa,bb) in enumerate(levels):
    a,p,t,d,g=aa;b,pp,tt,dd,gg=bb
-   if lev!=h-1-i:
+   if lev!=(h-1 if i==0 else second_height-1):
     assert a.triangle(d)==b.triangle(dd)
     continue
    block=pocket(C,(aa,bb));assert len(block)==8 and not any(block & q for q in pockets)
