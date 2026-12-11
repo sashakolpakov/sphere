@@ -47,4 +47,21 @@ Lift the coarse green tree and take a spanning subtree of its edge images when a
 \]
 where \(w_s\) is the coarse reduced signed word on its selected red ports. The outer cost has no \(B_j\) multiplier. A further forest of coarse green segments that was paid in *full grid length* needs separate transport: its arcs can visit the extra copies of \(P_j\) in every earlier donor of an inflated block. The bound concerns the selected red/green interface crossing words and the explicitly paid fine forest.
 
-The [native trace check](verify_inflated_cuff_segments.py) constructs both disk pairings from the words, checks their noncrossing order and complementary region rank, then compares the full signed lists of last strict and inclusive visits of every ticket-coloured green segment. All 48 coarse/unequal-inflated pairs agree with arbitrary inner permutations having the required last maximum and a nonunit outer basis.
+## Choosing which port stretches at every depth
+
+The same construction admits the opposite direction when the first chronological donor of the block is its minimum rank. Use suffix coordinates with \(x_B=1\),
+\[
+       y_1=T_j x_1^{-1},\qquad
+       y_k=x_{k-1}x_k^{-1}\quad(k>1).
+\]
+The ticket occurs in only the first active. Every subsequent local strict and inclusive word includes the first donor, hence is \(T_j\bar g_i\) or \(T_j\bar h_i\) with the barred words private. Use the strict row \(P_j\) and inverse inclusive row \(x_1Q_j^{-1}\) for the first donor, and \(Q_j\bar g_i,\bar h_i^{-1}Q_j^{-1}\) for every later donor. In the natural face the first active's private tail cancels against the beginning of its inclusive row. In the rank face every neighbouring pair \(Q_j^{-1}Q_j\) cancels and the private remainder is
+\[
+                    x_1\prod_{i\ne1}\bar g_i\bar h_i^{-1}=1 .
+\]
+The terminal section has its single ticket at its first donor. The signed crossing proof is unchanged with the representative at the first donor, and it is now the inclusive visit that traverses the zigzag of extra ports. For \(B=1\) both constructions use the original rows.
+
+These two lifts give an exact price for any further forest or collection of arcs measured by *full neutral visits*. Suppose the collection visits the strict and inclusive ports of one outer letter \(a\) and \(b\) times respectively, counted without signs. In the prefix lift its strict visits traverse all \(B\) strict and all \(B-1\) nonrepresentative inclusive ports, once each. Inclusive visits traverse only the representative inclusive port. Thus this part of the count increases by exactly \(2(B-1)a\). In the suffix lift it increases by exactly \(2(B-1)b\). Every other neutral visit of these coarse segments retains one full visit. Both statements concern the whole raw route, not only the red ports chosen for the final middle interface. The two counts can be computed separately for a collection of segments sharing a component.
+
+If an inner order fixes both extremes, choose the lift that stretches the less used port. Its extra raw length is \(2(B-1)\min(a,b)\). All nonrepresentative children inherit the two equal loads \((\min(a,b),\min(a,b))\); the representative inherits exactly \((a,b)\). For a hierarchy of arbitrary unequal arities where these choices are available at every node, and no new collection is inserted below the current node, induction gives a total increase of exactly \(2(s-1)\min(a,b)\) over a subtree of \(s\) final donors. Indeed a rooted tree's sum of arities minus one per internal vertex is its number of leaves minus one. Even without a direction choice, using all prefix lifts gives exact toll \(2(s-1)a\), for any depth. For newly added local prepaid segments, add their strict and inclusive visit counts to the incoming loads at their own level and propagate by the same rule. This prices repeated bills explicitly; opposite local load imbalances cannot be optimized independently if they concern the same physical lift.
+
+The [native trace check](verify_inflated_cuff_segments.py) constructs both disk pairings from the words, checks their noncrossing orders and complementary region rank, then compares the full signed lists of representative strict and inclusive visits of every ticket-coloured green segment. It also checks their exact full-block visit totals against the corresponding directional toll. All 96 coarse/unequal-inflated pairs agree with arbitrary internal permutations fixing the required extreme, a nonunit outer basis, and independently selected lift directions.
