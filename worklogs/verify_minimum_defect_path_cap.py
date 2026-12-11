@@ -62,6 +62,33 @@ def check(h):
     }
     assert possible == cap
 
+    if h >= 7:
+        chosen = {a for a in vertices if a[1] in (1, 2)}
+        inner = {row for row in closed if set(row) <= chosen}
+        induced_faces = {
+            frozenset(face)
+            for row in closed
+            for size in range(1, 5)
+            for face in combinations(row, size)
+            if set(face) <= chosen
+        }
+        faces = {
+            frozenset(face)
+            for row in inner
+            for size in range(1, 5)
+            for face in combinations(row, size)
+        }
+        assert induced_faces == faces and len(inner) == 5 and inner <= cap
+        cube = set(product(*[sorted(a for a in chosen if a[0] == c) for c in range(4)]))
+        replacement = cube - inner
+        assert len(replacement) == 11
+        assert triangulate(inner).isBall() and triangulate(replacement).isBall()
+        new_cap = (cap - inner) | replacement
+        assert triangulate(new_cap).isBall()
+        new_sphere = triangulate(original | new_cap)
+        assert new_sphere.isSphere() and new_sphere.size() == len(closed) + 6
+        assert new_sphere.countVertices() == mesh.countVertices()
+
     # All weights have denominator 16. Each sampled tetrahedron has capacity 16.
     weight = Counter()
     for block, positions in ((join(i, v | y), (0, 1)), (join(u | x, j), (2, 3))):
