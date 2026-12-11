@@ -138,13 +138,17 @@ def carries_vertices(source, target, iso, old, new):
 if __name__ == "__main__":
     starts = (1, 10, 19)
     shallow = []
+    restored = []
     for order in permutations((32, 38, 45)):
         for detach in (True, False):
             mesh, p, rows, rings, sizes, turns, matrix = repeated_clasps(
                 52, starts, order, detach_mount=detach
             )
             print(order, detach, sizes, turns, matrix, flush=True)
-            if not detach:
+            if detach:
+                assert all(prev.isIsomorphicTo(mesh) is None for prev in restored)
+                restored.append(mesh)
+            else:
                 reg = station_register(mesh, rows, zip(starts, order, strict=True))
                 for prev, prior_order, before in shallow:
                     iso = prev.isIsomorphicTo(mesh)
@@ -156,3 +160,7 @@ if __name__ == "__main__":
         72, (1, 10, 19, 28), (57, 41, 65, 49)
     )
     print("four", sizes, turns, matrix, flush=True)
+    mesh, _, _, _, sizes, turns, matrix = repeated_clasps(
+        104, tuple(1 + 8 * i for i in range(8)), (81, 73, 69, 85, 89, 77, 97, 93)
+    )
+    print("eight", sizes, turns, matrix, flush=True)

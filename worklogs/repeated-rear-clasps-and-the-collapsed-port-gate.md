@@ -1,6 +1,6 @@
 # Repeated rear clasps and the collapsed port gate
 
-All six permutations of three green stations support three successive private-handle exchanges with independently selectable signed clasp readings. One scrambled schedule of four stations supports four exchanges. The charts start with all the private handles already present. At every stage the same three physical edges support every dormant front, rear and mount row. The [schedule checker](verify_repeated_registered_rear_clasps.py) carries the old cycles through each subsequent exchange and computes their integral linking numbers in the final three-sphere.
+All six permutations of three green stations support three successive private-handle exchanges with independently selectable signed clasp readings. Scrambled schedules of four and eight stations support four and eight exchanges, respectively. The charts start with all the private handles already present. At every stage the same three physical edges support every dormant front, rear and mount row. The [schedule checker](verify_repeated_registered_rear_clasps.py) carries the old cycles through each subsequent exchange and computes their integral linking numbers in the final three-sphere.
 
 Let \(R_i\) be the red circuit of donor \(i\), and \(G_i^0,G_i^1\) the two marked green circuits at its requested spatial station. In every final chart tested,
 
@@ -19,8 +19,9 @@ The red circuits are disjoint from one another and from every green circuit. The
 | 45, 32, 38 | 1,147 / 1,772 / 2,401 | 6 / 6 / 8 |
 | 45, 38, 32 | 1,147 / 1,772 / 2,397 | 6 / 6 / 6 |
 | 57, 41, 65, 49 | 1,337 / 1,962 / 2,595 / 3,224 | 6 / 6 / 10 / 8 |
+| 81, 73, 69, 85, 89, 77, 97, 93 | 1,809 / 2,434 / 3,059 / 3,696 / 4,325 / 4,954 / 5,587 / 6,216 | 6 / 6 / 6 / 12 / 8 / 8 / 10 / 8 |
 
-The three-station runs have original rim length 52 and chronological red interval starts 1, 10, 19. The four-station run has rim length 72 and starts 1, 10, 19, 28. A mount turn of length \(k\) adds exactly \(2k\) tetrahedra. A superexponential lower bound would require controlling the aggregate cost on an unbounded family while retaining recoverable station data.
+The three-station runs have original rim length 52 and chronological red interval starts 1, 10, 19. Regina finds all six fully restored outputs pairwise non-isomorphic after every marking is erased. Three of these distinct triangulations have 2,405 tetrahedra. The four-station run has rim length 72 and starts 1, 10, 19, 28. The eight-station run has rim length 104 and starts \(1+8i\) for \(0\le i<8\). A mount turn of length \(k\) adds exactly \(2k\) tetrahedra. A superexponential lower bound would require controlling the aggregate cost on an unbounded family while retaining recoverable station data.
 
 ## What the cheaper endpoint identification forgets
 
