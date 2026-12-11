@@ -204,6 +204,12 @@ def check_example(name, source, template, regina):
             s for s in subfaces(anonymous, dim) if set(s) <= original}
     assert any(relabel(source, dict(zip(sorted(vertices(source)), perm))) == induced
                for perm in permutations(sorted(original)))
+    cone = max(labels) + 1
+    sphere = anonymous | {simplex((*face, cone)) for face in outside}
+    assert len(sphere) == len(source) + 413 * len(boundary(source)) // 2
+    graph = adjacency(subfaces(sphere, 2))
+    assert {v for v in graph if len(graph[v]) == len(graph) - 1} == {cone}
+    assert {tet for tet in sphere if cone not in tet} == anonymous
     print(f"{name}: {len(source)} -> {len(output)} tetrahedra, "
           f"{len(original)} vertices recovered, all links and atom witnesses verified.")
 
