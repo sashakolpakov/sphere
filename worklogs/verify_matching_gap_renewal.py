@@ -38,6 +38,15 @@ def check_transport(augmented, after, actual, train, live, p, q, r, h, new):
             opposed += weight
     assert cut_capacity(after, common) == before
     assert cut_capacity(after, alternative) == before + k - 2 * opposed + 1
+    majority = set(nested)
+    for hub in (new, -new):
+        one_weight = sum(
+            data["capacity"] for a, data in after[hub].items() if a in nested
+        )
+        if 2 * one_weight >= k + 1:
+            majority.add(hub)
+    assert cut_capacity(after, majority) == before - max(0, 2 * opposed - k - 1)
+    return majority
 
 
 def check_play(outer, *, transport=False, sweep_bound=None):
@@ -60,8 +69,13 @@ def check_play(outer, *, transport=False, sweep_bound=None):
         if transport:
             augmented = graph.copy()
             add(augmented, -u, -v)
-            for q in live - {p}:
-                check_transport(augmented, after, actual, train, live, p, q, r, h, new)
+            previous = set(after)
+            for q in sorted(live - {p}):
+                current = check_transport(
+                    augmented, after, actual, train, live, p, q, r, h, new
+                )
+                assert current <= previous
+                previous = current
         graph = after
         live.remove(p)
 
@@ -81,6 +95,41 @@ def stratified_block_stock(d, w):
     return stock
 
 
+def check_guard_bins(heights, m):
+    size = len(heights)
+    r = size + m
+    h = 2 * r + 2
+    graph = nx.Graph()
+    for x in range(h):
+        add(graph, -x, -x - 1)
+    pairs = [(i, r + m + i) for i in range(1, size + 1)]
+    pairs += [(size + g, r + g) for g in range(1, m + 1)]
+    live = set(pairs)
+    guard_test = set(range(-h, -size))
+    assert cut_capacity(graph, guard_test) == 1
+    new = h
+    for time_bin in range(m + 1):
+        batch = [pairs[i] for i, val in enumerate(heights) if val == time_bin]
+        if time_bin < m:
+            batch.append(pairs[size + time_bin])
+        for u, v in batch:
+            new += 1
+            live.remove((u, v))
+            zero = {0} | {-a for a, b in live if a < u} | {-b for a, b in live if b < v}
+            one = {-h} | {-a for a, b in live if a > u} | {-b for a, b in live if b > v}
+            after, actual, cost = step(graph, zero, one, u, v, new)
+            before = cut_capacity(graph, guard_test)
+            if u > size:
+                assert cost <= before
+                guard_test = actual | {-new}
+                assert cut_capacity(after, guard_test) == 1
+            else:
+                choices = (guard_test, guard_test | {new, -new})
+                guard_test = min(choices, key=lambda shore: cut_capacity(after, shore))
+                assert cut_capacity(after, guard_test) <= before + cost + 2
+            graph = after
+
+
 if __name__ == "__main__":
     for n in range(1, 6):
         for outer in permutations(range(1, n + 1)):
@@ -95,5 +144,8 @@ if __name__ == "__main__":
     assert len(matchings) == (factorial(d) ** w * factorial(w) ** d) ** k
     for outer in matchings:
         check_play(outer, sweep_bound=2 * w + 8 * d + 8)
-    print("Checked both auxiliary hub costs on all 153 permutations through five pairs.")
+    for heights in product(range(3), repeat=5):
+        check_guard_bins(heights, 2)
+    print("Checked simultaneous median shores on all 153 permutations through five pairs.")
     print(f"Checked all {len(matchings)} distinct two-block stratified sweep matchings.")
+    print("Checked the guard-potential charge on all 243 five-site two-guard assignments.")
