@@ -120,9 +120,36 @@ def main():
         rows, chords, _, _ = compile_certificate(order, words)
         distinct.add(from_green_curves(dest, rows, chords))
     assert len(distinct) == (m + 1) ** p
+    # Each bank independently chooses two sites for the first of two batches.
+    # A single clock distinguishes the two batches even when their union is
+    # the same matching as for a different pair of partitions.
+    sites = {1, 2, 3, 4}
+    records = set()
+    for left, right in product(combinations(sorted(sites), 2), repeat=2):
+        last_left = sorted(sites - set(left))
+        last_right = sorted(sites - set(right))
+        matching = dict(zip((*left, *last_left), (*right, *last_right)))
+        dest = (*(matching[u] + 1 for u in sorted(sites)), 1)
+        schedule = (*left, 5, *last_left)
+        _, order, words, _ = matching_data(dest, schedule)
+        rows, chords, _, _ = compile_certificate(order, words)
+        orientation = from_green_curves(dest, rows, chords)
+        inversions = [
+            edge
+            for edge in combinations(range(1, 6), 2)
+            if dest[edge[0] - 1] > dest[edge[1] - 1]
+        ]
+        before_clock = {
+            a for (a, b), before in zip(inversions, orientation) if b == 5 and before
+        }
+        assert before_clock == set(left)
+        assert {dest[u - 1] - 1 for u in before_clock} == set(right)
+        records.add((order, orientation))
+    assert len(records) == 36
     print(
         f"{count} matching histories read from green chords, including {prunings} "
-        f"with pruning; {len(distinct)} clock assignments distinguished at one order"
+        f"with pruning; {len(distinct)} clock assignments at one order; "
+        f"{len(records)} ordered partition pairs recovered on variable orders"
     )
 
 
