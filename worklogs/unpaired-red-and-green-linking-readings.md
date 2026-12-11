@@ -1,5 +1,7 @@
 # Separate red and green readings retain factorial information
 
+Measuring the tubes separately gives a related criterion when the matched readings identify the sets of earlier ranks with sparse errors or low-rank corrections. [Counting from individual tubes](calibrating-individual-tube-flows-at-spatial-prefixes.md)
+
 Suppose a marked \(N\)-tetrahedron sphere gives two ordered lists of numbers \(R_1,\ldots,R_m\) and \(G_1,\ldots,G_m\). These can be the linking values of separated probe halves closed using a common return path, oriented so that the two returns cancel. Knowledge of the true endpoint pairing is unnecessary. Assume that for the permutation \(j=\pi(i)\) of the rectangular input,
 \[
  R_i+G_j=d_i,\qquad d_i=\#\{h<i:\pi(h)<j\}.
