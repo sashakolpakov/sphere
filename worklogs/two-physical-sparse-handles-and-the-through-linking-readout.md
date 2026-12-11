@@ -32,3 +32,18 @@ Use the orientations in the checker. Rows of the following matrix correspond to 
 in every row of the table. The station incidence identifies the two banks independently of this calculation. Sorting the rear columns by their fixed red order and the front columns by public green order therefore distinguishes 23 then 30 from 30 then 23. The two marked cycles do not need chronological labels: their sets of nonzero columns pair the requested stations. A finite colour on their union suffices to distinguish its components after deleting X, since their remaining paths are vertex-disjoint. No selectable clasp is used in this calculation.
 
 These fixtures establish a two-request readout. Extending the number of requests at controlled total cost requires retaining the earlier measured paths or their integral readings through later rear resets. In particular, this test does not bound the accumulation of prior detachment sectors in subsequent link paths.
+
+## Three preinstalled private handles
+
+The [schedule checker](verify_sparse_private_handle_schedules.py) installs every future red handle and fills its actual cap before the first request. After each request it carries the remaining cap faces, separate arms and physical old red seam into the next exchange. With 52 sites and red roots 1, 10 and 19 it recovers the full three-by-six through-linking matrix for every assignment of the green sites 32, 38 and 45. Columns are in front/rear pairs in chronological order. The matrix has units in the two columns of the corresponding donor and zeros elsewhere. Each through path still has 46 edges. Regina's unmarked isomorphism tests distinguish all six spheres, including all four comparisons between equal-size outputs.
+
+| Green order | Final tetrahedra | Link-path lengths at the three rear detachments |
+|---|---:|---|
+| 32, 38, 45 | 1091 | 4, 6, 6 |
+| 32, 45, 38 | 1091 | 4, 6, 6 |
+| 38, 32, 45 | 1091 | 4, 4, 8 |
+| 38, 45, 32 | 1087 | 4, 6, 4 |
+| 45, 32, 38 | 1087 | 4, 4, 6 |
+| 45, 38, 32 | 1083 | 4, 4, 4 |
+
+The [proper path-pillow inverse](the-lower-disk-of-unrestored-rear-detachments.md) isolates a geometric cost of these particular detachments. Regaining the common rear directions while preserving previous readings changes the hypotheses of that inverse.

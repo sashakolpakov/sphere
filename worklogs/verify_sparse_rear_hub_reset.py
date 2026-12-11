@@ -39,8 +39,11 @@ def access_chart(n=24,green=12,finish=attach_and_register,*,private_anchor=4,pri
     assert n>=12 and 7<green<n-1
     banks=[(1,6)]
     if other_red is not None:
-        assert 7<other_red and other_red+6<n and green not in range(other_red,other_red+7)
-        banks.append((other_red,other_red+5))
+        starts=(other_red,) if isinstance(other_red,int) else tuple(other_red)
+        for start in starts:
+            assert 7<start and start+6<n and green not in range(start,start+7)
+            assert all(start>b+1 or start+6<a for a,b in banks)
+            banks.append((start,start+5))
     swept={i for pair in banks for i in pair}
     f,z,w='front','maintained','rear'
     labels=[]; rows={}

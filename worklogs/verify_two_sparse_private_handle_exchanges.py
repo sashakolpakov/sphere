@@ -6,31 +6,42 @@ from verify_crossed_trunk_support_switch import sphere_component
 from verify_local_meridian_fan_edits import R, join
 from verify_paired_hole_closed_meridian_exchange import edge_ref
 from verify_sparse_closed_second_slit import closed_sparse_slit
-from verify_sparse_rear_hub_reset import access_chart, detached_chart, grow, mark_vertices
+from verify_sparse_rear_hub_reset import access_chart, detached_chart, grow, mark_vertices, path_pillow
 
 
-def first_detached(n, green, pending, *, exterior_cone=True):
+def first_detached(n, green, pending, *, exterior_cone=True, additional_reds=(), track_pillow=False):
     """Return connected sphere, named tetra IDs, old path occurrences, and pending corners."""
+    reserves = (pending,*additional_reds)
     def complete(mesh, fixed):
         table = {te.description(): te for te in mesh.tetrahedra()}
-        cuff = [(table[f'mount {j}'].index(), 2, 3) for j in range(pending+1, pending+5)]
+        cuffs = [[(table[f'mount {j}'].index(), 2, 3) for j in range(r+1,r+5)] for r in reserves]
         return attach_and_register(
-            mesh, fixed, extra_cuffs=[cuff], all_caps=True, exterior_cone=exterior_cone,
+            mesh, fixed, extra_cuffs=cuffs, all_caps=True, exterior_cone=exterior_cone,
         )
 
-    source, disk, fixed, arms, caps, all_arms = access_chart(n, green, complete, other_red=pending)
-    reserve, = [te for te in source.tetrahedra() if te.description().startswith('pending-red')]
-    named = {'pending': reserve.index()}
-    corners = {'pending': tuple(map(int, reserve.description().split()[-2:]))}
-    for kind, records in (('cap', caps[1]), ('arm', all_arms[1])):
-        for j, (i, *local) in enumerate(records):
-            named[f'{kind} {j}'] = i
-            corners[f'{kind} {j}'] = tuple(local)
+    source, disk, fixed, arms, caps, all_arms = access_chart(n, green, complete, other_red=reserves)
+    named,corners = {},{}
+    for k,start in enumerate(reserves,1):
+        prefix = '' if k==1 else f'later {start} '
+        reserve, = [te for te in source.tetrahedra() if te.description().startswith(f'pending-red {start} ')]
+        named[prefix+'pending'] = reserve.index()
+        corners[prefix+'pending'] = tuple(map(int, reserve.description().split()[-2:]))
+        for kind, records in (('cap', caps[k]), ('arm', all_arms[k])):
+            for j, (i, *local) in enumerate(records):
+                named[prefix+f'{kind} {j}'] = i
+                corners[prefix+f'{kind} {j}'] = tuple(local)
+    pillow = []
+    def record(mesh,w,vertices,faces):
+        before = mesh.size()
+        output = path_pillow(mesh,w,vertices,faces)
+        if track_pillow:pillow.extend(range(before,mesh.size()))
+        return output
     detached, rows, strand, _ = detached_chart(
-        n, green, initial_parts=(source, disk, fixed, arms), watch=named,
+        n, green, initial_parts=(source, disk, fixed, arms), watch=named, detach=record,
     )
     sphere, image = sphere_component(detached, rows['pending'].index())
     mapped = {label: image[te.index()] for label, te in rows.items()}
+    mapped.update({f'lower-pillow 0 {j}':image[i] for j,i in enumerate(pillow)})
     path = []
     for edge in strand:
         ep = edge.embedding(0)
@@ -160,11 +171,20 @@ def second_fold(sphere, rows, strand, corners, red, green, *, extra_marks=()):
     return (result,support,(fixed.index(),a,l,r,z),arms),carry,named
 
 
-def second_detached(n, green, red, spent, parts, carry):
+def second_detached(n, green, red, spent, parts, carry, *, keep_rows=None, detach=path_pillow,
+                    pillow_index=None):
     """Complete the second true cap bypass while preserving independent old edge occurrences."""
     before = {f'old-edge {i}':t for i,(t,_,_) in enumerate(carry)}
+    if keep_rows:
+        before.update(keep_rows)
+    pillow = []
+    def record(mesh,w,vertices,faces):
+        size = mesh.size()
+        output = detach(mesh,w,vertices,faces)
+        if pillow_index is not None:pillow.extend(range(size,mesh.size()))
+        return output
     main, rows, path, dormant = detached_chart(
-        n, green, initial_parts=parts, watch=before, active_start=red, spent=spent,
+        n, green, initial_parts=parts, watch=before, active_start=red, spent=spent, detach=record,
     )
     sphere, image = sphere_component(main, rows[f'front {green+1}'].index())
     old = [(image[rows[f'old-edge {i}'].index()],a,b) for i,(_,a,b) in enumerate(carry)]
@@ -173,6 +193,7 @@ def second_detached(n, green, red, spent, parts, carry):
         ep = e.embedding(0)
         new.append((image[ep.tetrahedron().index()],ep.vertices()[0],ep.vertices()[1]))
     named = {name:image[te.index()] for name,te in rows.items() if te.index() in image}
+    named.update({f'lower-pillow {pillow_index} {j}':image[i] for j,i in enumerate(pillow)})
     return sphere, named, old, new, dormant
 
 
