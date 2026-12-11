@@ -58,6 +58,6 @@ For a single peeled raw vertex of degree \(r=1,2,3\), its first-occurrence cost 
 The nonroot steps use \(U-K\) raw vertices, account for \(2e-W\) new classes, and remove \(L\) raw edges. The original \(W\) class roots cost at most \(W/2\). Thus the expected number of initial registrations is at most
 \[
  W/2+A(U-K)+B_0(2e-W)-CL
- \le (97/336)g+O(b).
+ \le (97/336)g+(239/336)b.
 \]
-Here \(2B_0=3C\) cancels the bundle term. Some actual patch order attains this estimate. The native normalization has \(g=N+o(N)\), \(b=o(N)\), with all auxiliary chart data costing \(o(N\log N)\) bits. Matching the seed endpoints and applying triangle closure gives the claimed bound for all original uncoloured tables, including those with several vertices. [Normalization and reconstruction](patch-potentials-and-external-bundles.md#consequence-on-the-original-tetrahedron-scale)
+Here \(2B_0=3C\) cancels the bundle term. The coefficient of \(b\) uses \(K\ge W\) and \(W\le2b\). Some actual patch order attains this estimate. The native normalization has \(g=N+o(N)\), \(b=o(N)\), with all auxiliary chart data costing \(o(N\log N)\) bits. Matching the seed endpoints and applying triangle closure gives the claimed bound for all original uncoloured tables, including those with several vertices. [Normalization and reconstruction](patch-potentials-and-external-bundles.md#consequence-on-the-original-tetrahedron-scale) [Exact verification of the rational inequalities](verify_four_neighbour_peeling.py)
