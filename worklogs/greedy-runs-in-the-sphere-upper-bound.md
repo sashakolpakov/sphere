@@ -2,10 +2,10 @@
 
 For unlabelled generalized triangulations of the three-sphere and, more generally, of rational homology three-spheres, the original tetrahedron count satisfies
 \[
- S_N\le H_N\le C_\epsilon^N N^{(88334/306315+\epsilon)N}
+ S_N\le H_N\le C_\epsilon^N N^{(10193298397/35361855747+\epsilon)N}
  \qquad(\epsilon>0).
 \]
-The coefficient is about \(0.288376345\). Counting runs of classes in a meridian diagram first gives \(1381207/4787325\), about \(0.288513314\). Giving multiple-occurrence classes precedence in ties improves the bound further. The number of registrations remains linear in \(N\).
+The coefficient is about \(0.288256885\). In particular \(H_N\le C^N N^{32N/111}\) for an absolute \(C\), since \(32/111\) is strictly larger. Counting runs of classes in a meridian diagram first gives \(1381207/4787325\), about \(0.288513314\). Giving multiple-occurrence classes precedence in ties gives \(88334/306315\), about \(0.288376345\). Counting the raw planar edges after each threshold gives the displayed bound.
 
 ## How often a large greedy count can occur
 
@@ -65,3 +65,26 @@ For each integer \(b\ge0\) the corresponding run inequality is
 Let \(U\) count high classes receiving fewer than \(c_x\) edges from earlier low classes. Outgoing edges from \(L\) go to at most \(\sum_L r_x\) low or \(\sum_H c_x-U\) high receiving slots. In the high run after \(y\in L\), every saturated high must be adjacent to \(y\): it had at most \(c_x-1\) earlier neighbours before \(y\), and no later low precedes it. Of the first \(b\) high vertices in that run, the \(j\)-th has at most \(c_x-1+j<c_x+b\) earlier neighbours. Thus this run contributes at most \((\deg(y)-r_y-b)_++U_y\) to the indicated high count, where \(U_y\) counts its unsaturated high vertices. The initial high run consists entirely of unsaturated classes. Summing these bounds, using the outgoing-edge estimate to eliminate \(U\), gives (4).
 
 Use the two previous planar bounds with weights \(958/6807\) and \(5056/6807\), respectively, and the priority greedy order with weight \(793/6807\). Put \(A=44167/306315,\ C=13771/306315,\ B=3C/2\). The weights sum to one and charge \(D=3k-m\) at exactly \(C\). The [exact certificate](verify_greedy_run_sphere_bound.py) gives ten nonnegative multipliers for (3) and (4). For each \(d=4,8\), it checks that the weighted per-class cost is at most \(t_d(A-3C)+B\) plus the weighted charges. The checks \(1\le r\le11\) suffice: from \(r=11\) onward all charges are constant and the greedy cost decreases. Summing drops every charge and gives \(Ak+Bf-Cm\). The same single-vertex peeling and diagram summation now give the coefficient \(2A=88334/306315\) at the original tetrahedron count.
+
+## Counting the edges left on the planar spots
+
+Fix an integer \(s\ge1\), with \(L=\{x:r_x\le s\}\) and \(H\) the remaining new classes. Define
+\[
+ P_s(x)=
+ \begin{cases}
+ 3t_{d_x}-r_x,&x\in L,\\
+ -(s+1),&x\in H .
+ \end{cases}
+ \qquad\text{Then}\qquad \sum_x P_s(x)\le D.                     \tag{5}
+\]
+Every quotient edge whose later endpoint is low is counted in \(\sum_L r_x\). The remaining edges touching a low class go from an earlier low to a high class, and number at most \((s+1)|H|\). All other edges have their two endpoints among old and high classes. Their distinct raw edges lie in an induced simple planar graph on at most \(1+k-\sum_L t_{d_x}\) spots, including the attachment \(c\). A simple planar graph on \(a\ge1\) vertices, connected or otherwise, has at most \(3(a-1)\) edges, including \(a=1,2\). Thus
+\[
+ m\le\sum_L r_x+(s+1)|H|+3\left(k-\sum_L t_{d_x}\right).
+\]
+Rearranging gives (5). This argument counts any edges between old classes, and remains valid when a high class has arbitrarily many raw occurrences.
+
+For the final certificate take \(A=10193298397/70723711494\), \(C=1593986852/35361855747\), \(B=3C/2\). The two planar order weights are \(1106664438/7858190166\) and \(5751217133/7858190166\); the priority greedy weight is \(1000308595/7858190166\). Use five run constraints (4) and six bounds (5) at \(s=4,\ldots,9\). Each of the latter uses the **same** \(D\). If \(a_{18},a_{20}\) are the two planar order weights and \(\mu_s\) are the nonnegative multipliers of (5), the [rational verifier](verify_greedy_run_sphere_bound.py) checks
+\[
+         a_{18}/18+a_{20}/20+\sum_{s=4}^9\mu_s=C.
+\]
+Thus all uses of \(D\) together cost at most \(CD\). For \(d=4,8\), the verifier checks the per-class bound at \(1\le r\le11\). At \(r\ge11\) every run indicator has reached its final value, every \(P_s\) is constant, and the only varying cost \(p(r)\) decreases. Summation again gives \(Ak+Bf-Cm\). The single-vertex and global diagram inequalities give the asserted coefficient \(2A\).

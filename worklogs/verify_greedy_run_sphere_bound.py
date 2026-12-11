@@ -93,6 +93,46 @@ def check_priority_bound():
     print(f"Priority and run inequalities verified. Factorial exponent {2 * A}.")
 
 
+def check_planar_remainder():
+    A, C = F(10193298397, 70723711494), F(1593986852, 35361855747)
+    B = 3 * C / 2
+    planar18, planar20, greedy = (F(n, 7858190166)
+                                 for n in (6 * 184444073, 5751217133, 1000308595))
+    runs = {
+        ("all", 1, 7): F(41070133, 104775868880),
+        ("single", 1, 3): F(486581173, 353618557470),
+        ("threshold", 2, 7): F(200061719, 282894845976),
+        ("threshold", 3, 7): F(200061719, 471491409960),
+        ("threshold", 4, 6): F(54292498, 176809278735),
+    }
+    planar_multipliers = [
+        F(5115306703, 19802639218320), F(1178946431, 19802639218320),
+        F(60205223, 2200293246480), F(8250034, 1237664951145),
+        F(98956663, 565789691952), F(23345296, 176809278735),
+    ]
+    assert min(planar18, planar20, greedy, *runs.values(), *planar_multipliers) > 0
+    assert planar18 + planar20 + greedy == 1
+    assert planar18 / 18 + planar20 / 20 + sum(planar_multipliers) == C
+    assert A > 3 * C
+    for d, raw in ((4, 1), (8, 2)):
+        intercept18 = F(13, 180) if d == 4 else F(1, 12)
+        intercept20 = F(13, 180) if d == 4 else F(4, 45)
+        for r in range(1, 12):
+            cost = planar18 * intercept18 + planar20 * intercept20 + greedy * p(r)
+            allowance = raw * (A - 3 * C) + B
+            allowance += sum(w * priority_charge(mode, s, b, d, r)
+                             for (mode, s, b), w in runs.items())
+            allowance += sum(w * (3 * raw - r if r <= s else -(s + 1))
+                             for s, w in enumerate(planar_multipliers, 4))
+            assert cost <= allowance, (d, r, cost, allowance)
+    for r in (1, 2, 3):
+        assert p(r) <= A + B - C * r and A >= C * r
+    assert F(1, 2) >= A + B
+    assert 2 * A == F(10193298397, 35361855747) < F(32, 111) < F(88334, 306315)
+    print(f"Planar remainder inequalities verified. Factorial exponent {2 * A}.")
+
+
 if __name__ == "__main__":
     check_original_run_bound()
     check_priority_bound()
+    check_planar_remainder()
