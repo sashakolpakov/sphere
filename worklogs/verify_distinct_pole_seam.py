@@ -12,6 +12,7 @@ def ball(cells):
     corner = {}
     for cell in cells:
         tetra = tri.newTetrahedron()
+        tetra.setDescription(str(cell))
         for i, vertex in enumerate(cell):
             corner[vertex] = tetra, i
             sides[frozenset(cell[:i] + cell[i + 1 :])].append((tetra, cell, i))
@@ -38,8 +39,14 @@ def check(count, old_parallel):
 
     front = ("front L", "front R", "back L")
     middle = ("front R", "back R", "back L")
-    central = ("back L", "back R", chain[0])
-    inside = [(chain[0], a, b) for a, b in pairwise([*chain[1:], "back R"])]
+    pivot = count // 2
+    anchor = chain[pivot]
+    central = ("back L", "back R", anchor)
+    inside = [
+        (anchor, a, b)
+        for path in (["back L", *chain[:pivot]], [*chain[pivot + 1 :], "back R"])
+        for a, b in pairwise(path)
+    ]
     cells = [(c, *f) for c in ("c", "d") for f in [front, middle, central, *inside]]
     tri, vertex = ball(cells + outside)
     poles = {vertex["back L"], vertex["back R"]}
@@ -66,6 +73,19 @@ def check(count, old_parallel):
     seam = survivor.edge(local_edge)
     assert seam.isBoundary() and seam.degree() == 2
     assert tri.collapseEdge(seam) and tri.isBall()
+    if count >= 3:
+        parents = [("back L", chain[0]), (chain[-1], "back R")]
+        same = []
+        for a, b in parents:
+            cell = ("c", anchor, a, b)
+            (tetra,) = (
+                tet for tet in tri.tetrahedra() if tet.description() == str(cell)
+            )
+            pole = a if a == "back L" else b
+            i = cell.index(pole)
+            e = R.Edge3.edgeNumber[i][cell.index(anchor)]
+            same.append(tetra.edge(e).index())
+        assert same[0] == same[1]
     if old_parallel:
         assert any(len(endpoints(e)) == 1 and e.degree() == 3 for e in tri.edges())
 
