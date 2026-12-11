@@ -23,12 +23,12 @@ def triangulation(cells):
     return tri, {f: a[0] for f,a in faces.items() if len(a) == 1}
 
 
-def fixture(h, do_split=True, archive_depth=0, mark_terminal_rim=False):
-    rim = list(range(10))
+def fixture(h, do_split=True, archive_depth=0, mark_terminal_rim=False, *, rim_size=10, remote=0):
+    rim = list(range(rim_size))
     pole = [('pole',j) for j in range(h+1)]
-    source = sparse_tower([h]*10,pole)
+    source = sparse_tower([h]*rim_size,pole)
     if do_split:
-        split(source,pole,0,5,1,'ear')
+        split(source,pole,remote,5,1,'ear')
     rear = pole[-1]
     for j in range(archive_depth):
         fresh = ('long rear', j)
