@@ -24,6 +24,12 @@ def attach_beacon(mesh, fixed):
     # Keep refill's native solid torus intact for its own size assertion.
     tri=R.Triangulation3(mesh)
     fixed=tri.tetrahedron(fixed.index())
+    if tri.size()<=110:
+        loop=face_edge(fixed,1,2)
+        chain=R.VectorInt(tri.countEdges())
+        chain[loop.index()]=1
+        coords=tri.markedHomology().snfRep(chain)
+        assert coords.size()==1 and abs(coords[0].longValue())==1
     name=fixed.description()
     f,ta,tb=3,1,2
     old_owner=face_edge(fixed,f,ta)
