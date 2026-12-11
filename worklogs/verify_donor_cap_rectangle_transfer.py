@@ -1,11 +1,14 @@
 """Check the cap and child transfers in the inclusive donor basis."""
 
 from functools import cache
-from itertools import pairwise, permutations
+from itertools import pairwise, permutations, product
 
 from verify_donor_rectangle_contours import RectangleWords
 from verify_dual_portal_cocore_words import evaluate
 from verify_dynamic_portal_packets import inverse, multiply
+from verify_single_use_donor_prefixes import donor_words
+from verify_stable_portal_word_shuffles import price
+from verify_two_face_portal_word_certificates import compile_certificate
 
 
 def packets(values, increasing=True):
@@ -137,6 +140,70 @@ def check_shared_caps(left, right, lr, rr):
     )
 
 
+def multiway(orders, runs, native_check=False):
+    s, q = len(orders), len(runs[0])
+    offset = 0
+    children = []
+    cap_ranks = []
+    for j, order in enumerate(orders):
+        children.append([(offset + v, offset + v + 1) for v in order])
+        offset += len(order)
+        cap_ranks.append(offset)
+        if j < s - 1:
+            offset += q
+    points, coupled = [], {}
+    V = 0
+    native = {y: (y,) for child in children for _, y in child}
+    for child in children:
+        for (_, z), (_, y) in pairwise(child):
+            native[y] = (-z, y)
+
+    def coord(j, i):
+        return (cap_ranks[j - 1] + i + 1,) if j and i >= 0 else ()
+
+    for i in range(q):
+        for j, (child, blocks) in enumerate(zip(children, runs, strict=True)):
+            b, prior = coord(j, i), coord(j, i - 1)
+            chunk = blocks[i]
+            whole = multiply(*(native[child[t][1]] for t in chunk))
+            for t in chunk:
+                rank, y = child[t]
+                actual = evaluate(tuple(z for w, z in points if w < rank), coupled)
+                original = evaluate(tuple(z for w, z in child[:t] if w < rank), native)
+                assert actual == multiply(original, b)
+                coupled[y] = multiply(inverse(b), native[y], b)
+                points.append((rank, y))
+            if j == s - 1:
+                continue
+            next_b, next_prior = coord(j + 1, i), coord(j + 1, i - 1)
+            rank, y = cap_ranks[j] + i, next_b[0]
+            G = evaluate(tuple(z for w, z in points if w < rank), coupled)
+            assert G == multiply(next_prior, inverse(prior), whole, b)
+            coupled[y] = multiply(
+                inverse(b), inverse(whole), prior, inverse(next_prior), next_b
+            )
+            assert multiply(G, coupled[y]) == next_b
+            points.append((rank, y))
+            V += len(whole)
+    base = sum(donor_price(child, native) for child in children)
+    nright = sum(map(len, children[1:]))
+    assert (
+        donor_price(points, coupled)
+        == base + 10 * nright + 5 * V + (29 * s - 39) * q - 10 * s + 15
+    )
+    if native_check:
+        actual_order, raw, labels, _ = donor_words(
+            len(points), tuple(rank for rank, _ in points)
+        )
+        rename = {old: (new,) for (_, old), new in zip(points, labels, strict=True)}
+        images = {x: (x,) for x in range(1, len(actual_order) + 1)}
+        for old, (new,) in rename.items():
+            images[new] = evaluate(coupled[old], rename)
+        actual = {band: evaluate(w, images) for band, w in raw.items()}
+        assert price(actual) == donor_price(points, coupled)
+        compile_certificate(tuple(x + 1 for x in actual_order), actual)
+
+
 def main():
     cases = couplings = 0
     for n in range(1, 4):
@@ -155,6 +222,28 @@ def main():
                                 couplings += 1
     print(
         f"Verified {cases} inclusive-basis transfers and {couplings} common-cap substitutions with interval products and exact donor prices."
+    )
+    extended = compiled = 0
+    for orders in product(permutations(range(2)), repeat=4):
+        for q in (1, 2):
+            runs = [next(r for r in packets(o, False) if len(r) == q) for o in orders]
+            for s in (2, 3, 4):
+                native = all(o == (0, 1) for o in orders)
+                multiway(orders[:s], runs[:s], native)
+                extended += 1
+                compiled += native
+    for orders in (
+        ([2, 0, 1], [1, 0], [0, 2, 3, 1]),
+        ([3, 0, 4, 1, 2], [1, 3, 0, 2], [2, 1, 0]),
+    ):
+        for q in range(1, min(map(len, orders)) + 1):
+            choices = [[r for r in packets(o, False) if len(r) == q] for o in orders]
+            for n, runs in enumerate(product(*choices)):
+                multiway(orders, runs, n == 0)
+                extended += 1
+                compiled += n == 0
+    print(
+        f"Verified {extended} multiway merges and compiled {compiled} physical sphere disk systems."
     )
 
 

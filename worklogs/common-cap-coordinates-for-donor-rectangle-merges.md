@@ -32,6 +32,33 @@ Give each donor its own reservoir pair and let \(W_L,W_R,W'\) be the [physical d
 \]
 For a right letter the conjugation adds two letters, each charged four, and its two endpoints gain one letter apiece. A cap contributes \(5|V_i|+5+5\mathbf1_{i>1}\) in variable words, as well as nine from the linear base inventory. Thus a merged order of \(n\) donors is realized on \(8(24n+1+W')\) tetrahedra. On iterating the displayed independent charts along a tree, the additive debits sum over the internal nodes, with every \(V_i\) evaluated in the chart actually supplied by its left child. Reusing coordinates across levels must also control the suffixes attached to right events and the prices of the split subintervals.
 
+## A simultaneous merge of any number of children
+
+Take \(s\ge2\) children in increasing spatial rank bands, with \(q\ge1\) nonempty packets in each. Insert a cap band of size \(q\) between each successive pair of children. In temporal round \(i\) visit packets \(1,\ldots,s\) in order, inserting \(C_{j,i}\) immediately after packet \(j\) for \(j<s\). Write \(V_{j,i}\) for the chronological product of that child packet. Set \(B_{1,i}=B_{j,0}=1\) and give every other \(B_{j,i}\) a separate generator. Conjugate each data letter of packet \(j,i\) by \(B_{j,i}\), as \(B_{j,i}^{-1}y B_{j,i}\). Send its following cap letter to
+\[
+ B_{j,i}^{-1}V_{j,i}^{-1}B_{j,i-1}B_{j+1,i-1}^{-1}B_{j+1,i}.
+\]
+Writing \(T_{j,i}=B_{j,i-1}^{-1}B_{j,i}\), the whole block consisting of this packet and cap equals \(T_{j,i}^{-1}T_{j+1,i}\). The blocks before child \(k\) in a round telescope to \(T_{k,i}\). Between two visits to child \(k\), the later packets from the earlier round are above every rank threshold in \(k\). Hence its two endpoints are its native \(G,H\) followed by the *single* coordinate \(B_{k,i}\). The endpoints of cap \(C_{j,i}\) are
+\[
+ B_{j+1,i-1}B_{j,i-1}^{-1}V_{j,i}B_{j,i},
+ \qquad B_{j+1,i}.
+\]
+These also prove invertibility. In chronological order the current packet letters recover the child data after removing their known conjugator, and its following cap recovers the fresh \(B_{j+1,i}\). Equivalently do this with the child donor letters as private bases, then apply the supplied independent basis changes. A whole round, including its uncapped final packet, reads \(B_{s,i-1}^{-1}V_{s,i}B_{s,i}\).
+
+There are \((s-1)q\) caps. For \(n_j\) data in child \(j\) the exact donor inventory is
+\[
+ W'=\sum_j W_j+10\sum_{j=2}^s n_j+
+ 5\sum_{i=1}^q\sum_{j=1}^{s-1}|V_{j,i}|+(29s-39)q-10s+15 .
+\]
+Indeed one cap contributes \(14+5|G_{C_{j,i}}|\) including its linear base cost. Apart from \(V_{j,i}\), that strict endpoint has one letter if \(i>1\), one if \(j>1\), and one more if both hold. The inventory includes all of them along with the ten-letter surcharge at each data event outside the first child.
+
+Put \(N=\sum_jn_j+(s-1)q\) and \(V=\sum_{i,j<s}|V_{j,i}|\). Uniformly in the arity,
+\[
+ W'\le \sum_j W_j+29N+5V,\qquad
+ \#\text{tetrahedra}\le 8\bigl(53N+1+\sum_jW_j+5V\bigr).
+\]
+Each child letter occurs in at most one charged chronological subtotal and its length enters the donor inventory four times. Thus \(V\le\frac14\sum_j W_j\) also gives an arity-independent estimate from the supplied child inventories alone. The [checker](verify_donor_cap_rectangle_transfer.py) verifies all endpoints and the exact inventory in 146 further merges of up to four children, including unequal profile sizes. Eleven of these use the original two-bank donor assembly and compile the new disk system geometrically. The visitation order of the children is the same in every round.
+
 ## The same junctions before the substitution
 
 For increasing packets the [southwest rectangle recurrence](southwest-rectangles-and-the-cost-of-donor-prefixes.md) describes the literal inclusive basis. A strict left query is its old query. At the first cap its predecessor ideal is dominated by the final point of \(L_1\). At cap \(C_i\) with \(i>1\), the maxima are \(C_{i-1}\) and the final point \(b_i\) of \(L_i\). Their common ideal is the left-child rectangle up to the end of \(L_{i-1}\) at inclusive rank \(b_i\). Hence the first cap query has length one and every other cap query has length two plus the length of that rectangle.
