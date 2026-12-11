@@ -13,3 +13,18 @@ In a descending tower with a different terminal pole for each separate leaf, the
 The [native checker](verify_released_loop_peripheral_annuli.py) tracks the unchanged private rim triangles by their original material tetrahedra through an actual green slit, an old-bank face identification, a rear pillow and the true collapses. It checks both original cuff intervals of the one-handle fixture; a green slit tip lies inside each interval. In eight annuli at depths 1, 2, 3 and 5, it verifies all five physical triangles, the exact boundary edges, connected interval links at every true vertex and Euler characteristic zero. The [marked homology check](verify_query_across_released_directions.py) independently detects the primitive class of the new loop in the two smaller solid tori.
 
 These annuli only use the indicated leaf rows. Applying them in the closed counting problem requires the actual external caps of the marked chart and control of the two marked directions after any further compression that reuses the terminal pole.
+
+## A closed example with both marked arms and the rejoined owner direction
+
+The [active cap checker](verify_active_released_loop_caps.py) fills the actual post-exchange solid torus along the four-edge material cuff. Cut the boundary torus on the cuff and cap the two ends of the resulting annulus with matching disks. Give this parameter sphere a prism collar and cone the inner sphere. Identify the two cap disks to obtain a second solid torus whose meridian is the specified cuff. Glue its boundary to the first one. The cuff caps, all original material triangles and the two previously distinct physical owner directions thus occur in the same face table. The edges from the pierced cap centre to its two interior collar copies form the registered transverse arms. On each side a tetrahedron with one cap corner and three private inner corners witnesses the arm. The full collar connects these witnesses to the surrounding three-dimensional cells.
+
+In these four examples the nine-triangle disk \(D'\) consisting of the annulus and cap is a full subcomplex, meaning that all simplices whose corners belong to its vertex set already lie in the disk. Its zero–one vertex neighbourhood frontier is therefore an embedded normal sphere. The carrier tetrahedron \([Z,c,t_{\mathrm L},t_{\mathrm R}]\) has its three non-\(Z\) corners on the disk, and its whole opposite face belongs to the disk. Crushing the outside corner identifies the two owner directions. The checker verifies this on true surviving tetrahedra with just one disk corner, on both original sectors, in the result of Regina's crushing. It also verifies that the two marked arm edges survive in this same sphere component, with distinct free tips and the common crushed endpoint on the restored owner edge.
+
+| Slit height | Closed sphere before crushing | Sphere carrying the owner and marks | Degree of the restored physical owner edge |
+| ---: | ---: | ---: | ---: |
+| 1 | 160 | 114 | 10 |
+| 2 | 220 | 150 | 6 |
+| 3 | 380 | 245 | 6 |
+| 5 | 700 | 436 | 6 |
+
+A collar supported only inside each individual cap triangle can leave an isolated sphere component when surrounding cells flatten. The entire collar on the cut parameter sphere avoids that defect in the reported fixture. Restoring the edge in the presence of the two arms still leaves their common endpoint on a supporting pole. A strand bypass or a readout must preserve that pair during further reuse of the pole.
