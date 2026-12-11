@@ -34,3 +34,30 @@ The unused flagged outputs have a series \(E=B-F/(1-F)\) with nonnegative coeffi
 Hence \(6z^4 B(z)<1-\sqrt{6}\,z^2\) inside the positive radius, with weak inequality at \(R>0\) by monotone convergence. A finite partial sum exceeding that right side at \(z=1/q\) certifies a growth constant strictly greater than \(q\). [Critical-radius argument and finite certificates](stellar-slit-words-and-the-critical-sphere-series.md)
 
 The [native inverse checker](verify_pillow_slit_words.py) starts with 26 flagged input classes from four spheres and tests 292 words. Its folded fixture has \(A=B=C\) and both banks of the \(ABC\) pairing in the same original tetrahedron. It checks sphere recognition and exact size, randomizes tetrahedron and corner names, then recovers the original ordered flags, all seam transports and the choice of root order. It includes every two-letter transport and root order on the twice-repeated folded fixture.
+
+## Two independent stacks and transparent letters
+
+A stronger coefficientwise bound uses
+\[
+ a(z)=\frac{6z^4}{(1-z^3)^2},\qquad T(z)=z^2+a(z)B(z),
+ \qquad B(z)\ \ge\ \frac{T(z)}{1-T(z)} .
+\]
+For each data letter, independently choose nonnegative integers \(i,j\). On the entry bank perform \(i\) tetrahedral stellar subdivisions, always subdividing the tetrahedron currently incident to \(vuA\). Make \(j\) such subdivisions on the exit bank. Each costs three tetrahedra. All leave the three physical slit edges intact. No new face on these three edges is created.
+
+In the recapped letter the corner degrees of \(v,u,A\) are \(2+2(i+j),4+2(i+j),\ge5+2(i+j)\), respectively. Every stellar operation replaces one incident corner by three for each of the seam vertices; a second old corner equal to \(A\) can increase the last degree further. Thus the three ranks remain intrinsic. On a bank with an outstanding subdivision, the current tip opposite \(vuA\) is the most recent stellar vertex and has degree four. Without such a subdivision the opposite tip is the old \(B\), which has degree at least five from its original corner and the two pillows. Subdivisions on the other bank cannot decrease its degree. Peeling degree-four stellar tips on each bank recovers both heights and the prepared flag. The two independent heights give the factor \((1-z^3)^{-2}\).
+
+A transparent letter is the two-tetrahedron ball with one interior vertex: cone over the two triangular disks of its boundary sphere. Identifying the boundary disks with each other gives the two-tetrahedron double of a simplex. Its three rim vertices all have corner degree two after recapping. This distinguishes it from every data letter. All its rim permutations act by automorphisms respecting the two banks. Insert such a letter at any word position, including the first, and let it carry the common vertex numbering unchanged.
+
+For a word containing \(d\ge1\) data letters designate the first data letter's numbering as the reference, even if several transparent letters precede it. There are \(6^{d-1}\) relative numberings at subsequent data letters and six possible corner orders of the output's first entry flag. The physical edge triple identified by that flag still finds every seam. Traverse from the root, recover the transparent positions and the first data letter, then use its semantic order to read the reference numbering and the root permutation. An all-transparent word contributes one flagged output per positive length, using one fixed root convention. These cases give the stated word series, including rooted words beginning with a transparent letter.
+
+If \(R>0\), differentiation as above yields
+\[
+  1-T(z)>\sqrt{a(z)}\quad(0<z<R),\qquad
+  R^2+a(R)B(R)\le1-\sqrt{a(R)} .
+\]
+Here \(T<1\) by positivity. The series of unused rooted outputs has nonnegative coefficients, and the derivative on the right of the differentiated identity includes the positive term \((2z+a'(z)B(z))/(1-T(z))^2\). The basic four-tetrahedron bound already gives \(R<1\), so the two stack factors are finite at \(R\). In degrees one through seven the coefficients used by this larger word inventory are
+\[
+                  0,\ 1,\ 0,\ 1,\ 6b_1,\ 1+6b_2,\ 6b_3+12b_1 .
+\]
+
+The [companion native checker](verify_enriched_pillow_words.py) performs the actual one-to-four and four-to-one moves on each bank. It recognizes and decodes 69 relabelled sphere words, including all-transparent words, words rooted in a transparent letter, and independently stacked folded letters with all transports and root orders.
