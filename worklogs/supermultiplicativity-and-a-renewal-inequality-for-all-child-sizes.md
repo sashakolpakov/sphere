@@ -39,6 +39,18 @@ To see optimality, assign to each intermediate assembly its original root leaf b
 
 In particular, a hierarchy assembled from a finite stock with effective bases \(\mu_m=[216(m+10)a_m]^{1/(m+10)}\) can certify at most \(\max_m\mu_m\) as its exponential rate by this inequality alone. Repeating a maximizing size attains that rate in the resulting lower bound. New gains from different decompositions at the same output size require a counting argument for their combined images, as in the renewal inequality below.
 
+### When a piece has one tetrahedron
+
+The restriction \(m\ge2\) matters for a list containing one-tetrahedron pieces. Here is the exact extension. Suppose the list contains \(p\ge1\) pieces of sizes \(t_i\ge2\) and \(q\) pieces of size one. Set \(f(t)=1+10/t\). Give every size \(t_i\) one factor \(f(t_i)\) except for a largest size, which initially receives none. Allocate \(q\) more factors in succession. A size \(t_i\) that has already received \(d_i\) factors offers \(f(t_i+11d_i)\). At each step take a largest available factor. If \(P\) is the product of all \(p+q-1\) factors taken, the optimal two-piece lower bound is
+\[
+ \frac{216^{p+q-1}}{N}\,a_1^q\left(\prod_{i=1}^p t_i a_{t_i}\right) P .
+\]
+Two or more size-one inputs alone admit no first join.
+
+Write a join as \(J(U,V)\) with child \(V\). Whenever \(V\) is eligible as a child, the rotation \(J(U,J(V,W))\longmapsto J(J(U,V),W)\) replaces \(f(|J(V,W)|)\) by the larger \(f(|V|)\), preserving the other factors and every size seen above this subtree. Rotations terminate because the sum over joins of the number of leaves in their child subtrees decreases. After all rotations, every child subtree is a single eligible leaf or a chain of size-one parents wrapped around such a leaf. The final assembly therefore joins \(p\) chains, each with base size \(t_i\). A chain with \(l_i\) wrappers contributes the first \(l_i\) factors \(f(t_i+11j)\), starting at \(j=0\). Its final attachment supplies the next factor, except for the chain retaining the final parent root.
+
+Equivalently the numbers \(d_i\) of factors taken from each decreasing list sum to \(p+q-1\), and at most one \(d_i\) vanishes. Every such allocation is realizable by the chains just described. If a size omits its first factor, moving its zero allocation to a largest size can only improve the product, by exchanging the two entire allocations. We may therefore require one initial factor from every size except a largest, as in the rule. All remaining choices are prefixes of decreasing lists, so successively taking the largest available factor gives the maximum.
+
 ## Giving every child size a geometric weight
 
 For a flagged child \(Q\) of size \(m\), install its two incoming pillows and keep the slit pairing closed. The resulting dual has \(m+4\) chambers. Root it at one of the two inner pillow chambers. In the dual call a pair of folds a candidate when it passes the [collar and arch-map tests](activating-old-folds-with-arbitrary-size-sphere-leaves.md) and deleting it leaves two components. Its away shore is the chamber set of the component missing the root. Each candidate avoids both inner pillow chambers. The choice between them does not affect a shore, since they have direct parallel edges.
