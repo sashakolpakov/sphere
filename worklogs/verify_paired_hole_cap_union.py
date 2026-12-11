@@ -1,7 +1,8 @@
 from collections import defaultdict
 from verify_local_meridian_fan_edits import R
 
-def split_native(mesh,edge):
+def split_native(mesh,edge,*,record_images=None):
+    """Optionally record (tetrahedron, original corner labels) for each daughter; 4 is new."""
     star={em.tetrahedron().index():[em.vertices()[j] for j in (0,1)] for em in edge.embeddings()}
     assert len(star)==edge.degree()
     new=R.Triangulation3()
@@ -19,6 +20,8 @@ def split_native(mesh,edge):
         local=defaultdict(list)
         for L in lab:
             T=new.newTetrahedron()
+            if record_images is not None:
+                record_images.setdefault(key,[]).append((T,tuple(L)))
             if key not in star:T.setDescription(te.description())
             for i,v in enumerate(L):
                 face=frozenset(L[:i]+L[i+1:]);local[face].append((T,L,i))
