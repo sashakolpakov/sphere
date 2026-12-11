@@ -2,10 +2,10 @@
 
 For unlabelled generalized triangulations of the three-sphere and, more generally, of rational homology three-spheres, the original tetrahedron count satisfies
 \[
- S_N\le H_N\le C_\epsilon^N N^{(10193298397/35361855747+\epsilon)N}
+ S_N\le H_N\le C_\epsilon^N N^{(434670375683/1508064897630+\epsilon)N}
  \qquad(\epsilon>0).
 \]
-The coefficient is about \(0.288256885\). In particular \(H_N\le C^N N^{32N/111}\) for an absolute \(C\), since \(32/111\) is strictly larger. Counting runs of classes in a meridian diagram first gives \(1381207/4787325\), about \(0.288513314\). Giving multiple-occurrence classes precedence in ties gives \(88334/306315\), about \(0.288376345\). Counting the raw planar edges after each threshold gives the displayed bound.
+The coefficient is about \(0.288230551\). In particular \(H_N\le C^N N^{49N/170}\) for an absolute \(C\), since \(49/170\) is strictly larger. Counting runs of classes in a meridian diagram first gives \(1381207/4787325\), about \(0.288513314\). Giving multiple-occurrence classes precedence in ties gives \(88334/306315\), about \(0.288376345\). Counting the raw planar edges gives \(10193298397/35361855747\). Giving multiple-occurrence classes precedence also in that planar edge count gives the displayed bound.
 
 ## How often a large greedy count can occur
 
@@ -88,3 +88,13 @@ For the final certificate take \(A=10193298397/70723711494\), \(C=1593986852/353
          a_{18}/18+a_{20}/20+\sum_{s=4}^9\mu_s=C.
 \]
 Thus all uses of \(D\) together cost at most \(CD\). For \(d=4,8\), the verifier checks the per-class bound at \(1\le r\le11\). At \(r\ge11\) every run indicator has reached its final value, every \(P_s\) is constant, and the only varying cost \(p(r)\) decreases. Summation again gives \(Ak+Bf-Cm\). The single-vertex and global diagram inequalities give the asserted coefficient \(2A\).
+
+## Giving multiple-occurrence classes precedence in the planar remainder
+
+Take either the first or third low-set rule in the table above (3), with its receiving caps \(c_x\). An exact replacement for (5) as a valid charge against the same planar deficit is
+\[
+   \sum_{x\in L}(3t_{d_x}-r_x)-\sum_{x\in H}\min(r_x,c_x)\ \le\ D.
+\]
+An edge with a low later endpoint is counted once among its earlier neighbours. For a high later endpoint \(x\), immediately before its last earlier low neighbour was chosen it had at most \(c_x-1\) earlier neighbours. Therefore at most \(\min(r_x,c_x)\) of its earlier neighbours can be low. The edges still uncounted have both endpoints among the old or high classes, and their raw planar subgraph has at most \(3(k-\sum_L t_{d_x})\) edges, exactly as in (5). This proves the charge even when a multiple with \(r_x=s\) is high. In the third rule that multiple receives at most \(s\) edges from earlier low vertices, and a single at the same threshold contributes its low-vertex charge.
+
+Take \(A=434670375683/3016129795260,\ C=68017923527/1508064897630,\ B=3C/2\). The two planar orders and priority greedy order have weights \(14407656486/100537659842,\ 72394672175/100537659842,\ 13735331181/100537659842\). The [exact certificate](verify_greedy_run_sphere_bound.py) supplies four nonnegative run multipliers and eight planar-deficit multipliers. They satisfy the same total deficit budget as (5). For each of the two degree types the per-class tests through \(r=11\) suffice, since all charges are then constant and \(p(r)\) decreases thereafter. With the same individual peeling bounds and original-table reconstruction this gives the coefficient \(2A\) for every rational homology three-sphere. Since \(2A<49/170<10193298397/35361855747\), the new single-constant exponent is also below the previous limsup bound.

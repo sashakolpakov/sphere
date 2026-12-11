@@ -132,7 +132,55 @@ def check_planar_remainder():
     print(f"Planar remainder inequalities verified. Factorial exponent {2 * A}.")
 
 
+def check_priority_planar_remainder():
+    A = F(434670375683, 3016129795260)
+    C = F(68017923527, 1508064897630)
+    B = 3 * C / 2
+    planar18 = F(7203828243, 50268829921)
+    planar20 = F(72394672175, 100537659842)
+    greedy = F(13735331181, 100537659842)
+    runs = {
+        ("all", 1, 7): F(10862325461, 36193557543120),
+        ("threshold", 1, 3): F(14740883183, 9048389385780),
+        ("threshold", 2, 7): F(16033735757, 18096778771560),
+        ("threshold", 3, 7): F(2287385321, 6032259590520),
+    }
+    remainders = {
+        ("all", 4): F(3627426309, 28150544755760),
+        ("all", 5): F(1942775497, 28150544755760),
+        ("all", 8): F(2375629867, 12064519181040),
+        ("all", 9): F(63143782, 754032448815),
+        ("threshold", 3): F(287300572, 2262097346445),
+        ("threshold", 4): F(4366641383, 9048389385780),
+        ("threshold", 7): F(994781489, 28150544755760),
+        ("threshold", 8): F(298128337, 21112908566820),
+    }
+    assert min(planar18, planar20, greedy, *runs.values(), *remainders.values()) > 0
+    assert planar18 + planar20 + greedy == 1
+    assert planar18 / 18 + planar20 / 20 + sum(remainders.values()) == C
+    assert A > 3 * C
+    for d, raw in ((4, 1), (8, 2)):
+        intercept18 = F(13, 180) if d == 4 else F(1, 12)
+        intercept20 = F(13, 180) if d == 4 else F(4, 45)
+        for r in range(1, 12):
+            cost = planar18 * intercept18 + planar20 * intercept20 + greedy * p(r)
+            allowance = raw * (A - 3 * C) + B
+            allowance += sum(w * priority_charge(mode, s, b, d, r)
+                             for (mode, s, b), w in runs.items())
+            for (mode, s), w in remainders.items():
+                low = r < s or (r == s and (mode == "all" or d == 4))
+                cap = s + int(mode == "all" or d == 4)
+                allowance += w * (3 * raw - r if low else -min(r, cap))
+            assert cost <= allowance, (d, r, cost, allowance)
+    for r in (1, 2, 3):
+        assert p(r) <= A + B - C * r and A >= C * r
+    assert F(1, 2) >= A + B
+    assert 2 * A == F(434670375683, 1508064897630) < F(49, 170) < F(10193298397, 35361855747)
+    print(f"Priority planar remainder inequalities verified. Factorial exponent {2 * A}.")
+
+
 if __name__ == "__main__":
     check_original_run_bound()
     check_priority_bound()
     check_planar_remainder()
+    check_priority_planar_remainder()
