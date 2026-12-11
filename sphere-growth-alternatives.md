@@ -4,7 +4,7 @@ Let \(S_N\) be the number of combinatorial isomorphism classes of connected unco
 \[
  \lambda=\limsup_{N\to\infty}\max(1,S_N)^{1/N}
 \]
-is finite or infinite. The connected-sum argument below proves that the extended ordinary growth rate exists as well. The bounds and restricted classes proved so far do not decide whether it is finite. The current search pursues the superexponential lower bound.
+is finite or infinite. The connected-sum argument below proves that the extended ordinary growth rate exists as well. The bounds and restricted classes proved so far do not decide whether it is finite. The two active targets are an absolute bound \(S_N\le C^N\) and a construction with \(\log S_{N_j}/N_j\to\infty\) along a sequence of sizes.
 
 The recent literature still states the exponential-bound question as open. Durhuus–Pavelka prove that the question for simplicial spheres is equivalent to the one for generalized one-vertex spheres; their theorem does not decide either outcome. [Durhuus–Pavelka, introduction and Theorems 7–8](https://arxiv.org/html/2611.16518v1#S3)
 
