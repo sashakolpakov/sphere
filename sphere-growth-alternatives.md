@@ -8,7 +8,7 @@ is finite or infinite. The connected-sum argument below proves that the extended
 
 The recent literature still states the exponential-bound question as open. Durhuus–Pavelka prove that the question for simplicial spheres is equivalent to the one for generalized one-vertex spheres; their theorem does not decide either outcome. [Durhuus–Pavelka, introduction and Theorems 7–8](https://arxiv.org/html/2611.16518v1#S3)
 
-By joining different sizes in one recoverable word, a proposed base \(q>1\) is beaten as soon as a finite sum of unlabelled counts \(\sum_{n\le K}S_n q^{-(n+9)}\) exceeds \(1-q^{-9/2}\). In particular a lower family of size \(q^n/(n\log n)\) at every sufficiently large size forces a strictly larger exponential base. [Word construction and critical sum](worklogs/stellar-slit-words-and-the-critical-sphere-series.md)
+Joining sphere triangulations of different sizes in one word gives six independent choices and costs four additional tetrahedra per letter. Combined with the census and the subgroup symmetry counts, the resulting certificate gives \(\lambda>7.41124300287\). More generally even a lower family of size \(q^n/(n\log n)\) at every sufficiently large size implies \(\lambda>q\). Superexponential growth requires unbounded certified bases. [Word construction](worklogs/two-pillows-for-flagged-sphere-words.md) · [Census certificate](worklogs/census-and-symmetry-lower-the-sphere-series-radius.md)
 
 ## Current quantitative and structural results
 
