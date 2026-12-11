@@ -3,8 +3,18 @@
 from random import Random
 
 from verify_pillow_slit_words import (
-    IDENTITY, ORDERS, TRIANGLE, Example3, Perm4, Triangulation3, boundary_edges,
-    from_key, key, original_flag, prepare, word,
+    IDENTITY,
+    ORDERS,
+    TRIANGLE,
+    Example3,
+    Perm4,
+    Triangulation3,
+    boundary_edges,
+    from_key,
+    key,
+    original_flag,
+    prepare,
+    word,
 )
 
 
