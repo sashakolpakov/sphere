@@ -89,6 +89,7 @@ def original_handlebody(n, height):
             assert left.triangle(0) != right.triangle(1)
             assert sector(a, u, v).edge(5) == sector(a + 4, u, v).edge(5)
             assert sector(a, u, v).edge(0) == sector(a + 4, u, v).edge(0)
+    return tri, table, top, bottom, pole
 
 
 def local_refund(width, height):
