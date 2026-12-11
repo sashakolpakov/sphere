@@ -18,11 +18,24 @@ from verify_two_sparse_private_handle_exchanges import (
 )
 
 
-def repeated_clasps(n, starts, order, *, detach_mount=True, tag_chambers=None):
+def repeated_clasps(
+    n,
+    starts,
+    order,
+    *,
+    detach_mount=True,
+    tag_chambers=None,
+    bucket_splits=(),
+    report_split=None,
+):
     assert len(starts) == len(order) and len(starts) >= 2 and starts[0] == 1
     mesh, rows, strand, corners = first_detached(
         n, order[0], starts[1], additional_reds=starts[2:]
     )
+    splits = set(bucket_splits)
+    assert not splits or not detach_mount
+    assert all(0 < index < len(starts) for index in splits)
+    mount_offsets = []
     spent, watches, lengths, sizes, turns = set(), [], [], [], []
     for step, (red, green) in enumerate(zip(starts, order, strict=True)):
         if step:
@@ -51,7 +64,9 @@ def repeated_clasps(n, starts, order, *, detach_mount=True, tag_chambers=None):
                 if k.startswith("later ") and int(k.split()[1]) in starts[step + 1 :]
             }
             if tag_chambers:
-                pending.update({k:v for k,v in names.items() if k.startswith("chamber ")})
+                pending.update(
+                    {k: v for k, v in names.items() if k.startswith("chamber ")}
+                )
             mesh, rows, old, new, _ = second_detached(
                 n, green, red, spent, parts, carry, keep_rows=pending
             )
@@ -68,7 +83,7 @@ def repeated_clasps(n, starts, order, *, detach_mount=True, tag_chambers=None):
             mesh, rows, cuffs_at(mesh, rows, red), dormant, watch=[*strand, *watches]
         )
         if tag_chambers:
-            tag_chambers(state,outside,step)
+            tag_chambers(state, outside, step)
         mesh, group, poles, rows, marked = restore_clasped_state(
             state,
             dormant,
@@ -81,6 +96,24 @@ def repeated_clasps(n, starts, order, *, detach_mount=True, tag_chambers=None):
             watches.extend(occurrences(mesh, arc))
             lengths.append(len(arc))
         sizes.append(mesh.size())
+        if not detach_mount:
+            mount_offsets.append(
+                next(
+                    i
+                    for i, (u, _) in enumerate(boundary_vertices(mesh, group[1]))
+                    if u == poles["m"]
+                )
+            )
+        if step + 1 in splits:
+            from verify_sparse_bucket_mount_split import split_bucket
+
+            mesh, rows, marked, stats = split_bucket(
+                mesh, rows, [*strand, *watches], poles["w"], poles["m"]
+            )
+            strand, watches = marked[: len(strand)], marked[len(strand) :]
+            assert mesh.size() == sizes[-1] + stats["net"]
+            if report_split:
+                report_split(stats)
     rings, start = [], 0
     for size in lengths:
         rings.append(
@@ -97,11 +130,24 @@ def repeated_clasps(n, starts, order, *, detach_mount=True, tag_chambers=None):
         used = {a for a, _ in pairs}
         assert is_closed(pairs) and len(used) == len(walk)
         occupied.append(used)
-    hubs = {poles["w"]} if detach_mount else {poles["w"], poles["m"]}
+    mounts = [
+        boundary_vertices(mesh, rings[3 * i + 1])[at][0]
+        for i, at in enumerate(mount_offsets)
+    ]
+    if mounts:
+        assert mounts[-1] == poles["m"] and poles["w"] not in mounts
+        for i, j in combinations(range(len(mounts)), 2):
+            assert (mounts[i] == mounts[j]) == (
+                not any(i < boundary <= j for boundary in splits)
+            )
     for j, i in combinations(range(len(rings)), 2):
         if i // 3 == j // 3 and j % 3:
             continue
-        expected = hubs if i % 3 and j % 3 else set()
+        expected = set()
+        if i % 3 and j % 3:
+            expected.add(poles["w"])
+            if mounts and mounts[i // 3] == mounts[j // 3]:
+                expected.add(mounts[i // 3])
         assert occupied[i] & occupied[j] == expected
     matrix = []
     for i, red in enumerate(rings[::3]):
