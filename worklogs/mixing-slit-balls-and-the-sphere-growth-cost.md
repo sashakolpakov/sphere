@@ -1,0 +1,27 @@
+# Joining two balls at many sites while guaranteeing the output topology
+
+Let \(B_1,B_2\) be PL three-balls. In each choose \(k\ge1\) disjoint embedded PL disks. Each disk meets the boundary in a single boundary arc \(P_i\), and the complementary arc of its own boundary is a push-off into the ball, with the same endpoints. All disks, including their endpoints, are disjoint. Cut open along them. On each slit the two banks together give a disk on the new boundary. Glue the two slit balls by an orientation-compatible matching of corresponding bank disks. There are \(k\) disk interfaces.
+
+Choose a tree on these \(k\) interfaces. For each edge \(ij\) take a boundary curve made of an arc on either ball from interface \(i\) to interface \(j\), meeting the two interface rims at their ends and otherwise missing the interfaces. Use the same endpoints on the two sides. Require these curves to be simple and pairwise disjoint. Attach a 2-handle along each. The result is a three-ball for **every** such choice, including when the input balls carry unrelated triangulations. At the level of topology the curves always exist: a tree on the bank disks can be drawn by arcs on a punctured sphere, transported to the second punctured sphere by a homeomorphism matching the labelled boundary circles and their prescribed boundary parametrizations. Prescribed short arcs in triangulations are a stronger requirement.
+
+To see the assertion about the slit, remove a small regular neighbourhood of the slit disk relative to its boundary arc. The neighbourhood is a ball meeting the old boundary in a disk. The new boundary after the replacement is a PL sphere, so the complementary ball follows by PL Schoenflies. This model gives the same two banks. Perform the disjoint cuts successively. The two balls glued at \(k\) disks give a handlebody with spine the graph of two vertices and \(k\) parallel edges \(e_1,\ldots,e_k\), all directed from the first ball to the second. A connector curve for \(ij\) represents the conjugacy class of \(e_i e_j^{-1}\) up to orientation. Attaching 2-handles on the tree kills the entire fundamental group: after contracting one base edge, the tree relations identify all other edges with it. The Euler characteristic increases from \(2-k\) to \(1\). For a compact simply connected orientable three-manifold, duality and the exact sequence of the pair give \(H_1(\partial)=0\). Since \(\chi(\partial)=2\), there is exactly one sphere boundary. Capping and applying three-dimensional Poincaré and PL Schoenflies proves the result.
+
+## The quantitative lower-bound target
+
+Suppose an initial ball has \(k_0\) sites with \(q\) choices each, and \(O(qk_0)\) tetrahedra. Keep \(k_0\) fixed and let \(q\) grow. Use two inputs at each join. At depth \(j\) require \(k_j=2^j k_0\) sites. A possible design uses a separate disk for each choice, records the chosen slot on its two lifts, and keeps the other slots available. The essential numerical conditions for this design are:
+
+* For a pair of depth-\(j\) inputs the join supports at least \(q/2\) choices at each of at least \(k_j/2\) sites, with a legal join at the other sites. The choices may be combined independently.
+* The largest size satisfies \(N_{j+1}\le2N_j+Ck_j\), including the full connectors, or the same terminal bound follows from counting all cells and their incidences before a final triangulation.
+* From a decorated output its ordered input pair and selected choices have at most \(\exp(Ck_j)\) readings. Forgetting the remaining decoration on the final ball has multiplicity at most \(\exp(CN_j)\). The constants are independent of \(j,q\).
+
+It suffices to maintain these estimates only for \(j<\lfloor q/8\rfloor\). For example suppose the total number of retired slots in the two new copies increases by at most two per old site, in addition to the slots already retired in the two inputs. At depth \(j\) the mean number retired per site is at most \(j\). Across two matched inputs the mean size of the union of the two retired sets is at most \(2j\). Hence a fraction at least \(1-4j/q\) of the sites have at least \(q/2\) common choices. This only controls the mean. A construction also needs a usable choice or a bypass at the remaining sites.
+
+If \(A_j\) denotes the number of decorated outputs across all allowed sizes, these requirements imply
+\[
+ \log A_{j+1}\ge2\log A_j+
+ k_j\bigl(\tfrac12\log(q/2)-C\bigr),\qquad
+ N_j\le 2^jk_0\bigl(C_0q+Cj/2\bigr).
+\]
+Putting \(j=\lfloor q/8\rfloor\) gives \(\Omega(2^jk_0q\log q)\) logarithmic count for \(O(2^jk_0q)\) tetrahedra. For simplicial ball outputs, coning the boundary costs at most four more tetrahedra per input tetrahedron and the cone vertex recovers the ball. After forgetting all marks and choosing one size, this would give \(\log S_N=\Omega(N\log\log N)\) along an unbounded sequence. For a polyhedral description the terminal bound must include an honest compatible triangulation, with the indicated bound on the number of readings.
+
+The topological join above is unconditional. We do not yet have connectors meeting the size and recovery estimates. In the polygonal proposal a chord can join two selected slots on one connector face. After the join the next such face can consist of parts of old faces backed by different three-cells. Erasing the subdivision of the exposed face requires a compatible replacement of the underlying three-cells and a way to recover the old choices. Charging for the new chord alone would omit this part of the tetrahedron count.
