@@ -71,3 +71,23 @@ For increasing leaves put their chronological prefixes in a private unit basis. 
 for the number \(T\) of sphere tetrahedra in the single-use realization. The last inequality uses \(y_t=G_t^{-1}H_t\) in the native inventory. The [balanced cut stock](stripped-single-cut-inputs.md) has log cardinality of order \(n\log d\) at depth \(d\). A substock retaining this order and satisfying \(D+V=o(n\log d)\) would suffice. The linear bound on distinct successive pairs controls their support. Establishing the required bound on their traffic weights and the packet subtotals remains open.
 
 The [nested checker](verify_nested_cap_paths.py) compares the compressed counts, the noncrossing property and the geometric price against the flat donor words in 150 hierarchies of arbitrary packet splits through depth five.
+
+### Charging a mismatch to the smaller side of a native cut
+
+In the balanced increasing-packet stock, a source frame \(e=(v,i)\) is born on the consecutive increasing block \(C_i R_i\). Follow its tokens towards the first strict ancestor that takes this subtree on the right. Up to that receiving merge the subtree travels on the left, so those tokens keep the same last frame. Start with one fragment equal to the birth block. Whenever a child is partitioned into packets, intersect each current fragment with these packets and keep its nonempty pieces as the new fragments. Include the partition at the receiving merge, then retire the source. A source without a receiving merge contributes zero to \(D\).
+
+Each live fragment is consecutive and increasing in the current child word. At birth this holds by the cap rank and the increasing right packet. After refinement a surviving fragment lies inside one packet; the merge transports that entire packet without an internal insertion. An inherited descent therefore never cuts the interior of a live fragment. Every interior cut must instead be the assigned gap between the second and third original data entries of one native four-entry leaf. At the instant of the cut both entries carry the same last frame. A native gap is assigned at only one merge, so over the whole hierarchy it can cut a fragment of at most one source. Both the mass of a fragment and its smaller-side charge count all its tokens, including any old caps.
+
+Use temporal order to resolve several simultaneous cuts in one fragment. For resulting consecutive pieces of masses \(s_1,\ldots,s_k\), first split off \(s_1\), then \(s_2\) from the remaining suffix, and so on. Charge
+
+\[
+     \sum_{j=1}^{k-1}\min\left(s_j,\sum_{i=j+1}^{k}s_i\right).
+\]
+
+Let \(Q_e\) be the sum over the lifetime of \(e\) through its receiving partition, and \(Q=\sum_e Q_e\) over sources with a receiver. Its successive binary splits form a tree. Follow the larger child at each split, taking the earlier one in a tie. The mass outside the final retained fragment is the sum of the smaller-child masses along this path, at most \(Q_e\). All retained tokens go to one receiving packet, so that packet is a candidate for the preferred successor. Consequently
+
+\[
+ \sum_f w_{ef}-\max_f w_{ef}\le Q_e,\qquad D\le Q.
+\]
+
+There are at most as many charge terms as original four-entry leaves, although a term can grow with its fragment. In particular the sphere price is at most \(424n+160Q+40V+8\). A substock retaining log cardinality of order \(n\log d\) with \(Q+V=o(n\log d)\) would suffice. The [fragment checker](verify_cap_fragment_charges.py) compares the bound for every individual source to successor traffic obtained from the full event paths. Its 184 hierarchies include all 16 balanced depth-two assignments with one group per superleaf and samples through depth seven with up to three groups.
