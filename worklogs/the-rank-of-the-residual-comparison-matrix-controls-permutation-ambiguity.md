@@ -43,4 +43,14 @@ Each numerator term is at most \(\exp(O(k+1))k^{\min(k,2s)+k-s}\), uniformly in 
 
 The sign-order matrix has rank \(2\lfloor m/2\rfloor\) over this field. Hence \(\operatorname{rank}H\le\alpha m\) for a fixed \(\alpha<1\) gives a saving of at least \(((1-\alpha)/4)m\log m-O_\alpha(m)\). The same proof works if there is a known difference of potentials removed from the correction by reassigning it to \(f\). This counting theorem still requires a factorial family, primitive comparisons, sufficiently small sphere meshes and a controlled multiplicity of marked readings for an enumeration conclusion.
 
+### An extremal example at the linear-log-saving threshold
+
+Let \(R\) be any even integer from zero to \(m\). Let \(U\) have entries \(U_{j\ell}=\mathbf 1_{\ell<j}\). Copy its first \(R\) rows and columns as a principal block into \(G\), filling every other entry of \(G\) by zero. Take the red–red block to be \(G\), the green–green block to be \(D=U-G\), and both mixed blocks to be zero. These four arrays are fixed. Every permutation fixing each of the first \(R\) labels gives \(G_{ik}=G_{\pi(i),\pi(k)}\) for all pairs, including comparisons with a rank outside the block. Thus the **full unsigned prefix equation** is satisfied over the integers for at least \((m-R)!\) permutations of one reading. The residual alternating matrix over \(\mathbf F_3\) is
+\[
+             S-(D-D^{\mathsf T})=G-G^{\mathsf T}.
+\]
+Its only nonzero block is the sign-order matrix on the first \(R\) labels, of rank exactly \(R\).
+
+In this example the log saving from \(m!\) is at most \(\log(m!/(m-R)!)\le R\log m\). If \(R\log(R+1)=O(m)\), this is \(O(m)\): for \(R\le\sqrt m\) the bound is \(o(m)\), and for larger \(R\) one has \(\log m\le2\log R\). Together with the theorem, this makes \(R\log(R+1)/m\to\infty\), equivalently \(R\log m/m\to\infty\), the sharp order of the threshold for a uniform superlinear saving based on residual rank alone. Equivalently, if this ratio fails to diverge, it has a bounded subsequence on which the displayed readings lose at most a linear amount. For a thin sufficient margin, the least even \(R\ge (m/\log m)\log^*m\) gives at least \((1/4-o(1))m\log^*m\) log saving. These are algebraic readings; realizing comparable rank and prefix data on an economical family of spheres remains a geometric requirement.
+
 The [finite-field check](verify_residual_comparison_rank.py) verifies the disjoint-minor calculation, both counts and the cycle-distance identity on inputs with prescribed compatible permutations.

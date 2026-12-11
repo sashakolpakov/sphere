@@ -129,12 +129,28 @@ def audit_block(b, rng, align):
     return profiles_seen
 
 
+def check_extremal_example(m, r):
+    u = [[int(j < i) for j in range(m)] for i in range(m)]
+    g = [[u[i][j] if i < r and j < r else 0 for j in range(m)] for i in range(m)]
+    d = [[u[i][j] - g[i][j] for j in range(m)] for i in range(m)]
+    residual = [[u[i][j] - u[j][i] - d[i][j] + d[j][i] for j in range(m)]
+                for i in range(m)]
+    assert rank(residual) == r
+    for tail in permutations(range(r, m)):
+        p = (*range(r), *tail)
+        assert all(u[p[i]][p[j]] == g[i][j] + d[p[i]][p[j]]
+                   for i in range(m) for j in range(m))
+
+
 if __name__ == '__main__':
     for coeff in product(range(3), repeat=6):
         b = alternating(4, coeff)
         check_pfaffian_identity(b)
         I, J = largest_disjoint_minor(b)
         assert len(I) <= rank(b) <= 2 * len(I)
+    for m in range(2, 9):
+        for r in range(0, m + 1, 2):
+            check_extremal_example(m, r)
     rng = Random(381947)
     for _ in range(10):
         check_pfaffian_identity(alternating(8, [rng.randrange(3) for _ in range(28)]))
