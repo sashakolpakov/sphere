@@ -79,3 +79,37 @@ With fixed-size donors, let d be the original host edge degree. Before closing t
 If one cut position is already fixed by the incoming flag and only the other is freely selectable on this circle, retaining just one daughter has a stronger restriction. For a specified number r of old link sectors in the discarded interval, there are only boundedly many choices (the two cyclic directions and bounded port conventions). Over t successive fixed-cost steps the total discarded sectors are at most the initial degree plus O(t). Compositions of this budget and the bounded local choices give at most exp(O(initial degree+t)) histories for this single active-edge rule. The two-free-position construction avoids that restriction by allowing the small interval to start anywhere. Its marked inverse still has the N+1 factor above. High-degree replenishment together with chronological recovery, or an independent gain that pays for forgetting that mark, is needed to deduce superexponential growth.
 
 The size-four one-vertex sphere with signature `eLPkbcdddacvow` has four-edge-connected dual, so the progression starting at four is nonempty. Its degree-13 edge runs through eight distinct physical faces. The Regina check uses the size-four donor on three through eight of these sites. After each insertion it verifies the remaining sites on the chosen daughter, sphere recognition, the vertex count and four-edge connectivity. Reversing the closures and recapping recovers every donor and the original folded host. The general inequalities and their asymptotic consequences use the all-size inverse above. [Native verification of the path, lune and inverse](verify_one_lune_chain_closure.py)
+
+## Ordered block words and the critical series
+
+Write \(q_n\) for the number of one-vertex blocks with an ordered tetrahedron flag, and restrict the inputs in this section to \(n\ge2\). There is an injection from a flagged host followed by an arbitrary finite ordered word of flagged one-vertex blocks to a single flagged one-vertex block. For a host of size \(n\) and \(k\ge0\) donors of sizes \(m_1,\ldots,m_k\), its output size is
+\[
+                    n+2+\sum_{j=1}^k(m_j+7).
+\]
+The inverse reads both the word length and the individual sizes from its output.
+
+Write the host flag as the four parameter corners \((v_0,v_1,v_2,v_3)\) of its tetrahedron. The carrier is its side \(v_0v_1\). Use the parameter face opposite \(v_2\) for the first attachment and the face opposite \(v_3\) as the spare terminal face. These are distinct physical triangles: in a four-edge-connected dual with at least two vertices a self-loop would leave its vertex cut of size at most two.
+
+For each donor prepare the eight-tetrahedron relative chart described above in its flagged tetrahedron. Before restoring the old outer identifications, its four parameter boundary corners split into pairs \(a_1,a_2\) and \(b_1,b_2\) from the two join factors. The four triangles on the internal \(uv\) edge correspond to these four corners; the opposite pairs in its four-cycle link are precisely \(a_1,a_2\) and \(b_1,b_2\). Identify the four ordered corners of the donor flag with \((a_1,a_2,b_1,b_2)\), use the port at \(a_1\) as entrance and the port at \(b_1\) as exit. These ports fix a directed pair of adjacent link positions. Use fixed parameter gluing conventions and attach the donors in order.
+
+Take the final lune between the host spare and the last donor exit. For an empty word take it directly between the two chosen host faces. Of its two new tetrahedra, exactly one abuts the bank in the old flagged host tetrahedron at the spare face: select that one as the output tetrahedron. Order its corners so the first two map to \(v_0,v_1\) in that order across this exterior facet, and its last corner lies outside the facet. These instructions specify an ordinary ordered tetrahedron flag.
+
+Given only this output flag, undo the lune on the parameter edge opposite the side between its first two corners. The exterior facet opposite its last corner has already specified the surviving original host bank. The gluing across that facet transports the first two corners to the two ordered endpoints on this bank. Its third corner and the omitted parameter corner complete the original host flag. This uses a parameter side even when several sides of the same host triangle represent the same physical edge.
+
+After the reversal, the interface bonds of size two are exactly those of the path proved above. Its host end is specified by that known old bank. Traverse away from it, retaining the two interface banks at each step, and detach and recap boundary disks as in the leaf inverse above. The interfaces identify the ordered entry and exit on each recapped donor, including the last exit read at the other opened terminal face. With zero bonds this gives the original host and the empty word. For a nonempty word the two degree-six vertices in each prepared donor identify its eight-tetrahedron chart; the old vertex has degree \(4m_j+16>6\). The four-cycle around \(uv\) gives the four *parameter* corners even though their images at the old vertex coincide. Indeed the chart restricted to its eight tetrahedra is the abstract relative ball: the original flagged tetrahedron had no face paired to itself. Its entrance gives \(a_1\), its exit gives \(b_1\), and the respective opposite positions identify \(a_2,b_2\). Collapse the chart to its original tetrahedron with these four ordered corners. This recovers the exact donor flag in each word position. No choices of path orientation, donor permutation, word length, source sizes or parameter labels are needed.
+
+In particular for \(n,m\ge2\),
+\[
+                        q_{n+m+9}\ge q_n q_m.
+\]
+The known size-four host gives \(q_4>0\). Empty-word insertion adds two, yielding all even sizes from four. The displayed inequality gives \(q_{17}>0\); empty words then give all odd sizes from seventeen. Consequently the extended growth limit \(\Lambda=\lim_{n\to\infty}q_n^{1/n}\) exists, possibly infinite. Explicitly \(b_j=q_{j-9}\) is supermultiplicative on its indices \(j\ge11\) and is positive for all sufficiently large \(j\). For any fixed \(j\) with \(b_j>0\), write every large index as a multiple of \(j\) plus a remainder in a fixed interval of \(j\) consecutive positive indices. It follows that \(\liminf b_i^{1/i}\ge b_j^{1/j}\), giving the limit and \(q_n\le\Lambda^{n+9}\) for every \(n\ge2\) in the finite case.
+
+Define \(Q(z)=\sum_{n\ge2}q_nz^n\), with radius \(R=1/\Lambda\). The full word injection, including the empty word and allowing the host size to vary, gives the coefficientwise inequality
+\[
+        Q(z)\ \succeq\ z^2 Q(z)\sum_{k\ge0}\bigl(z^7Q(z)\bigr)^k.
+\]
+If \(R>0\), take \(0<z<R\). Convergence and \(Q(z)>0\) force \(z^7Q(z)<1\), and dividing by \(Q(z)\) gives \(z^7Q(z)\le1-z^2\). Monotone convergence yields
+\[
+                 \sum_{n\ge2}q_nR^n=Q(R)\le R^{-7}(1-R^2).
+\]
+This also gives \(q_n=o(\Lambda^n)\) whenever \(\Lambda\) is finite. It does not determine the value of \(R\).
