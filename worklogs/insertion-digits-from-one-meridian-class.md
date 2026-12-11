@@ -21,3 +21,9 @@ Recording only the residues modulo \(d\), \(2\le d\le m\), distinguishes exactly
                       \prod_{s=1}^m\min(s,d)=d!\,d^{m-d}
 \]
 digit lists. This follows from the independent insertion ranges. A construction retaining these residues at size \(o(m\log d)\) and with \(\exp(o(m\log d))\) readings per unlabelled output would also suffice for \(d\to\infty\). Taking a cyclic cover alone gives no such estimate.
+
+There is a weaker metric target at linear size. Suppose a charged reading of the final mesh gives integer estimates of the \(m\) insertion positions with total absolute error at most \(D_m\), uniformly over the source. At most \(2^m\binom{D_m+m}{m}\) digit lists fit one reading: specify the signs and the weak composition of the error budget, with unused budget allowed. If \(N_m=O(m)\) and there are at most \(\exp(O(m))\) readings per mesh, the log count at sizes up to \(N_m\) is at least
+\[
+                   m\log\!\left(\frac{m}{1+D_m/m}\right)-O(m).
+\]
+In particular **any uniform \(D_m=o(m^2)\) suffices**. The mean error can grow almost linearly in \(m\). For example mean error at most \(m/\exp(\log^*m)\) leaves a log count of at least \(m\log^*m-O(m)\). This counting estimate does not supply a displacement of the aggregate or a geometric error bound for one.
