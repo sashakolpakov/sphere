@@ -61,7 +61,13 @@ def sphere_table(polygon, second, perm):
         if len(sides) == 1:
             facets.append(face)
     ridges = Counter(ridge for face in facets for ridge in combinations(face, 3))
-    edges = {e for face in facets for e in combinations(face, 2)}
+    incidence = Counter(e for face in facets for e in combinations(face, 2))
+    third_vertices = Counter(e for triangle in ridges for e in combinations(triangle, 2))
+    assert incidence == third_vertices
+    edges = set(incidence)
+    selected = {e for e, _ in incidence.most_common(m - 1)}
+    touched = sum(any(e in selected for e in combinations(face, 2)) for face in facets)
+    assert touched * touched <= len(selected) * sum(degree * degree for degree in incidence.values())
     assert set(ridges.values()) == {2}
     assert len(facets) == len(edges) - m
     red = list(range(m))
