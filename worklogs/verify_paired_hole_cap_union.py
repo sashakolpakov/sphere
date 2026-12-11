@@ -79,7 +79,7 @@ def geometric_union(mesh):
         middle[face.index()]=face
     mv,me,mf,_=support(middle)
     assert len(mv)-len(me)+len(mf)==1 and len(mf)==11
-    cap_all={f.index():f for f in caps.values()}
+    cap_all={caps[i].index():caps[i] for word in paired.CUFFS for i in word}
     for word,sides in zip(paired.CUFFS,(3,2),strict=True):
         cv,ce,cf,_=support({caps[i].index():caps[i] for i in word})
         assert (len(mv&cv),len(me&ce),len(mf&cf))==(sides+1,sides,0)

@@ -45,8 +45,8 @@ def component_rows(tri, lookup, lower):
     return endpoints.pop()
 
 
-def direct_corridor(height, *, return_chart=False):
-    front, trunk, outside = two_holes(height, archive_branch=False)
+def direct_corridor(height, *, return_chart=False, **layout):
+    front, trunk, outside = two_holes(height, archive_branch=False, **layout)
     source, _ = refill_closed(front, trunk, outside, height, return_mesh=True)
     points, edges, faces = geometric_union(source)
     columns = bank_columns(source, height)

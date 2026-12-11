@@ -9,11 +9,13 @@ from itertools import pairwise
 N=64
 PAIRS=[(1,20),(8,14),(24,43),(31,37)]
 CUFFS=[(*range(2,8),*range(15,20)),tuple(range(9,14)),(*range(25,31),*range(38,43)),tuple(range(32,37))]
-def initial(h,*,second_height=None):
+def initial(h,*,second_height=None,spare_pairs=(),spare_cuffs=()):
  if second_height is None:second_height=h-1
  assert 1<=second_height<h
+ assert len(spare_pairs)==len(spare_cuffs)
+ pairs=[*PAIRS,*spare_pairs]
  pole=[('pole',j) for j in range(h+1)];cells=sparse_tower([h]*N,pole)
- sweeps={x for pair in PAIRS for x in pair}
+ sweeps={x for pair in pairs for x in pair}
  for a in range(N):
   b=(a+1)%N
   cells.append(['mount',pole[-1],a,b])
@@ -39,18 +41,18 @@ def initial(h,*,second_height=None):
    level=c[0][1]
    te.setDescription('deep '+' '.join(map(str,(level,a,c.index(pole[level]),c.index(pole[level+1]),c.index(a),c.index(b)))))
  banks=[]
- for a,b in PAIRS:
+ for a,b in pairs:
   l=ports[frozenset((a,a+1,('sweep',a)))];rr=ports[frozenset((b,b+1,('sweep',b)))]
   labs=[b+1 if k==a else b if k==a+1 else ('sweep',b) if k==('sweep',a) else k for k in l[1]]
   join((l[0],labs,l[2]),rr);banks.append((l[0],l[1].index(a),l[1].index(a+1)))
- assert tri.recogniseHandlebody()==4
+ assert tri.recogniseHandlebody()==len(pairs)
  roots=[]
  for i,height in ((0,h),(2,second_height)):
-  top=short_middle(tri,edge_ref(banks[i]),height+1,genus=4)
+  top=short_middle(tri,edge_ref(banks[i]),height+1,genus=len(pairs))
   em=next(em for em in top.embeddings() if not em.tetrahedron().description())
   rr=em.vertices();em.tetrahedron().setDescription(f'new-root {i} {rr[0]} {rr[1]}')
   roots.append((em.tetrahedron(),rr[0],rr[1]))
- return cap_exterior(tri,edge_ref(roots[0]),CUFFS)[0]
+ return cap_exterior(tri,edge_ref(roots[0]),[*CUFFS,*spare_cuffs])[0]
 def roots(tri):
  result={}
  for te in tri.tetrahedra():
@@ -110,9 +112,9 @@ def slit(tri,i,j,h):
    if key in slots:join(port,slots.pop(key))
    else:slots[key]=port
  assert not slots and tri.isValid() and tri.isSphere()
-def run(h,green1,green2,*,second_height=None):
+def run(h,green1,green2,*,second_height=None,**layout):
  if second_height is None:second_height=h-1
- m=initial(h,second_height=second_height)
+ m=initial(h,second_height=second_height,**layout)
  size0=m.size()
  for off,gg,height,rt in ((0,green1,h,0),(23,green2,second_height,2)):
   slit(m,off+5,gg+3,height)

@@ -6,8 +6,8 @@ from verify_two_successive_paired_meridian_clocks import (
 )
 
 
-def paired_table(height, schedule, original_size):
-    src = run(height, *schedule)
+def paired_table(height, schedule, original_size, **layout):
+    src = run(height, *schedule, **layout)
     tri, old = crush(src, height, schedule)
     tri, joins = reconnect(tri, old, src, schedule, height)
     main = joins[0][0][0].component()
