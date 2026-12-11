@@ -61,7 +61,7 @@ def defects(tri, forest):
     return cycle_breakers(bigons), cycle_breakers(pillows)
 
 
-def refine(tri, red, forest, face_cuts, tet_cuts, *, edge_map=None):
+def refine(tri, red, forest, face_cuts, tet_cuts, *, edge_map=None, records=None):
     """Cone selected chambers and stellarly split selected original faces."""
     result = R.Triangulation3()
     outer = {}
@@ -121,6 +121,8 @@ def refine(tri, red, forest, face_cuts, tet_cuts, *, edge_map=None):
                 if edge_map is not None:
                     assert edge_map.setdefault(old, new) == new
     assert len(next_forest) == len(forest) and len(next_red) == len(red)
+    if records is not None:
+        records.extend(witnesses)
     return result, next_red, next_forest
 
 
