@@ -6,6 +6,8 @@ Let \(a_n\) count one-vertex triangulations of \(S^3\) with a fully flagged tetr
 \]
 For \(b_{n+10}=216n a_n\), this is \(b_{(n+10)+(m+10)}\ge(1+10/m)b_{n+10}b_{m+10}\). Thus the normalized counts are supermultiplicative on shifted sizes at least 12. Log-convexity would assert \(a_n^2\le a_{n-1}a_{n+1}\), which is a different coefficient inequality.
 
+At fixed output size \(N=n+m+10\), the geometric factor is \(216n(N-n)/N\). Its maximum over real split positions is \(54N\), at \(n=m+10\); the nearest admissible integer split attains the integer maximum. If \(n\) is much larger than \(m+10\), the factor approaches \(216(m+10)\) from below. Thus a large host realizes almost the full factor for a given child. When balanced joins are iterated starting from a fixed positive size, the input size at level \(j\) grows on the order of \(2^j\) and each join gains \(O(j+1)\) logarithmic weight. Its contribution per final tetrahedron is \(O((j+1)2^{-j})\); the sum over levels converges.
+
 Put \(u_n=n a_n\). Attaching \(k\) children of one fixed size \(m\ge2\) gives
 \[
  a_{n+k(m+10)}\ge \frac{n a_n}{n+k(m+10)}[216(m+10)a_m]^k .
@@ -15,6 +17,14 @@ Here one iterates the numerical inequality, so no additional assertion about sim
  \lambda_1=\sup_{m\ge2}[216(m+10)a_m]^{1/(m+10)} .
 \]
 Each term is a lower bound by the preceding iteration from a fixed positive stock; their limsup is \(\lambda_1\) by the definition of the rate. This also holds for an infinite rate. At the level of the two-piece inequality, finite exponential growth and failure of log-convexity are both possible. For example let \(c_n=4^{n+10}/(512\,2^{\lceil\log_2(n+10)\rceil})\). These positive integers lie between \(4^{n+10}/(1024(n+10))\) and \(4^{n+10}/(512(n+10))\). Substitution of the lower estimate on the left and the upper estimate on the right verifies the inequality for all \(n,m\), using \(216\cdot1024\le512^2\) and \(n(n+m+20)\le(n+10)(n+m+10)\). The adjacent ratios drop from four to two when \(n+10\) crosses a power of two. This example is a comparison sequence, independent of triangulation counts.
+
+A finite stock cannot yield an unbounded exponential rate by iterating this two-piece inequality alone, even when all sizes and shapes of join trees are allowed. For \(q^{10}\ge216\), the comparison sequence \(h_n=q^n/(n+10)\) satisfies
+\[
+ \frac{216(m+10)n}{N}\,\frac{h_nh_m}{h_N}
+   =\frac{216}{q^{10}}\frac{n(N+10)}{(n+10)N}\le1,
+ \qquad N=n+m+10 .
+\]
+Take \(q\) large enough that \(h_n\) dominates every initial stock entry. Induction on a join tree bounds every certificate obtained by this inequality by \(h_N\). This comparison concerns what the inequality can prove from those inputs. Counting a disjoint union of outputs from different splits would supply an additional inequality.
 
 ## Giving every child size a geometric weight
 
