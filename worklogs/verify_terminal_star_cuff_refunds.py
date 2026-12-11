@@ -1,6 +1,6 @@
 """Close the star tower in S^3; contract its tree and crush individually pierced caps."""
 
-from collections import defaultdict
+from collections import defaultdict, deque
 from itertools import combinations
 
 from verify_distinct_pole_seam import endpoints
@@ -128,7 +128,7 @@ def material_forest(n, height):
     assert tri.isSphere() and tri.size() == (n + 1) * height + 36 * n + 6
 
 
-def crush_private_caps(n, height):
+def crush_private_caps(n, height, report=True):
     tri, table, top, pole, witnesses = closed_star(n, height, True)
     marked = set()
     for i in range(n):
@@ -160,11 +160,14 @@ def crush_private_caps(n, height):
     assert crushed.size() == len(survivors)
     locations = set()
     private_vertices = set()
+    path_edges = []
     for pairs in witnesses.values():
         ends = []
+        edges = []
         for original, centre, tip in pairs:
             tet = crushed.tetrahedron(survivors[original.index()])
             e = tet.edge(R.Edge3.edgeNumber[centre][tip])
+            edges.append(e.index())
             assert len(endpoints(e)) == 2
             locations.add(tet.component().index())
             ends.append(tet.vertex(centre).index())
@@ -172,15 +175,61 @@ def crush_private_caps(n, height):
         assert ends[0] == ends[2] and len(set(ends)) == 3
         assert not (set(ends) & private_vertices)
         private_vertices.update(ends)
+        path_edges.append((ends[0], *edges))
     assert len(locations) == 1
     main = crushed.component(locations.pop())
     assert main.size() == max(c.size() for c in parts)
-    print(
-        f"{n} pierced caps, height {height}: {tri.size()} tetrahedra to {main.size()}"
-    )
+    if report:
+        print(
+            f"{n} pierced caps, height {height}: {tri.size()} tetrahedra to {main.size()}"
+        )
+    spokes = []
+    for j in range(0, 6 * n, 6):
+        tetra = table[str((top[j], top[j + 1], pole[0], pole[1]))]
+        spokes.append(crushed.tetrahedron(survivors[tetra.index()]).edge(0).index())
+    return crushed, path_edges, spokes
+
+
+def witness_link_distances(n, height):
+    crushed, paths, spokes = crush_private_caps(n, height, report=False)
+    results = []
+    for (centre, first, second), spoke in zip(paths, spokes, strict=True):
+        cap = crushed.vertex(centre)
+        link, inclusion = cap.buildLink(), cap.buildLinkInclusion()
+        directions = {}
+        for triangle in link.triangles():
+            j = triangle.index()
+            tet = crushed.tetrahedron(inclusion.tetImage(j))
+            perm = inclusion.facePerm(j)
+            for i in range(3):
+                edge = tet.edge(R.Edge3.edgeNumber[perm[3]][perm[i]])
+                if edge.index() in (first, second, spoke):
+                    direction = triangle.vertex(i).index()
+                    assert directions.setdefault(edge.index(), direction) == direction
+        graph = defaultdict(set)
+        for e in link.edges():
+            x, y = (e.vertex(i).index() for i in range(2))
+            graph[x].add(y)
+            graph[y].add(x)
+        pair = []
+        for forbidden in (set(), {directions[spoke]}):
+            distance = {directions[first]: 0}
+            queue = deque(distance)
+            while queue:
+                x = queue.popleft()
+                for y in graph[x] - forbidden - distance.keys():
+                    distance[y] = distance[x] + 1
+                    queue.append(y)
+            pair.append(distance[directions[second]])
+        results.append(tuple(pair))
+    return results
 
 
 if __name__ == "__main__":
     for k, h in ((3, 2), (4, 3), (6, 5)):
         material_forest(k, h)
         crush_private_caps(k, h)
+    for h in (1, 2, 5, 12, 25):
+        costs = witness_link_distances(3, h)
+        assert all(through <= 6 and around >= h for through, around in costs)
+        print(f"Height {h}, through-spoke permitted and forbidden: {costs}")
