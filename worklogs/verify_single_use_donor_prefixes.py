@@ -9,7 +9,7 @@ from verify_two_bank_portal_cohorts import assemble
 from verify_two_face_portal_word_certificates import compile_certificate
 
 
-def check(n, selections, physical):
+def donor_words(n, selections):
     active = [(i,) for i in range(1, 2 * n + 1)]
     suffix = [()] * len(active)
     order = list(range(len(active)))
@@ -38,7 +38,12 @@ def check(n, selections, physical):
         inverse(multiply(*(active[i] for i in order))), inverse(suffix[0])
     )
     assert suffix[0] == ()
-    images = {i: (i,) for i in range(1, len(active) + 1)}
+    return order, words, donors, prefixes
+
+
+def check(n, selections, physical):
+    order, words, donors, prefixes = donor_words(n, selections)
+    images = {i: (i,) for i in range(1, len(order) + 1)}
     for twisted in (False, True):
         if twisted:
             for i, y in enumerate(donors):
