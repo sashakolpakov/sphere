@@ -114,42 +114,59 @@ def undo_seam(rows, x, y, S):
     return tuple(map(tuple, result))
 
 
-def puncture_good(rows, z):
-    live = set(range(len(rows[0]))) - {z}
+def cut_shores(rows, holes, root):
+    """Root sides of all two-edge cuts of a connected bridgeless puncture."""
+    live = set(range(len(rows[0]))) - set(holes)
     edges = [
-        (i, j)
-        for i, q in enumerate(rows)
-        for j, k in enumerate(q)
-        if j < k and j in live and k in live
+        (c, i)
+        for c, p in enumerate(rows)
+        for i, j in enumerate(p)
+        if i in live and j in live and i < j
     ]
+    near = []
 
-    def has_bridge(blocked):
-        discovered = {}
+    def collect_bridges(blocked):
+        discovery = {}
+        traversal = []
 
-        def dfs(v, parent):
-            discovered[v] = t = len(discovered)
-            low = t
-            for c, row in enumerate(rows):
-                w = row[v]
-                incidence = (c, min(v, w))
-                if w == z or incidence in (parent, blocked):
+        def visit(v, parent):
+            stamp = len(traversal)
+            traversal.append(v)
+            discovery[v] = stamp
+            low = stamp
+            for c, p in enumerate(rows):
+                w = p[v]
+                edge = (c, min(w, v))
+                if w not in live or edge == parent or edge == blocked:
                     continue
-                if w in discovered:
-                    low = min(low, discovered[w])
+                if w in discovery:
+                    low = min(low, discovery[w])
                 else:
-                    back = dfs(w, incidence)
-                    if back > t:
-                        raise StopIteration
-                    low = min(low, back)
+                    first = len(traversal)
+                    back = visit(w, edge)
+                    if back > stamp and blocked < edge:
+                        near.append(live - set(traversal[first:]))
+                    low = min(back, low)
             return low
 
-        try:
-            dfs(min(live), None)
-        except StopIteration:
-            return True
-        return len(discovered) != len(live)
+        visit(root, None)
+        assert len(traversal) == len(live)
 
-    return not has_bridge(None) and all(not has_bridge(edge) for edge in edges)
+    for edge in edges:
+        collect_bridges(edge)
+    return near
+
+
+def allowed(rows, z):
+    neighbours = [p[z] for p in rows]
+    root = next(i for i in range(len(rows[0])) if i != z)
+    excluded = set()
+    for side in cut_shores(rows, {z}, root):
+        pair = tuple(i for i, w in enumerate(neighbours) if w in side)
+        assert len(pair) == 2
+        excluded.update((pair, tuple(i for i in range(4) if i not in pair)))
+    assert len(excluded) in (0, 2)
+    return sorted(set(COLOURS) - excluded)
 
 
 def nonrobust_example():
@@ -176,7 +193,7 @@ def one_sided_checks():
     live = set(range(len(bad[0])))
     for x, y in combinations(live, 2):
         assert len(reachable(bad, min(live - {x, y}), (x, y))) == len(live) - 2
-    good = [z for z in live if puncture_good(bad, z)]
+    good = [z for z in live if len(allowed(bad, z)) == 6]
     assert 0 not in good and len(good) >= 1 + (len(live) + 2) // 2
     original = union(C, bad)
     trials = ambiguous = 0
@@ -217,8 +234,106 @@ def one_sided_checks():
     )
 
 
+def partition_checks():
+    bad = nonrobust_example()
+    n = len(bad[0])
+    original = set(range(n))
+    valid = allowed(bad, 0)
+    assert len(valid) == 4
+    detected = 0
+    for sig in COLOURS:
+        joined = force(union(bad, bad), 0, n, sig)
+        sides = cut_shores(joined, {0, n}, 1)
+        root_class = set.intersection(*sides)
+        if sig in valid:
+            assert root_class == original - {0}
+        else:
+            detected += root_class != (original - {0})
+    assert detected
+    checks = 0
+    for port in [p[0] for p in bad]:
+        for sig in COLOURS:
+            joined = force(union(bad, cube()), port, n, sig)
+            assert set(valid) <= set(allowed(joined, 0))
+            checks += 1
+    print(
+        "two nonrobust endpoints; valid parent signatures",
+        len(valid),
+        "prior adjacent-seam invariance checks",
+        checks,
+    )
+
+
+def head_codes():
+    rng = Random(932)
+    checked = 0
+    for d in (8, 10, 12, 14, 16, 18, 20, 30, 70):
+
+        def inventory(i, size=d):
+            bad = COLOURS[i % 3]
+            omitted = (bad, tuple(x for x in range(4) if x not in bad))
+            return (
+                COLOURS if size < 16 else tuple(c for c in COLOURS if c not in omitted)
+            )
+
+        heads = [(v, s) for v in range(3, d) for s in inventory(v)]
+        source = [(j, k) for j in range(d + 1) for k in range(3)]
+        assert len(heads) >= len(source)
+        assign = dict(zip(source, heads))
+        reverse = {v: k for k, v in assign.items()}
+        sibling = [(v, s) for v in (1, 2) for s in inventory(v)]
+        assert len(sibling) >= 8
+        for _ in range(100):
+            lists = [
+                [rng.randrange(3) for _ in range(rng.randrange(5))]
+                for j in range(d + 1)
+            ]
+            bins = defaultdict(list)
+            for index, word in enumerate(lists):
+                if word:
+                    carrier, first = assign[index, word[0]]
+                    bins[carrier].append((first, word))
+            streams = {}
+            for t, entries in bins.items():
+                wire = []
+                remaining = []
+                for s, word in sorted(entries):
+                    if wire:
+                        wire.append(sibling[3 + remaining.index(s)])
+                    else:
+                        wire.append((t, s))
+                    remaining = [u for u in inventory(t) if u > s and (t, u) in reverse]
+                    assert len(remaining) <= 5
+                    wire.extend(sibling[k] for k in word[1:])
+                streams[t] = wire
+            decoded = [[] for _ in lists]
+            for t, wire in streams.items():
+                s = wire[0][1]
+                j, first = reverse[t, s]
+                decoded[j].append(first)
+                for signal in wire[1:]:
+                    k = sibling.index(signal)
+                    if k < 3:
+                        decoded[j].append(k)
+                    else:
+                        remaining = [
+                            u for u in inventory(t) if u > s and (t, u) in reverse
+                        ]
+                        s = remaining[k - 3]
+                        j, first = reverse[t, s]
+                        decoded[j].append(first)
+            assert decoded == lists
+            checked += 1
+    print(
+        "recovered arbitrary lists with constrained first and sibling signatures",
+        checked,
+    )
+
+
 def main():
     one_sided_checks()
+    partition_checks()
+    head_codes()
     primitive = cube()
     base = union(primitive, primitive)
     for signature in COLOURS:
