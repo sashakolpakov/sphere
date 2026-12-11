@@ -30,3 +30,21 @@ Paying those rows individually prevents this particular price from working even 
 There is a related restriction on batching. If the word has \(T\) prescribed chronological groups and its interval indices within each group must be nondecreasing, the \(T\times B\) table of multiplicities determines the whole word. There are at most \(\binom{m+TB-1}{TB-1}\le2^{m+TB}\) such tables, even with variable group sizes. This accounts for the entropy lost when budgeting one incidence for every group and interval.
 
 A sparse alternative keeps the exact endpoints of selected strands and individually pays their unrefunded prefix rows. Suppose \(r\) strands are retained and their paid row count is \(C\), including the previously identified prefix occurrence for each inverted pair of retained leaves. The induced permutation of their \(r\) green and red positions then has at most \(C\) inversions. Choosing their two index sets costs at most \(4^m\) possibilities, including a sum over \(r\). For fixed index sets there are at most \(\binom{C+r}{r}\) possible permutations, by their nonnegative inversion digits of total at most \(C\). Consequently all such partial endpoint records together give at most \(4^m 2^{C+m}\) possibilities, even when the choice of retained strands depends on the input. Using unprotected geometric information or refunding these pair rows would change this estimate's premises.
+
+## What the unmeasured donors can contribute to sparse exact probes
+
+Fix \(r\) selected red columns and their exact green partners. In query order let \(k_s\) be the green rank of the \(s\)-th selected partner **among the selected partners**, from 1 to \(r\). Define
+\[
+                     V=k_1+\sum_{s=2}^r|k_s-k_{s-1}|.
+\]
+For \(r=0\) take \(V=0\). Although every omitted donor still contributes to the geometric measurement, the number of possible lists of the \(r\) exact insertion digits, as the omitted partners vary arbitrarily, is at most \(\exp(O(m+r+V))\). The estimate applies to the actual rectangle linking numbers with unit positive through-weights.
+
+Divide the omitted donors into the \(r+1\) spatial gaps. Number these \(0,\ldots,r\), and let \(n_b\) be the number of donors in gap \(b\). These counts are already fixed by the selected green positions. At the \(s\)-th selected query let \(M_b(s)\) count the donors of this gap in preceding columns. It is nondecreasing in \(s\), from zero to at most \(n_b\). Let \(A_s=\{0,\ldots,k_s-1\}\), \(A_0=\varnothing\) and \(M_b(0)=0\). The unmeasured contribution at query \(s\) is \(h_s=\sum_{b\in A_s}M_b(s)\). The contributions from the selected donors themselves are fixed.
+
+For each gap \(b\), record \(M_b(s)\) only at the query times where membership in \(A_s\) changes. If there are \(d_b\) such times this weakly increasing list has at most \(\binom{n_b+d_b}{d_b}\) possibilities. The sum of the \(d_b\)'s is exactly \(V\). Also record the nonnegative totals
+\[
+                     u_s=\sum_{b\in A_{s-1}}\bigl(M_b(s)-M_b(s-1)\bigr).
+\]
+Their sum is at most \(m-r\), since one donor can first appear in only one time gap. These records suffice: start with \(h_0=0\), add \(u_s\), add \(M_b(s)\) at each entering gap, and subtract \(M_b(s)\) at each leaving gap. The list of \(u_s\)'s contributes at most \(\binom{m}{r}\) possibilities, and the product of the gap factors is at most \(2^{m-r+V}\).
+
+If the selected permutation differs by \(C\) adjacent transpositions from either monotone order, then \(V\le 2r+4C\). Indeed its total displacement from that order is at most \(2C\), as each adjacent swap moves two entries by one position. The triangle inequality on successive terms bounds the variation by \(r-1\) plus twice this total displacement; the initial \(k_1\) is at most \(r\). In particular for an arbitrary protected subset charged at least once per inverted protected pair, even retaining the **exact scalar values involving all the unprotected donors** gives only \(\exp(O(m+C))\) possible records together with the partial endpoint data. This applies to that particular sparse reading of the sphere. A reduction preserving other information on the unmeasured probes has a different counting problem.
