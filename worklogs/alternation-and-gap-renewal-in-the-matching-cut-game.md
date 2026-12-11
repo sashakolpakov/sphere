@@ -37,3 +37,20 @@ outer permutations of length \(r\) with this sum at most \(B\). To decode, first
 For an \(M\) write, record the number of current gaps skipped between the cursor and the target, in the indicated direction. For a \(W\) write, filter the current gap list to those whose fixed future root bears a \(W\) mark. Record the number of these skipped gaps. This locates the target on each step, since the previous cursor is always a consumed site and the tree specifies the chosen rank in the target gap. The first write is the known root. Every filtered gap skipped on a \(W\) write was alive on that jump and its future \(W\) payment includes that very crossing. Summing over all jumps, these skipped gaps charge at most the total \(W\) payments. The full-list instructions charge exactly their corresponding \(M\) payments. Thus the nonnegative instruction lengths have sum at most \(B\), giving the binomial coefficient.
 
 In particular a stock of size \(\exp(\Omega(r\log t))\), with \(t\to\infty\), requires \(B/r\ge t^{\Omega(1)}\) on some members even if the better elementary bound is chosen separately at every step. The actual play can cost less. The counting estimate does not cover median savings, adaptive initialization after a gap's birth, or other schedules.
+
+## A uniform cost bound for a factorial-size stock of block permutations
+
+Take \(t=dw\) and divide the outer bank into \(k\) consecutive blocks of \(t\) ranks. Perform \(t\) sweeps, visiting each block once per sweep, in increasing block order. The natural bank is still processed in increasing order. In each outer block make \(d\) consecutive bins of size \(w\). Group the sweeps into \(w\) consecutive groups of \(d\). Impose just one restriction per block: each sweep group uses one previously unused rank in every bin.
+
+For each block one may independently order its bins within each sweep group and assign each bin's actual ranks to the groups. The resulting matchings are distinct since the chronological natural order is fixed. Thus the exact number, on \(r=kt\) pairs, is
+\[
+                      ((d!)^w(w!)^d)^k
+                       \ \ge\ (t/e^2)^r.
+\]
+For any query in the first sweep group, the path initializes its auxiliary profile at capacity at most three. There are at most \(2d\) sign alternations thereafter. For any later query at rank \(q\), use the pivot in the same bin in the previous sweep group. Immediately after that write the previous bridge and at most \(w\) intervening original ranks initialize the auxiliary cut at capacity at most \(3+2w\), including a possible natural-train flip. In the portion of the play from there through the current query there are at most \(2d\) increasing sweeps. Each has at most one internal sign change across \(q\), and each sweep transition contributes at most one more. Propagation costs at most \(8d\), followed by at most three for the natural train convention and the augmented pair. In particular
+\[
+                    \sum_j c_j\le (2w+8d+8)r .
+\]
+Taking \(d=w=\sqrt t\) gives an explicit stock of logarithmic cardinality at least \(r(\log t-2)\) and cost \(O(r\sqrt t)\). This is a uniform application of renewal after a gap's birth. A superexponential sphere bound via this stock still needs cost \(o(r\log t)\).
+
+The [gap renewal checker](verify_matching_gap_renewal.py) checks the two exact auxiliary costs at each future rank for every sorted-natural matching through five pairs. It also constructs all 256 distinct matchings for \(d=w=k=2\) and checks the individual sweep bound in the evolving graph.
