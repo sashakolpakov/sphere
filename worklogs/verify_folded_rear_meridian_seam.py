@@ -61,7 +61,7 @@ def fixture(h, do_split=True, archive_depth=0, mark_terminal_rim=False):
     return tri,left[0].edge(R.Edge3.edgeNumber[a][b])
 
 
-def refill(tri,edge,h,require_folded=True,check_rear_copies=False):
+def refill(tri,edge,h,require_folded=True,check_rear_copies=False,*,genus=1):
     # Regina orders embeddings along the true interval link. Its third/fourth
     # local vertices run in the interval direction, up to one common reversal.
     embeddings=list(edge.embeddings())
@@ -120,7 +120,7 @@ def refill(tri,edge,h,require_folded=True,check_rear_copies=False):
                 p[ap[j]]=bp[perm[j]]
             assert p[ai]==bi
             a.join(ai,b,R.Perm4(*p))
-    assert new.isValid() and new.isOrientable() and new.isSolidTorus()
+    assert new.isValid() and new.isOrientable() and new.recogniseHandlebody()==genus
     # Mark persistent outside witnesses for every old vertex that is a pole.
     for t in new.tetrahedra():
         if not t.description():
@@ -146,7 +146,7 @@ def refill(tri,edge,h,require_folded=True,check_rear_copies=False):
         rung=next(e for e in new.edges() if {v.index() for v in (e.vertex(0),e.vertex(1))}==set(ids))
         assert rung.degree()==(4 if j else 2)
         assert new.collapseEdge(rung)
-        assert new.isSolidTorus()
+        assert new.recogniseHandlebody()==genus
     if check_rear_copies:
         # This actual tetrahedron survives the rung collapses. Two different
         # edges to the same true owner meet one edge in the surviving pole link.

@@ -35,15 +35,20 @@ def grow(tri,shape,frozen):
     return l
 
 
-def access_chart(n=24,green=12,finish=attach_and_register,*,private_anchor=4,private_tip=5):
+def access_chart(n=24,green=12,finish=attach_and_register,*,private_anchor=4,private_tip=5,other_red=None):
     assert n>=12 and 7<green<n-1
+    banks=[(1,6)]
+    if other_red is not None:
+        assert 7<other_red and other_red+6<n and green not in range(other_red,other_red+7)
+        banks.append((other_red,other_red+5))
+    swept={i for pair in banks for i in pair}
     f,z,w='front','maintained','rear'
     labels=[]; rows={}
     for i in range(n):
         j=(i+1)%n
         for name,cell in (('front',[f,z,i,j]),('rear',[z,w,i,j]),('mount',['mount',w,i,j])):
             rows[name,i]=len(labels);labels.append(cell)
-        if i in (1,6):
+        if i in swept:
             s=('sweep',i)
             labels.extend([['mount',s,i,j],['mount',s,i,'bottom'],['mount',s,j,'bottom']])
         else: labels.append(['mount',i,j,'bottom'])
@@ -136,15 +141,19 @@ def access_chart(n=24,green=12,finish=attach_and_register,*,private_anchor=4,pri
     old_red=ports[frozenset((1,2,('sweep',1)))]
     old_red[0].setDescription('archived red '+str(old_red[1].index(1))+' '+str(old_red[1].index(2)))
     assert tri.isBall()
-    # Close the two original red spoke banks to their one native edge.
-    left=ports[frozenset((1,2,('sweep',1)))];right=ports[frozenset((6,7,('sweep',6)))]
-    lab=[7 if x==1 else 6 if x==2 else ('sweep',6) if x==('sweep',1) else x for x in left[1]]
-    join((left[0],lab,left[2]),right)
-    edge=left[0].edge(R.Edge3.edgeNumber[left[1].index(1)][left[1].index(2)])
-    assert tri.isSolidTorus()
-    edge=short_middle(tri,edge,3)
+    # Identify each red pair of banks, preserving the unused occurrences by name.
+    for a,b in banks:
+        left=ports[frozenset((a,a+1,('sweep',a)))];right=ports[frozenset((b,b+1,('sweep',b)))]
+        lab=[b+1 if x==a else b if x==a+1 else ('sweep',b) if x==('sweep',a) else x for x in left[1]]
+        join((left[0],lab,left[2]),right)
+        if a!=1:
+            left[0].setDescription(f'pending-red {a} {left[1].index(a)} {left[1].index(a+1)}')
+    assert tri.recogniseHandlebody()==len(banks)
+    te,labels0,_=old_red
+    edge=te.edge(R.Edge3.edgeNumber[labels0.index(1)][labels0.index(2)])
+    edge=short_middle(tri,edge,3,genus=len(banks))
     out=[]
-    refill(tri,edge,2,check_rear_copies=lambda mesh,fixed:out.extend(finish(mesh,fixed)))
+    refill(tri,edge,2,check_rear_copies=lambda mesh,fixed:out.extend(finish(mesh,fixed)),genus=len(banks))
     return tuple(out)
 
 
@@ -211,13 +220,15 @@ def path_pillow(tri,w,x,faces):
     return [pp[1,0].edge(R.Edge3.edgeNumber[1][3]),pp[1,len(faces)-1].edge(R.Edge3.edgeNumber[2][3])]
 
 
-def detached_chart(n,green,*,detach=path_pillow):
+def detached_chart(n,green,*,detach=path_pillow,initial_parts=None,watch=None,active_start=1,spent=()):
     """Return the closed mesh, named native rows, marked path and reusable slots after detachment."""
     from verify_released_disk_marked_bypass import bypass
-    source,disk,fixed,arms=access_chart(n,green)
+    source,disk,fixed,arms=access_chart(n,green) if initial_parts is None else initial_parts
     tri,unified,path,kept=bypass(source,disk,fixed,arms,exit_index=0,rear_pillow=False)
     rows={te.description():tri.tetrahedron(kept[te.index()])
           for te in source.tetrahedra() if te.index() in kept and te.description().startswith(('front ','rear ','mount '))}
+    if watch:
+        rows.update({label:tri.tetrahedron(kept[i]) for label,i in watch.items()})
     def names():
         row=rows[f'rear {green+1}']
         return row.vertex(0).index(),row.vertex(1).index()
@@ -276,8 +287,9 @@ def detached_chart(n,green,*,detach=path_pillow):
     value=[physical[k] for k in route]
     mount=rows[f'mount {green+1}'].vertex(0).index()
     green_vertex=rows[f'mount {green}'].vertex(2).index()
-    private=rows['mount 4'].vertex(2).index()
-    assert len(route)==5 and value[2]==mount and {value[1],value[3]}=={green_vertex,private}
+    private=rows[f'mount {active_start+3}'].vertex(2).index()
+    assert len(route)>=5 and value[2]==value[-3]==mount and {value[1],value[-2]}=={green_vertex,private}
+    if not spent:assert len(route)==5
     # Outside this marked turn store edge occurrences in old tetrahedra. The
     # two-cone pillow changes only the germ used by its interior radii.
     stored=[(e.embedding(0).tetrahedron(),e.embedding(0).vertices()[0],e.embedding(0).vertices()[1]) for e in marks]
@@ -287,7 +299,7 @@ def detached_chart(n,green,*,detach=path_pillow):
     trail=mark_vertices(marks)
     z,w=names()
     assert not set(trail)&{z,w,rows[f'front {green+1}'].vertex(0).index()}
-    dormant={i for i in range(n) if i not in {1,2,3,4,5,6,green-1,green}}
+    dormant=set(range(n)) - set(range(active_start,active_start+6)) - {green-1,green} - set(spent)
     for i in dormant:
         a,b=rows[f'front {i}'],rows[f'rear {i}']
         assert a.adjacentTetrahedron(0)==b
