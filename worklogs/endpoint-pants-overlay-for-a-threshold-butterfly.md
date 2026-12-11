@@ -21,6 +21,8 @@ Each prefix under consideration is an actual wire cuff of its balanced endpoint 
                  =\Omega(Mr^2)=\Omega(nr).
 \]
 
+At \(a=b=r/2\) these witnesses occupy *every* cell of the \(2^{r/2}\)-by-\(2^{r/2}\) grid of source and destination wire-prefix bands. The [upper-set packing lemma](upper-set-trees-for-recursive-cap-merges.md#a-packing-test) gives donor Hamming MST weight \(\Omega(M^{3/2})\) throughout this same subfamily. Its numerical value does not meet the sufficient annular cost criterion, even though the original port is short.
+
 The [checker](verify_butterfly_endpoint_cuffs.py) performs the gate transport for six independent threshold assignments at each of \(r=4,6,8,10\). It verifies the protected permutation, the four witnesses for every counted pair, and the fact that all terminal maps are bijections.
 
 ## What the three-dimensional edit count permits
