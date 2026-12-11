@@ -60,3 +60,18 @@ The [corridor checker](verify_detached_cuff_corridor.py) returns the connected s
 The next sparse supply is supported in the unmodified star of \(Z\). Its initial pillow opens a face incident to \(Z\), and the seven subsequent moves each work around an edge incident to \(Z\). The checker installs its 16 tetrahedra after extracting the connected sphere and checks all six prepared front faces. A change confined to interiors of the ten corridor tetrahedra and their shared faces keeps this support.
 
 There are two physical \(wM\) edges after the detachment. They give two directions in the link of \(w\). If \(b\) is the private centre of the eight-tetrahedron pillow, the two triangles \([w,b,M]\) each contain one of the old directions and share the same edges \(wb\) and \(bM\). Thus the two directions of \(M\) are two link edges apart through the single direction of \(b\). Any two dormant mount slots reach their respective \(M\) directions directly in their old mount rows. They are accordingly at distance at most four in the rear link through these directions. This statement covers the displayed detached state. It does not bound repeated distances after further splits of the same rear link.
+
+## Restoring the rear axis with both clasp readings
+
+Start with the [relative clasp](a-unit-clasp-survives-the-sparse-rear-reset.md) in the ten-chamber corridor. The corridor divides one of the two merger triangles \([w,b,M]\) through two private face ports \(a,k\). Contract \(b\) to \(M\), then \(k\) to \(w\), then \(a\) to \(M\). The opposite assignment of these last two ports also works. The [native restoration checker](verify_clasped_rear_pole_restoration.py) tests legality at every step and traces the original edges. There is exactly **one** true edge between \(w\) and \(M\) afterward, including both original occurrences. With either clasp choice the green circle now visits each of \(w,M\) once and misses the red circle. Their two signed linking values are zero and one.
+
+There is a bounded way in the tested fixtures to leave the green circle visiting just \(w\). In the link of \(M\), join its two marked directions by a path missing the directions to \(w,Z\). The two choices of green closure have exactly the same turn there. Insert a pillow on this path and replace the two marked passages through \(M\) by the path through the new centre. This uses 12 or 16 tetrahedra according to the port assignment. Both green circles remain simple, both keep their signed readings, and the three physical support edges \(FZ,Zw,wM\) are available to all dormant rows. The green circle contains \(w\) once and avoids \(M\). Green circuits from different events could therefore share \(w\) provided their complementary paths remain separate and registered.
+
+| Rim and request | Shortest cuff corridor after three contractions, avoiding dormant front, rear and mount rows | Also avoiding both front poles | Green turn at \(w\) avoiding \(M,Z\) | Green turn at \(M\) avoiding \(w,Z\) |
+| --- | ---: | ---: | ---: | ---: |
+| 24, 12 | 12 | 14 | 13 or 14 | 8 or 6 |
+| 40, 27 | 22 | 23 | 28 or 29 | 8 or 6 |
+| 64, 32 | 32 | 34 | 33 or 34 | 8 or 6 |
+| 128, 64 | 64 | 67 | 65 or 66 | 8 or 6 |
+
+The final detachment uses the next lower cone direction in the link of \(M\). For the six-edge choice its edge to \(M\) becomes two physical edges at the rims 24, 64 and 128. Reusing a short turn at this lower layer over an arbitrary schedule remains a separate requirement.

@@ -87,7 +87,7 @@ def chamber(surface, ends, fresh, terminal=False):
     )
 
 
-def build(n, green):
+def build(n, green, *, return_chart=False):
     mesh, corridor, folds, cuffs, positions, rows = detached_cuff_corridor(n, green)
     result = R.Triangulation3()
     fresh = count(mesh.countVertices())
@@ -280,6 +280,25 @@ def build(n, green):
     surviving_rows = {
         name: outside[i].index() for name, i in rows.items() if i in outside
     }
+    if return_chart:
+        from verify_detached_cuff_corridor import rear_pillow_faces
+        faces, wb, mb = rear_pillow_faces(mesh, rows)
+        (gate,) = set(folds) & faces
+        mount = mesh.tetrahedron(rows["mount 8"])
+        w, m = (mount.vertex(i).index() for i in (1, 0))
+        (b,) = {mesh.edge(wb).vertex(i).index() for i in (0, 1)} - {w}
+        old = [e.index() for e in mesh.edges() if {e.vertex(i).index() for i in (0, 1)} == {w, m}]
+        def vertex_image(label):
+            for table in edge_tables.values():
+                for edge, (tet, a, _) in table.items():
+                    if edge[0] == label:
+                        return tet.vertex(a).index()
+            raise ValueError("Missing corridor vertex")
+        a, k = ports[gate]
+        poles = {key: vertex_image(v) for key,v in dict(w=w,m=m,b=b,a=a,k=k).items()}
+        poles["z"] = result.tetrahedron(surviving_rows["rear 8"]).vertex(0).index()
+        return (result, poles, [e for e,_ in transport([(i,1) for i in old])],
+                red_cuff, green_curves, [transport(c) for c in cuffs], surviving_rows)
     next_detached_lookup(result, n, green, surviving_rows)
     after_red = [signed_edge(*entry) for entry in saved_red]
     after_green = [[signed_edge(*entry) for entry in c] for c in saved_green]
