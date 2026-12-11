@@ -211,7 +211,7 @@ def path_pillow(tri,w,x,faces):
     return [pp[1,0].edge(R.Edge3.edgeNumber[1][3]),pp[1,len(faces)-1].edge(R.Edge3.edgeNumber[2][3])]
 
 
-def detached_chart(n,green):
+def detached_chart(n,green,*,detach=path_pillow):
     """Return the closed mesh, named native rows, marked path and reusable slots after detachment."""
     from verify_released_disk_marked_bypass import bypass
     source,disk,fixed,arms=access_chart(n,green)
@@ -281,7 +281,7 @@ def detached_chart(n,green):
     # Outside this marked turn store edge occurrences in old tetrahedra. The
     # two-cone pillow changes only the germ used by its interior radii.
     stored=[(e.embedding(0).tetrahedron(),e.embedding(0).vertices()[0],e.embedding(0).vertices()[1]) for e in marks]
-    new=path_pillow(tri,w,value,[face_tab[frozenset(pair)] for pair in pairwise(route)])
+    new=detach(tri,w,value,[face_tab[frozenset(pair)] for pair in pairwise(route)])
     marks=[te.edge(R.Edge3.edgeNumber[a][b]) for te,a,b in stored]
     marks[place:place+2]=new
     trail=mark_vertices(marks)
