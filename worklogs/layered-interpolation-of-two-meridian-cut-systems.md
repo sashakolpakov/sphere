@@ -1,0 +1,49 @@
+# A logarithmic price for interpolating two meridian cut systems
+
+Let \(D\) be a connected compact orientable midpoint piece with boundary perimeter \(P\). Suppose the two halves meet the hypotheses of the [separate meridian theorem](separate-meridian-systems-in-midpoint-pieces.md). Choose red and green proper arc systems cutting \(D\) to disks, and discard surplus arcs until each system cuts it to a single disk. Each then has \(r=1-\chi(D)\) arcs. Suppose they meet \(q\) times transversely, with at most \(b\ge1\) intersections of an individual red arc and an individual green arc. Endpoint slots may be separated in fixed small boundary collars. There is a relative three-dimensional replacement of size
+\[
+           O\!\left(P+br\left[1+\log^+\!\frac{q}{br}\right]\right)
+                 \qquad(r>0).
+\]
+For \(q=0\) take the log term to be zero. A disk costs \(O(P)\). In particular for bounded pairwise multiplicity the cost is \(O(P+r\log(2+q/r))\). This is a bound on the number of tetrahedra in an actual relative replacement. It allows the red and green halves to use distinct triangulations of their copy of \(D\).
+
+## Interpolating by disk products
+
+Insert \(D\times[0,1]\) between the halves. A *cut graph* in this proof consists of partial red and green arcs, with any junctions retained. It includes the perimeter and its complementary parameter faces are disks. When the two ends of a product carry triangulations containing the same cut graph, there is a triangulation between them of size linear in the sum of the two end sizes. Cut the product along the graph times the interval. At each graph edge triangulate its vertical rectangle with the prescribed subdivisions on its two horizontal sides. Use identical vertical edges at shared vertices. Each resulting parameter piece is a disk times an interval with triangulated boundary. Cone it from a private vertex and restore the side pairings. This accounts for edges and corners repeated along disk boundaries as well.
+
+It therefore suffices to pass from the green cut graph to the red cut graph using successive overlays of small total size. At a level between two changes, take a triangulation of the union of the old and new graphs. It has size linear in their total edges and intersection count, since either graph already cuts to disks. Consecutive overlays contain their shared intermediate graph. The preceding disk-product construction joins their triangulations. At the ends use a triangulation containing the initial or final system alone, so the two original halves can each be completed using the meridian disks of their own colour.
+
+## One sampling step
+
+Start with the green system. Maintain a set \(S\) of permanent red cuts. After cutting \(D\) along \(S\), the remaining reds still cut it to one disk, so the cut surface is connected. Maintain a green system \(F\) of surviving segments cutting this surface to one disk as well. Initially \(S\) is empty. Each member of \(F\) is a subarc of some original green arc. In the original surface the current graph consists of \(S\), the images of \(F\), and the perimeter. It has \(O(r)\) interior edges and junctions: there are at most \(r\) permanent arcs and at most \(r\) surviving green segments. Only the ends of the surviving segments have to subdivide the old cuts at this level.
+
+Let \(Q\) be the current number of intersections of \(F\) with the remaining reds. When \(Q>24br\), independently sample each remaining red with probability \(p=24br/Q\) and add the sample to \(S\). Write \(X\) for the number of sample intersections with \(F\). Then \(\mathbb E X=pQ=24br\). Split \(F\) at these intersections. Together all its fragments still cut the new surface to disks: equivalently, first cut on \(F\) and split its single disk by the sampled proper arcs. Choose at most \(r\) of the fragments cutting the new surface to one disk. For this choice, restore fragment cuts along a spanning tree of the graph dual to the disk regions. The number kept is exactly one minus the Euler characteristic of the new surface, which decreases by the number of newly sampled reds compared to the preceding cut rank.
+
+For each old green segment list its red intersections in order. A run of \(l\) nonsampled entries contributes \(\max(0,l-s)\) above cutoff \(s=\lfloor Q/(6r)\rfloor\). This is the number of its positions ending a run of at least \(s+1\) nonsampled entries. Any \(s+1\) consecutive positions involve at least \((s+1)/b\) distinct reds. The chance of missing them all is at most \(\exp(-p(s+1)/b)\le e^{-4}\). Sum over positions in all lists. For *any* permitted choice of surviving fragments the next intersection count satisfies
+\[
+  Q_{\rm next}\le rs+\sum_{\rm nonsampled\ runs}\max(0,l-s),
+  \qquad \mathbb E Q_{\rm next}\le Q/6+Qe^{-4}.
+\]
+Markov's inequality and a union bound give a sample with \(X\le96br\) and \(Q_{\rm next}\le Q/2\). These two tests can be checked on the physical incidences before accepting a sample. The overlay of the two consecutive graphs has size \(O(r+X)\) apart from fixed rim subdivisions. Indeed new green segments are subarcs of old ones. New red cuts are disjoint from all permanent red cuts and cross only the old green segments. A T-junction is needed only at an actual retained segment end or an overlay intersection. No discarded intersection becomes a permanent junction.
+
+Stop when \(Q\le24br\), and change directly to the full red system in one overlay. The number of changes is \(O(1+\log^+(q/(br)))\). Summing the sizes and joining the overlays proves the claimed interior cost.
+
+## Paying for the original rim once
+
+For a nondisk piece every boundary component meets a complete cut system; the number of such components is at most \(2r\). Keep as rim vertices the original arc endpoints of the two chosen systems and a bounded number of extra vertices per circle. All later green fragments end at these old slots or on permanent red cuts. Use this coarse rim for the layers, at cost \(O(r)\) per change. The prescribed finer rim of \(D\), including its archived terminals, can be accommodated once at each end and along the exterior. Trim a narrow annular collar of each boundary circle and carry its arc slots radially to the inner rim. The two end collars can be triangulated with \(O(P+r)\) total triangles carrying these radial arcs. The product over each annular collar is a solid torus. Cut it along one radial interval times the layer interval to get a ball. Choose the angular position at an existing coarse vertex and mark the corresponding vertical lines on the inner and outer sidewalls. Triangulate the rectangular meridian with those subdivisions, cone the ball boundary and reglue. The total sidewall size is the prescribed \(O(P)\) exterior subdivision plus the \(O(r)\) coarse inner subdivisions per layer. Thus the fine original perimeter is paid additively. Equivalently a thin outer collar restores the original exterior triangles after inserting the product: the narrow side strip can be absorbed between the two height halves of each exposed triangle, with bounded subdivision per old triangle. Proper archived curves can be placed in the exterior half collars as in the separate-meridian theorem. Preserving the registered stations uses the same reserved neighbourhoods.
+
+## Two-sided witnesses
+
+For a [transport forest in the telescoping donor chart](two-sided-witnesses-for-forests-in-the-insertion-chart.md), write \(W\) for its transport price, \(u\) for the number of unrooted components, and choose red and green witnesses independently as in that construction. Let
+\[
+ I=\#\{(s,t)\in G\times R:s<t,\ p_s<p_t\}.
+\]
+There is a registered sphere on
+\[
+                        O\!\left(n+W+u\log(2+I/u)\right)
+\]
+tetrahedra, taking the last term to be zero for \(u=0\). To check the rank term, cap the rim on one sheet. For the connected cut graph \(C\) in the resulting closed genus-\(h\) surface, \(2h-\operatorname{rank}\operatorname{im}H_1(C)\) is the sum of \(1-\chi\) over its complementary surfaces. This follows from Euler characteristic and the image-rank formula for a regular neighbourhood; the interior handles and the independent boundary circles generate the image. The cap itself contributes zero. The forest quotient needs at most one further independent generator per unrooted component. Adding further cuts incident to the graph only decreases the defect. Thus the total cut rank on both sheets is \(O(u)\). Every selected red half-co-core meets a selected green circle in at most one eligible passage on a sheet, and each proper subarc inherits this bound. Use the selected signed parallels as in the witness construction. The total intersections are \(O(I)\) up to endpoint refinements already priced in \(O(n+W)\). Surplus arcs may be removed separately in each component. Summing the bounds over components and using concavity of \(r\log(2+q/r)\) gives the estimate, with \(O(n+W)\) exterior cost.
+
+Taking singleton witnesses gives \(O(n\log n)\) for arbitrary permutations. To get superexponential growth, a stock of log cardinality \(\Omega(n\rho)\) still needs the displayed price to be \(o(n\rho)\), or another saving that gives an unbounded ratio. [Fixed-site stock at rate \(\rho\)](fixed-spatial-sites-for-factorial-single-write-orders.md)
+
+The [sampling check](verify_sampled_meridian_interpolation.py) draws two monotone spanning paths on point cuffs, records the actual crossing order on each green arc, contracts the cuffs joined by each sampled red arc, and constructs a spanning tree of the resulting green fragments. It checks all 1,920 sampling choices in the five-cuff enumeration as well as the crossing accounting on larger drawings. This checks the planar cut choices and their prices; the product triangulation is given by the disk-product construction above.
