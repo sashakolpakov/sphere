@@ -26,6 +26,19 @@ A finite stock cannot yield an unbounded exponential rate by iterating this two-
 \]
 Take \(q\) large enough that \(h_n\) dominates every initial stock entry. Induction on a join tree bounds every certificate obtained by this inequality by \(h_N\). This comparison concerns what the inequality can prove from those inputs. Counting a disjoint union of outputs from different splits would supply an additional inequality.
 
+## The strongest two-piece bound for any list of unequal sizes
+
+Fix a list of \(k\) input sizes \(n_i\ge2\) and their counts. Put \(N=\sum_i(n_i+10)-10\). Among all orders, assignments of parent and child, and binary bracketings of these same inputs, the greatest lower bound obtained by iterating the displayed two-piece inequality is
+\[
+ \frac{n_*a_{n_*}}{N}\prod_{i\ne *}216(n_i+10)a_{n_i},
+ \qquad n_*=\max_i n_i .
+\]
+Start with a largest piece as the parent and attach the other pieces individually. Any attachment order gives this bound.
+
+To see optimality, assign to each intermediate assembly its original root leaf by following the parent at every join. Write \(u_n=n a_n\). A join with child of assembled size \(m\) supplies \(u_N\ge216(1+10/m)u_nu_m\). In the resulting product each join can be assigned to the root leaf of its child. This uses every leaf exactly once except the root of the final assembly, since a join retains the parent root and consumes the child root. If the assigned leaf has size \(n_i\), the child has \(m\ge n_i\), so its residual factor is at most \(1+10/n_i\). Attaching singleton pieces realizes all those factors simultaneously. The choice of final root contributes \(n_i/(n_i+10)\) relative to the common product, maximized at a largest input.
+
+In particular, a hierarchy assembled from a finite stock with effective bases \(\mu_m=[216(m+10)a_m]^{1/(m+10)}\) can certify at most \(\max_m\mu_m\) as its exponential rate by this inequality alone. Repeating a maximizing size attains that rate in the resulting lower bound. New gains from different decompositions at the same output size require a counting argument for their combined images, as in the renewal inequality below.
+
 ## Giving every child size a geometric weight
 
 For a flagged child \(Q\) of size \(m\), install its two incoming pillows and keep the slit pairing closed. The resulting dual has \(m+4\) chambers. Root it at one of the two inner pillow chambers. In the dual call a pair of folds a candidate when it passes the [collar and arch-map tests](activating-old-folds-with-arbitrary-size-sphere-leaves.md) and deleting it leaves two components. Its away shore is the chamber set of the component missing the root. Each candidate avoids both inner pillow chambers. The choice between them does not affect a shore, since they have direct parallel edges.
