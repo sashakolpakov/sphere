@@ -6,6 +6,8 @@ Let \(a_n\) count one-vertex triangulations of \(S^3\) with a fully flagged tetr
 \]
 For \(b_{n+10}=216n a_n\), this is \(b_{(n+10)+(m+10)}\ge(1+10/m)b_{n+10}b_{m+10}\). Thus the normalized counts are supermultiplicative on shifted sizes at least 12. Log-convexity would assert \(a_n^2\le a_{n-1}a_{n+1}\), which is a different coefficient inequality.
 
+The actual flagged sequence violates log-convexity at size three. Its counts \((a_2,a_3,a_4)=(48,894,9288)\) give \(a_3^2=799236>445824=a_2a_4\). These are the exhaustive one-vertex rows in the `spheres_rooted` column. [Census counts](../sphere_census_counts.csv)
+
 At fixed output size \(N=n+m+10\), the geometric factor is \(216n(N-n)/N\). Its maximum over real split positions is \(54N\), at \(n=m+10\); the nearest admissible integer split attains the integer maximum. If \(n\) is much larger than \(m+10\), the factor approaches \(216(m+10)\) from below. Thus a large host realizes almost the full factor for a given child. When balanced joins are iterated starting from a fixed positive size, the input size at level \(j\) grows on the order of \(2^j\) and each join gains \(O(j+1)\) logarithmic weight. Its contribution per final tetrahedron is \(O((j+1)2^{-j})\); the sum over levels converges.
 
 Put \(u_n=n a_n\). Attaching \(k\) children of one fixed size \(m\ge2\) gives
@@ -80,6 +82,8 @@ More generally keep one marked chamber in each of \(k\) children, always using t
 The canonical order of the occupied parent slots specifies which factor belongs to which leaf. A one-vertex sphere forgets its full flag in at most \(24N\) ways. These tests need geometric inventories with enough mass to exceed arbitrarily large proposed bases to prove superexponential growth for unflagged spheres.
 
 [Native rank checks on nested mixed-size stars](verify_mixed_leaf_shore_ranks.py)
+
+Even assigning every child the maximum weight \((m+4)a_m\), the marked-star coefficient inequalities for all \(k\) are compatible with a finite exponential rate. The same numerical sequence satisfies the unmarked fixed-modulus star inequalities simultaneously. Its coefficients are \(\lfloor q^{n+10}/(4096(n+10)^3)\rfloor\) for any integer \(q\ge8\). Thus improving the lower growth rate beyond every fixed base requires information beyond these two summed inequalities and any finite initial stock. [Comparison for both sums](finite-rate-comparison-for-summed-one-vertex-star-inequalities.md)
 
 ## Reading both pieces from the middle of the chain
 
