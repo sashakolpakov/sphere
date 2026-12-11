@@ -38,3 +38,17 @@ with a zero contribution when all entries vanish. Send \(y_b\) to \(z_{P(b)}^{-1
 One may also apply the [unoriented maximum-weight forest chart](forest-bases-for-historical-matching-adjacencies.md) to these temporal links: assign the right end of the earlier letter to the left end of the later letter along each chosen link. Its selected forest gives the same length estimate with its own omitted weight. The parent choice above gives a directly computable instance. A stock with an unbounded logarithmic count divided by \(R+m+M\) would imply superexponential growth. No such estimate follows here for balanced or unequal batch sizes.
 
 The [checker](verify_terminal_clock_guard_paths.py) independently constructs the unsheared two-bank cohorts, removes the old tails, verifies the literal prices and time paths, inverts the new basis generator by generator, decodes both ordered partitions and compiles both charts. It checks all nine three-site schedules with batch sizes one and two, as well as two schedules with unequal sizes over three and four rounds.
+
+## What unequal sizes can certify before the temporal basis change
+
+Let \(B\) be an upper bound on the sum of the original \(|F_g|\). Uniformly over the positive batch sizes at fixed \(R,m\), the number of pairs of ordered partitions at that budget is at most
+
+\[
+                    4^m\,m\,15^{R-1}\binom{B+2R}{2R}.
+\]
+
+To see this, read the successive batch times of the natural selection sites in their spatial order. For a change from \(\alpha\) to \(\beta\), let \(d\) count previously encountered distinct times strictly between them. Every one of those times already had at least one selected site strictly to the left of both current sites. Its prefix is therefore nontrivial and contributes a letter in the temporal difference at this adjacency. Thus \(d\le |F_g|\), including at the first occurrence of \(\beta\).
+
+Give the shape of the binary search tree obtained by inserting times in order of first encounter on this run. Its inorder identifies each time in \(1,\ldots,m\), and its root gives the first time. Each transition has five possible types: repetition, or a choice of increasing or decreasing direction together with whether the next time is previously encountered. For a previously encountered target the direction and \(d\) name its position among the known times. For a new target they name its gap among the known times. The next insertion into that gap is the root of its as-yet-unvisited subtree in the given tree, identifying that time too. On the outer run all temporal factors are nontrivial, so the jump magnitude is exactly \(|F_g|\). Give the initial time, a direction or repetition flag, and this magnitude per transition. Across both runs the nonnegative integers sum to at most \(B\). Counting their choices by stars and bars, the tree shapes by \(4^m\), and the transition types gives the bound.
+
+As \(m\le R\), the logarithm is \(O(R[1+\log(1+B/R)])\). Thus changing the batch-size distribution by itself cannot make log count grow faster than the cost of the raw time paths. The smaller cost after telescoping depends on omitted temporal traffic, which this encoding does not price.

@@ -2,7 +2,7 @@
 
 from bisect import bisect_left
 from collections import Counter, defaultdict
-from itertools import combinations, pairwise
+from itertools import combinations, pairwise, product
 
 from verify_dual_portal_cocore_words import evaluate
 from verify_dynamic_portal_packets import inverse, multiply
@@ -10,6 +10,53 @@ from verify_localized_clock_guard import read_partitions, seed
 from verify_stable_portal_word_shuffles import make_words, price
 from verify_two_bank_portal_cohorts import assemble
 from verify_two_face_portal_word_certificates import compile_certificate
+
+
+def check_first_encounters(times):
+    """Check the decoder from the first-encounter BST and the transition code."""
+    first = {t: times.index(t) for t in set(times)}
+    def shape(keys):
+        if not keys:
+            return None
+        root = min(keys, key=first.get)
+        return shape([t for t in keys if t < root]), shape([t for t in keys if t > root])
+
+    tree = shape(sorted(first))
+    pending_labels = iter(sorted(first))
+    def label(node):
+        if node is None:
+            return ()
+        left = label(node[0])
+        return next(pending_labels), left, label(node[1])
+
+    tree = label(tree)
+    seen = {times[0]}
+    consumed = []
+    for a, b in pairwise(times):
+        count = sum(min(a, b) < t < max(a, b) for t in seen)
+        direction = (b > a) - (b < a)
+        fresh = b not in seen
+        if not direction:
+            decoded = a
+        else:
+            ordered = sorted((t for t in seen if (t-a) * direction > 0), reverse=direction < 0)
+            if fresh:
+                # Values outside the clock range serve only as gap endpoints.
+                start = a if not count else ordered[count - 1]
+                stop = ordered[count] if count < len(ordered) else (
+                    max(first) + 1 if direction > 0 else min(first) - 1
+                )
+                lo, hi = sorted((start, stop))
+                node = tree
+                while not lo < node[0] < hi:
+                    node = node[1] if node[0] >= hi else node[2]
+                decoded = node[0]
+            else:
+                decoded = ordered[count]
+        assert decoded == b
+        seen.add(decoded)
+        consumed.append(count)
+    return consumed
 
 
 def check_play(natural, outer):
@@ -76,8 +123,10 @@ def check_play(natural, outer):
     assert read_partitions(order, sizes) == (tuple(natural), tuple(outer))
 
     for bank, start in ((natural_at, 1), (outer_at, n + m + 1)):
+        consumed = check_first_encounters([bank[i] for i in range(1, r + 1)])
         for i in range(1, r):
             assert len(diffs[start + i - 1]) <= abs(bank[i] - bank[i + 1])
+            assert consumed[i - 1] <= len(diffs[start + i - 1])
     runs = set(range(1, r)) | set(range(n + m + 1, n + m + r))
     fixed = sum(len(w) for i, w in enumerate(diffs) if i not in runs)
     assert fixed <= 8 * m
@@ -109,6 +158,8 @@ def check_play(natural, outer):
 
 
 def main():
+    for row in product(range(1, 5), repeat=6):
+        check_first_encounters(row)
     index = (1, 2, 3)
     splits = [(e, tuple(i for i in index if i not in e)) for e in combinations(index, 1)]
     for a in splits:
@@ -117,6 +168,7 @@ def main():
     check_play(((2, 4), (1,), (3, 5)), ((1, 5), (4,), (2, 3)))
     check_play(((3,), (2, 5), (4,), (1,)), ((5,), (1, 4), (3,), (2,)))
     print('11 plays: literal unsheared assemblies, exact terminal costs, signed time paths and rebased physical certificates checked')
+    print('4096 six-entry words checked against the first-encounter decoder')
 
 
 if __name__ == '__main__':
