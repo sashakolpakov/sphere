@@ -3,7 +3,7 @@
 from itertools import pairwise, permutations
 
 
-def check(p):
+def neutral_slit(p):
     n = len(p)
     times = [p.index(i) + 1 for i in range(n)]
     variations = []
@@ -52,6 +52,11 @@ def check(p):
             pos = b
         matching[pos] = finish[t]
         matching[finish[t]] = pos
+    return boundary, matching, upper, lower, start, finish
+
+
+def check(p):
+    boundary, matching, *_ = neutral_slit(p)
     assert len(matching) == len(boundary)
     stack = []
     for j, z in enumerate(boundary):
