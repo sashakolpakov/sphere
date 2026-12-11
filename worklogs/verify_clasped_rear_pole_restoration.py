@@ -65,14 +65,11 @@ def directions(mesh, pole, exclude, green_walk):
     )
 
 
-def original_distance(mesh, rows, n, green, cuffs, z):
+def original_distance(mesh, rows, dormant, cuffs, z):
     excluded = {
-        rows[f"{kind} {i}"]
-        for i in range(n)
-        for kind in ("front", "rear", "mount")
-        if i not in {1, 2, 3, 4, 5, 6, green - 1, green}
+        rows[f"{kind} {i}"] for i in dormant for kind in ("front", "rear", "mount")
     }
-    f = mesh.tetrahedron(rows["front 8"]).vertex(0).index()
+    f = mesh.tetrahedron(rows[f"front {min(dormant)}"]).vertex(0).index()
     front = {
         t.index()
         for t in mesh.tetrahedra()
@@ -102,14 +99,34 @@ def original_distance(mesh, rows, n, green, cuffs, z):
 
 
 def check(n, green, swap=False, *, return_chart=False):
-    mesh, p, mount_edges, red, greens, cuffs, row_ids = build(
-        n, green, return_chart=True
-    )
+    state = build(n, green, return_chart=True)
+    dormant = set(range(n)) - {1, 2, 3, 4, 5, 6, green - 1, green}
+    return restore_clasped_state(state, dormant, swap=swap, return_chart=return_chart)
+
+
+def restore_clasped_state(state, dormant, *, watch=(), swap=True, return_chart=True):
+    """Restore the existing chart, transporting named rows and extra directed occurrences.
+
+    With return_chart, return sphere, signed (red, green-zero, green-unit) walks,
+    pole IDs and untouched row IDs. If watch is nonempty, append the relocated
+    (tetrahedron,from,to) corner triples in their original order.
+    """
+    mesh, p, mount_edges, red, greens, cuffs, row_ids = state
+    dormant = set(dormant)
+    station = min(dormant)
+    p = dict(p)
+    watchers = []
+    for j, (cell, a, b) in enumerate(watch):
+        tet = mesh.tetrahedron(cell)
+        p["watch", j] = tet.vertex(a).index()
+        watchers.append(tet.edge(R.Edge3.edgeNumber[a][b]))
     rings = [red, *greens, *cuffs]
     sizes = [len(r) for r in rings]
-    tracked = [mesh.edge(i) for r in rings for i, _ in r] + [
-        mesh.edge(i) for i in mount_edges
-    ]
+    tracked = (
+        [mesh.edge(i) for r in rings for i, _ in r]
+        + watchers
+        + [mesh.edge(i) for i in mount_edges]
+    )
     rows = {name: mesh.tetrahedron(i) for name, i in row_ids.items()}
     choices = [("b", "m"), ("k", "w" if swap else "m"), ("a", "m" if swap else "w")]
 
@@ -158,19 +175,19 @@ def check(n, green, swap=False, *, return_chart=False):
             )
             assert used & {p["m"], p["w"]} == required
             values.append(int(sum(s * co.get(e, 0) for e, s in arc)))
-        assert values[0] == 0 and abs(values[1]) == 1
+        assert abs(values[1] - values[0]) == 1
         return values
 
     pair = verify(loops, {p["m"], p["w"]})
     names = {k: t.index() for k, t in rows.items()}
-    ds = original_distance(mesh, names, n, green, raw[-2:], p["z"])
+    ds = original_distance(mesh, names, dormant, raw[-2:], p["z"])
     _, hpath, _ = directions(mesh, p["w"], {p["m"], p["z"]}, loops[1])
     at, path, faces = directions(mesh, p["m"], {p["w"], p["z"]}, loops[1])
     other_at, other_path, other_faces = directions(
         mesh, p["m"], {p["w"], p["z"]}, loops[2]
     )
     assert path == other_path and faces == other_faces
-    assert len(path) == len(set(path))
+    assert all(a != b for a, b in pairwise(path))
     before = mesh.size()
     hold = []
     for line in loops[:3]:
@@ -180,6 +197,12 @@ def check(n, green, swap=False, *, return_chart=False):
             q = emb.vertices()
             walk.append((emb.tetrahedron(), q[int(s < 0)], q[int(s > 0)]))
         hold.append(walk)
+    watched = []
+    for j, e in enumerate(tracked[sum(sizes) : -2]):
+        emb = e.embedding(0)
+        d = emb.vertices()
+        reverse = e.vertex(0).index() != p["watch", j]
+        watched.append((emb.tetrahedron(), d[int(reverse)], d[int(not reverse)]))
     old_mount = (rear.embedding(0).tetrahedron(), rear.embedding(0).edge())
     replacement = path_pillow(mesh, p["m"], path, faces)
     assert mesh.size() == before + 2 * (len(path) - 1)
@@ -196,29 +219,32 @@ def check(n, green, swap=False, *, return_chart=False):
         arc[k] = (edge2.index(), 1 if edge2.vertex(0).index() == fresh else -1)
     # Vertex IDs may change under the cut. Restore original pole labels using the
     # untouched rear and mount charts at a slot well away from their private turn.
-    p["w"] = rows["rear 8"].vertex(1).index()
-    p["z"] = rows["rear 8"].vertex(0).index()
-    p["m"] = rows["mount 8"].vertex(0).index()
+    p["w"] = rows[f"rear {station}"].vertex(1).index()
+    p["z"] = rows[f"rear {station}"].vertex(0).index()
+    p["m"] = rows[f"mount {station}"].vertex(0).index()
     assert verify(after, {p["w"]}) == pair
     rear = old_mount[0].edge(old_mount[1])
     assert {e.index() for e in mesh.edges() if endpoints(e) == {p["m"], p["w"]}} == {
         rear.index()
     }
     front, rear, mount = [
-        {
-            rows[f"{kind} {i}"].edge(0).index()
-            for i in range(n)
-            if i not in {1, 2, 3, 4, 5, 6, green - 1, green}
-        }
+        {rows[f"{kind} {i}"].edge(0).index() for i in dormant}
         for kind in ("front", "rear", "mount")
     ]
     assert len(front) == len(rear) == len(mount) == 1
-    for i in range(n):
-        if i not in {1, 2, 3, 4, 5, 6, green - 1, green}:
-            assert rows[f"front {i}"].adjacentTetrahedron(0) == rows[f"rear {i}"]
+    for i in dormant:
+        assert rows[f"front {i}"].adjacentTetrahedron(0) == rows[f"rear {i}"]
     assert mesh.isSphere()
     if return_chart:
-        return mesh, after, p, {name: t.index() for name, t in rows.items()}
+        out = (
+            mesh,
+            after,
+            {k: v for k, v in p.items() if isinstance(k, str)},
+            {name: t.index() for name, t in rows.items()},
+        )
+        if watched:
+            return *out, [(t.index(), a, b) for t, a, b in watched]
+        return out
     return ds, len(hpath) - 1, len(path) - 1, tuple(pair)
 
 

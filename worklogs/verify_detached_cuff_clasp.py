@@ -87,15 +87,51 @@ def chamber(surface, ends, fresh, terminal=False):
     )
 
 
-def build(n, green, *, return_chart=False):
-    mesh, corridor, folds, cuffs, positions, rows = detached_cuff_corridor(n, green)
+def clasp_detached_state(
+    mesh, rows, cuffs, dormant, *, watch=(), centre=None, exclude=(), restore_ports=True
+):
+    """Insert a clasp into an existing connected detached sphere, carrying old marked edges.
+
+    rows maps original names to tetrahedron indices; all extra nonmaterial named
+    cells are protected. Each ordered watch is a (tetrahedron index, from, to)
+    occurrence. Return (restoration state, transported watches, map of untouched
+    source tetrahedra). The state begins with the new sphere and ends with the
+    translated rows. Two selectable oriented green closures are its item 4.
+    """
+    from verify_detached_cuff_corridor import find_cuff_corridor
+
+    dormant = set(dormant)
+    keep = {
+        i for k, i in rows.items() if not k.startswith(("front ", "rear ", "mount "))
+    }
+    data = find_cuff_corridor(mesh, rows, cuffs, dormant, exclude=keep | set(exclude))
+    return build(
+        None,
+        None,
+        return_chart=True,
+        registered=(data, min(dormant), centre, watch, restore_ports),
+    )
+
+
+def build(n, green, *, return_chart=False, registered=None):
+    if registered is None:
+        mesh, corridor, folds, cuffs, positions, rows = detached_cuff_corridor(n, green)
+        station, centre, incoming, restore_ports = 8, None, (), True
+    else:
+        (
+            (mesh, corridor, folds, cuffs, positions, rows),
+            station,
+            centre,
+            incoming,
+            restore_ports,
+        ) = registered
     result = R.Triangulation3()
     fresh = count(mesh.countVertices())
     if (n, green) == (24, 12):
         # Two independent stellar extensions, on opposite sides of the active slot.
         stars = []
-        for station in (9, 17):
-            row = mesh.tetrahedron(rows[f"front {station}"])
+        for extension_slot in (9, 17):
+            row = mesh.tetrahedron(rows[f"front {extension_slot}"])
             edge = row.edge(R.Edge3.edgeNumber[2][3])
             star = {em.tetrahedron().index() for em in edge.embeddings()}
             assert len(star) == edge.degree() == 8 and not star.intersection(corridor)
@@ -104,7 +140,7 @@ def build(n, green, *, return_chart=False):
                 for i in star
             )
             assert {
-                rows[f"{kind} {station}"] for kind in ("front", "rear", "mount")
+                rows[f"{kind} {extension_slot}"] for kind in ("front", "rear", "mount")
             } <= star
             stars.append(star)
         assert stars[0].isdisjoint(stars[1])
@@ -273,7 +309,9 @@ def build(n, green, *, return_chart=False):
         return saved
 
     values = readings(red_cuff, green_curves)
-    assert values[0] == 0 and abs(values[1]) == 1, values
+    assert abs(values[1] - values[0]) == 1, values
+    if registered is None:
+        assert values[0] == 0
     saved_red = occurrences(red_cuff)
     saved_green = [occurrences(c) for c in green_curves]
     old_size = result.size()
@@ -282,23 +320,58 @@ def build(n, green, *, return_chart=False):
     }
     if return_chart:
         from verify_detached_cuff_corridor import rear_pillow_faces
-        faces, wb, mb = rear_pillow_faces(mesh, rows)
-        (gate,) = set(folds) & faces
-        mount = mesh.tetrahedron(rows["mount 8"])
-        w, m = (mount.vertex(i).index() for i in (1, 0))
-        (b,) = {mesh.edge(wb).vertex(i).index() for i in (0, 1)} - {w}
-        old = [e.index() for e in mesh.edges() if {e.vertex(i).index() for i in (0, 1)} == {w, m}]
-        def vertex_image(label):
-            for table in edge_tables.values():
-                for edge, (tet, a, _) in table.items():
-                    if edge[0] == label:
-                        return tet.vertex(a).index()
-            raise ValueError("Missing corridor vertex")
-        a, k = ports[gate]
-        poles = {key: vertex_image(v) for key,v in dict(w=w,m=m,b=b,a=a,k=k).items()}
-        poles["z"] = result.tetrahedron(surviving_rows["rear 8"]).vertex(0).index()
-        return (result, poles, [e for e,_ in transport([(i,1) for i in old])],
-                red_cuff, green_curves, [transport(c) for c in cuffs], surviving_rows)
+
+        poles, old = {}, []
+        if restore_ports:
+            faces, wb, _ = rear_pillow_faces(mesh, rows, station=station, centre=centre)
+            (gate,) = set(folds) & faces
+            mount = mesh.tetrahedron(rows[f"mount {station}"])
+            w, m = (mount.vertex(i).index() for i in (1, 0))
+            (b,) = {mesh.edge(wb).vertex(i).index() for i in (0, 1)} - {w}
+            old = [
+                e.index()
+                for e in mesh.edges()
+                if {e.vertex(i).index() for i in (0, 1)} == {w, m}
+            ]
+
+            def vertex_image(label):
+                for table in edge_tables.values():
+                    for edge, (tet, a, _) in table.items():
+                        if edge[0] == label:
+                            return tet.vertex(a).index()
+                raise ValueError("Missing corridor vertex")
+
+            a, k = ports[gate]
+            poles = {
+                key: vertex_image(v)
+                for key, v in {"w": w, "m": m, "b": b, "a": a, "k": k}.items()
+            }
+            poles["z"] = (
+                result.tetrahedron(surviving_rows[f"rear {station}"]).vertex(0).index()
+            )
+        state = (
+            result,
+            poles,
+            [e for e, _ in transport([(i, 1) for i in old])],
+            red_cuff,
+            green_curves,
+            [transport(c) for c in cuffs],
+            surviving_rows,
+        )
+        if registered is None:
+            return state
+        translated = []
+        for i, a, k in incoming:
+            ((eid, s),) = transport([signed_edge(mesh.tetrahedron(i), a, k)])
+            e = result.edge(eid).embedding(0)
+            translated.append(
+                (
+                    e.tetrahedron().index(),
+                    e.vertices()[int(s < 0)],
+                    e.vertices()[int(s > 0)],
+                )
+            )
+        return state, translated, {i: t.index() for i, t in outside.items()}
     next_detached_lookup(result, n, green, surviving_rows)
     after_red = [signed_edge(*entry) for entry in saved_red]
     after_green = [[signed_edge(*entry) for entry in c] for c in saved_green]

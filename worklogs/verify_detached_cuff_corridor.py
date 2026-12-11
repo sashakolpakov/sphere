@@ -27,8 +27,15 @@ def detached_cuff_corridor(n=24, green=12, *, clear_front=True):
         ]
         for kind in ("front", "rear")
     ]
-    front = sphere.tetrahedron(rows["front 8"])
+    return find_cuff_corridor(sphere, rows, cuffs, dormant, clear_front=clear_front)
+
+
+def find_cuff_corridor(sphere, rows, cuffs, dormant, *, clear_front=True, exclude=()):
+    """Find the two cuff-edge occurrences in an existing detached parameter sphere."""
+    dormant = set(dormant)
+    front = sphere.tetrahedron(rows[f"front {min(dormant)}"])
     prohibited = {rows[f"{kind} {i}"] for kind in ("front", "rear") for i in dormant}
+    prohibited.update(exclude)
     if clear_front:
         poles = {front.vertex(i).index() for i in (0, 1)}
         prohibited.update(
@@ -75,16 +82,18 @@ def detached_cuff_corridor(n=24, green=12, *, clear_front=True):
     return sphere, tets, faces, cuffs, (stars[0][tets[0]], stars[1][tets[-1]]), rows
 
 
-def rear_pillow_faces(mesh, rows):
+def rear_pillow_faces(mesh, rows, *, station=8, centre=None):
     """Return the two true wMb merger faces and the single wb direction connecting both M copies."""
-    mount = mesh.tetrahedron(rows["mount 8"])
+    mount = mesh.tetrahedron(rows[f"mount {station}"])
     m, w = (mount.vertex(k).index() for k in (0, 1))
     # The pillow is the final eight tetrahedra in the large component.
-    centres = {
-        mesh.tetrahedron(i).vertex(3).index()
-        for i in range(mesh.size() - 8, mesh.size())
-    }
-    (b,) = centres
+    if centre is None:
+        centres = {
+            mesh.tetrahedron(i).vertex(3).index()
+            for i in range(mesh.size() - 8, mesh.size())
+        }
+        (centre,) = centres
+    b = centre
 
     def joining(u, v):
         return [
