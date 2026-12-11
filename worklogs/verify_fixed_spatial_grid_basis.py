@@ -7,9 +7,7 @@ from verify_dynamic_portal_packets import inverse, multiply
 from verify_fixed_spatial_donor_orders import encode, windows
 
 
-def check(depth, spacing, rng):
-    reserved = windows(depth, spacing)
-    orders = {key: tuple(rng.sample(v, len(v))) for key, v in reserved.items()}
+def grid_coordinates(depth, spacing, orders, *, verify=True):
     where = {i: (j, a) for (j, a), sites in orders.items() for i in sites}
     source = [(i, k) for i in range(1 << depth) for k in range(3 if i in where else 1)]
     perm = encode(depth, orders)
@@ -40,11 +38,15 @@ def check(depth, spacing, rng):
     assert len(labels) == len(source)
     assert max(map(len,raw.values())) <= 7
     cost=runs=0
+    rectangles = {}
     for index,(i,k) in enumerate(source):
-        strict=multiply(*(raw[e] for e in source[:index] if rank[e]<rank[i,k]))
-        inclusive=multiply(strict,raw[i,k])
+        if verify:
+            strict=multiply(*(raw[e] for e in source[:index] if rank[e]<rank[i,k]))
+            inclusive=multiply(strict,raw[i,k])
         if not k:
-            assert not strict and inclusive==raw[i,k]
+            rectangles[i,k] = (), raw[i,k]
+            if verify:
+                assert (strict, inclusive) == rectangles[i,k]
             continue
         j,a=where[i]
         q0,q=a//spacing,i//spacing
@@ -62,14 +64,20 @@ def check(depth, spacing, rng):
         prefix=multiply(inverse(base(a-1)),runword,X(q,j-1))
         one=multiply(prefix,private,base(i))
         two=multiply(inverse(base(a-1)),runword,X(q,j),base(i))
-        if k==1:
-            assert strict==multiply(prefix,base(i)) and inclusive==one
-        else:
-            assert strict==one and inclusive==two
-        for w in (strict,inclusive):
+        rectangles[i,k] = (multiply(prefix,base(i)), one) if k == 1 else (one, two)
+        if verify:
+            assert (strict,inclusive) == rectangles[i,k]
+        for w in rectangles[i,k]:
             assert max(Counter(map(abs,w)).values(),default=0)<=2
-        cost+=len(strict)+len(inclusive)
+        cost+=sum(map(len,rectangles[i,k]))
     assert cost<=10*len(source)+4*runs
+    return source, perm, raw, rectangles, labels
+
+
+def check(depth, spacing, rng):
+    reserved = windows(depth,spacing)
+    orders = {key: tuple(rng.sample(v, len(v))) for key, v in reserved.items()}
+    source, *_ = grid_coordinates(depth,spacing,orders)
     return len(source)
 
 
