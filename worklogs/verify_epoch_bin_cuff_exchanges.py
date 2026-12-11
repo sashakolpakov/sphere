@@ -48,6 +48,54 @@ def check(k, epochs):
     assert len(live) == len(epochs) * k
 
 
+def check_rounds(k, rounds):
+    free = [j for round_order in rounds for j in round_order]
+    visits, groups, payload, order = build_orders(k, [[*free, *range(k)]])
+    n = len(visits)
+    assert order[-1] == 2 * n
+    _, red, green = cuff_trees(order)
+
+    def time(cuff):
+        return cuff or 2 * n + 1
+
+    for a, b, hits in green:
+        levels = [time(a), *(row - 1 for row, _ in hits), time(b)]
+        assert sorted(levels, reverse=time(a) > time(b)) == levels
+
+    def crosses(edge, threshold):
+        a, b = sorted(time(v) for v in edge[:2])
+        return a <= threshold < b
+
+    for cut in range(2 * k, 2 * n, 2 * k):
+        assert sum(crosses(edge, cut) for edge in red) == 2
+        assert sum(crosses(edge, cut) for edge in green) == 2 * k + 1
+        assert sum(crosses(edge, cut) for edge in green[: n - 1]) == 1
+    for epoch, round_word in enumerate(rounds, 1):
+        start = epoch * k
+        live = set(range(start, start + k))
+        for j in reversed(range(k)):
+            s = start + round_word.index(j)
+            earlier, here, later = groups[j, 0][epoch - 1 : epoch + 2]
+            assert (
+                here == s and payload[earlier] + 1 == payload[s] == payload[later] - 1
+            )
+            outgoing = green[payload[s] - 1]
+            incoming = green[payload[earlier] - 1]
+            for edge, expected in [
+                (outgoing, {v for v in range(s + 1, start + k) if visits[v] > j}),
+                (incoming, {v for v in range(start, s) if visits[v] > j} | {s}),
+            ]:
+                found = {
+                    row // 2 - 1
+                    for row, _ in edge[2]
+                    if row % 2 == 0 and start <= row // 2 - 1 < start + k
+                }
+                assert found == expected
+                if edge is outgoing:
+                    assert not found & live
+            live.remove(s)
+
+
 if __name__ == "__main__":
     count = 0
     for k in (1, 2, 3):
@@ -57,5 +105,6 @@ if __name__ == "__main__":
                 count += 1
     for a, b in product(permutations(range(4)), repeat=2):
         check(4, [a, b])
+        check_rounds(4, [a, b])
         count += 1
     print(f"{count} epoch schedules verified on their physical-path crossing lists")
