@@ -23,15 +23,20 @@ def triangulation(cells):
     return tri, {f: a[0] for f,a in faces.items() if len(a) == 1}
 
 
-def fixture(h, do_split=True):
+def fixture(h, do_split=True, archive_depth=0):
     rim = list(range(10))
     pole = [('pole',j) for j in range(h+1)]
     source = sparse_tower([h]*10,pole)
     if do_split:
         split(source,pole,0,5,1,'ear')
+    rear = pole[-1]
+    for j in range(archive_depth):
+        fresh = ('long rear', j)
+        source.extend([[rear,fresh,a,b] for a,b in cycle_edges(rim)])
+        rear = fresh
     back = [('bottom',)]
     for a,b in cycle_edges(rim):
-        source.append([('mount',),pole[-1],a,b])
+        source.append([('mount',),rear,a,b])
         if a in (1,6):
             s=('sweep',a)
             source.extend([[('mount',),s,a,b],[('mount',),s,a,*back],[('mount',),s,b,*back]])
@@ -48,7 +53,7 @@ def fixture(h, do_split=True):
     return tri,left[0].edge(R.Edge3.edgeNumber[a][b])
 
 
-def refill(tri,edge,h):
+def refill(tri,edge,h,require_folded=True):
     # Regina orders embeddings along the true interval link. Its third/fourth
     # local vertices run in the interval direction, up to one common reversal.
     embeddings=list(edge.embeddings())
@@ -73,7 +78,8 @@ def refill(tri,edge,h):
     middle=list(range(h,m+1-h))
     physical_link=[e.tetrahedron().vertex(perm[2]).index() for e,perm in zip(embeddings,perms,strict=True)]
     physical_link.append(embeddings[-1].tetrahedron().vertex(perms[-1][3]).index())
-    assert len(set(physical_link[j] for j in middle))<len(middle)
+    if require_folded:
+        assert len(set(physical_link[j] for j in middle))<len(middle)
     left=list(range(h)); right=list(range(m,m-h,-1))
     polygon=ladder(left,right,middle[0])
     polygon.extend((middle[0],a,b) for a,b in pairwise([*middle[1:],right[-1]]))
