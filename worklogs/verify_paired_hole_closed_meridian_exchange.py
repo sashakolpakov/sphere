@@ -10,16 +10,19 @@ TOTAL=32
 PAIRS=((1,20),(8,14))
 CUFFS=((*range(2,8),*range(15,20)),tuple(range(9,14)))
 
-def two_holes(h,*,with_slits=True,archive_branch=True):
-    rim=range(TOTAL)
+SLITS=((5,26),(11,23))
+
+def two_holes(h,*,with_slits=True,archive_branch=True,total=TOTAL,pairs=PAIRS,cuffs=CUFFS,slits=SLITS):
+    rim=range(total)
     pole=[('pole',j) for j in range(h+1)]
-    cells=sparse_tower([h]*TOTAL,pole)
+    cells=sparse_tower([h]*total,pole)
     if with_slits:
-        between=split(cells,pole,5,26,6,'outer')
-        split(cells,between,11,23,12,'inner')
-    swept={v for pair in PAIRS for v in pair}
+        (a,b),(c,d)=slits
+        between=split(cells,pole,a,b,a+1,'outer')
+        split(cells,between,c,d,c+1,'inner')
+    swept={v for pair in pairs for v in pair}
     for a in rim:
-        b=(a+1)%TOTAL
+        b=(a+1)%total
         cells.append(['mount',pole[-1],a,b])
         if a in swept:
             s='sweep',a
@@ -33,7 +36,7 @@ def two_holes(h,*,with_slits=True,archive_branch=True):
             tip=next(k for k in (start,start+1) if k in c)
             tri.tetrahedron(i).setDescription(f'lower-branch {start} {c.index(sv[0])} {c.index(tip)}')
         for a in rim:
-            b=(a+1)%TOTAL
+            b=(a+1)%total
             if 'mount' in c and pole[-1] in c and a in c and b in c:
                 roles=tuple(c.index(k) for k in (pole[-1],a,b,'mount'))
                 tri.tetrahedron(i).setDescription('material '+' '.join(map(str,(a,*roles))))
@@ -43,20 +46,20 @@ def two_holes(h,*,with_slits=True,archive_branch=True):
                     tri.tetrahedron(i).setDescription(f'front {a} {ff[0]}')
     assert tri.isBall()
     refs=[]
-    for a,b in PAIRS:
+    for a,b in pairs:
         left=ports[frozenset((a,a+1,('sweep',a)))];right=ports[frozenset((b,b+1,('sweep',b)))]
         renamed=[b+1 if k==a else b if k==a+1 else ('sweep',b) if k==('sweep',a) else k for k in left[1]]
         join((left[0],renamed,left[2]),right)
         refs.append((left[0],left[1].index(a),left[1].index(a+1)))
-    assert tri.recogniseHandlebody()==2
-    if not with_slits:return cap_exterior(tri,edge_ref(refs[0]),CUFFS)[0]
+    assert tri.recogniseHandlebody()==len(pairs)
+    if not with_slits:return cap_exterior(tri,edge_ref(refs[0]),cuffs)[0]
     upper=[]
-    for k,ref in enumerate(refs):
-        edge=short_middle(tri,edge_ref(ref),h+1,genus=2) if k==0 or archive_branch else edge_ref(ref)
+    for k,ref in enumerate(refs[:2]):
+        edge=short_middle(tri,edge_ref(ref),h+1,genus=len(pairs)) if k==0 or archive_branch else edge_ref(ref)
         em=edge.embedding(0);v=em.vertices()
         upper.append((em.tetrahedron(),v[0],v[1]))
     te,a,b=upper[1];te.setDescription(f'branch-bank {a} {b}')
-    return cap_exterior(tri,edge_ref(upper[0]),CUFFS)
+    return cap_exterior(tri,edge_ref(upper[0]),cuffs)
 
 def edge_ref(record):
     te,a,b=record
@@ -84,14 +87,16 @@ def branch_ref(mesh):
     a,b=map(int,te.description().split()[-2:])
     return te,a,b
 
-def check(h,*,return_mesh=False):
-    orig=two_holes(h,with_slits=False)
-    tri,trunk,X=two_holes(h)
+def check(h,*,return_mesh=False,total=TOTAL,pairs=PAIRS,cuffs=CUFFS,slits=SLITS):
+    layout=dict(total=total,pairs=pairs,cuffs=cuffs,slits=slits)
+    orig=two_holes(h,with_slits=False,**layout)
+    tri,trunk,X=two_holes(h,**layout)
     # All original front rows outside the two paired copies of P and J.
-    old_banks={row for pair in PAIRS for row in pair}
-    groups=(set(range(5))|set(range(26,TOTAL)),set(range(5,11))|set(range(23,26)),set(range(11,23)))
+    old_banks={row for pair in pairs for row in pair}
+    (a,b),(c,d)=slits
+    groups=(set(range(a))|set(range(b,total)),set(range(a,c))|set(range(d,b)),set(range(c,d)))
     groups=tuple(group-old_banks for group in groups)
-    assert set.union(*groups)==set(range(TOTAL))-old_banks
+    assert set.union(*groups)==set(range(total))-old_banks
     def partition(mesh):
         hit=tracks(mesh)
         ids=[]
