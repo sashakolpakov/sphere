@@ -27,3 +27,5 @@ There is a weaker metric target at linear size. Suppose a charged reading of the
                    m\log\!\left(\frac{m}{1+D_m/m}\right)-O(m).
 \]
 In particular **any uniform \(D_m=o(m^2)\) suffices**. The mean error can grow almost linearly in \(m\). For example mean error at most \(m/\exp(\log^*m)\) leaves a log count of at least \(m\log^*m-O(m)\). This counting estimate does not supply a displacement of the aggregate or a geometric error bound for one.
+
+An aggregate routed along the edges of a marked graph can also have unknown integral weights. For fixed boundary flow its possible probe readings lie in a coset of the image of its cycle group under linking. Both the rational rank and the integral periods of that image give lower-count tests when a disjoint geometric realization exists. [Insertion digits with ambiguous pole flows](insertion-digits-modulo-uncertain-pole-flows.md)
