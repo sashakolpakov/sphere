@@ -5,6 +5,7 @@ from itertools import combinations, permutations, product
 from verify_dual_portal_cocore_words import evaluate
 from verify_dynamic_portal_packets import inverse, multiply
 from verify_final_matching_words import matching_data
+from verify_stable_portal_word_shuffles import make_words
 from verify_two_face_portal_word_certificates import (
     compile_certificate,
     partition_curves,
@@ -52,19 +53,24 @@ def coordinates(vectors):
     return solve
 
 
-def from_green_curves(destinations, rows, chords):
+def band_intersections(rows, chords, rank):
     # All inputs here are geometric. The rose labels and the word basis are gone.
-    r = len(destinations)
-    h = 2 * r + 2
     circle = partition_curves(rows, chords)
     index = {name: i for i, name in enumerate(sorted(set(circle.values())))}
-    assert len(index) == h + r
+    assert len(index) == rank
     band = {}
     for b, row in rows.items():
         v = 0
         for p in row:
             v ^= 1 << index[circle[p]]
         band[b] = v
+    return band
+
+
+def from_green_curves(destinations, rows, chords):
+    r = len(destinations)
+    h = 2 * r + 2
+    band = band_intersections(rows, chords, h + r)
     x = [0]
     for j in range(1, h + 1):
         natural_index = j + min(j - 1, r)
@@ -89,6 +95,35 @@ def from_green_curves(destinations, rows, chords):
     return tuple(result)
 
 
+def check_direct_portal(destinations, schedule):
+    r = len(schedule)
+    active, suffix = [()] * r, [()] * r
+    for t, u in enumerate(schedule):
+        first = tuple(k for k in schedule[:t] if k < u)
+        second = tuple(
+            k for k in schedule[:t] if destinations[k - 1] < destinations[u - 1]
+        )
+        active[u - 1] = multiply(second, (-u,), inverse(second))
+        suffix[u - 1] = multiply(second, inverse(first))
+    order = tuple(sorted(schedule, key=lambda i: destinations[i - 1]))
+    words = make_words(active, suffix)
+    words[0] = multiply(schedule, inverse(suffix[0]))
+    rows, chords, _, _ = compile_certificate(order, words)
+    bands = band_intersections(rows, chords, r)
+    solve = coordinates([bands[2 * i - 1] for i in range(1, r + 1)])
+    q = 0
+    masks = [0] * r
+    for i in range(r, 0, -1):
+        q ^= bands[2 * i]
+        masks[i - 1] = solve(q)
+    read = tuple(
+        bool(masks[b] & (1 << a))
+        for a, b in combinations(range(r), 2)
+        if destinations[a] > destinations[b]
+    )
+    assert read == comparison_mask(destinations, schedule)
+
+
 def main():
     count = 0
     prunings = 0
@@ -103,6 +138,7 @@ def main():
                 assert seen.setdefault(mask, canonical) == canonical
                 rows, chords, _, discarded = compile_certificate(order, words)
                 assert from_green_curves(dest, rows, chords) == mask
+                check_direct_portal(dest, schedule)
                 count += 1
                 prunings += discarded > 0
             assert len(seen) == len(set(seen.values()))
