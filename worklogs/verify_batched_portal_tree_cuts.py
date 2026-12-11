@@ -196,6 +196,33 @@ def batches(natural, outer, strands, chords, neg_gaps, pos_gaps):
         yield out_natural, out_outer, next_strands, next_chords, change
 
 
+def check_split_regions(initial_size, natural, outer, strands, chords):
+    rotations = ordered_slots(natural, outer)
+    sides = [
+        disk_regions(order, strands, chords[i], i) for i, order in enumerate(rotations)
+    ]
+    regions = set(sides[0].values()) | set(sides[1].values())
+    fibres = defaultdict(set)
+    for v in regions:
+        side, enclosing = v
+        fibres[side, tuple(j for j in enclosing if j < initial_size)].add(v)
+    added = sum(len(c) - initial_size for c in chords)
+    assert len(regions) - len(fibres) == added
+    split = {v for group in fibres.values() if len(group) > 1 for v in group}
+    assert 0 < len(split) <= 2 * added
+    neutral = defaultdict(set)
+    for lane, u in sides[0].items():
+        b, _ = lane
+        if b <= 2 * initial_size and b % 2 == 0:
+            v = sides[1][lane]
+            neutral[u].add(v)
+            neutral[v].add(u)
+    reached = set(split)
+    for _ in range(4):
+        reached |= {v for u in reached for v in neutral[u]}
+    assert reached == regions
+
+
 def main():
     cases = histories = repeated = 0
     for h, k in ((1, 3), (2, 3), (3, 2), (4, 1)):
@@ -276,6 +303,7 @@ def main():
             natural, outer, strands, chords, _ = next(
                 batches(natural, outer, strands, chords, [len(natural)] * block, gaps)
             )
+            check_split_regions(h, natural, outer, strands, chords)
         decoded = [set() for _ in schedule]
         for old in starting:
             child = outer[outer.index(old) - 1]
