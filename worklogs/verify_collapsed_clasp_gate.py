@@ -24,12 +24,7 @@ def face_components(mesh, cells, banned=()):
     return sorted(components, key=len, reverse=True)
 
 
-def gate():
-    mesh, rows, _, _ = first_detached(52, 38, 10, additional_reds=(19,))
-    dormant = set(range(52)) - {*range(1, 7), 37, 38}
-    state, _, outside = clasp_detached_state(
-        mesh, rows, cuffs_at(mesh, rows, 1), dormant
-    )
+def tag_gate_chambers(state,outside,step):
     mesh, p, _, _, _, _, rows = state
     new = set(range(mesh.size())) - set(outside.values())
     gate_corners = {p[key] for key in ("b", "m", "w", "a", "k")}
@@ -41,9 +36,18 @@ def gate():
     sides = face_components(mesh, new, cuts)
     assert [len(side) for side in sides] == [368, 86]
     for j, side in enumerate(sides):
-        rows.update({f"clasp {j} {i}": i for i in side})
-    mesh, _, p, rows = restore_clasped_state(state, dormant, detach_mount=False)
-    a, b = [{i for k, i in rows.items() if k.startswith(f"clasp {j} ")} for j in (0, 1)]
+        rows.update({f"chamber {step} {j} {i}": i for i in side})
+
+
+def gate(*, return_chart=False):
+    mesh, rows, _, _ = first_detached(52, 38, 10, additional_reds=(19,))
+    dormant = set(range(52)) - {*range(1, 7), 37, 38}
+    state, _, outside = clasp_detached_state(
+        mesh, rows, cuffs_at(mesh, rows, 1), dormant
+    )
+    tag_gate_chambers(state,outside,0)
+    mesh, rings, p, rows = restore_clasped_state(state, dormant, detach_mount=False)
+    a, b = [{i for k, i in rows.items() if k.startswith(f"chamber 0 {j} ")} for j in (0, 1)]
     assert [len(a), len(b)] == [360, 78] and face_components(mesh, a | b) == [a, b]
 
     def common_faces(kind, count):
@@ -60,6 +64,8 @@ def gate():
     (shared,) = common_faces("edge", 6)
     assert {mesh.edge(shared).vertex(k).index() for k in (0, 1)} == {p["w"], p["m"]}
     assert not common_faces("triangle", 4)
+    if return_chart:
+        return mesh, rings, p, rows, a, b
     return (len(a), len(b)), shared
 
 

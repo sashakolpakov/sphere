@@ -18,7 +18,7 @@ from verify_two_sparse_private_handle_exchanges import (
 )
 
 
-def repeated_clasps(n, starts, order, *, detach_mount=True):
+def repeated_clasps(n, starts, order, *, detach_mount=True, tag_chambers=None):
     assert len(starts) == len(order) and len(starts) >= 2 and starts[0] == 1
     mesh, rows, strand, corners = first_detached(
         n, order[0], starts[1], additional_reds=starts[2:]
@@ -50,6 +50,8 @@ def repeated_clasps(n, starts, order, *, detach_mount=True):
                 for k, v in names.items()
                 if k.startswith("later ") and int(k.split()[1]) in starts[step + 1 :]
             }
+            if tag_chambers:
+                pending.update({k:v for k,v in names.items() if k.startswith("chamber ")})
             mesh, rows, old, new, _ = second_detached(
                 n, green, red, spent, parts, carry, keep_rows=pending
             )
@@ -58,13 +60,15 @@ def repeated_clasps(n, starts, order, *, detach_mount=True):
             rows = {
                 k: v
                 for k, v in rows.items()
-                if k.startswith(("front ", "rear ", "mount ", "later "))
+                if k.startswith(("front ", "rear ", "mount ", "later ", "chamber "))
             }
         spent.update({*range(red, red + 6), green - 1, green})
         dormant = set(range(n)) - spent
-        state, marked, _ = clasp_detached_state(
+        state, marked, outside = clasp_detached_state(
             mesh, rows, cuffs_at(mesh, rows, red), dormant, watch=[*strand, *watches]
         )
+        if tag_chambers:
+            tag_chambers(state,outside,step)
         mesh, group, poles, rows, marked = restore_clasped_state(
             state,
             dormant,
