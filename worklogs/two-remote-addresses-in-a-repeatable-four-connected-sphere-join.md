@@ -1,0 +1,47 @@
+# Two remote addresses in a repeatable four-edge-connected sphere join
+
+Let \(q_n\) count fully flagged one-vertex \(S^3\) triangulations with four-edge-connected dual, meaning that no deletion of two dual edges separates two chambers. The one-chamber convention is allowed. For each such flagged donor let \(F\) be its flagged physical face and \(e\) its flagged parameter side, also writing \(e\) for the resulting physical edge. Write
+\[
+ r(F,e)=\deg(e)-m_F(e),\qquad M_n=\sum_{\text{flagged donors of size }n} r(F,e),
+\]
+where \(m_F(e)\) counts occurrences of this edge among the three parameter sides of \(F\). There is a rooted injection giving, at each ordered pair of sizes,
+\[
+                        q_{n+m+8}\ \ge\ M_n M_m .
+\]
+The new triangulation is again a one-vertex sphere with four-edge-connected dual. It retains the original framed donors and one independently chosen remote physical face with specified side in **each** donor. The price in excess of the donors is four chambers for their collar and two for each address.
+
+## The two cuts to open
+
+Use the [four-cell collar coordinates](rooting-a-sphere-inside-a-four-tetrahedron-join.md) and call the left and right twin pairs \(A,B\). The two cross faces have number 2. Choose the cross bank specified by the input framing. On its triangle \(f=013\), side \(01\) continues through the left exterior face 3, and side \(03\) through the right exterior face 1. Use the fixed naming of the ordered input flags in which these are their designated sides. The [collar framing](rooting-a-sphere-inside-a-four-tetrahedron-join.md#counting-the-flags) identifies the ordered old inputs once the left side and this bank are specified.
+
+The edges \(01,03\) are distinct physical edges even when donor faces are folded. On the left exterior face the sides \(02,12\) go around the inner twins back to the same donor, and \(01\) passes through the outer twins and returns to the left. At the right exterior face the sides \(02,23\) go around the outer twins back to the right, and \(03\) visits the inner twins and returns there. This checks the parameter incidences before making any donor identifications. In each old donor edge link the excursion across each occurrence of the opened face replaces its site by a path with the same two old banks. Thus all the other old physical faces with designated side on the edge still give separate sites. Their number is \(r(F,e)\).
+
+Choose the two remote sites \(g_L,g_R\). First perform a native \(0\)-\(2\) lune between \(f\) and \(g_L\) on \(01\). The two new tetrahedra have two common internal facets and opposite exterior facets open at the two specified old face sites. In the new tetrahedron beside the *right* bank of \(f\), look at the other facet containing side \(03\) of \(f\). It is internal to the new pair. Indeed the two exterior facets intersect along the first carrier \(01\), so the second exterior facet does not contain the parameter side \(03\). Call this internal physical triangle \(I\). The \(03\) edge is untouched by the first split and still reaches \(g_R\). Perform the second lune from \(I\) to \(g_R\) on that actual side. Both moves preserve the manifold and true vertices by the [native lune construction](reversing-ordered-lune-insertions-with-one-flag.md). The second move opens an internal facet of the first lune. This placement is needed for repeatability.
+
+## Dual cuts before and after the two lunes
+
+Two old chambers inseparable by deletion of any two dual edges remain inseparable by a lune. Simulate the two deleted old dual edges by two edge-disjoint paths through the new pair, using separate copies of the new middle dual edge. Together with the unchanged old edges this converts any separating cut of size at most two into one in the original graph. Loops among the old non-cut edges do not affect this argument.
+
+In the four-cell join, each old donor is inseparable internally, since its removed face edge can be simulated outside the donor. Each old twin pair is likewise inseparable: besides the two direct edges between twins there are disjoint routes through its adjacent donor and through the opposite twin pair. Each donor with its receiving dual edge removed remains connected. The quotient by these four classes, writing \(D,W\) for the two donors, is the path \(D,A,B,W\), with two edges across each step.
+
+After the first lune, its new vertices \(U,V\) each have one edge to \(D\), and \(U,V\) have a double edge. Take \(U\) on the \(A\) bank and \(V\) on the \(B\) bank. The simple edges \(A U\) and \(V B\) and the surviving \(A B\) cross edge accompany the double \(D A\). Using the path \(A,B,V\) as a simple \(A V\) edge gives a \(K_4\) on \(D,A,U,V\) with the matching \(DA,UV\) doubled. Every nontrivial cut of that graph has at least four edges. More formally a cut of size at most two is constant on all old classes, and its weight on the path \(A,B,V\) is at least the contribution of the replacement \(AV\). Thus \(L=D\cup A\cup\{U,V\}\) forms one inseparable class. The entire quotient is now the three-class doubled path \(L,B,W\). In particular there is no actual four-cell collar, since any such collar has three two-cuts in succession separating two nonempty donor sides and its two separate twin pairs.
+
+The second lune opens one edge internal to \(L\) and one internal to \(W\). The old classes persist by edge-disjoint simulation. In their quotient, the new vertices \(X,Y\) have a double edge between them and each has one edge to each of \(L,W\). The doubled path \(L,B,W\) remains. A cut separating \(L,W\) meets the doubled path twice and also each of the paths \(L,X,W\) and \(L,Y,W\). If \(L,W\) are on the same side, cutting off \(B\) costs four. Separating just one of \(X,Y\) from \(L,W\) costs four, and separating the pair costs four. This proves four-edge connectivity. In contrast, using both *original* cross banks, one addressed only into each donor, leaves the original central two-cut. The two new cells of each such lune can be put on their addressed donor's side.
+
+## Undo from one tetrahedron flag
+
+Root in a terminal lune tetrahedron at its exterior facet on \(I\), with the designated parameter edge the daughter of the \(03\) carrier in that facet. The starting vertex of this edge and the choice of bank can be specified by the forward frames. The opposite parameter edge is the second fresh degree-two edge. The root identifies both its \(I\) bank and its other exterior facet, hence the remote \(g_R\) including its parameter side after flattening. Crossing the root facet first identifies a surviving tetrahedron of the first lune and the specific old \(I\) facet to inspect in it.
+
+After reversing the last lune, crossing \(I\) goes to the first lune's mate. The two chambers have exactly two mutually paired facets: their other facets meet the two old cross banks and the old remote banks in \(D\). Intersecting their two common facets gives the first fresh degree-two parameter edge. Flatten it, tracing both of its exterior pairs and the parameter carrier side opposite this edge. This recovers the old \(f,g_L\) sites. The joined table has exactly one genuine collar. Its successive two-cuts determine its two middle two-chamber classes, and the planted occurrence has exactly those four chambers. Of the two faces opened by the first lune, the one internal to the collar is \(f\). Its two sides are distinguished by the two remote faces. This restores the collar framing, hence both input flags and both remote parameter occurrences, even when some faces have multiple sides on one old physical edge. This trace works on unlabelled flagged outputs and proves the injection.
+
+## Quantitative gain and the reusable carrier
+
+The mean of \(\deg(e)\) under flags of a fixed input is \(\sum_e\deg(e)^2/(6n)\). A closed one-vertex table has \(n+1\) physical edges with total degree \(6n\). Cauchy's inequality and \(m_F(e)\le3\) give
+\[
+             M_n\ \ge\ q_n\,\max\{0,6n/(n+1)-3\}.
+\]
+The exact gain is the product of the two flagged address sums, which can be much larger on stocks with long edges.
+
+Each of the terminal lune's two tetrahedra has an exterior facet on the first lune's anchor \(I\), so the inverse works from either daughter of the final \(03\) split. Choose the daughter containing the larger number of the right donor's untouched remote sites, resolving ties by the bank convention. In particular if the choice was from \(d=r(F,e)\) remote sites, at least \((d-1)/2\) of these sites remain on the rooted daughter. If the remote address was selected among the first \(t\) remote sites encountered from \(I\) in one oriented link direction, rooting on the other daughter retains at least \(d-t\) of them. Its new receiving facet is on \(I\), away from all those preserved donor faces, and its root edge is precisely this daughter. The left daughters also remain. The procedure splits each selected carrier and supplies no concatenation of the long links of the two donors. The independent choices and the repair therefore give a repeatable inequality, not a divergence conclusion from repeatedly spending a fixed original edge.
+
+The [Regina verifier](verify_two_address_four_connected_join.py) performed 16 direct two-address repairs, including recursively produced donors and outputs as large as 37 tetrahedra. Each construction checked the successive counts \(3,2,0\) of dual two-edge cuts, closed one-vertex sphere topology, and the two inverse moves after a random relabelling.

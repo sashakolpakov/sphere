@@ -60,19 +60,38 @@ def certify():
         ) for j in range(8, 12))
         return down(result + extra)
 
-    q_one = Fraction(1046751, 100000)
+    check_rate(h_lower, profiles, coarse, Fraction(1046751, 100000), Fraction(1067401, 100000))
+
+
+def check_rate(h_lower, profiles, coarse, q_one, q, *, join_weights=None):
+    """Contradict convergence using a proved pointwise lower bound on H."""
+    if join_weights is None:
+        join_weights = {(4, 2): Fraction(1, 4)}
+
+    def join_terms(t, b):
+        # For each template the count and the opening correction depend on its arity.
+        registration = 1
+        corrections = quadratic = 0
+        for (size, arity), weight in join_weights.items():
+            term = weight * t**size
+            registration += 12 * arity * term * b**(arity - 1)
+            opening = 12 * (2 * size - arity) * term
+            corrections += opening * b**arity
+            if arity == 2:
+                quadratic += opening
+        return registration, corrections, quadratic
+
     t = b = Fraction()
     for step in range(1, 4001):
         h = h_lower(t)
-        if 72 * t**4 * h > 1:
-            print(f"One-vertex inverse radius >= {q_one} > 10.4675 after {step-1} steps")
+        s, corrections, quadratic = join_terms(t, b)
+        if 4 * quadratic * h > 1:
+            print(f"One-vertex inverse radius >= {q_one} after {step-1} steps")
             break
-        s = 1 + 6 * t**4 * b
-        t, b = down(s**2 / q_one), down(h + 18 * t**4 * b**2)
+        t, b = down(s**2 / q_one), down(h + corrections)
     else:
         raise ArithmeticError("one-vertex lower iteration failed to escape")
 
-    q = Fraction(1067401, 100000)
     z = 1 / q
 
     @lru_cache(maxsize=None)
@@ -89,24 +108,24 @@ def certify():
     u = w = t = b = Fraction()
     for step in range(1, 4001):
         h = h_lower(t)
-        obstruction = 72 * t**4 * h
+        s, corrections, quadratic = join_terms(t, b)
+        obstruction = 4 * quadratic * h
         if obstruction > 1:
-            print(f"Rate >= {q} > 10.674; primitive obstruction after {step-1} steps")
-            print(f"72 t^4 H(t) > {float(obstruction):.9f}, t >= {float(t):.10f}")
+            print(f"Unrestricted rate >= {q} after {step-1} steps")
+            print(f"Quadratic discriminant test > {float(obstruction):.9f}, t >= {float(t):.10f}")
             return
         assert w < 1
         # Each nonnegative decoration series and its derivative is increasing.
         # A coarser lower grid here lets repeats reuse the same profile evaluation.
         u_grid = Fraction((u.numerator * 10**5) // u.denominator, 10**5)
         x, y_face, alpha, beta, rest = native(u_grid)
-        s = 1 + 6 * t**4 * b
         flags = down(b * s)
         bank = down(flags / (1 - w))
         u, w, t, b = (
             down(alpha * flags + beta * y_face * bank**2 + rest),
             down(y_face * bank),
             down(x * s**2 / (1 - w)**2),
-            down(h + 18 * t**4 * b**2),
+            down(h + corrections),
         )
     raise ArithmeticError("the lower iteration failed to escape")
 
