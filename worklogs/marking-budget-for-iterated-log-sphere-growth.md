@@ -17,6 +17,12 @@ If the two bounds hold for every sufficiently large power of two \(j\), the conc
 
 Complete reconstruction of a matching is optional. Partition the source leaves into \(B=j/w\) fixed groups of equal size \(w\). Reading only the source group of each ordered target loses precisely \((w!)^B\) of the \(j!\) inputs per compatible record. There are \(j!/(w!)^B\) group records, with logarithm \(j\log B+O(j)\) uniformly in \(1\le w\le j\), by elementary factorial bounds. In particular one may take \(w\) of order \(\sqrt j\), giving about half the original log multiplicity while discarding all suffixes of the individual addresses. A marking with the indicated tetrahedron budget that recovers just those group assignments for the whole family would already suffice.
 
+There is a geometric version that restores even the suffixes. Group the two banks into consecutive blocks of \(b\asymp\log j\) terminals and let \(G\) be their bipartite incidence multigraph, with no names within either shore. Define \(J(G)\) as the least size of a triangulated sphere carrying this graph as a minor. One can realize **every** permutation producing \(G\) as actual disjoint matched arcs on an ordered rim in
+\[
+                         O\!\left(J(G)+j\log\log j\right)
+\]
+tetrahedra. One auxiliary tree in the graph exterior collects the ends by hub. A permutation tangle reorders the hub packets, with all its strands cabled at once, then each packet receives its local order. Thus the full registration overhead is already \(o(j\log j/\log^*j)\). It would suffice to place the unnamed incidence graphs in spheres at the larger budget on a family with \(\Omega(j\log j)\) log multiplicity. [Hub construction, inverse and cost](unordered-contact-blocks-to-a-physical-permutation-tangle.md)
+
 ## What has been built at these budgets
 
 * The [shared address tree on a cap reader](shared-prefix-scars-on-the-fixed-knot-contact-backbone.md) is an actual marked subcomplex of a sphere. Its size depends on longest common prefixes of successive addresses. Every matching can be read at worst-case size \(O(m+j\log j)\). For independent permutations inside consecutive groups of size \(w\), its size is \(O(m+j\log w)\) and their log multiplicity is \(j\log w+O(j)\).
