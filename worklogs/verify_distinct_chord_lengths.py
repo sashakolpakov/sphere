@@ -82,6 +82,27 @@ def decode(width, chords):
     return tuple(matching)
 
 
+def check_single_cycle(width, chords):
+    _, rim = schedule(width)
+    clock_width = 11 * rim
+    xs = sorted(chords)
+    order = []
+    for i in range(len(xs) // 2):
+        order.extend([xs[i], xs[-1 - i]])
+    if len(xs) % 2:
+        order.append(xs[len(xs) // 2])
+    cycle = []
+    for x in order:
+        cycle.extend([11 * x % clock_width, 11 * chords[x] + 1, (11 * x + 3) % clock_width])
+    cycle.append(6)
+    assert len(cycle) == len(set(cycle))
+    targets = cycle[1:] + cycle[:1]
+    differences = {(b - a) % clock_width for a, b in zip(cycle, targets)}
+    assert 0 not in differences and len(differences) == len(cycle)
+    decoded = {a // 11 - rim: b // 11 for a, b in zip(cycle, targets) if a % 11 == 0}
+    assert decoded == chords
+
+
 def complete_involution(width, chords):
     _, rim = schedule(width)
     power = 7
@@ -118,8 +139,28 @@ def complete_involution(width, chords):
     assert len(action) == 19 * power
     differences = {((u - x) % 19, (v - y) % power) for (x, y), (u, v) in action.items()}
     assert len(differences) == len(action)
+    for (x, y), (u, v) in action.items():
+        assert action[-x % 19, -y % power] == ((u - x) % 19, (v - y) % power)
     recovered = {x - power: y for (tag, x), (other, y) in action.items() if tag == 1 and other == 4}
     assert recovered == chords
+
+
+def check_self_subtraction():
+    count = 0
+    for s in (3, 5, 7, 9):
+        for f in permutations(range(s)):
+            if len({(x - i) % s for i, x in enumerate(f)}) != s:
+                continue
+            if any(f[x] != i for i, x in enumerate(f)):
+                continue
+            h = [None] * s
+            for i, x in enumerate(f):
+                h[(x - i) % s] = x
+            assert all(h[-i] == (x - i) % s for i, x in enumerate(h))
+            g = [h.index(i) for i in range(s)]
+            assert all((x - i) % s == -h[-x] % s for i, x in enumerate(g))
+            count += 1
+    return count
 
 
 def check_one_torus():
@@ -159,15 +200,20 @@ if __name__ == "__main__":
     count = 0
     for size in range(1, 9):
         for matching in permutations(range(size)):
-            assert decode(size, encode(matching)) == matching
+            chords = encode(matching)
+            assert decode(size, chords) == matching
+            check_single_cycle(size, chords)
             count += 1
     rng = Random(816)
     for size in [16, 63, 64, 65, 256, 1001]:
         for _ in range(12):
             matching = rng.sample(range(size), size)
-            assert decode(size, encode(matching)) == tuple(matching)
+            chords = encode(matching)
+            assert decode(size, chords) == tuple(matching)
+            check_single_cycle(size, chords)
             count += 1
     print(f"Recovered {count} full matchings. All occupied endpoints and chord lengths were distinct.")
     for size in (1, 2, 7, 8, 19, 75):
         complete_involution(size, encode(rng.sample(range(size), size)))
     print(f"Full cyclic completions passed and {check_one_torus()} one-torus return arrays passed.")
+    print(f"Difference and inverse-port identities passed for {check_self_subtraction()} starter tables.")
