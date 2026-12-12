@@ -703,12 +703,13 @@ def satisfies_local_R1_R2_R3(num_v: int, edges: list[tuple[int, ...]]) -> bool:
     return True
 
 
-def find_reduced_core_seed_64_129(verts: list[int], edges: list[frozenset[int]]) -> set[int]:
+def find_reduced_core_seed_64_129(
+    verts: list[int], edges: list[frozenset[int]], *, exact_only: bool = False
+) -> set[int]:
     """
     Deterministic constructive Theorem 1(1) seed selector on a reduced {2, 3}-core:
-    Evaluates deterministic greedy/stratified orders plus fixed-seed uniform and H->cl(H)->L^*
-    cascade orders from the Theorem 1(1) mixture to construct S_0 with cl(S_0) = set(verts) and
-    |S_0| <= floor(64 * |verts| / 129).
+    Try the greedy, stratified, and fixed-seed sampled orders first. Exhaustive subset
+    search guarantees a result of the proved size; exact_only starts with that search.
     """
     m = len(verts)
     if m == 0:
@@ -730,6 +731,19 @@ def find_reduced_core_seed_64_129(verts: list[int], edges: list[frozenset[int]])
         return s
 
     target_bound = (64 * m) // 129
+
+    def exact_search() -> set[int]:
+        # The averaging proof guarantees some closing set, not success of the sampled orders.
+        # Any smaller closing set extends to one of exactly target_bound vertices.
+        for candidate in itertools.combinations(verts, target_bound):
+            seed = set(candidate)
+            if hypergraph_closure(seed, edges) == v_set:
+                return seed
+        raise RuntimeError(f"No closing seed set of the proved size {target_bound} on {m} vertices.")
+
+    if exact_only:
+        return exact_search()
+
     cand_orders: list[list[int]] = [
         sorted(verts, key=lambda u: (-deg[u], u)),
         sorted(verts, key=lambda u: (deg[u], u)),
@@ -754,8 +768,7 @@ def find_reduced_core_seed_64_129(verts: list[int], edges: list[frozenset[int]])
             best = s_cand
             if len(best) <= target_bound:
                 return best
-    check(best is not None and len(best) <= target_bound, f"Core seed bound failed: {len(best) if best else -1} > {target_bound}")
-    return best if best is not None else set()
+    return exact_search()
 
 
 def verify_suite_2_lemma2_thm1_prop1() -> None:
@@ -923,6 +936,14 @@ def verify_suite_2_lemma2_thm1_prop1() -> None:
         [{(i) % 7: 1, (i + 1) % 7: 1, (i + 3) % 7: 1} for i in range(7)],
         over_f2=False,
     )
+    # Force the guaranteed fallback on a relabelled Fano core. The first triple
+    # (0,1,2) is now a line; the next triple (0,1,3) spans all seven points.
+    labels = (0, 1, 3, 2, 4, 5, 6)
+    fano = [frozenset((labels[i], labels[(i + 1) % 7], labels[(i + 3) % 7])) for i in range(7)]
+    check(hypergraph_closure({0, 1, 2}, fano) == {0, 1, 2})
+    fallback = find_reduced_core_seed_64_129(list(range(7)), fano, exact_only=True)
+    check(fallback == {0, 1, 3} and hypergraph_closure(fallback, fano) == set(range(7)))
+
     # (b) Cyclic (0, 1, 3) mod 8 linear 3-uniform F_2- and Q-core (m = 8, |H| = 8, |L| = 0):
     c8_cols = [{i % 8: 1, (i + 1) % 8: 1, (i + 3) % 8: 1} for i in range(8)]
     check_core_exact_expectations(c8_cols, over_f2=True)
@@ -3390,7 +3411,7 @@ def find_cube_s3_witnesses(
 def attach_planar_cubic_blister(
     A: list[int], U: list[int], T: list[int], z0: int, want_b1_increase: bool
 ) -> tuple[list[int], list[int], list[int]]:
-    """Insert a simple 3-connected 4-vertex cubic diamond into edge (z0, U[z0]) at fixed dart z0."""
+    """Replace the edge at dart z0 by a four-vertex diamond with two attachment edges."""
     check(T[z0] == z0)
     m = len(A)
     n = m // 12
