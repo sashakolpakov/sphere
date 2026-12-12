@@ -5,7 +5,7 @@ Run with Regina's Python bindings and without -O.
 
 from collections import Counter, defaultdict
 from functools import cache
-from itertools import permutations, product
+from itertools import combinations, permutations, product
 from math import gcd
 
 from regina import engine as regina
@@ -45,6 +45,52 @@ def planar_connected(left, right):
         inverse[target] = site
     faces = tuple(inverse[site] for site in right)
     return sum(len(set(partition(p))) for p in (left, right, faces)) == len(left) + 2
+
+
+@cache
+def cell_rotation(a, b):
+    """Check the local noncrossing and cyclic agreement at both ends of each AB cell."""
+    cells = tuple(zip(partition(a), partition(b), strict=True))
+    restrictions = []
+    for rotation, neighbours in ((a, partition(b)), (b, partition(a))):
+        successor = []
+        for site in range(len(cells)):
+            following = rotation[site]
+            while cells[following] != cells[site]:
+                following = rotation[following]
+            successor.append(following)
+        restrictions.append(tuple(successor))
+        for start in set(partition(rotation)):
+            word = [neighbours[start]]
+            current = rotation[start]
+            while current != start:
+                word.append(neighbours[current])
+                current = rotation[current]
+            assert not any(w == y and x == z and w != x for w, x, y, z in combinations(word, 4))
+    assert restrictions[0] == restrictions[1]
+    return restrictions[0]
+
+
+@cache
+def check_fixed_host(a, b, c):
+    cell = cell_rotation(a, b)
+    unseen = set(range(len(c)))
+    components = 0
+    while unseen:
+        queue = [unseen.pop()]
+        sites = list(queue)
+        while queue:
+            site = queue.pop()
+            for other in (cell[site], c[site]):
+                if other in unseen:
+                    unseen.remove(other)
+                    queue.append(other)
+                    sites.append(other)
+        names = {site: i for i, site in enumerate(sites)}
+        # The opposite rotation conventions at cell and C nodes are those tested by planar_connected.
+        assert planar_connected(*(tuple(names[row[i]] for i in sites) for row in (cell, c)))
+        components += 1
+    return components
 
 
 @cache
@@ -218,6 +264,11 @@ def check_size(n):
         if not all(planar_connected(triple[(i + 1) % 3], triple[(i + 2) % 3]) for i in range(3)):
             continue
         counts['candidates'] += 1
+        for i in range(3):
+            components = check_fixed_host(triple[i], triple[(i + 1) % 3], triple[(i + 2) % 3])
+            counts['host-charts'] += 1
+            counts['disconnected-host-charts'] += components > 1
+            counts['host-components'] += components
         parts = tuple(partition(rotation) for rotation in triple)
         table = sphere_table(triple)
         assert table.size() == 2 * n and table.isOrientable() and table.isValid()
@@ -265,4 +316,6 @@ if __name__ == '__main__':
     total = sum((check_size(n) for n in range(1, 5)), Counter())
     assert total['sphere'] and total['other'] and total['multiple-caps']
     assert total['no-singletons-sphere'] and total['no-singletons-other']
+    print(f"Fixed-host checks: {total['host-charts']} charts, {total['disconnected-host-charts']} "
+          f"disconnected, {total['host-components']} planar components")
     check_component_census()
