@@ -22,6 +22,8 @@ At any fixed height every donor has \(2^t\) registers of width \(4H-2t\). Among 
 
 The [endpoint verifier](verify_antipodal_retirement.py) exhausts a two-level example and checks larger histories through seven levels, including reconstruction from just the final unordered pairs. It tests the inverse; the slit argument supplies the sphere certificate.
 
+A different schedule now tolerates forgetting **every** order within the seeds: start with gap cuts, disperse the original seed identities and then freeze suitably chosen pairs. The resulting unnamed simple graph of seed adjacencies alone has the required logarithmic multiplicity. The geometry may use connected branch sets for the seeds and just one strand per observed adjacency. [Owner-graph count and original knot inputs](antipodal-freezes-retain-entropy-with-only-seed-owners.md) · [Two direct estimates without changing the original cut schedule](forgetting-endpoint-orders-in-circular-sphere-welds.md)
+
 The circular template is different from saving arbitrary arcs at many ranks of a single bank. Each operation chooses just one angle and leaves the same register sizes on every donor of that height. Fresh through-arcs, sign reversals and individual paths joining former partners are all unnecessary in the topological construction.
 
 ## Two opposite tabs have a shared small interface
