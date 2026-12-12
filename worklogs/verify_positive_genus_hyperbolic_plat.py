@@ -190,6 +190,37 @@ def check_plat(rows):
     assert sorted(map(len, cycles(tuple(lower_pair[i ^ 1] for i in range(6))))) == [3, 3]
 
 
+def check_moving_tuple(rows, genus):
+    a, b, c = rows
+    d = len(a)
+    moved = compose(c, compose(b, c))
+    assert compose(c, compose(moved, c)) == b
+    for first, second in ((a, moved), (a, c), (moved, c)):
+        for component in orbits((first, second)):
+            edges = sum(v < row[v] for row in (first, second) for v in component)
+            assert edges == len(component) - 1
+    nodes = len(orbits((a, moved))) + len(orbits((moved, c)))
+    assert len(orbits((a, moved, c))) == 1
+    assert len(cycles(moved)) - nodes + 1 == genus
+
+    old_tuple = (a, a, b, b, c, c)
+    new_tuple = (a, a, moved, moved, c, c)
+    # Use top-to-bottom order P,W,P^{-1}; check_plat replays the unchanged middle W.
+    for initial, final, word in ((new_tuple, old_tuple, (3, 4) * 3),
+                                 (old_tuple, new_tuple, (-4, -3) * 3)):
+        boundary = list(initial)
+        changes = []
+        for letter in word:
+            left = abs(letter) - 1
+            x, y = boundary[left:left + 2]
+            new_x, new_y = (compose(x, compose(y, x)), x) if letter > 0 else (y, compose(y, compose(x, y)))
+            changes.append(sum(i != j for old, new in ((x, new_x), (y, new_y))
+                               for i, j in zip(old, new, strict=True)))
+            boundary[left:left + 2] = new_x, new_y
+        assert tuple(boundary) == final
+        assert sorted(changes) == [0, 0] + [2 * (d - 1)] * 4
+
+
 def power(permutation, exponent):
     result = tuple(range(len(permutation)))
     for _ in range(exponent):
@@ -318,6 +349,7 @@ def check(offsets, replay, matching=None):
     if matching is None:
         check_path_commutator(rows, isolated, selected)
     check_twists(rows, m, chord_cuts)
+    check_moving_tuple(rows, m + len(chord_cuts))
     if replay:
         check_plat(rows)
 
@@ -341,3 +373,4 @@ if __name__ == "__main__":
     large = tuple(zip(rng.sample(range(12), 9), rng.sample(range(12), 9), strict=True))
     check((1,) * 22, True, large)
     print("9 decoded matching charts, surplus 1,2,3,9; all 6 three-chord permutations and 9 braid replays passed")
+    print("All 97 conjugated charts have three acyclic colour pairs, full component rank, and 16(d-1) changed entries")
