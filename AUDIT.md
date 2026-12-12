@@ -1,4 +1,6 @@
-# Audit of the results, updated 11 December 2026
+# Audit of the results, updated 12 December 2026
+
+The upper coefficient at the original tetrahedron count is $0.285030231112319455\ldots$ for every rational homology sphere, including $S^3$. On 92 signed triangle systems the verifier rebuilt the endpoints from paths in already registered edges and checked the projected ranks and weighted pivot counts. The inherited planar and peeling verifier passed its 32,254 checks. The directed argument also treats nonsingular blocks of up to four variables simultaneously. These are in-project proofs and checks. [Directed minor estimate](worklogs/directed-polygon-dependencies-in-the-sphere-upper-bound.md) · [Signed polygon proof](worklogs/signed-polygon-walks-for-the-sphere-upper-bound.md) · [Exact-rational verifier](worklogs/verify_signed_polygon_sphere_seed_bound.py)
 
 For the fixed signed six-plat, the permutation verifier decoded 88 path covers and nine covers with extra contacts, including all six bijections on three contact pairs. It replayed the full braid on twenty covers and checked the graph cuts that give the meridian disks. The handlebody gluing argument identifies each total space. A separate verifier decoded 510 actions for the tree construction over a different fixed knot. [Signed plat proof](worklogs/positive-genus-sphere-covers-of-one-fixed-hyperbolic-knot.md) · [Path and matching verifier](worklogs/verify_positive_genus_hyperbolic_plat.py) · [Tree verifier](worklogs/verify_symmetric_plat_sphere_covers.py)
 
