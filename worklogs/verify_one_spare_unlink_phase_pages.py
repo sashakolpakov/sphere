@@ -116,8 +116,8 @@ def recall(k, phases, keep_dividers):
     return tuple(rank[x] for x in source)
 
 
-def degree_four_trace(windings):
-    """Compute the filled-page H1 return directly on lifted meridian paths."""
+def degree_four_return_matrix(windings, *, final_old_motion=(), braid_word=None):
+    """Compute the filled-page H1 action as rows of images of basis loops."""
     n = 4
     x, y = setup(3)
     labels = [x, y, y] + [transposition(n, 3, a % 3) for a in windings]
@@ -179,9 +179,14 @@ def degree_four_trace(windings):
     for i, a in enumerate(windings):
         assert a >= 0
         motion = [0, 1] * (3 * a) + list(range(2, 2 + i))
+        extra = final_old_motion if i == len(windings) - 1 else ()
+        word.extend(extra)
         word.extend((p, 1) for p in motion)
         word.append((2 + i, 1))
         word.extend((p, -1) for p in reversed(motion))
+        word.extend((p, -sign) for p, sign in reversed(extra))
+    if braid_word is not None:
+        word = braid_word
     for i, sign in word:
         left, right = paths[i:i + 2]
         if sign > 0:
@@ -200,8 +205,13 @@ def degree_four_trace(windings):
                 potentials[t] = tuple(a + b for a, b in zip(potentials[s], weights))
             if t in potentials and s not in potentials:
                 potentials[s] = tuple(a - b for a, b in zip(potentials[t], weights))
-    return sum(potentials[s][h] + paths[i][s][1][h] - potentials[t][h]
-               for h, (i, s, t) in enumerate(chords))
+    return tuple(tuple(potentials[s][h] + paths[i][s][1][h] - potentials[t][h]
+                       for h in range(rank)) for i, s, t in chords)
+
+
+def degree_four_trace(windings, *, final_old_motion=()):
+    matrix = degree_four_return_matrix(windings, final_old_motion=final_old_motion)
+    return sum(row[i] for i, row in enumerate(matrix))
 
 
 def main():
