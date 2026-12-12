@@ -264,8 +264,12 @@ def check_size(n):
         if not all(planar_connected(triple[(i + 1) % 3], triple[(i + 2) % 3]) for i in range(3)):
             continue
         counts['candidates'] += 1
+        host_ranks = []
         for i in range(3):
-            components = check_fixed_host(triple[i], triple[(i + 1) % 3], triple[(i + 2) % 3])
+            a, b, c = triple[i], triple[(i + 1) % 3], triple[(i + 2) % 3]
+            components = check_fixed_host(a, b, c)
+            vertices = len(set(zip(partition(a), partition(b), strict=True))) + len(set(partition(c)))
+            host_ranks.append(n - vertices + components)
             counts['host-charts'] += 1
             counts['disconnected-host-charts'] += components > 1
             counts['host-components'] += components
@@ -295,6 +299,12 @@ def check_size(n):
         if sphere:
             cap_count = 3 + n - sum(len(set(row)) for row in parts)
             assert table.countVertices() == 3 + cap_count
+            assert all(0 <= rank <= cap_count - 1 for rank in host_ranks)
+            counts['sphere-host-ranks'] += len(host_ranks)
+            counts['tight-host-ranks'] += host_ranks.count(cap_count - 1)
+            if cap_count == 1:
+                assert all(rank == 0 for rank in host_ranks)
+                counts['one-cap-forests'] += len(host_ranks)
             counts['multiple-caps'] += cap_count > 1
             orbit = [tuple(renamed(row, labels) for row in triple) for labels in rotations]
             oriented_readings[signature].add(min(orbit))
@@ -318,4 +328,6 @@ if __name__ == '__main__':
     assert total['no-singletons-sphere'] and total['no-singletons-other']
     print(f"Fixed-host checks: {total['host-charts']} charts, {total['disconnected-host-charts']} "
           f"disconnected, {total['host-components']} planar components")
+    print(f"Spherical host cycle ranks: {total['sphere-host-ranks']} checked, "
+          f"{total['tight-host-ranks']} attain caps-1, {total['one-cap-forests']} one-cap forests")
     check_component_census()

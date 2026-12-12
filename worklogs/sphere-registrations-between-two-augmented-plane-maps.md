@@ -11,17 +11,17 @@ Call a registration successful when the following two tests pass.
 
 In the second test the cells are the actual occupied pairs after contraction. If two host cell vertices acquired the same pair of endpoints, they are identified for that test. The $A,C$ and $B,C$ planarity and connectivity conditions already hold by contraction. The cyclic lists have the required opposite readings, reversing the orientation of the $B,C$ drawing where needed. Thus every successful registration gives an unmarked sphere with exactly $2n$ tetrahedra. This uses the three-partition face table and its group calculation. [Native face table and signed cycle words](native-sphere-tables-from-three-set-partitions.md)
 
-Write $M_n$ for the maximum number of successful registrations of any one fixed pair of hosts at $n$ sites. There is an absolute constant $K$ with
+Write $M_n$ for the maximum number of successful registrations of any one fixed pair of hosts at $n$ sites. The sizes of two centralizers give
 $$
-                      S_{2n}\ \geq\ K^{-n}M_n .
+                      S_{2n}\ \geq\ M_n/(48n^2) .
 $$
 Moreover superexponential growth of unrestricted sphere triangulations is equivalent to unbounded $\log\max(1,M_n)/n$. Thus a single fixed pair at each size suffices. Every isomorphism between the ordinary submaps supplies the first two plane diagrams; the remaining tests involve only the third diagram and the signed cycle group.
 
 ## Why the registration survives forgetting the two hosts
 
-An uncoloured sphere output has at most 48 readings of the three permutations up to simultaneous site renaming, by propagating the four tetrahedral colours and the two shores. Fix one representative of each reading. In its $A,C$ map, expand each $A$ vertex of degree $k$ back to a plane tree of cell vertices carrying the $k$ incident site germs in their fixed cyclic order. Every cell of that tree has at least one germ. Treat the $k$ germs as extra leaves. The resulting plane tree has at most $2k$ vertices. Its shape, marks specifying the old terminal leaves, and a starting leaf use at most $K_0^k$ choices for an absolute $K_0$, by the usual rooted plane-tree bound. This reconstructs the expanded disk with its cyclic orders. The $B$ bank obeys the same estimate. On each bank the degrees sum to $n$.
+Fix the ordinary edge sets \(X,Y\) of the two hosts. Write \((A,C_X)\) for the two site permutations of the first contracted map and \((B,C_Y)\) for those of the second, using the signs above. A registration induces an edge bijection \(\phi:X\to Y\) which conjugates \(C_X\) to \(C_Y\). Its edge bijection determines the full registration since every vertex is incident and its role identifies its endpoint. The output on \(X\) reads \((A,\phi^{-1}B\phi,C_X)\).
 
-Once the expansions have been chosen, the common site identities specify the ordinary-submap isomorphism whenever it exists: every ordinary vertex is an endpoint of a named site. To realize the two expansions in the originally fixed hosts, there are at most $4n$ orientation-preserving map isomorphisms per host, since the image of one dart determines an isomorphism of connected maps. This accounts for possible automorphisms even when the ordinary submap has many identical components. The number of fixed-host registrations yielding one unmarked output is therefore at most $48(4n)^2K_0^{2n}$, absorbed by $K^n$.
+If two registrations \(\phi,\psi\) yield the same coloured, oriented chart up to site names, a simultaneous conjugator \(u\) centralizes \((A,C_X)\). The map \(v=\psi u\phi^{-1}\) centralizes \((B,C_Y)\), and \(\psi=v\phi u^{-1}\). Conversely that condition makes the charts isomorphic. Both permutation pairs act transitively by row connectivity, so each centralizer has order at most \(n\): a commuting permutation is determined by the image of one site. The occupied double cosets therefore give the exact count of coloured charts, and each contains at most \(n^2\) registrations. Forgetting the global colours and shore admits at most 48 readings. This proves the stated lower bound even if some nominal cells acquire the same pair of endpoints. In particular the logarithmic loss on a fixed pair is at most \(2\log n+\log 48\).
 
 ## Every synchronized planar triple has such hosts
 
@@ -58,6 +58,29 @@ For the desired small excess over exponential growth let \(P\) be the proportion
 \[
  \log S_{2n}\ \ge\ \sum_T q_T\log q_T+\log P-O(n)\qquad(P>0).
 \]
+Before applying Stirling, the corresponding bound is
+\[
+ \log S_{2n}\ \ge\ \sum_T\bigl(\log(q_T!)+q_T\log|\operatorname{Aut}(T)|\bigr)
+            +\log P-2\log n-\log48 .
+\]
 Thus the logarithm of the success fraction can consume nearly the entire factorial contribution. An excess of \(n\log^*n\) along a subsequence would suffice. The formula uses the joint success fraction on one pair of actual hosts.
 
 The native verifier also splits each of the 2,815 admissible small charts in all three cyclic roles. In these 8,445 readings it checks both noncrossing partitions, equality of the induced cyclic orders at every cell, and the capped Euler characteristic of each of the 10,497 component drawings. [Fixed-host regression](verify_triangular_partition_sphere_transfer.py)
+
+## For contracted spheres the common components are trees
+
+Let \(a,b,c\) count the three sets of blocks, let \(m\) be the number of occupied \(A,B\) pairs, and let \(q\) be the number of components in the canonical graph \(D\). Write \(h=m-a-b+1\) for the cycle rank of the connected simple support \(H\), and \(k=n-m-c+q\) for the total cycle rank of \(D\). If the output is a sphere, its cap count is \(L=3+n-a-b-c\), so
+\[
+                         h+k=q+L-2 .
+\]
+Since \(h\) cycle words normally generate the free group on \(r=q-1\) letters, their images span its abelianization and \(h\ge r\). Thus \(k\le L-1\). In the contracted case \(L=1\), all \(D\) components are trees, the signed-cycle presentation is balanced with \(h=r\), and its integer exponent-sum matrix is unimodular. In a nonbasic dipole-free chart every \(C\) block has at least two sites. Each tree then has at least two cell leaves. This applies in each of the three choices of the paired partitions.
+
+Consequently the search on fixed pairs for the unrestricted growth alternative can be restricted to ordinary submaps that are **forests of plane trees**, and to pairs with \(a+b+c=n+2\). The reverse direction uses the canonical extraction of a dipole-free chart. For these pairs the third planar test plus the normal-generation test still suffices, and the fixed-host inverse still costs at most \(48n^2\). In particular, with \(N_{\rm good}\) actual successful permutations the direct estimate is \(\log S_{2n}\ge\log N_{\rm good}-2\log n-\log48\).
+
+There is an important distinction among the subgroup certificates here. For \(r\ge2\), a finite-index subgroup of index \(d\) in \(F_r\) has rank \(1+d(r-1)\), so the finite-index test on the ordinary image requires
+\[
+                         L\ \ge\ 1+k+(d-1)(r-1)
+\]
+for a successful chart. Thus in the one-cap case the finite-index test can succeed only at index one. More precisely, the cycle map \(F_r\to F_r\) of a contracted sphere injects: its image is a free subgroup generated by at most \(r\) elements and maps onto \(\mathbb Z^r\) on abelianization. It therefore has rank \(r\), and the surjection onto that image is an isomorphism by Hopficity of finite-rank free groups. Its image is either the full group or a proper infinite-index subgroup of rank \(r\) with full normal closure. A free basis of signed cycle words certifies a sphere on a planar registration. A proper infinite-index image must be checked for normal generation by another method.
+
+The native regression checked the inequality for all 6,573 cyclic host readings arising from the 2,191 small spherical charts. Every one of the 4,224 readings with a single cap gave a forest. [Regina and combinatorial checks](verify_triangular_partition_sphere_transfer.py)
