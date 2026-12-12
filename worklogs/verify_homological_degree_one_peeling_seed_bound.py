@@ -851,9 +851,9 @@ def build_test_complexes():
 def verify_polar_pg2_collapse(p_proj=7):
     """Verify collapse of vertex-order 2/7 barriers under Lemma 1 degree-1 peeling:
     1. On the r-sheet Waleicki double-fan complex F_r (r = 4: 6r^2 = 96 pure degree-1
-       bundles, 96 triangles), every vertex-order sweep has expected seed count >= 2 r^2
+       bundles, 96 triangles), a uniformly random sweep has expected seed count >= 2 r^2
        (= (2/7) g - O(r)), whereas Lemma 1 peels 100% of all 96 pure bundles and all 96
-       triangles at 0 seed cost, collapsing |Z| from >= 32 down to 4r = 16 <= b!
+       triangles at 0 seed cost, producing a seed set of size 4r = 16 <= b.
     2. On the polar PG(2, F_7) (W = 57) coupled double-fan complex, Lemma 1 peels all
        initial degree-1 pure bundles at 0 seed cost.
     """
@@ -2213,7 +2213,7 @@ def verify_proposition4_part1():
 
 
 def verify_proposition4_part2():
-    """Construct and verify the Q-acyclic Waleicki Hamiltonian-wheel core family
+    """Construct and verify the Waleicki Hamiltonian-wheel core family with rational H_1 zero
     (G^bullet_q, T^bullet_q) for q in {2, 3, 4} proving sharpness of Lemma 2.
     """
     for q in (2, 3, 4):
@@ -2253,8 +2253,9 @@ def verify_proposition4_part2():
 
         rk_all = rank_over_q(list(edge_rows.values()))
         rk_eq2 = rank_over_q([edge_rows[e] for e in e_eq2])
-        check(rk_all == 4 * q * q + q and rk_all == len(edge_rows) - (w_total - 1),
-              f"Q-acyclicity H_1 = 0 failed at q={q}: rk={rk_all}")
+        check(rk_all == 4 * q * q + q and rk_all == len(edge_rows) - (w_total - 1)
+              and len(tris) - rk_all == q,
+              f"Expected rational Betti numbers b_1=0 and b_2={q}, rank={rk_all}")
         check(rk_eq2 == 2 * q * b_len - q, f"Subset rank on E^bullet_{{=2}} at q={q}")
 
         # Verify links, planar-lifted genus-0 rotation systems, partner symmetry, and |E_cross| == |E^bullet_{=2}|!
@@ -2325,7 +2326,7 @@ def main():
     verify_section3_planar_contraction_and_ln2_series(complexes)
     print("  [PASS] Section 3: Inductive planar contraction (Lemma 3), cutoff-free ln(2) series (Prop 3), finite-S Q-certificates, & Theorem 3")
     verify_section4_structural_barriers()
-    print("  [PASS] Section 4: Order-free 2/7 scalar-edge-count barrier (Prop 4(1)) & Q-acyclic cross-degree sharpness (Prop 4(2))")
+    print("  [PASS] Section 4: Order-free 2/7 scalar-edge-count barrier (Prop 4(1)) & rational H_1=0 cross-degree sharpness (Prop 4(2))")
     gamma_val = 56.0 * (3.0 + 64.0 * math.log(2.0)) / (285.0 + 12992.0 * math.log(2.0))
     print(f"ALL {CHECKS_PASSED} EXACT CHECKS PASSED! (gamma_inf = 56(3 + 64 ln 2)/(285 + 12992 ln 2) = {gamma_val:.12f} < 2/7 = {2.0/7.0:.12f})")
 

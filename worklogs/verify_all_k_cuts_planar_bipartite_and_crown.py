@@ -26,7 +26,7 @@ checks remain active under `python3 -O`):
   4. Theorem 3: unique N = 10 simple bipartite 4-regular crown pairing D_{10,crown} =
      K_{5,5} \ M_5: |Aut| = 240, Euler circuits e(D) = 26,304, rooted matching mass
      4,384, 20 sign orbits, exhaustive 3,296 closed orientable completions across 15
-     integral homology groups (zero in ZHS^3 or Z_2), and independent from-scratch
+     integral homology groups (zero in ZHS^3 or Z_2), and from-table
      verification of explicit H_1 ~= Z_3 and H_1 ~= Z_4 (+) Z_4 witnesses.
 """
 from collections import Counter, defaultdict, deque
@@ -1390,6 +1390,37 @@ def build_and_verify_m_can(N, fm, col, cyc_aligned):
             v_pos = {c_v: idx for idx, c_v in enumerate(v_vs)}
             perm = tuple(v_pos[inv_v[rmap_u[u_vs[i]]]] for i in range(3))
             gluings.append(((u, fu), (v, fv), perm))
+
+    # Recover clockwise rotations from the native face pairings and one root cycle.
+    def start_at_zero(cycle):
+        i = cycle.index(0)
+        return cycle[i:] + cycle[:i]
+
+    clockwise = []
+    for w, darts in enumerate(cyc_aligned):
+        faces = tuple(h % 4 for h in darts)
+        clockwise.append(start_at_zero(faces if col[w] == 0 else faces[::-1]))
+
+    neighbours = [[] for _ in range(N)]
+    for (u, fu), (v, fv), perm in gluings:
+        transport = [fv] * 4
+        for i, face in enumerate(FACE_VERTS[fu]):
+            transport[face] = FACE_VERTS[fv][perm[i]]
+        neighbours[u].append((v, transport))
+        neighbours[v].append((u, [transport.index(face) for face in range(4)]))
+
+    recovered = {0: clockwise[0]}
+    todo = [0]
+    while todo:
+        u = todo.pop()
+        for v, transport in neighbours[u]:
+            candidate = start_at_zero(tuple(transport[f] for f in reversed(recovered[u])))
+            if v in recovered:
+                check(recovered[v] == candidate, "Clockwise transports disagree on a circuit")
+            else:
+                recovered[v] = candidate
+                todo.append(v)
+    check([recovered.get(w) for w in range(N)] == clockwise, "Plane rotations were not recovered")
 
     res = check_closed_3manifold(N, signs, gluings, check_pi1=True)
     check(res is not None and res[2] == 0 and res[3] == () and res[4] is True, f"M_can S^3 failed: {res}")

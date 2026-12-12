@@ -2687,6 +2687,9 @@ def verify_suite_1() -> None:
         i_min = (n + 2 + 4) // 5  # ceil((n + 2) / 5)
         check(n + 1 - (i_min + 1) // 2 == (9 * n + 8) // 10)
         check(n + 1 - (i_min + 2) // 3 == (14 * n + 13) // 15)
+        four_colour_min = (n + 5) // 4
+        check(n + 1 - (four_colour_min + 1) // 2 == (7 * n + 6) // 8)
+        check(n + 1 - (four_colour_min + 2) // 3 == (11 * n + 10) // 12)
 
     # 3. Proposition 1: G_{3k-1}^oct for k = 1..5 (and exhaustive Q_3 census at k = 1):
     _, (A_cube, U_cube) = build_k4_and_cube_fixtures()

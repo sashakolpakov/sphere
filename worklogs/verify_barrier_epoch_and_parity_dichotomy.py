@@ -16,13 +16,13 @@ Verifies:
      |D_killed| = 8, 2*Delta_Phi_5 = 64 < 65, Delta_Phi_6 = 40 = 8*5) while Priority 3a intercepts
      {4, 7, 8} subset (2, 4, 7, 8) in C_4(K) and registers all 8 rows in 3 seeds.
 
-2. Suite 2 (Corollary 1 Unnamed Chart-Registration Round-Trip & Theorem 3 Self-Dual S^3 Chain G_m^sd):
+2. Suite 2 (Corollary 1 Unnamed Chart-Registration Round-Trip & Theorem 3 Sphere Chain G_m):
    - Full unnamed transposed-chart (M_0, M_1) persistent-jump + balanced-parenthesis encoder and
      randomized order-free decoder powered by Theorem 1's Enhanced Cascade-Bypass Epoch Algorithm
      across 25 random dipole-expanded normalized S^3 crystallizations, normalized #^t RP^3 even-torsion
-     QHS^3 crystallizations (t = 1..5), and both orientations of Theorem 3's self-dual contracted S^3
-     2/4-flag chain G_m^sd (m = 1..6, N = 16m, k = 5m).
-   - Exact verification on G_m^sd of the Z_m-cyclic 5-column formula, all m disjoint 4-column 01-blocks
+     QHS^3 crystallizations (t = 1..5), and both orientations of Theorem 3's contracted S^3
+     2/4-flag chain G_m (m = 1..6, N = 16m, k = 5m).
+   - Exact verification on G_m of the Z_m-cyclic 5-column formula, all m disjoint 4-column 01-blocks
      B_j, all 2m cyclic 6-row 23-weld blocks W_{j,b} (m >= 2), explicit m-seed closures S_01 and S_23,
      exact r_23 == r_01 == m = k/5 for m = 1..4, and optional Regina S^3 recognition.
 
@@ -50,8 +50,8 @@ import random
 import time
 
 try:
-    import regina  # type: ignore
-except Exception:
+    from regina import engine as regina  # type: ignore
+except ImportError:
     regina = None
 
 
@@ -854,7 +854,7 @@ def verify_remark1_subcase_a_witness(branch_stats: dict[str, int]) -> None:
 
 
 # ---------------------------------------------------------------------------
-# 4. Suite 2: Crystallizations, Theorem 3 Self-Dual S^3 Chain G_m^sd, & Unnamed Decoder
+# 4. Suite 2: Crystallizations, Theorem 3 Sphere Chain G_m, & Unnamed Decoder
 # ---------------------------------------------------------------------------
 
 def components(table: dict[int, list[int]], colours: tuple[int, ...]) -> tuple[dict[int, int], list[set[int]]]:
@@ -1039,7 +1039,7 @@ def build_normalized_16_module(offset: int = 0) -> tuple[dict[int, list[int]], d
     return out, out_sgn, la, rb, interior_flags
 
 
-def build_selfdual_s3_chain(m: int):
+def build_two_orientation_s3_chain(m: int):
     tab_a: dict[int, list[int]] = {}
     sgn_a: dict[int, int] = {}
     raw_mods: list[tuple[int, set[int]]] = []
@@ -1060,6 +1060,31 @@ def build_selfdual_s3_chain(m: int):
     tab = {remap[o]: [remap[x] for x in v] for o, v in tab_a.items()}
     sgn = {remap[o]: sgn_a[o] for o in tab_a}
     return tab, sgn, raw_mods, remap
+
+
+def has_colour_pair_exchange(table: dict[int, list[int]]) -> bool:
+    """Test the connected four-coloured graph for an exchange of its two colour pairs."""
+    root = min(table)
+    for colours in itertools.permutations(range(4)):
+        if set(colours[:2]) != {2, 3}:
+            continue
+        for target in table:
+            image = {root: target}
+            pending = [root]
+            consistent = True
+            while pending and consistent:
+                flag = pending.pop()
+                for colour, neighbour in enumerate(table[flag]):
+                    required = table[image[flag]][colours[colour]]
+                    if neighbour not in image:
+                        image[neighbour] = required
+                        pending.append(neighbour)
+                    elif image[neighbour] != required:
+                        consistent = False
+                        break
+            if consistent and len(set(image.values())) == len(table):
+                return True
+    return False
 
 
 def encode_and_decode_unnamed_roundtrip(
@@ -1628,7 +1653,7 @@ def main() -> None:
         f"{mixed_tested + four_reg_tested} random QHS^3 systems, cascade families, & Remark 1 witness (branches={branch_stats})."
     )
 
-    # --- Suite 2: Unnamed order-free round-trip decoding + Theorem 3 Self-Dual S^3 Chain G_m^sd ---
+    # --- Suite 2: Unnamed order-free round-trip decoding + Theorem 3 Sphere Chain G_m ---
     total_roundtrips = 0
     total_jumps = 0
     for idx in range(25):
@@ -1655,13 +1680,16 @@ def main() -> None:
 
     regina_checked = 0
     for m in range(1, 7):
-        tab_sd, sgn_sd, raw_mods, remap = build_selfdual_s3_chain(m)
-        check(len(tab_sd) == 16 * m, f"Expected 16m flags on G_{m}^sd")
+        tab_sd, sgn_sd, raw_mods, remap = build_two_orientation_s3_chain(m)
+        check(len(tab_sd) == 16 * m, f"Expected 16m flags on G_{m}")
         verify_contracted_manifold_chart(tab_sd, sgn_sd)
+        if m in (1, 2):
+            check(has_colour_pair_exchange(tab_sd) == (m == 1),
+                  f"Unexpected colour-pair symmetry at m={m}")
         c23_m, c23_p = components(tab_sd, (2, 3))
         c01_m, c01_p = components(tab_sd, (0, 1))
         ksd = len(c23_p)
-        check(ksd == 5 * m and len(c01_p) == 5 * m, "Expected k = 5m on G_m^sd")
+        check(ksd == 5 * m and len(c01_p) == 5 * m, "Expected k = 5m on G_m")
         cols_23 = [tuple(c23_m[f] for f in ordered_cycle(tab_sd, min(p), 0, 1, sgn_sd)) for p in c01_p]
         cols_01 = [tuple(c01_m[f] for f in ordered_cycle(tab_sd, min(p), 2, 3, sgn_sd)) for p in c23_p]
 
@@ -1715,10 +1743,10 @@ def main() -> None:
         check(len(s23) == m and len(closure(cols_23, s23)) == ksd, "Explicit m-seed set S_23 failed")
 
         if m <= 4:
-            check(exact_min_seeds(cols_23, ksd) == m, f"Expected exact r_23 == {m} on G_{m}^sd")
-            check(exact_min_seeds(cols_01, ksd) == m, f"Expected exact r_01 == {m} on G_{m}^sd")
+            check(exact_min_seeds(cols_23, ksd) == m, f"Expected exact r_23 == {m} on G_{m}")
+            check(exact_min_seeds(cols_01, ksd) == m, f"Expected exact r_01 == {m} on G_{m}")
 
-        # Full unnamed chart-registration round-trip on BOTH orientations of G_m^sd:
+        # Full unnamed chart-registration round-trip on BOTH orientations of G_m:
         encode_and_decode_unnamed_roundtrip(tab_sd, sgn_sd, rng_seed=2000 + m, branch_stats=branch_stats)
         tab_sd_dual = {f: [mates[2], mates[3], mates[0], mates[1]] for f, mates in tab_sd.items()}
         encode_and_decode_unnamed_roundtrip(tab_sd_dual, sgn_sd, rng_seed=3000 + m, branch_stats=branch_stats)
@@ -1732,12 +1760,13 @@ def main() -> None:
                     if x < y:
                         cells[x].join(c, cells[y], regina.Perm4())
             check(tri.isValid() and tri.isClosed() and tri.isOrientable(), "Invalid Regina triangulation")
-            check(tri.countVertices() == 4 and tri.isSphere(), "Regina failed S^3 recognition on G_m^sd")
+            check(tri.countVertices() == 4 and tri.isSphere(), "Regina failed S^3 recognition on G_m")
             regina_checked += 1
 
     print(
         f"[OK] Suite 2: {total_roundtrips} unnamed order-free persistent-jump chart-registration round-trips "
-        f"(25 random S^3, #^t RP^3 t=1..5, and both orientations of self-dual G_m^sd m=1..6 with exact r_23=r_01=k/5)."
+        f"(25 random S^3, #^t RP^3 t=1..5, and both orientations of G_m m=1..6). "
+        f"Regina sphere recognitions: {regina_checked}."
     )
 
     # --- Suite 3: Theorem 2 (k+1)/2 Pair-Chain Barrier, k in {7,9} Sweeps, & F_2 Dichotomy ---
