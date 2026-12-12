@@ -10,6 +10,22 @@ except ImportError:
     from regina.engine import Example3, Triangulation3
 
 
+# Additional three-vertex seeds, found by a closed orientable census at six
+# and seven tetrahedra. Their eligibility is checked independently below, so
+# completeness of that census is immaterial to the enlarged lower inventory.
+EXTRA_UNARY_SEEDS = {
+    6: ("gLLAQbddefffabbaabb", "gLLAQbdeefffabaadab",
+        "gLLAQbdeefffabaapav", "gLLMQcdeefffarauttg"),
+    7: ("hLLAMkbdeefgggabaaibbb", "hLLAMkbdeefgggabaaivvv",
+        "hLLAMkbdeefgggabaalbbb", "hLLAMkbdeefgggabaambbf",
+        "hLLAMkbdeefgggabaambff", "hLLAMkcedefgggaabahbbb",
+        "hLLAPkcedegfggaakaakof", "hLLLQkbcffgfggacxxugcc",
+        "hLLLQkbdfgfggfabahabbb", "hLLLQkbefefgggaaaaadco",
+        "hLLLQkbefgfgfgaaadddgc", "hLLLQkccfegfggaoadakfo",
+        "hLLLQkccfgegfgaoaatrkg"),
+}
+
+
 def has_four_connected_dual(tri):
     # Each edge receives its vector of fundamental-cycle incidences over F_2.
     # A pair forms a cut precisely when the two vectors agree. All cuts in
@@ -69,8 +85,10 @@ def portal_weights(tri, arity=2):
     return Fraction(count, len(tri.findAllIsomorphisms(tri))), count
 
 
-def catalogue(through, arity=2):
+def catalogue(through, arity=2, extra_unary=False):
     """Return weights, closed library sizes, and qualifying portal counts by size."""
+    if extra_unary and arity != 1:
+        raise ValueError("the extra seeds are unary")
     if arity == 1:
         seed = Triangulation3.fromIsoSig("eLPkbcdddacbff")
         assert seed.isValid() and seed.isClosed() and seed.countVertices() == 3 and seed.isSphere()
@@ -83,6 +101,13 @@ def catalogue(through, arity=2):
     layer = {seed.isoSig()}
     weights, sizes, pairs = {}, {}, {}
     for n in range(seed.size(), through + 1):
+        if extra_unary:
+            for signature in EXTRA_UNARY_SEEDS.get(n, ()):
+                tri = Triangulation3.fromIsoSig(signature)
+                assert tri.isValid() and tri.isClosed() and tri.isSphere()
+                assert tri.size() == n and tri.countVertices() == 3
+                assert portal_weights(tri, 1)[0] > 0
+                layer.add(tri.isoSig())
         weight = Fraction()
         pair_count = 0
         next_layer = set()
@@ -106,7 +131,8 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--through", default=10, type=int)
     parser.add_argument("--arity", default=2, type=int, choices=(1, 2))
+    parser.add_argument("--extra-unary", action="store_true")
     args = parser.parse_args()
-    weights, sizes, pairs = catalogue(args.through, args.arity)
+    weights, sizes, pairs = catalogue(args.through, args.arity, args.extra_unary)
     for n, mass in weights.items():
         print(n, sizes[n], pairs[n], mass)

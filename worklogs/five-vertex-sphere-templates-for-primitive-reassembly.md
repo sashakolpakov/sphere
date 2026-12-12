@@ -48,11 +48,18 @@ More generally take a closed \(L\) with \(2d+1\) true vertices and four-edge-con
 
 The template remains one entire dual inseparability class by the independent donor paths above. The \(2d\) exposed faces of this class group intrinsically by their vertex triples into the original portals. In the reverse proof for a different support take all its donor wings except the one containing the new connected support. Their union with the template is an actual three-vertex triangular ball. For a unary support this is just the opened template itself. It survives as an equal subtable of the old donor, and the empty donor case again gives \(\mathbb Z/3\). In particular, successive placements of one unary template at different old-donor faces give distinct marked occurrences. Placing that same template in an internal face of the preceding copy destroys the preceding occurrence and leaves one new occurrence. This distinguishes the self-use cases without any tags. The [native unary fixture](verify_unary_sphere_template_reuse.py) tests 24 first insertions in a one-tetrahedron sphere and then all external and internal openings for the second copy.
 
-The same [enumerator](verify_binary_sphere_template_catalogue.py) accepts \(\texttt{--arity 1}\). It starts from the three-vertex sphere with Regina signature \(\texttt{eLPkbcdddacbff}\), checked by direct sphere recognition. The full automorphism group acts on eligible physical faces. Dividing their number by the order of the group gives the unary weight. For degrees \(4,\ldots,10\) the resulting weights are
+The same [enumerator](verify_binary_sphere_template_catalogue.py) accepts \(\texttt{--arity 1}\). It starts from the three-vertex sphere with Regina signature \(\texttt{eLPkbcdddacbff}\), checked by direct sphere recognition. The full automorphism group acts on eligible physical faces. Dividing their number by the order of the group gives the unary weight. For degrees \(4,\ldots,11\) the resulting weights are
 
 $$
              \tfrac12,\quad 2,\quad 18,\quad 98,\quad
-             \tfrac{1593}{2},\quad \tfrac{11297}{2},\quad \tfrac{94677}{2}.
+             \tfrac{1593}{2},\quad \tfrac{11297}{2},\quad \tfrac{94677}{2},\quad 385013.
+$$
+
+The optional `--extra-unary` inventory includes four additional three-vertex sphere seeds at six tetrahedra and thirteen at seven. The signatures are recorded in the enumerator, which checks them with Regina sphere recognition and deduplicates their descendants. The weights for sizes four through ten become
+
+$$
+       \tfrac12,\quad 2,\quad \tfrac{51}{2},\quad 170,\quad
+       \tfrac{2621}{2},\quad 9695,\quad 81221.
 $$
 
 For mixed arities label the templates by \(i\), of size \(n_i\), arity \(d_i\) and weight \(w_i\). Retain the special four-cell join as \(n_i=4,d_i=2,w_i=1/4\). There are \(2n_i-d_i\) internal face pairings. The marked equations are
@@ -73,3 +80,38 @@ $$
 $$
 
 At a fixed native size the coefficient of \(H_*\) is recovered from \(A\) with leading coefficient one: every additional template has positive size. Thus the census through seven still gives exact avoider counts there for the enlarged library. If the first uncertain primitive coefficient is at size eight, any term involving two uncertain primitive entries has size at least \(8+8+4=20\). Joining two different primitive components needs a template of arity at least two, and the four-cell collar is the least expensive such choice in this catalogue. Unary operations alone introduce one fixed ball but never join two primitive inputs. Hence the through-19 coefficients are linear in the primitive uncertainties.
+
+## Multi-input templates grown inside one-vertex spheres
+
+Let \(q_n\) be the number of fully flagged one-vertex spheres on \(n\ge2\) tetrahedra with four-edge-connected dual. In a fixed such sphere \(P\), choose \(d\) distinct tetrahedra. Subdivide each by a stellar \(1\to4\) move and then choose one of its four children for a second stellar subdivision. Of the six interior triangles in that child, three contain both new vertices and one old corner. Choose any one. These really are three physical triangles even when the old true vertices agree, since the open interiors of the triangles lie inside the child. In every chosen patch its two new vertices and the old global vertex are all distinct. The resulting \(d\) marked triangles meet just at the old vertex, and every stellar subdivision preserves the four-edge-connectivity of the dual by the clique argument above.
+
+An unflagged marked output recovers the unflagged input, the selected tetrahedra, the second children and the marked triangles. The old vertex has degree \(4n+14d\). The new vertices in each portal have degrees six and four in the order of creation. Remove the degree-four vertex first and then the other vertex by their original stellar inverses. This can be done independently in the distinct old tetrahedra. Consequently automorphisms of a marked output correspond exactly to automorphisms of the old sphere preserving all its choices. A complete tetrahedron flag has trivial stabilizer, so \(q_n/(24n)\) is the automorphism mass of the old stock. Hence the available weight at template size \(n+6d\) and arity \(d\) is at least
+
+$$
+       \frac{q_n}{24n}{n\choose d}12^d,\qquad 1\le d\le n.
+$$
+
+These terms over all \(n,d\) form a single library by the intrinsic inverse. In the equation for \(J\), the contribution in addition to one is at least
+
+$$
+         6x^6\sum_{n\ge2}q_n x^n(1+12x^6 B_*(x))^{n-1}.
+$$
+
+The inequality is coefficientwise for an assembly library containing these marked spheres. If other families were counted separately, coincident marked types would have to be counted once. Every coefficient follows by finite exhaustion.
+
+There is a cheaper option at a degree-two primal edge in an old sphere on \(n\ge3\) tetrahedra. The two incident tetrahedra are distinct, since a dual loop would leave its chamber with at most two exterior edges. These tetrahedra meet across exactly two faces, since three mutual pairings would disconnect their union from all other chambers by a two-edge cut. The remainder of the dual is connected: each of its components would need at least four of the four outgoing stubs.
+
+Subdivide the edge twice to replace it by a path of three edges, with two new interior vertices. Stellar subdivision of a degree-two edge replaces two tetrahedra by four. This subdivision preserves four-edge-connectivity. The four dual vertices consist of a pair joined by two parallel edges on each side of the new vertex, with a matching between the two pairs and one outgoing stub per dual vertex. Any cut of size two dividing either pair spends both edges there. It then separates the other pair as well, since neither matching edge can cross, a contradiction. If the pairs are on opposite sides, the two matching edges already cross and the connected exterior cannot meet the stubs of both sides without another crossing. If the four vertices stay together, the cut projects to the old dual. Apply this twice. It also applies when the original edge was a loop in the triangulation, since the two subintervals at its two ends retain separate incidences.
+
+The central subedge has two physically distinct incident triangles, each with the old vertex as its third vertex. Mark either. The new vertices both have degree four. Their degree-two incident subedges identify the replaced chain uniquely: at either interior vertex the link is the suspension of the two-edge cycle, so the two longitudinal edges have degree two and the two transverse edges degree four. Suppressing the two subdivisions reconstructs the old edge and both incident tetrahedra. Its two marked-triangle choices are counted with automorphism weight even when an old symmetry exchanges them.
+
+For a sphere \(P\) with four-edge-connected dual, let \(c_h(P)\) count the ways to select \(h\) degree-two edges with pairwise disjoint incident tetrahedron sets. Combine these edge patches with \(t\) double-stellar patches in untouched tetrahedra. The two kinds are recognized by the degrees \((4,4)\) and \((6,4)\) of their new portal vertices. The old vertex has degree \(4n+8h+14t\). The resulting arity is \(h+t\ge1\), the cost is \(n+4h+6t\), and the contribution of \(P\) is exactly
+
+$$
+      \frac{c_h(P)\,2^h}{|\operatorname{Aut}P|}
+           {n-2h\choose t}12^t.
+$$
+
+The sum over old spheres and patch choices counts distinct marked types with their automorphism weights. In particular an old degree-two edge supplies a unary portal with two added vertices for four additional tetrahedra.
+
+The [native degree-two verifier](verify_degree_two_sphere_template_source.py) implements one edge subdivision by \(1\to4\) on one incident tetrahedron followed by \(3\to2\) on the old edge, which now has degree three. The two remaining original children and the two tetrahedra on the far side are exactly the required subdivision. The verifier checks one- and two-edge patches on seven one-vertex spheres, recovers the input by native edge collapses, and measures the stabilizer of every portal set on the canonically relabelled output. The 54 physical choices give 38 marked isomorphism classes. Their summed weights at \((n,h)=(3,1),(4,1),(5,1),(5,2)\) are \(6,1,12,16\), respectively.
