@@ -58,6 +58,26 @@ In particular take \(m=p\) and \(k=\lceil p\log^*p/\log p\rceil\) at large \(p\)
 \]
 Thus a linear number of tetrahedra already **in the marked side** retain the iterated-log count at this sublinear Heegaard genus. A compatible filling of average size \(O(D)\) on a subfamily with this log count would suffice for the same rate on closed spheres (by retaining at least half of the subfamily at twice the mean size). In the dense case there is a larger allowable filling budget.
 
+### One lookup edge per address with intrinsic row origins
+
+For odd \(p\) there is a dense subfamily in which every address is readable by following **one edge**, and the two directed edge types identify the starts of the rows without a root. Use \(k=p\) and require that \(\pi\) and \(a\mapsto a+\pi(a)\) both be permutations of \(\mathbb Z/p\). Then every centre receives exactly one private sheet, so \(W\) consists of disjoint transpositions. The thinned graph keeps one edge from each private sheet to its matched centre. Write \(C_p\) for the number of allowed row permutations. The additive-triples theorem, with the first of the two bijections normalized to the identity by reindexing the domain, gives
+\[
+ C_p=(e^{-1/2}+o(1))\,\frac{(p!)^2}{p^{p-1}} .
+\]
+Translation of all output values preserves both bijections, so exactly \(C_p/p\) choices have \(\pi(0)=0\). In a row starting at \(z_{i,0}\), the partner of this first private sheet is now \(x_{i,0}\), the final station of the block of \(2p\). This is the unique kept edge in that block of circular rim distance \(2p-1\). All other edges lie between interior stations, and \(m\ge2\) prevents a shorter route around the opposite side of the entire rim. Its private endpoint singles out the row start. Directed rim rotations can therefore only permute whole rows cyclically. Even with the root forgotten there are at least \((C_p/p)^m/m\) such records, with log count \(mp\log p-O(mp)\). [Eberhard, Manners and Mrazović, Theorem 1.2](https://arxiv.org/pdf/1510.05987)
+
+### Simultaneous spanning disks for both readings
+
+There is a second placement in the same branched sphere that makes the geometric markings two families of actual disk boundaries. Use the boundary of the original endpoint disk \(\Delta_P\) as the first probe. For the second probe use the free word
+\[
+                 W_{\rm disk}=\prod_{j=0}^{p-1} X^jY_jX^{-j}
+\]
+in increasing order. On these sheets its action agrees with \(W\). The downstairs free words can differ by \(X^p\), so the new embedding is specified independently.
+
+The second word bounds an embedded disk \(\Delta_W\) meeting the branch link once on each \(Y_j\) and nowhere else. It can be chosen to meet \(\Delta_P\) just at the common basepoint on their rims. To construct it, take a tiny oriented meridian disk on each \(Y_j\) away from \(\Delta_P\). Join a small disk at the basepoint to these meridian disks by one band each. The basing paths for the bands give the conjugators \(X^j\) relative to the chosen meridians. They can avoid \(\Delta_P\) except at the basepoint: for each transverse intersection of a path with the disk, slide the crossing to its free rim along a thin strip missing the finitely many punctures. The same procedure avoids other terminal meridian disks. General position then makes the finitely many paths disjoint in their interiors. Prepare their initial ends in the chosen product order on the base disk before thickening them to narrow disjoint oriented bands. This boundary sum of disks is a disk, with the required based boundary word. The root disks can occupy disjoint sectors with just one common boundary point.
+
+Upstairs \(\Delta_P\) lifts to one disk. In \(\Delta_W\) the individual puncture actions are the conjugates \(X^jY_jX^{-j}\). Their connected sheet orbits are exactly the stars at the centres \(x_{i,b}\), including isolated centres. A star with \(s\) private sheets has degree \(1+s\) and total puncture index \(s\); its connected oriented lift is a disk. Thus \(\Delta_W\) lifts to \(mp\) mutually disjoint disks. Their interiors miss the first disk. Each meets its rim just at the sites of its own star, in the two prescribed cyclic orders. The regular neighbourhood of all these disks is a ball per disk joined at \(D\) spots, so its genus is \(D-(1+mp)+1=mk\). Triangulate the rims and cone each disk to its own centre; a bounded local thickening at each marked spot gives an intrinsic size \(O(D)\). In the complete-mapping subfamily, every second disk touches the first in just two sites and directly certifies the two endpoints of one matched pair. The costs of the exterior for this embedding and the earlier Heegaard embedding can differ.
+
 ### A closed mesh with only the active positions routed
 
 There is also an unconditional closed sphere mesh with the literal thinned graph, at
