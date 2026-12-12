@@ -1,7 +1,7 @@
 """Read arbitrary slot digits, grafts and burst checks directly from named meridians."""
 
-from itertools import combinations
-from math import comb
+from itertools import combinations, permutations
+from math import comb, factorial
 from random import Random
 
 from verify_burst_marks_on_fixed_knot_banks import encode, recover, rows as merge_rows
@@ -13,7 +13,7 @@ from verify_symmetric_plat_sphere_covers import compose
 SLOT_PAIRS = tuple(combinations(range(1, 9), 2))
 
 
-def welded_action(digits, match, graft):
+def welded_action(digits, match, graft, markers):
     shores = [0, 1]
     edges = [(0, 0, 1, 0)]
 
@@ -40,6 +40,10 @@ def welded_action(digits, match, graft):
 
     if graft is not None:
         grow(child(banks[0][0], 1), graft)
+    for index in markers:
+        child(banks[0][index], 2)
+    if len(markers) % 2:
+        child(banks[0][0], 3)
     ranks = {}
     for shore in (0, 1):
         ids = [i for i, side in enumerate(shores) if side == shore]
@@ -77,8 +81,9 @@ def read_action(action, j):
     def branch(incoming):
         return tuple((s, branch(child)) for s, (_, child) in exits(incoming).items())
 
-    digits, tips, cuts = [], [], []
+    digits, tips, cuts, markers = [], [], [], []
     graft = None
+    parity_pad = False
     for bank, root in enumerate((c[sink], sink)):
         layer = [root]
         while len(layer) < j:
@@ -93,15 +98,22 @@ def read_action(action, j):
             ports = exits(node)
             if bank == index == 0 and 1 in ports:
                 graft = branch(ports.pop(1)[1])
+            if bank == 0 and 2 in ports:
+                assert branch(ports.pop(2)[1]) == ()
+                markers.append(index)
+            if bank == index == 0 and 3 in ports:
+                assert branch(ports.pop(3)[1]) == ()
+                parity_pad = True
             assert set(ports) <= {8}
             bank_tips.append((owner[node], owner[ports[8][1]] if ports else None))
             if ports and (bank + j.bit_length() - 1) % 2 == 0:
                 cuts.append(ports[8])
         tips.append(bank_tips)
     assert len(seen) == len(modules)
+    assert parity_pad == bool(len(markers) % 2)
     target_indices = {module: i for i, (module, _) in enumerate(tips[1])}
     match = tuple(target_indices[destination] for _, destination in tips[0]) if cuts else None
-    return tuple(digits), graft, match, cuts
+    return tuple(digits), graft, tuple(markers), match, cuts
 
 
 def rename(action, rng):
@@ -129,19 +141,20 @@ def unweld(action, cuts):
     return tuple(map(tuple, (a, b, c)))
 
 
-def check_cover(digits, match, graft, rng):
-    welded, modules = welded_action(digits, match, graft)
+def check_cover(digits, match, graft, markers, rng):
+    welded, modules = welded_action(digits, match, graft, markers)
     welded = rename(welded, rng)
     check_monodromy(welded, modules, len(match))
     check_plat(welded)
-    decoded, shape, former, cuts = read_action(welded, len(match))
-    assert (decoded, shape, former) == (digits, graft, match) and len(cuts) == len(match)
+    decoded, shape, selected, former, cuts = read_action(welded, len(match))
+    assert (decoded, shape, selected, former) == (digits, graft, markers, match)
+    assert len(cuts) == len(match)
     repaired = rename(unweld(welded, cuts), rng)
     check_monodromy(repaired, modules, 0)
     check_plat(repaired)
-    decoded, shape, former, cuts = read_action(repaired, len(match))
-    assert (decoded, shape, former, cuts) == (digits, graft, None, [])
-    return decoded
+    decoded, shape, selected, former, cuts = read_action(repaired, len(match))
+    assert (decoded, shape, selected, former, cuts) == (digits, graft, markers, None, [])
+    return decoded, selected
 
 
 def unpack(number, moduli):
@@ -160,13 +173,44 @@ def pack(digits, moduli):
     return number
 
 
+def check_positional_colour(graft, rng):
+    j, k = 4, 3
+    inputs = list(permutations(range(j)))
+    Random(0).shuffle(inputs)
+    colours = {}
+    for p in inputs:
+        forbidden = set()
+        for start in range(j - k + 1):
+            for order in permutations(p[start:start + k]):
+                other = p[:start] + order + p[start + k:]
+                if other in colours:
+                    forbidden.add(colours[other])
+        colour = 0
+        while colour in forbidden:
+            colour += 1
+        colours[p] = colour
+    p = max(inputs, key=colours.__getitem__)
+    position, z = divmod(colours[p], factorial(k))
+    assert 0 < position < j - k + 1
+    bases = [28] * (2 * j - 2)
+    digits, markers = check_cover(unpack(z, bases), p, graft, (position,), rng)
+    colour = markers[0] * factorial(k) + pack(digits, bases)
+    for start in range(j - k + 1):
+        view = list(p)
+        view[start:start + k] = [None] * k
+        decoded = [q for q in inputs if colours[q] == colour
+                   and all(x is None or x == y for x, y in zip(view, q))]
+        assert decoded == [p]
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run without -O to enable the checks.")
     rng = Random(70013)
     graft = ((2, ((5, ()),)), (6, ()))
     for digit in range(28):
-        check_cover((digit,) * 6, (3, 1, 0, 2), graft if digit % 2 else None, rng)
+        markers = ((), (0,), (3,), (0, 2))[digit % 4]
+        check_cover((digit,) * 6, (3, 1, 0, 2), graft if digit % 2 else None, markers, rng)
     j, k = 8, 5
     match = tuple(rng.sample(range(j), j))
     inscription = encode(match, k)
@@ -174,14 +218,15 @@ def main():
               for _ in range(periods)]
     number = pack([x for row in inscription for x in row], moduli)
     bases = [28] * (2 * j - 2)
-    recovered = check_cover(unpack(number, bases), match, graft, rng)
+    recovered, _ = check_cover(unpack(number, bases), match, graft, (0,), rng)
     symbols = iter(unpack(pack(recovered, bases), moduli))
     sums = [[next(symbols) for _ in range(periods)] for _, _, periods in merge_rows(k)]
     for start in range(j - k + 1):
         damaged = list(match)
         damaged[start:start + k] = [None] * k
         assert recover(damaged, k, sums) == match
-    print("58 independently renamed sheet actions passed before and after physical unwelding.")
+    check_positional_colour(graft, rng)
+    print("60 independently renamed sheet actions passed, including positional colour recovery.")
 
 
 if __name__ == "__main__":

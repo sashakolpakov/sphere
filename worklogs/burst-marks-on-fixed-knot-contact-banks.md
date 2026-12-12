@@ -1,4 +1,28 @@
-# Recovering a missing interval of fixed-knot contact partners
+# Repairing missing or incorrect contact partners with positional marks
+
+On the original fixed-knot banks, **one \(k!\)-valued inscription and one chosen leaf** repair every sliding interval of at most \(k\) missing partners. The chosen leaf can be marked by a two-module pendant, costing exactly \(52q\) tetrahedra in the native lift of a fixed \(q\)-tetrahedron knot pair. If the numerical inscription already uses a catalogue tree, the location of that same tree selects the leaf at zero additional size. The marks are chosen before the location of the damage is known. The decoder also uses the surviving assignments.
+
+For scattered damage, take \(k=\min(j,e+2t)\) when there are at most \(e\) visibly missing partners and at most \(t\) wrong reports at other source positions. The same \(k!\)-valued inscription, together with \(k\) chosen leaf positions, gives exact recovery on **every input and every permitted corruption**. The positional marks use \(k+(k\bmod2)\) extra modules, with all numerical bank and catalogue choices still available.
+
+## Spending a few modules on positions
+
+Form a finite graph on the starting family of permutations, which may be the whole symmetric group. Join two inputs when the same received data can arise from either. A proper colouring gives a precomputed inscription: enumerate compatible inputs consistent with the received data and keep the one with the inscribed colour. Encoding and decoding require no bound on computation time.
+
+For a sliding interval, one can use the graph joining distinct permutations that agree off *some* window of exactly \(k\) positions. It includes every shorter interval. Its maximum degree is at most \((j-k+1)(k!-1)\), as each window offers at most \(k!-1\) other orders. Hence a fixed greedy colouring uses at most \((j-k+1)k!\) colours. Write each colour uniquely as \(u\,k!+z\) with \(0\le z<k!\) and \(0\le u<j-k+1\). Store \(z\) in the ordinary register below. At source leaf \(u\), counted from zero, attach a path of two modules using spare slot two at the leaf. The extra module keeps the parity even. Reading the bank to its known depth identifies the chosen leaf. Alternatively attach the single nonempty numerical catalogue at leaf \(u\) in slot one, and find both its location and its shape in the bank traversal. Either construction leaves slot eight available for the original matched contact. The numerical alphabet \(k!\) here is supplemented by a positional choice.
+
+On all of \(S_j\) the degree is exactly \((j-k+1)(k!-(k-1)!)+(k-1)!-1\). Assign each neighbour to the first position where it differs. If \(a=\min(k,j-i+1)\) positions are available from that position \(i\), the number of reordered windows moving \(i\) is \(a!-(a-1)!\). The shorter windows at the right end telescope.
+
+For a counting application that uses the \(k!\) states alone, keep the \(k!\) largest classes of the greedy colouring. They contain at least \(1/(j-k+1)\) of **any** starting family, and their colours repair every sliding interval on that subfamily. Or keep every input and store only \(z\). For every received array this allows at most \(j-k+1\) possible completions, one per \(u\). Both conventions cost at most \(\log(j-k+1)\) in the logarithm of the counting bound.
+
+For the scattered case, two compatible permutations differ in at most \(k\) positions. At most \(e\) positions are blank, and outside them each candidate disagrees with the report at at most \(t\) positions. For a nonidentity permutation difference supported on at most \(k\) sites, extend its support to a \(k\)-set. On each such set there are at most \(k!-1\) possible neighbours. Greedy colouring therefore uses at most \(\binom jk k!\) colours, also at \(k=0\) or \(k=j\). Store the remainder \(z\) as before. Use the quotient \(u<\binom jk\) as the rank of a \(k\)-subset of the source bank and attach one pendant module in slot two of each selected leaf. If \(k\) is odd, install one additional module in slot three of the first source leaf. The catalogue uses slot one and the old contacts use slot eight. The reader finds the subset directly in the repaired tree. With \(q\) fixed the extra native lift contains exactly \(26q[k+(k\bmod2)]\) tetrahedra above the chosen numerical register. These positions store the checksum and need not coincide with the eventual damaged positions.
+
+For a polynomially sparse budget the positional marks alone suffice, preserving **every internal slot digit** for other data. Fix \(0<\epsilon\le1\) and \(1\le k\le j^{1-\epsilon}\). With \(v=\lceil2k/\epsilon\rceil\) and all sufficiently large \(j\) depending only on \(\epsilon\), one has \(v\le j\) and
+\[
+              \binom jv\ge(j/v)^v\ge j^k\ge\binom jk k!.
+\]
+Indeed \(\log(j/v)\ge(\epsilon/2)\log j\) uniformly in this range. A \(v\)-subset of source leaf pendants holds the entire scattered-error colour, including its numerical remainder. Adding the parity module when necessary costs at most \(v+1=O_\epsilon(k)\) modules in total over the unchanged banks. Choosing \(v=\lceil4k/\epsilon\rceil\) instead gives \(\binom jv\ge j^{2k}\), sufficient to specify any prescribed \(k\) exact pairs with both supports, since \(\binom jk^2 k!\le j^{2k}\). At a fixed positive \(k\) these costs stay bounded as the bank size grows. The pre-existing bank of \(4j-2\) modules supplies the distinguishable positions.
+
+## A numerical inscription for a sliding interval
 
 Let \(\pi\) match two ordered banks of \(j\) leaves. Before cutting any contact, one can write an inscription of
 \[
@@ -43,6 +67,13 @@ There is also a local version. On each of the \(j\) bottom parents, partition th
 
 To enlarge the register, attach a rooted eight-slot tree with \(t\) modules in slot one of the lexicographically first source leaf. The parent uses slot zero there and the original matching uses slot eight. This graft leaves all 28 choices at every internal module available. The reader stops both banks at depth \(h\) and finds the graft at its prescribed site. With \(T_0=1\) and \(T_t=t^{-1}\binom{8t}{t-1}\) for \(t\ge1\), the exact total number of states is \(28^{2j-2}T_t\). Take even \(t\) to obtain the established full symmetric monodromy. Arbitrary partial records of the specified size then fit exactly when \(M_{j,k}\le28^{2j-2}T_t\).
 
+There is a larger register at the same degree if the extra modules may occupy any terminal slots. On both banks every terminal has seven slots \(1,\ldots,7\) available in addition to its parent and matching slots. Put an optional rooted eight-slot tree in each of these \(14j\) distinguishable slots. Traversing the banks to the known depth still identifies every tree's attachment, its full shape and the matched contacts. For \(s\) added modules the exact inventory of this convention is
+\[
+ 28^{2j-2}[z^s](1+T(z))^{14j}
+ =28^{2j-2}\frac{14j}{8s+14j}\binom{8s+14j}{s},\qquad T=z(1+T)^8.
+\]
+The equality follows by Lagrange inversion, including the constant term separately. For \(1\le s=o(j)\) the forest contributes \(s\log(j/s)+O(s)\) nats, compared with \(O(s)\) for one graft at a fixed leaf. One may rank a whole colour in this forest register directly. The formula counts its terminal slots once, including any slots that the separate positional-mark convention uses for pendants.
+
 For instance let \(a=2\log28\). The largest \(k\) for which every partial register fits with \(t=0\) satisfies
 \[
              k=\frac{a j}{\log j+\log\log j+1-\log a+o(1)} .
@@ -70,6 +101,8 @@ The geometric premise is a record of the *indexed* approximate partners in the s
 
 The [scattered-error verifier](verify_scattered_contact_moments.py) checks all syndrome collisions on small supports and independently reconstructs permutations from noisy survivor arrays. Burst erasures in permutations also have a separate coding-theory literature. [He, He and Zhou, 2021](https://journal.xidian.edu.cn/xdxb/EN/10.19665/j.issn1001-2400.2021.03.006)
 
+There is a quantitative price if the numerical part goes in a separate sphere. For an alphabet of size \(D\), use one donor from \(D\) distinct bare sphere types of the same size, taking a fixed flag on each type. With \(b=10.49241488\), the certified strict lower rate gives such donors on \(\lceil\log D/\log b\rceil\) tetrahedra for every sufficiently large \(D\). For smaller \(D\) enlarge an absolute constant. The flagged two-letter word costs eight further tetrahedra beyond the two input sizes and identifies the donor's bare isomorphism type. Thus the marginal cost for the numerical part, when counting unflagged outputs with the final flag ambiguity of at most \(24N\), is at most \(\log D/\log b+O(1)\). This converts an improvement in the sphere growth rate directly into a smaller coefficient in the marking cost. [Certified sphere rate](recursive-join-floors-and-the-unrestricted-sphere-rate.md) · [Exact flagged join](two-pillows-for-flagged-sphere-words.md)
+
 ## A closed sphere retaining clustered outside assignments
 
 For \(j=2^h\), put the inscription in the \(m=4j-2+t\) modules above. Unweld only the contacts that are to be erased. Write \(P\) for the remaining set of source-target leaf pairs. Let \(d\) on \(P\) be the sum of the source-tree and target-tree edge distances, and let \(W(P)\) be the weight of a minimum spanning tree in this metric, with weight zero for at most one pair. A single sphere containing the actual outside contacts and the bank inscription has size
@@ -93,4 +126,4 @@ In particular, if \(W(P)=O(j)\) and \(k\le c j/\log j\) with a fixed \(c<2\log28
 
 The [decoder check](verify_burst_marks_on_fixed_knot_banks.py) removes actual values from the permutation and reconstructs them from the survivor array and the residue sums. It exhausts every permutation, budget and interval location through six contacts, then tests longer non-dyadic arrays with full and partially blank intervals.
 
-The [sheet-action check](verify_burst_marks_in_sheet_actions.py) builds all three meridian involutions, independently renames their sheets, and reads every bank digit, the first-leaf graft and the matching from those involutions. It splits the matched sink joints from their source leaves directly in the renamed action, renames the result again, and recovers the digits and graft from the repaired action. All 28 child-slot pairs and a branching four-module graft are exercised. One case puts the actual residue sums into the slot digits and uses their post-unwelding reading to repair the blanked partner array. The original thirteen-row plat and monodromy checks run on both actions.
+The [sheet-action check](verify_burst_marks_in_sheet_actions.py) builds all three meridian involutions, independently renames their sheets, and reads every bank digit, the first-leaf graft, the positional pendants and the matching from those involutions. It splits the matched sink joints from their source leaves directly in the renamed action, renames the result again, and recovers the digits, graft and pendants from the repaired action. All 28 child-slot pairs and a branching four-module graft are exercised. One case writes the actual residue sums into the slot digits. Another reads the numerical remainder and a nonzero positional quotient of a greedy colour, using the single pendant and known parity module convention. Both repair genuinely blanked partner arrays from their post-unwelding marks. The original thirteen-row plat and monodromy checks run on both actions.
