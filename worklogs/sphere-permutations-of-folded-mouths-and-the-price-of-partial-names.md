@@ -36,7 +36,7 @@ There is a smaller exact correction than a list of two original positions per ch
 
 One can dispense with recording the pieces altogether. Fix a representative face table of the output sphere. Select its \(r\) singleton face pairings belonging to \(A\) and the \(s\) other face pairings that are followed by nonempty deleted runs in the old order, where \(1\le s\le r\) for \(r>0\). These are among its \(2N\) physical faces. Orient each from outgoing to incoming bank. In the table order of the \(s\) anchor faces, list the \(r\) singleton faces in their old run order and give a composition of \(r\) into \(s\) positive lengths. An anchor formerly going from \(u\) to \(v\) now sends \(u\) to the incoming bank of its first singleton, the outgoing bank of each singleton to the next incoming bank, and the last outgoing bank to \(v\). Specify the affine maps at all \(r+s\) rewired faces, at most six per map. This reconstructs the original **whole face table**, without naming any unaffected mouth, piece or seam.
 
-If \(H_{N,r}\) counts **unlabelled source triangulations** of this folded-mouth form and rank, then for \(1\le r<2N\)
+If \(H_{N,r}\) counts **connected unlabelled source triangulations** of this folded-mouth form and rank, then for \(1\le r<2N\)
 \[
  \frac{H_{N,r}}{S_N}
  \ \le\ \binom{2N}{r}\,r!

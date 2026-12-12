@@ -14,17 +14,22 @@ def book(masks, s, orders=None):
     """Triangulate individual sectors after their selected 2-to-3 moves."""
     b = len(masks)
     rim = list(range(b, b + s))
-    rim_edges = edges(rim)
-    poles = list(range(b))
+    specs = [({i, (i + 1) % b}, rim, mask, (orders or {}).get(i))
+             for i, mask in enumerate(masks)]
+    return sew(specs, [0, 1, *rim[:2]])
+
+
+def sew(specs, frame):
     tri = R.Triangulation3()
     pending = {}
     root = None
-    for i, mask in enumerate(masks):
-        axis = {poles[i], poles[(i + 1) % b]}
+    for i, (axis, rim, mask, order) in enumerate(specs):
+        s = len(rim)
+        rim_edges = edges(rim)
         cells = {frozenset(axis | e) for e in rim_edges}
         remaining = list(rim)
         selected = [j for j in range(s) if mask & (1 << j)]
-        order = (orders or {}).get(i, selected)
+        order = selected if order is None else order
         assert sorted(order) == selected and len(order) <= s - 3
         for j in order:
             k = remaining.index(rim[j])
@@ -38,8 +43,8 @@ def book(masks, s, orders=None):
             remaining.remove(rim[j])
         for tet in sorted(tuple(sorted(t)) for t in cells):
             t = tri.newTetrahedron()
-            if i == 0 and frozenset(tet) == axis | rim_edges[0]:
-                root = t.index(), tuple(tet.index(v) for v in [0, 1, *rim[:2]])
+            if i == 0 and frozenset(tet) == frozenset(frame):
+                root = t.index(), tuple(tet.index(v) for v in frame)
             for f in range(4):
                 face = tet[:f] + tet[f + 1:]
                 # Only the material page facets are common to different charts.
@@ -137,6 +142,10 @@ def mutate(tri, root, first, last):
     _, axis, rim = read(tri, root)
     assert 1 <= first <= last < len(axis)
     poles = axis[first], axis[(last + 1) % len(axis)]
+    mutate_charts(tri, root, poles, rim)
+
+
+def mutate_charts(tri, root, poles, rim):
     rim_edges = set(edges(rim))
     banks = defaultdict(list)
     cuts = set()
@@ -179,6 +188,77 @@ def random_root(tri, root):
     iso = tri.randomiseLabelling(False)
     frame = iso.facetPerm(root[0])
     return iso.simpImage(root[0]), tuple(frame[v] for v in root[1])
+
+
+def read_dissected(tri, root):
+    t = tri.tetrahedron(root[0])
+    p, q, x, y = (t.vertex(v).index() for v in root[1])
+    neighbours, physical = defaultdict(set), defaultdict(list)
+    for e in tri.edges():
+        u, v = (e.vertex(i).index() for i in range(2))
+        neighbours[u].add(v)
+        neighbours[v].add(u)
+        physical[frozenset((u, v))].append(e)
+    rim = neighbours[p] & neighbours[q]
+
+    def ring(e):
+        graph = defaultdict(set)
+        for emb in e.embeddings():
+            cell = emb.simplex()
+            u, v = [cell.vertex(i).index() for i in range(4) if cell.vertex(i).index() in rim]
+            graph[u].add(v)
+            graph[v].add(u)
+        return graph
+
+    global_ring = walk_cycle(ring(physical[frozenset((p, q))][0]), x, y)
+    rank = {v: i for i, v in enumerate(global_ring)}
+    a, = neighbours[q] - rim - {p}
+    other, = neighbours[p] - rim - {q}
+    b, = neighbours[other] - rim - {p}
+    result = {}
+    for first in neighbours[a] - rim - {q}:
+        for entry in physical[frozenset((a, first))]:
+            binding = sorted(ring(entry), key=rank.get)
+            axis = [a, first]
+            masks = [0]
+            while axis[-1] != b:
+                node, = neighbours[axis[-1]] - rim - {axis[-2]}
+                e, = physical[frozenset((axis[-1], node))]
+                kept = set(ring(e))
+                masks.append(sum(1 << i for i, v in enumerate(binding) if v not in kept))
+                axis.append(node)
+            key = tuple(rank[v] for v in binding)
+            assert key not in result
+            result[key] = (masks, axis, binding)
+    return result
+
+
+def check_dissected():
+    s = 12
+    rim = list(range(5, 5 + s))
+    specs = [({i, (i + 1) % 5}, rim, 0, None) for i in (0, 1, 3, 4)]
+    records = {(0, 1, 2, 3, 4): [0, 4, 9], (4, 5, 6, 7, 8, 9): [0, 34, 11],
+               (0, 9, 10, 11): [0], (0, 4, 9): [0]}
+    fresh = 5 + s
+    for region, word in records.items():
+        chain = [2, *range(fresh, fresh + len(word) - 1), 3]
+        fresh += len(word) - 1
+        for axis, mask in zip(pairwise(chain), word, strict=True):
+            specs.append((set(axis), [rim[j] for j in region], mask, None))
+    tri, root = sew(specs, [0, 1, *rim[:2]])
+    root = random_root(tri, root)
+    assert tri.isSphere() and tri.size() == 96
+    for region in list(records)[:2]:
+        observed = read_dissected(tri, root)
+        assert {f: item[0] for f, item in observed.items()} == records
+        word, axis, local_rim = observed[region]
+        mutate_charts(tri, root, (axis[1], axis[-1]), local_rim)
+        records[region] = [word[0], *reversed(word[1:])]
+    root = random_root(tri, root)
+    assert {f: item[0] for f, item in read_dissected(tri, root).items()} == records
+    assert tri.isSphere()
+    print("Four simultaneous restricted bindings, including parallel pole edges, "
+          "decoded after independent mutations in a 96-tetrahedron sphere.")
 
 
 def check():
@@ -234,3 +314,4 @@ def check():
 
 if __name__ == "__main__":
     check()
+    check_dissected()
