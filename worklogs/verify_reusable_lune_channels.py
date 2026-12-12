@@ -19,8 +19,11 @@ def tail_weight(k, degree):
     return degree * (interval(degree) + sum(interval(t) for t in range(1, degree - 2)))
 
 
-def stock_counts(census, cutoff):
+def stock_counts(census, cutoff, input_floors=None):
     counts = one_vertex_stock(census, cutoff, with_native_moves=True, with_marked_moments=True)
+    if input_floors is not None:
+        for size, floor in input_floors.items():
+            counts[size] = max(counts[size], floor)
     centres, pachners, free_cells = {}, {}, {}
     moment_orders = range(1, 13)
     tangents = {}

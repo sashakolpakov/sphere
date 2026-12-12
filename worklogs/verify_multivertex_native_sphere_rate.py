@@ -78,8 +78,8 @@ def two_vertex_floor(census):
     return result
 
 
-def profile_mass(z, u, profiles, upper, coarse, depth=8):
-    """Evaluate G and (e/2)dG/de through nonnegative rational operations."""
+def decoration_weights(z, u, upper, depth=8):
+    """Enclose each local decoration and its logarithmic derivative."""
     scale = 10**28
 
     def rounded(x):
@@ -118,9 +118,14 @@ def profile_mass(z, u, profiles, upper, coarse, depth=8):
             fresh_derivatives.append(rounded(star / (1 + star) * slope))
         weights, derivatives = fresh_weights, fresh_derivatives
 
+    return [I, J, e] + weights, [i, j, Fraction(1, 2)] + derivatives, rounded
+
+
+def profile_mass(z, u, profiles, upper, coarse, depth=8):
+    """Evaluate G and (e/2)dG/de through nonnegative rational operations."""
+    weights, derivatives, rounded = decoration_weights(z, u, upper, depth)
+    J, j = weights[1], derivatives[1]
     mass = Fraction(0)
-    weights = [I, J, e] + weights
-    derivatives = [i, j, Fraction(1, 2)] + derivatives
     for (n, *powers), flags in profiles.items():
         G = Fraction(flags, n) * z**n * prod(w**k for w, k in zip(weights, powers))
         slope = sum(d * k for d, k in zip(derivatives, powers))
