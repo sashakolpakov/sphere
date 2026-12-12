@@ -93,18 +93,22 @@ def difference(q, u, data, upper=False):
             + profile_mass(z, u, profiles, upper, coarse) - u)
 
 
-def certify(q_text, centre_text, spacing_text):
+def certify(q_text, centre_text, spacing_text, data=None):
     q, centre, h = map(Fraction, (q_text, centre_text, spacing_text))
-    data = library()
+    if data is None:
+        data = library()
     points = [centre + j * h for j in (-2, -1, 1, 2)]
     lo = [difference(q, x, data) for x in points]
     hi = [difference(q, x, data, True) for x in points]
-    assert all(a <= b for a, b in zip(lo, hi))
-    assert hi[1] < lo[0] and lo[3] > hi[2]
+    if not all(a <= b for a, b in zip(lo, hi)):
+        raise ArithmeticError("invalid rational enclosure")
+    if not (hi[1] < lo[0] and lo[3] > hi[2]):
+        raise ArithmeticError("secants do not enclose the minimum")
     left = (lo[1] - hi[0]) / h
     right = (hi[3] - lo[2]) / h
     margin = min(lo[0], lo[3], lo[1] + left * 3 * h, lo[2] - right * 3 * h)
-    assert margin > 0
+    if margin <= 0:
+        raise ArithmeticError("global convex lower bound is nonpositive")
     print(f"Unrestricted growth rate > {q_text}, rigorous margin > {float(margin):.5g}")
     print("One-vertex flagged counts at sizes 11 to 14:", [data[0][j] for j in range(11, 15)])
 
