@@ -48,6 +48,42 @@ For all sufficiently large even \(j\), take \(c=\lfloor j\log^*j/\log j\rfloor\)
 
 The [cycle-profile verifier](verify_fragmented_contact_cycle_profiles.py) constructs the two actual bank paths and the matching for every permutation at even widths through eight. It checks the entire distribution above and restores the promised number of forest edges on each bank.
 
+### One alternating cycle with two independent banks of additional adjacencies
+
+There is also a common linear-size sphere achieving this margin on inputs with **just one alternating component**. Fix \(j=2p\). Place the \(4p\) sites in the single cyclic order
+\[
+       x_i^0,\ x_i^1,\ y_i^0,\ y_i^1 \qquad(i\in\mathbb Z/p).
+\]
+Successive \(x\)-pairs and \(y\)-pairs are the initial bank edges. The other equatorial edges \(x_i^1y_i^0\) and \(y_i^1x_{i+1}^0\) are the matching. Choose \(0\le d<p\) indices on each shore separately. On the first shore add \(x_i^1x_{i+1}^0\) at its selected indices in the northern hemisphere, and on the second add \(y_i^1y_{i+1}^0\) at its selected indices in the southern hemisphere. On each side the chosen arcs span disjoint intervals in the circular order of that shore. Both disk charts can therefore be triangulated and their common two-sphere thickened and capped at cost \(O(j)\). Suppressing the new adjacency roles leaves the original one component. Each bank now has exactly \(p-d\) path fragments. This construction prices the added cycles even when the component graph supplies no intercomponent bridges.
+
+For \(1\le d<p\), choose the same proper consecutive run \(D=\{0,\ldots,d-1\}\) on both shores and set \(u=p-d\). Each shore then has one path of \(d+1\) initial pairs and \(u-1\) paths of a single pair. The **same** sphere graph \(H\) admits at least
+\[
+                             \frac{(2^u u!)^2}{4}
+\]
+distinct numerical input permutations. Moreover, any prescribed sets of the two smaller order permutations inject as their Cartesian product, after choosing suitable orientations. These assertions concern the inputs admitted by \(H\); an unequipped \(H\) does not determine which two orders were used.
+
+For recovery, call a pair of source sites candidates if their matched target sites form one of the initial target pairs. Define target candidates by exchanging shores. Each set of candidates is a perfect matching, readable by three steps along the numerical data. On our cycle the candidates are precisely the \(p\) possible ears on each shore. Concatenate the paths in any chosen order, preserving or reversing each one. They consist of complete initial pairs, so the numerical paired positions stay correct under all the concatenations.
+
+Choose the next path's orientation so that its first endpoint differs from the one candidate partner of the preceding path's last endpoint. One of the two orientations always works. Then the candidate pairs that are numerical interpair adjacencies are *exactly* the selected ears, and the numerical matching reconstructs a copy of \(H\) with all its roles. This works separately for every pair of prescribed fragment orders, including orders drawn from independently restricted sets.
+
+This particular \(H\) is rigid. A role-preserving automorphism preserves the equatorial cycle because its edges are the original pair and matching edges. Its rotations are shifts of the index \(i\); preserving the nonempty proper run \(D\) fixes that shift. Number equatorial vertices from zero starting at \(x_0^0\). Every reflection preserving the shore and initial pair roles acts by \(t\mapsto4a+1-t\) modulo \(4p\). It sends a source-ear index \(i\) to \(a-1-i\) and a target-ear index to \(a-2-i\). Preservation of \(D\) in the first action requires \(a=d\) modulo \(p\), and in the second requires \(a=d+1\) modulo \(p\). Thus the recovered copy of \(H\) identifies its original fragments uniquely, proving injectivity.
+
+For the larger count with orientations, use a uniform permutation of the \(u\) paths and independent uniform orientations on each shore. For \(u\ge2\) each of the \(u\) unused candidate ears joins free endpoints of distinct paths. Their paths occur consecutively with probability \(2/u\); conditional on that order, the two orientations put the specified endpoints together with probability \(1/4\). The mean number of accidental candidate adjacencies is \(1/2\), so at least half the choices on each shore have none. For \(u=1\) there is no interface to spoil. The two shore choices are independent and all the accident-free assemblies have distinct numerical matchings by rigidity. This proves the displayed count. For \(d=\lfloor j\log^*j/\log j\rfloor<p\), comparison with \(j!\le4^p(p!)^2\) gives at least \(j!\exp[-O(j\log^*j)]\) inputs on this single-component template. Their separate physical routing costs still occur in (1).
+
+The [fragment verifier](verify_fragmented_contact_cycle_profiles.py) enumerates the eligible orientations for each prescribed order, reads the ears directly from each numerical matching, and checks injectivity for 55,688 assemblies through ten sites per bank.
+
+### Parallel adjacencies between component cycles
+
+For several alternating components, contract each cycle temporarily to one vertex. Suppose the distinct pairs of *different* components joined by the desired extra adjacencies form a forest. For each forest edge \(e=vw\) let \(b_e\) count its parallel adjacencies and let \(n_v=\sum_{e\ni v}b_e\). On each component the selected sites of one bundle inherit its cyclic order from the alternating cycle. When the two lists in every bundle agree up to cyclic rotation or reversal, there is a sphere containing every such adjacency at cost
+\[
+ O\left(j+\sum_v\sum_{e\ni v} b_e\log(n_v/b_e)\right).
+\]
+The estimate is linear when the number of different neighbouring components is bounded, for arbitrary bundle multiplicities. For an arbitrary correspondence in a bundle one may additionally pay the size of the ordinary \(b_e\)-site port for its permutation. These costs are charged only within the individual bundles.
+
+Build a separate ball for each component with its sites on an input rim in their true cycle order. A marked arc closes that order to the component cycle along the unused side of the rim. Gather the sites destined for extra adjacencies by one stable binary partition, at cost linear in the original rim. Then stably partition those sites by their neighbouring component. A binary prefix code with word lengths at most \(1+\lceil\log_2(n_v/b_e)\rceil\) makes the total number of participating strands over these partitions at most \(2n_v+\sum_{e\ni v} b_e\log_2(n_v/b_e)\). At each internal node use a stable two-way relative port in the packet's own interval. The two child lists occupy consecutive intervals and the cost is linear in the packet size. Prepared layers add, and the recursion in disjoint packets charges no unrelated strands. The resulting boundary has one disjoint terminal disk per neighbour, with the sites of that bundle in the order inherited from the rim. The unselected sites retain their vertices and old edge roles.
+
+Join the corresponding disks of two component balls by a cylinder of parallel strands. A cyclic rotation can be realized by exchanging two consecutive packets and a reversal by a disk half-turn, all at cost \(O(b_e)\). A general bundle uses its own registered port here. All terminal diameters are identified in their actual strand orders. Since the macrograph is a forest, adjoining these cylinders joins separate balls successively along disks and leaves a ball in each connected component. Connect any remaining balls along private empty feet in a tree, then cone the final sphere boundary. Boundary transitions and closure cost linear in the total local meshes. Edge roles record which old shore each added adjacency belongs to. This gives an ordinary triangulated sphere containing the requested graph. [Stable partitions and rotations](matching-conjugator-cost.md) · [Prepared ports and additive composition](prepared-strands-for-composition-and-cabling.md)
+
 ## A single inscription before the damage locations are known
 
 There is also an exact decoder that uses only a combinatorial reading of \(H\) and an inscription chosen **before** surgery. Fix \(j,s\) and bounds \(u,v\le r\). Write \(n=j-s\) and

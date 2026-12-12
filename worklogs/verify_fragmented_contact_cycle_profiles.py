@@ -1,7 +1,7 @@
-"""Enumerate both banks and the actual forest bridges for even widths through eight."""
+"""Check the forest bridges, the rigid one-cycle template and its two bank orders."""
 
 from collections import Counter
-from itertools import permutations
+from itertools import permutations, product
 from math import factorial, prod
 
 
@@ -72,6 +72,53 @@ def check_matching(matching):
     return profile
 
 
+def one_cycle_orders(half_width, extra):
+    # Increasing names are the cyclic order within one shore of the fixed template.
+    width = 2 * half_width
+    paths = [tuple(range(2 * (extra + 1)))]
+    paths.extend((i, i + 1) for i in range(2 * (extra + 1), width, 2))
+    ears = {(2 * i + 1, 2 * i + 2) for i in range(extra)}
+    good = []
+    for ordered in permutations(paths):
+        before = len(good)
+        for directions in product((1, -1), repeat=len(paths)):
+            bank = tuple(x for path, step in zip(ordered, directions) for x in path[::step])
+            numerical_ears = set()
+            for pos in range(1, width - 1, 2):
+                a, b = bank[pos:pos + 2]
+                if a % 2 == 0:
+                    a, b = b, a
+                if a % 2 == 1 and b == (a + 1) % width:
+                    numerical_ears.add((a, b))
+            if numerical_ears == ears:
+                good.append(bank)
+        assert len(good) > before  # Every prescribed order has a good orientation.
+    assert 2 * len(good) >= 2 ** len(paths) * factorial(len(paths))
+    return good
+
+
+def one_cycle_assemblies(half_width, extra):
+    width = 2 * half_width
+    orders = one_cycle_orders(half_width, extra)
+    # x_i^1 mates to y_i^0, and x_i^0 mates to y_(i-1)^1.
+    mates = tuple((i - 1) % width for i in range(width))
+    seen = set()
+    for target in orders:
+        target_rank = {site: index for index, site in enumerate(target)}
+        for source in orders:
+            match = tuple(target_rank[mates[site]] for site in source)
+            source_ears = sum((match[i] ^ 1) == match[i + 1] for i in range(1, width - 1, 2))
+            inverse = [None] * width
+            for index, partner in enumerate(match):
+                inverse[partner] = index
+            target_ears = sum((inverse[i] ^ 1) == inverse[i + 1] for i in range(1, width - 1, 2))
+            assert source_ears == target_ears == extra
+            assert match not in seen
+            seen.add(match)
+    assert check_matching(next(iter(seen))) == (half_width,)
+    return len(seen)
+
+
 def main():
     for width in range(2, 9, 2):
         counts = Counter(
@@ -83,6 +130,8 @@ def main():
         moment = sum(width ** len(p) * count for p, count in counts.items())
         assert moment == 2 ** (width - 1) * factorial(width)
         print(f"j={width}: {dict(sorted(counts.items()))}")
+    assemblies = sum(one_cycle_assemblies(p, d) for p in range(2, 6) for d in range(1, p))
+    print(f"{assemblies} rigid single-cycle assemblies tested through ten sites per bank.")
 
 
 if __name__ == "__main__":
