@@ -1,7 +1,9 @@
 """Check the native contact probes and the variable-length directory on finite inputs."""
 
+from collections import defaultdict
 from fractions import Fraction
 from itertools import permutations, product
+from random import Random
 
 
 def identity(degree):
@@ -153,6 +155,75 @@ def check_directory(words):
     assert recovered == list(words)
 
 
+def check_uncoloured_inverse():
+    # Barycentric subdivision of the boundary of the 4-simplex.
+    faces = {}
+    flags = []
+    for order in permutations(range(5)):
+        flag = []
+        for rank in range(4):
+            face = frozenset(order[: rank + 1])
+            flag.append(faces.setdefault(face, len(faces)))
+        flags.append(tuple(flag))
+
+    mesh = set()
+    expected = {}
+    next_vertex = len(faces)
+    for i, flag in enumerate(flags):
+        tet = frozenset(flag)
+        record = i % 5
+        expected[tet] = (flag, record)
+        chain_order = list(flag)
+        for step in range(4 + record):
+            centre = next_vertex
+            next_vertex += 1
+            child = frozenset((tet - {chain_order[0]}) | {centre})
+            mesh.update(frozenset((tet - {v}) | {centre}) for v in tet if v != chain_order[0])
+            chain_order = [*chain_order[1:], centre]
+            tet = child
+        mesh.add(tet)
+
+    # Give the inverse only the uncoloured tetrahedron sets, with scrambled names.
+    shuffle = list(range(next_vertex))
+    Random(2026).shuffle(shuffle)
+    mesh = {frozenset(shuffle[v] for v in tet) for tet in mesh}
+    children = {}
+    while True:
+        stars = defaultdict(list)
+        for tet in mesh:
+            for v in tet:
+                stars[v].append(tet)
+        moves = []
+        for v, star in stars.items():
+            parent = frozenset().union(*star) - {v}
+            if len(parent) == 4:
+                assert len(star) == 4 and parent not in mesh
+                moves.append((parent, star))
+        if not moves:
+            break
+        for parent, star in moves:
+            mesh.difference_update(star)
+            mesh.add(parent)
+            children[parent] = star
+    assert len(mesh) == len(flags)
+    for tet, (flag, record) in expected.items():
+        current = frozenset(shuffle[v] for v in tet)
+        assert current in mesh
+        length = 0
+        omitted = []
+        while current in children:
+            length += 1
+            continuing = [c for c in children[current] if c in children]
+            if not continuing:
+                break
+            assert len(continuing) == 1
+            child = continuing[0]
+            omitted.append(next(iter(current - child)))
+            current = child
+        assert length == 4 + record
+        assert omitted[:3] == [shuffle[v] for v in flag[:3]]
+
+
 def check_rates():
     left, right = Fraction(2), Fraction(3)
     for _ in range(45):
@@ -182,6 +253,7 @@ if __name__ == "__main__":
         check_directory(pair)
     check_directory(("", "100000", "", "0111010011", "0", "1"))
     check_rates()
+    check_uncoloured_inverse()
     print(f"Decoded {count} permutation arrays, {sparse} address arrays,")
     print(f"and {len(words)**2 + 1} variable-length directories.")
-    print("All bridge deficits equal D-1 in the permutation arrays. Two-satellite rate bracket passed.")
+    print("Bridge deficits, two-satellite rate bracket and uncoloured stellar inverse passed.")
