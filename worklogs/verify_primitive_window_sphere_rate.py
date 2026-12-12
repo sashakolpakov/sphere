@@ -31,15 +31,15 @@ def verify_catalogues():
 
 
 
-def reassemble(primitive, weights):
+def reassemble(primitive, weights, *, cutoff=CUTOFF):
     """Expand B=H+24(x Φ_x−B Φ_B/2), S=1+12 Φ_B and A=(BS)(T), T=z S(T)²."""
-    b = [0] * (CUTOFF + 1)
+    b = [0] * (cutoff + 1)
     largest_arity = max(r for _, r in weights)
-    powers = {0: [1] + [0] * CUTOFF, 1: b}
+    powers = {0: [1] + [0] * cutoff, 1: b}
     for arity in range(2, largest_arity + 1):
         powers[arity] = b.copy()
     shift = b.copy()
-    for n in range(1, CUTOFF + 1):
+    for n in range(1, cutoff + 1):
         b[n] = primitive.get(n, 0) + sum(
             12 * (2 * k - r) * f * powers[r][n - k]
             for (k, r), f in weights.items() if k <= n)
@@ -49,37 +49,39 @@ def reassemble(primitive, weights):
                        for (k, r), f in weights.items() if k <= n)
 
     product = [b[n] + sum(b[i] * shift[n-i] for i in range(1, n))
-               for n in range(CUTOFF + 1)]
-    counts = [Fraction()] * (CUTOFF + 1)
-    power = [1] + [0] * CUTOFF
-    for j in range(CUTOFF // (min(k + r - 1 for k, r in weights)) + 1):
+               for n in range(cutoff + 1)]
+    counts = [Fraction()] * (cutoff + 1)
+    power = [1] + [0] * cutoff
+    for j in range(cutoff // (min(k + r - 1 for k, r in weights)) + 1):
         # Lagrange inversion gives [z^n] A = [x^(n-1)](BS)' S^(2n) / n.
-        for n in range(1, CUTOFF + 1):
+        for n in range(1, cutoff + 1):
             derivative = sum(i * product[i] * power[n-i] for i in range(1, n+1))
             counts[n] += Fraction(derivative * comb(2*n, j), n)
-        power = [sum(power[i] * shift[n-i] for i in range(n)) for n in range(CUTOFF + 1)]
+        power = [sum(power[i] * shift[n-i] for i in range(n)) for n in range(cutoff + 1)]
     return counts
 
 
-def calibrated_stock(weights, floors):
-    """Compute a signed inverse whose polynomial minorizes H on the test interval."""
-    assert CUTOFF < 2 * FIRST_UNKNOWN + min(k for k, r in weights if r >= 2)
+def calibrated_stock(weights, floors, *, assembly=reassemble, cutoff=CUTOFF,
+                     endpoint=ENDPOINT, nonnegative=False):
+    """Minorize primitive mass on the interval using a triangular inventory matrix."""
+    assert cutoff < 2 * FIRST_UNKNOWN + min(k for k, r in weights if r >= 2)
     primitive = {}
     for n in range(1, FIRST_UNKNOWN):
-        primitive[n] = floors[n] - reassemble(primitive, weights)[n]
+        primitive[n] = floors[n] - assembly(primitive, weights, cutoff=cutoff)[n]
         assert primitive[n] >= 0
 
-    baseline = reassemble(primitive, weights)
+    baseline = assembly(primitive, weights, cutoff=cutoff)
     calibrated = primitive.copy()
     columns = {}
-    for i in range(FIRST_UNKNOWN, CUTOFF + 1):
-        augmented = reassemble(primitive | {i: 1}, weights)
+    for i in range(FIRST_UNKNOWN, cutoff + 1):
+        augmented = assembly(primitive | {i: 1}, weights, cutoff=cutoff)
         column = [u-v for u, v in zip(augmented, baseline)]
         assert not any(column[:i]) and column[i] == 1 and min(column) >= 0
-        assert sum(column[n] * ENDPOINT**(n-i) for n in range(i+1, CUTOFF+1)) < 1
+        assert sum(column[n] * endpoint**(n-i) for n in range(i+1, cutoff+1)) < 1
         # Forward substitution in C. These are not individual primitive counts.
         observed = max(0, floors[i] - baseline[i])
-        calibrated[i] = observed - sum(col[i] * calibrated[j] for j, col in columns.items())
+        residual = observed - sum(col[i] * calibrated[j] for j, col in columns.items())
+        calibrated[i] = max(0, residual) if nonnegative else residual
         columns[i] = column
     return calibrated
 

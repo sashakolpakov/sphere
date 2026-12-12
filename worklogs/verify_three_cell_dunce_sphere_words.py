@@ -129,6 +129,22 @@ def main():
             for frame in permutations(IDENTITY):
                 stock.setdefault(key(tri, tet.index(), frame), tri.countVertices())
     donors = list(stock)
+    clean_keys = set()
+    for raw in donors:
+        ball, entry = prepare(raw)
+        faces = [face for face in ball.triangles() if face.isBoundary()]
+        rim_edges = {face.edge(j).index() for face in faces for j in range(3)}
+        assert len(rim_edges) == 3 and all(
+            f.isBoundary() or any(f.edge(j).index() not in rim_edges for j in range(3))
+            for f in ball.triangles())
+        assert apex(ball.tetrahedron(entry), 1) == 0
+        signature = ball.isoSig()
+        standard = R.Triangulation3.fromIsoSig(signature)
+        frame = (0, 2, 3, 1)
+        flag = min((p.simpImage(entry), coords(p.facetPerm(entry), frame))
+                   for p in ball.findAllIsomorphisms(standard))
+        clean_keys.add((signature, flag))
+    assert len(clean_keys) == len(donors)
     rng = Random(128)
     roots = tuple(permutations(IDENTITY))
     fixtures = [([donor], [0], root) for donor in donors for root in roots]
@@ -145,7 +161,8 @@ def main():
         p = tri.randomiseLabelling(False)
         actual = decode(tri, p.simpImage(start), coords(p.facetPerm(start), frame))
         assert actual == (inputs, bits, root)
-    print(f"{len(stock)} flagged donor types; {len(fixtures)} complete sphere-word round trips.")
+    print(f"{len(clean_keys)} distinct clean folded-ball images; "
+          f"{len(fixtures)} complete sphere-word round trips.")
 
 
 if __name__ == "__main__":
