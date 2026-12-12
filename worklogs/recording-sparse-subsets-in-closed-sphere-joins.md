@@ -29,4 +29,12 @@ Write \(q_N\) for the number of these fully flagged sphere isomorphism types of 
 \]
 Indeed the \(k\)th binomial term accounts for the subset, the two orientations per join and each sequence of left donors with their choices. For a given \(k\) there is just one decoding depth, even when all the sizes vary. An output of size \(N\) admits at most \(1+\lfloor(N-1)/9\rfloor\) candidate depths, since every layer costs at least nine tetrahedra. If one forgets the final flag, the additional loss at size \(N\) is at most \(24N\) for the whole record.
 
-The construction spends eight cells per join in addition to the donor stock. Its right-side record is an arbitrary subset of \(d\) named incidences, with at most \(2^d\) possible readings. Here \(d\le6n\). It is the membership information that survives, with a deterministic order induced by the cuts. For a factorial matching the order carries additional information. In the [fixed-knot construction](positive-genus-sphere-covers-of-one-fixed-hyperbolic-knot.md), preserving a positive fraction of \(\log(j!)\) at \(j\asymp N\log^*N/\log N\) allows a total marking budget \(O(N)\), or \(O(\log j/\log^*j)\) tetrahedra per matched pair on average. The subset recording theorem accounts for its geometry exactly but does not supply that matching readout.
+The construction spends eight cells per join in addition to the donor stock. Its right-side record is an arbitrary subset of \(d\) named incidences, with at most \(2^d\) possible readings. Here \(d\le6n\). It is the membership information that survives, with a deterministic order induced by the cuts. For a factorial matching the order carries additional information. In the [fixed-knot construction](positive-genus-sphere-covers-of-one-fixed-hyperbolic-knot.md), preserving a positive fraction of \(\log(j!)\) at \(j\asymp N\log^*N/\log N\) allows a total marking budget \(O(N)\), or \(O(\log j/\log^*j)\) tetrahedra per matched pair on average.
+
+At precisely this density the membership record on any single right donor of size at most \(N\) has
+\[
+ \log\binom dj \ \le\ j\log(6eN/j)
+   = O\!\left(N\frac{\log^*N\,\log\log N}{\log N}\right)
+   =o(N)
+\]
+when \(j\le d\). The \(j\) extra orientation bits have the same sublinear bound. The missing information is the matching order on the chosen sites, which has \(\log(j!)=\Theta(N\log^*N)\) at this density. The count here concerns a fixed original donor and its subset choices; the generating-function inequality also counts the independent left donors.
