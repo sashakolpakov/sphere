@@ -23,6 +23,12 @@ There is a geometric version that restores even the suffixes. Group the two bank
 \]
 tetrahedra. One auxiliary tree in the graph exterior collects the ends by hub. A permutation tangle reorders the hub packets, with all its strands cabled at once, then each packet receives its local order. Thus the full registration overhead is already \(o(j\log j/\log^*j)\). It would suffice to place the unnamed incidence graphs in spheres at the larger budget on a family with \(\Omega(j\log j)\) log multiplicity. [Hub construction, inverse and cost](unordered-contact-blocks-to-a-physical-permutation-tangle.md)
 
+### Applying the two probes directly to the original knot contacts
+
+Take \(j=p^2\) with \(p\) a power of two. Index the leaves of both original prefix trees by two consecutive equal-length binary strings \((i,a)\), each giving an integer below \(p\). Require the matching to preserve its first string. On each row give the first \(k\) suffixes any distinct partners and match the remaining source suffixes to the unused targets in increasing order. The \((p!/(p-k)!)^p\) resulting inputs are genuine full matchings of the original fixed-knot banks. Knowing the \(pk\) selected targets determines every original pair.
+
+The [two-probe construction](two-lifted-probe-loops-for-independent-contact-permutations.md#one-handle-per-recorded-contact-including-sparse-arbitrary-addresses) retains all these values in a sphere Heegaard handlebody of genus \(pk\) with an \(O(j)\)-tetrahedron chart. At \(k=p\) this stores \(p\log(p!)=(\tfrac12+o(1))j\log j\) nats of the original matching choice. It can therefore spend \(O(j\log j/\log^*j)\) total tetrahedra on its exterior and still meet the iterated-log budget. At \(k=\lceil p\log^*p/\log p\rceil\) it stores \(\Omega(j\log^*j)\) nats and can spend \(O(j)\) tetrahedra in total. A fixed flagged join with the cut-and-capped knot sphere costs an additional \(O(j)\). Both conclusions require a compatible closed mesh of the record at the indicated size. The current unconditional closed construction costs \(O(p[p+k\log(2+k)])\).
+
 ## What has been built at these budgets
 
 * A fixed link supplies \(k\) distinguishable positions for one extra covering sheet. Reuse the same meridian cycle \(r\) times. All \(k^{r-1}\) phase words give genuine sphere covers of degree \(k+r\). A sphere of \(O(k+r\log(2+k))\) tetrahedra recovers their exact monodromy. [Local topology, phases and marking](meridian-phases-in-sphere-covers-of-connected-sum-knots.md#a-single-nonsplit-two-component-link-gives-every-clock-length)
