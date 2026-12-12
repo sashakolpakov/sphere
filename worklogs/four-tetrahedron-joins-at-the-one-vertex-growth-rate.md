@@ -1,0 +1,62 @@
+# A four-tetrahedron join that stays in the one-vertex sphere count
+
+Write \(a_n\) for the number of one-vertex sphere triangulations with a full tetrahedron flag and \(A(z)=\sum_{n\ge1}a_nz^n\). A one-vertex sphere of size \(m\) can be inserted into **any raw physical face** of a one-vertex sphere for a cost of \(m+4\) tetrahedra. The output still has one vertex. A rooted output of size \(N\) has at most \(\lfloor(N-1)/(m+4)\rfloor\) possible inserted regions of that size. For mixed sizes we prove below that each possible region has at least five tetrahedra exclusive to it. Thus even one fixed parent face can receive an ordered list of unequal children with a controlled inverse.
+
+Combined with the six-tetrahedron tree inventory, the one-vertex coefficient inequalities give the certified unrestricted bound \(\lim S_N^{1/N}>9.8503547747\), up from \(9.40949348\) before these two constructions. The six-tetrahedron construction alone gives \(9.4925364182\). With \(z=1/9.8503547747\) the four evaluation points are \(0.4689190787+j(0.0000003)\) for \(j=-2,-1,1,2\); the outward rational secants leave a uniform positive margin above \(2.42\times10^{-11}\). This proves a finite numerical lower bound. A family with unbounded rate remains open.
+
+The construction uses the known two-pillow port on the child. The saving is that the parent's original face accepts the child directly, including when the face is folded. A dual two-edge cut and the child's restored boundary now supply the inverse. The earlier one-vertex tree join prepares both ends and uses two arches, for a cost of ten tetrahedra per edge. [Two-pillow preparation](two-pillows-for-flagged-sphere-words.md) · [Ten-tetrahedron return](one-vertex-return-for-independent-face-trees.md) · [Native four-tetrahedron verifier](verify_one_vertex_four_tetrahedron_join.py)
+
+## Preparation and recovery
+
+In the parameter face \(ABC\) named by the child's flag, insert a pillow with fresh centre \(p\), consisting of a pair of cones over \(ABC\). In its internal face \(pAB\) insert a pillow with fresh centre \(q\). Open the internal face \(qpA\), whose three vertices are distinct. The result is a ball with two triangular boundary faces. Its three boundary vertices account for **all** its vertices, since \(A\) is the sole old child vertex. In the isolated ball the respective corner degrees of \(q,p,A\) are \(2,4,4m+10\). These distinguish the three boundary positions. From the incoming bank one reverses the two pillows in order, recovering the original flagged child with its formal corner order.
+
+At a parent face choose the bank convention from the parent flag and any of the six bijections of the three boundary positions to its parameter corners. Attach the two banks, using the original face gluing for the far bank. Attaching the ball first to one face of an isolated parent tetrahedron gives a ball with the same four parametrized boundary faces. Reinstating the outside gluings proves sphere preservation, including self-adjacencies. All three boundary vertices become the old parent vertex, so the result has one vertex and all old parent tetrahedra survive. Repeat at any number of sites, with an arbitrary order at each site.
+
+Call a *candidate* a connected set of tetrahedra disjoint from the flagged tetrahedron which, on cutting its two outside pairings, is an actual prepared child ball as above, with connected exterior. Each planted child is a candidate. The child dual with its chosen old face edge removed remains connected, since a connected graph with all vertex degrees even has no bridge. The same argument on the parent shows the exterior is connected even for several consecutive insertions on one face. Given the selected candidate sets, recover all parent face maps by passing from one bank to the other through each isolated ball with the boundary positions matched. This traces each list from one old parameter face to its mate. Restoring the flagged parent selects the incoming bank at each face and therefore recovers every child flag, the six-way choices and their order.
+
+## Why the candidate regions are nested or disjoint
+
+The two outer tetrahedra of a prepared ball, those with the new \(q\) centre, are distinct and share two direct dual edges. A rooted-away shore of this kind cannot cross a second rooted-away candidate. Indeed, if two shores cross, their common part, their two differences and the component set outside their union are all nonempty. Each of the four regions has at least two outgoing edges in the connected even dual. The two cuts together have size four, so every region has exactly two outgoing edges and there are no edges crossing both cuts. The quotient on the four regions is a four-cycle. The two inside endpoints of the first cut would lie in two different regions joined by just one edge, in contradiction to their two direct edges. This proves laminarity, i.e. any two candidates are disjoint or one contains the other. Distinct candidates of equal size are disjoint.
+
+Four tetrahedra are private to each candidate in this inclusion forest. Its two \(q\)-tetrahedra cannot be separated by a two-edge cut, since they have a third path through the two \(p\)-tetrahedra. The two \(p\)-tetrahedra also have a third path through the connected old child. A proper subcandidate therefore cannot touch the \(q\)-pair. Containing it would use both exits to the exterior and leave no cut edge for the omitted part of the connected candidate. Containing the \(p\)-pair without the \(q\)-pair uses up both edges from \(p\) to \(q\). The subcandidate would have to be the old child with just the first pillow slit at \(pAB\). That isolated subtable has only two true vertices. The two surviving side gluings \(pAC,pBC\) still match all three old corner positions between the banks, even on a folded face. Its boundary therefore cannot be that of an actual prepared ball. Every proper subcandidate is contained in the old child tetrahedra.
+
+At least **one old tetrahedron** is private as well. Suppose the maximal proper subcandidates covered the old child. Open that old child at its entry face by removing its dual edge. It remains connected and has two outside face occurrences. Each subcandidate has two boundary face occurrences. Contract them individually in the opened child. The resulting connected graph with two external ends and two ports per node is a path, including the possible single node. Its successive two-triangle balls are glued along single triangular boundary faces. Their union is a ball whose two boundary faces still have exactly three distinct vertices and the same three rim edges. Restoring the old entry pairing glues these two faces together. To produce the one vertex of the old child, this gluing must act as a three-cycle on their three rim vertices. The quotient of the subdivided ball has a CW description with one boundary vertex, one boundary edge, one triangular two-cell whose boundary goes three times around the edge, and one three-cell. Its fundamental group is therefore \(\mathbb Z/3\), contradicting the topology of the old sphere. This proves the fifth private tetrahedron. The flagged root is outside all candidates. Hence there are at most \(\lfloor(N-1)/5\rfloor\) candidates altogether, and strict containment increases size by at least five.
+
+There is more private volume when the old child has a four-edge-connected dual. Removing its one selected dual edge leaves all its tetrahedra inseparable by a two-edge cut. A proper subcandidate would consequently consist of the entire old child alone. For an old dual on at least three vertices its exit endpoints cannot share two remaining direct dual edges. Together with the removed edge those would give three parallel edges and a cut of size two about their endpoints, or the endpoints of the removed edge agree and are not a distinct pair. Old sizes one and two cannot themselves be candidate shores since a candidate has at least five tetrahedra. Thus a four-edge-connected child has all \(m+4\) tetrahedra private.
+
+## Native inequalities at fixed and mixed sizes
+
+Take \(k\ge1\) children of the same size \(m\), put \(d=m+4\) and \(N=n+kd\). Distributing the \(k\) ordered inputs into \(2n\) parent face lists has \(\binom{2n+k-1}{k}\) possibilities. The inverse only needs to select \(k\) disjoint equal-size candidates. Thus
+\[
+ a_N\binom{\lfloor(N-1)/d\rfloor}{k}
+       \ \ge\ a_n\binom{2n+k-1}{k}(6a_m)^k .                    \tag{1}
+\]
+For \(n\le d\) the denominator is one, even for arbitrarily many children.
+
+There is a stronger mixed-size version. For \(j\ge1\), set \(A_j(z)=\sum_{m=j}^{j+4}a_mz^m\). In this five-size interval two candidates cannot be nested. For all \(N,k\) where the left-hand binomial is nonzero,
+\[
+ a_N\binom{\lfloor(N-1)/(j+4)\rfloor}{k}
+ \ \ge\sum_{n\ge1}a_n\binom{2n+k-1}{k}6^k
+               [z^{N-n-4k}]A_j(z)^k .                            \tag{2}
+\]
+The rooted parent flag is kept in each construction. For fixed selected candidates in the output their volumes determine \(n\), so the sum introduces no new ambiguity. The same inequality holds for the *entire* series \(A\) with \(\binom{\lfloor(N-1)/5\rfloor}{k}\) on the left, since the total candidate count is bounded by the five private chambers per candidate. The selected insertions in a genuine reading remain disjoint even when other candidates in the output are nested.
+
+These give pressure estimates at the one-vertex radius \(R_1\) itself. With \(q_m\) the four-edge-connected portion of \(a_m\), the exclusive volumes give
+\[
+ 12\sum_{m\ge1}\bigl(5a_m+(m-1)q_m\bigr)R_1^{m+4}\le1
+                        \qquad (R_1>0).                          \tag{3}
+\]
+Indeed at a single insertion site a fully flagged parent has \(2n\) choices of site and six corner orders for each possible flagged child. Summing these inputs times their private volume at output \(N\) costs at most \((N-1)a_N\). Multiply by \(z^N\), sum for \(0<z<R_1\), and cancel the common factor \(zA'(z)\) using \((N-1)a_N\le Na_N\). Monotone convergence gives (3). For a five-size window the full private-volume estimate for that window alone is
+\[
+          12\sum_{m=j}^{j+4}(m+4)a_m R_1^{m+4}\le1,              \tag{4}
+\]
+since those actual shores are disjoint. These estimates sum over distinct inputs before taking roots. They are sufficient tests for improving any proposed finite growth rate through a finite witness. The numerical calculation uses the coefficient inequalities (1)–(2) with the one-vertex stock through size 75, before applying the unrestricted tree substitutions. [Exact calculation](verify_six_tetrahedron_face_joins.py) · [Unrestricted tree and vertex-weight inequalities](stacking-six-tetrahedron-joins-on-all-sphere-faces.md)
+
+## Two-vertex inputs from positive diagrams
+
+There is a direct transfer for the two-vertex spheres supplied by positive Heegaard diagrams. Let \(e_m\) count all fully flagged two-vertex spheres for which the first two corners \(A,B\) of the flagged face represent different true vertices. Insert **one** pillow in \(ABC\) and slit its face \(pAB\). All three vertices of the ball are on the boundary. The centre \(p\) has corner degree two, whereas each of \(A,B\) gains at least two corners in addition to its original degree. Thus \(p\) is distinguished. Choose one of the three formal host corners as its image. Send \(A,B\) to the other two in the order fixed by the host flag. These three assignments and the incoming bank recover the original full child flag even if \(A,B\) have equal degrees. The two exit tetrahedra share two remaining direct edges, so the same equal-size disjointness proof applies. Hence for \(d=m+2\), \(N=n+kd\),
+\[
+   a_N\binom{\lfloor(N-1)/d\rfloor}{k}\ \ge\
+                a_n\binom{2n+k-1}{k}(3e_m)^k.
+\]
+Every complete positive sphere diagram gives a table with two corners at each true vertex in every tetrahedron and therefore provides eligible flags. At most eight unmarked oriented positive diagram readings give one such table. A stock of \(P_m\) inequivalent positive permutation pairs satisfying the sphere condition consequently gives \(e_m\ge P_m/8\). This brings those subgroup classes directly into the **one-vertex** inequality with only two tetrahedra per inserted piece. The numerical certificate above uses (1)–(2). [Positive permutation pairs and the sphere inverse](recovering-heegaard-diagrams-from-two-vertex-spheres.md)
