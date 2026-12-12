@@ -39,6 +39,39 @@ def remote(tri, cells, target):
     return result
 
 
+def ordered_remote_sites(tri, anchor, choices, *, from_anchor_bank=False):
+    """Walk the physical edge link using formal triangle sides, including folded faces."""
+    i, f, a, b = anchor
+    target = edge(tri.tetrahedron(i), a, b)
+    by_site = {}
+
+    def site_key(ref):
+        face, side = formal_site(tri, ref)
+        return face.index(), side
+
+    for emb in target.embeddings():
+        tet = emb.simplex()
+        u, v = R.Edge3.edgeVertex[emb.face()]
+        refs = [(tet.index(), h, u, v) for h in range(4) if h not in (u, v)]
+        for left, right in (refs, refs[::-1]):
+            by_site.setdefault(site_key(left), []).append((left, site_key(right)))
+
+    labels = {site_key(ref): ref for ref in choices}
+    start = site_key(anchor)
+    first, cursor = (next(item for item in by_site[start] if item[0][0] == anchor[0])
+                     if from_anchor_bank else min(by_site[start]))
+    previous = first[0], frozenset(first[2:])
+    result = []
+    while cursor != start:
+        if cursor in labels:
+            result.append(labels[cursor])
+        ref, cursor = next((ref, nxt) for ref, nxt in by_site[cursor]
+                           if (ref[0], frozenset(ref[2:])) != previous)
+        previous = ref[0], frozenset(ref[2:])
+    assert len(result) == len(choices)
+    return result
+
+
 def repair(parent, child, rng):
     raw = key(child, rng.randrange(child.size()), rng.choice(list(permutations(IDENTITY))))
     joined, first = join(parent, (rng.randrange(parent.size()), rng.randrange(4)), raw, rng.choice(ORDERS))
@@ -67,11 +100,28 @@ def repair(parent, child, rng):
     interior = next(f for f in range(4) if f not in (i, j, incoming))
     assert {first_new.index(), first_new.adjacentTetrahedron(interior).index()} == {start, start + 1}
     anchor = first_new.index(), interior, i, j
+    ordered = ordered_remote_sites(tri, anchor, right_options)
     assert tri.move02(*formal_site(tri, anchor), *formal_site(tri, opened_right))
     assert tri.size() == parent.size() + child.size() + 8
     assert tri.isValid() and tri.isClosed() and tri.countVertices() == 1 and tri.isSphere()
     assert len(cuts(tri)) == 0
     repaired = Triangulation3(tri)
+    flags = set()
+    daughters = []
+    for last_index in (start + 2, start + 3):
+        terminal = tri.tetrahedron(last_index)
+        internal = [f for f in range(4) if terminal.adjacentTetrahedron(f).index() in (start + 2, start + 3)]
+        gate_face = next(f for f in range(4) if terminal.adjacentTetrahedron(f).index() in (start, start + 1))
+        assert len(internal) == 2 and gate_face not in internal
+        daughters.append(edge(terminal, *internal).index())
+        for u, v in (internal, internal[::-1]):
+            w = next(x for x in range(4) if x not in (u, v, gate_face))
+            flags.add(key(tri, last_index, (u, v, w, gate_face)))
+    assert len(flags) == 4 and len(set(daughters)) == 2
+    position = ordered.index(opened_right)
+    for part in (ordered[:position], ordered[position + 1:]):
+        inherited = {edge(tri.tetrahedron(i), a, b).index() for i, f, a, b in part}
+        assert len(inherited) <= 1 and inherited <= set(daughters)
 
     # Root at the marked bank of the terminal lune, then discard all construction indices.
     tet = tri.tetrahedron(anchor[0])
