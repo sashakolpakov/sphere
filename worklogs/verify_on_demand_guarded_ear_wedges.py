@@ -236,6 +236,22 @@ def subdivide(tri, names, pair, tag):
     return tri, names
 
 
+def fill_row(tri, names, rim, schedule, row, *, short_target=False, spacing=1):
+    pair = schedule[row]
+    tri, names = switch_private_arcs(tri, names, pair)
+    front = front_slope(
+        tri, names, rim, schedule, row, short_target=short_target, spacing=spacing
+    )
+    names, centre = fill(tri, names, front, True)
+    names[f"centre{row}"] = centre
+    names[f"h{row}"] = names["middle"]
+    rear = next(
+        routes(tri, dict(names, t=names["v"]), ("middle", private_site(pair[0])[1]))
+    )
+    names, _ = fill(tri, names, rear, False)
+    return tri, names, len(front)
+
+
 def construct(order, other=None, *, wedges=True, spacing=1, archive_passive=True):
     assert spacing >= 1
     total = (3 if other is None else 4) * len(order) * spacing
@@ -250,17 +266,9 @@ def construct(order, other=None, *, wedges=True, spacing=1, archive_passive=True
             assert slot not in archived
             names = activate(tri, names, rim, slot, total, wedges)
             archived.add(slot)
-        tri, names = switch_private_arcs(tri, names, pair)
-        front = front_slope(
+        tri, names, length = fill_row(
             tri, names, rim, schedule, row, short_target=other is not None, spacing=spacing
         )
-        names, centre = fill(tri, names, front, True)
-        names[f"centre{row}"] = centre
-        names[f"h{row}"] = names["middle"]
-        rear = next(
-            routes(tri, dict(names, t=names["v"]), ("middle", private_site(pair[0])[1]))
-        )
-        names, _ = fill(tri, names, rear, False)
         spokes = marked_spokes(tri, names, rim)
         tips = [rim.index(private_site(s)[1]) for s in pair]
         assert (
@@ -271,7 +279,7 @@ def construct(order, other=None, *, wedges=True, spacing=1, archive_passive=True
         compact = R.Triangulation3(tri)
         compact.simplify()
         assert compact.isSphere()
-        lengths.append(len(front))
+        lengths.append(length)
 
     before = tri.size()
     if wedges and archive_passive:

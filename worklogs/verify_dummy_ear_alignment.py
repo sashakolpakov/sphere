@@ -22,7 +22,7 @@ def flip(tri, names, side, opposite):
     return moved
 
 
-def print_midpoint(tri, names, slot, row, total):
+def print_to_dummy(tri, names, slot, row, total):
     left, _, right = private_site(slot)
     e, d, h = f"q{slot}", f"q{(slot - 1) % total}", f"h{row}"
     for side, opposite in (
@@ -32,6 +32,12 @@ def print_midpoint(tri, names, slot, row, total):
     ):
         names = flip(tri, names, side, opposite)
     assert len(true_edges(tri, names[h], names[d])) == 1
+    return names
+
+
+def print_midpoint(tri, names, slot, row, total):
+    names = print_to_dummy(tri, names, slot, row, total)
+    d, h = f"q{(slot - 1) % total}", f"h{row}"
     (axis,) = true_edges(tri, names["u"], names[d])
     directions = [
         em.simplex().vertex(em.vertices()[2]).index() for em in axis.embeddings()
