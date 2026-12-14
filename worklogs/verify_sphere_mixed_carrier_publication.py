@@ -70,6 +70,53 @@ def routes(tri, pole, endpoint, live):
             for i, a in tips.items() for j, b in tips.items() if i != j}
 
 
+def interval_star(tri, flag):
+    i, (q, g, tip, guard) = flag
+    tet = tri.tetrahedron(i)
+    edge = tet.edge(tip, guard)
+    cells, ring = set(), {}
+    for emb in edge.embeddings():
+        cell, p = emb.simplex(), emb.vertices()
+        endpoints = frozenset(cell.vertex(p[j]).index() for j in (2, 3))
+        assert len(endpoints) == 2 and endpoints not in ring
+        ring[endpoints] = cell.edge(p[2], p[3]).index()
+        cells.add(cell.index())
+    assert edge.degree() == len(cells) == len(ring) == 5
+    assert len(set().union(*ring)) == 5
+    assert len({edge.vertex(j).index() for j in (0, 1)} - set().union(*ring)) == 2
+    assert ring[frozenset(tet.vertex(j).index() for j in (q, g))] == tet.edge(q, g).index()
+    return cells, ring
+
+
+def check_cut_misses_intervals(tri, live, cut):
+    intervals = {tri.tetrahedron(i).edge(c[2], c[3]).index() for i, c in live.values()}
+    assert all(face.edge(j).index() not in intervals for face in cut for j in range(3))
+
+
+def check_interval_extensions(tri, live, pole, endpoint, register, expected_cells):
+    # A new station sees exactly the qX edge opposite its subdivided interval.
+    # Verify the middle face for those specific directions, independent of the
+    # potentially larger route sets at the two original interval endpoints.
+    qx = {}
+    wv = tri.tetrahedron(register[0]).edge(*register[1][:2])
+    wv_ends = frozenset(wv.vertex(j).index() for j in (0, 1))
+    for station_number, flag in live.items():
+        cells, ring = interval_star(tri, flag)
+        assert cells == expected_cells[station_number] and ring[wv_ends] == wv.index()
+        qx[station_number] = ring[frozenset((pole, endpoint))]
+    faces = defaultdict(set)
+    for tri_face in tri.triangles():
+        verts = [tri_face.vertex(j).index() for j in range(3)]
+        if sorted(verts) != sorted((pole, endpoint, endpoint)):
+            continue
+        vertex = verts.index(pole)
+        rays = frozenset(tri_face.edge(j).index() for j in range(3) if j != vertex)
+        faces[rays].add(tri_face.edge(vertex).index())
+    for i in (9, 10, 11):
+        for j in (13, 20, 23):
+            assert faces[frozenset((qx[i], qx[j]))] == ({249, 255} if j == 20 else {249})
+
+
 def verify():
     path = Path(__file__).with_name("fixtures") / "mixed-carrier-before-publication.json"
     data = json.loads(path.read_text())
@@ -81,6 +128,8 @@ def verify():
     assert len(guards) == len(set(guards)) == data["stations"]
     live = {int(i): (v[0], tuple(v[1])) for i, v in data["live_stations"].items()}
     pole = tri.tetrahedron(live[9][0]).vertex(live[9][1][0]).index()
+    columns = {j: interval_star(tri, flag)[0] for j, flag in live.items()}
+    assert len(set().union(*columns.values())) == sum(map(len, columns.values()))
     flags = data["stamped_faces"]
     endpoint = tri.tetrahedron(flags[0][0]).vertex(flags[0][1][0]).index()
     stamp = tri.tetrahedron(flags[0][0]).vertex(flags[0][1][2]).index()
@@ -95,17 +144,20 @@ def verify():
     occurrences = [[(em.simplex().index(), em.vertices()[0], em.vertices()[1])
                     for em in tri.edge(edge).embeddings()] for edge in old_axes]
 
+    check_cut_misses_intervals(tri, live, [tri.tetrahedron(i).triangle(c[3]) for i, c in flags])
     mixed_pillow(tri, flags)
     stitch = (n, 2, 3)
     assert tri.tetrahedron(n).edge(2, 3).degree() == 2
     assert tri.isValid() and tri.isOrientable()
     assert [v.linkEulerChar() for v in tri.vertices() if v.linkEulerChar() != 2] == [-2]
+    check_cut_misses_intervals(tri, live, [tri.triangle(i) for i in data["publication_faces"]])
     fold_bigon(tri, data["publication_faces"], pole, endpoint)
     assert len({tri.tetrahedron(n).vertex(j).index() for j in (2, 3)}) == 2
 
     for trace, expected in ((data["first_cap"], [0]), (data["second_cap"], [])):
         assert all(ends(tri, flag)[1] == ends(tri, trace[(j + 1) % len(trace)])[0]
                    for j, flag in enumerate(trace))
+        check_cut_misses_intervals(tri, live, [tri.tetrahedron(i).triangle(f) for i, f, _ in trace])
         fill_cycle(tri, trace)
         assert [v.linkEulerChar() for v in tri.vertices() if v.linkEulerChar() != 2] == expected
     assert tri.isValid() and tri.isClosed() and tri.isOrientable() and tri.isConnected()
@@ -129,6 +181,7 @@ def verify():
     receipts = {t: [e for e, w in words.items() if guards[t-1] in w and guards[t] in w]
                 for t in data["target_stations"]}
     assert receipts == {18: [249], 14: [249]}
+    check_interval_extensions(tri, live, pole, endpoint, guard_rail, columns)
     available = routes(tri, pole, endpoint, live)
     remaining = {(i, j): available[i, j] for i in (9, 10, 11) for j in (13, 20, 23)}
     assert all(carriers == ([249, 255] if j == 20 else [249])
