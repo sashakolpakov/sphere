@@ -97,10 +97,10 @@ def fix_duplicate(T, v, avoid=None, prefer=None, except_ids=()):
     return None
 
 
-def recontract(T, v, u, p, n):
+def recontract(T, v, u, p, n, *, region=None):
     """Re-cone the downstream ball from p and flatten its fresh pn bipyramid."""
     flag = {t.index(): [t.vertex(k).index() for k in range(4)] for t in T.tetrahedra()}
-    ids = {i for i, vs in flag.items() if v in vs and u not in vs}
+    ids = region if region is not None else {i for i, vs in flag.items() if v in vs and u not in vs}
     N = R.Triangulation3()
     keep = {}
     pool = defaultdict(list)
@@ -357,12 +357,14 @@ def sew_disks(old, donor, D, E, bank_sign=-1):
     return N
 
 
-def splice(old, donor, s, *, search_bypass=True, via_tip=False, bank_sign=-1):
+def splice(old, donor, s, *, search_bypass=True, via_tip=False, bank_sign=-1, include_abh=True):
     """Exchange the two disk banks using their full oriented face maps."""
     T, I = old
     A, J = donor
     assert bank_sign in (-1, 1)
     disk_finder = partial(finddisk, via_tip=True) if via_tip else finddisk
+    if not include_abh:
+        disk_finder = partial(disk_finder, include_abh=False)
     D = disk_finder(T, I, s)
     E = disk_finder(A, J, "don")
     routes = [route(T, I, s, D), route(A, J, "don", E)] if search_bypass else [(), ()]

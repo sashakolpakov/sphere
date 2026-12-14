@@ -86,12 +86,12 @@ def native_repairs(tri, vertices, max_flips):
     yield from visit(tri, vertices, max_flips)
 
 
-def opened(state, site, age, sign):
+def opened(state, site, age, sign, *, include_abh=True):
     host = use_page(state, site)
     donor = use_page(stock(["D", "don", "E"], age), "don")
     donor[1]["tip"] = donor[1]["tail"]
     tri, vertices, _, _, _ = splice(
-        host, donor, site, via_tip=True, search_bypass=False, bank_sign=sign
+        host, donor, site, via_tip=True, search_bypass=False, bank_sign=sign, include_abh=include_abh
     )
     flags = {i: [(i, range(4))] for i in range(host[0].size())}
     old = images(host[0], tri, flags)

@@ -83,10 +83,12 @@ def flip_flag(state):
     return flag.simplex().index(), flag.face()
 
 
-def write(state, site, age, host_flip):
+def write(state, site, age, host_flip, *, include_abh=True, bank_sign=-1):
     host = use_page(state, site)
     donor = use_page(stock(["D", "don", "E"], age), "don")
-    tri, vertices, _, flip, _ = splice(host, donor, site, search_bypass=False)
+    tri, vertices, _, flip, _ = splice(
+        host, donor, site, search_bypass=False, include_abh=include_abh, bank_sign=bank_sign
+    )
     if host_flip:
         flip = flip_flag(host)
     donor_map = images(
