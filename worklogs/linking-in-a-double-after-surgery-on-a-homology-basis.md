@@ -26,3 +26,16 @@ There is a separate criterion when \(E\) is a handlebody. Suppose there is a com
 ## The counting test for one signed cycle
 
 For a permutation of \(1,\ldots,b\), let \(d_v\) be the number of smaller values appearing after \(v\). Given its position in the numerical ordering, each \(d_v\) can be read independently. The full vector determines the permutation by inserting \(v=1,\ldots,b\) in turn with exactly \(d_v\) earlier-inserted values to its right. Thus one signed cycle and \(b\) numerically ordered marked components suffice if the corrected pairings recover these integers. A fixed palette recording an oriented integral chain of total multiplicity \(w\) in a triangulation of size \(N\) costs at most \(\exp(O(N+w))\) choices, by distributing the positive and negative occurrences among the oriented edges. The counting gain requires a family for which the corrected readout survives in sphere triangulations of size and marking cost \(o(b\log b)\).
+
+## Splitting the surgeries between the two copies
+
+Partition the basis into two sets of indices \(C,D\). Put the \(C\) surgeries in the front copy and the \(D\) surgeries in the back copy. Assume the sublink within each copy can be moved simultaneously onto the corresponding boundary meridians of the original complementary handlebody, with their surface framings. These curves form one complete disjoint system on the common boundary. Pushing them to the boundary from their respective sides and compressing therefore gives a sphere by the two-ball argument above. The knots in different copies can be moved independently.
+
+Let \(J_d^f\), with \(d\in D\), be a front knot representing \(\lambda_d\) in the unoperated front exterior. Let \(l_{dc}\) be its original signed linking with the front surgery knot for \(c\). For any oriented marked curve \(\tau\) on the gluing surface, the new pairing is, up to the convention for the boundary orientation,
+
+$$
+ \operatorname{lk}_{\rm new}(J_d^f,\tau)
+ = \pm\left(\lambda_d+\sum_{c\in C} l_{dc}\alpha_c\right)\mathbin{\cdot}_{\partial E}\tau.
+$$
+
+Indeed, drilling only the front \(C\) knots gives \([J_d^f]=\lambda_d+\sum_c l_{dc}m_c\), with \(m_c=\alpha_c\). The two sides have boundary kernels generated respectively by \(\{\lambda_c,\alpha_d\}\) and \(\{\lambda_d,\alpha_c\}\), over all indices in the two sets. This follows from the drilling calculation, since the surgery knots within each half have pairwise zero linking and zero surface framing in the original sphere. The displayed boundary class represents the front knot and bounds on the back. Push \(\tau\) into the back collar and intersect with a spanning chain there for that class. This gives the indicated surface intersection. For a boundary probe the contribution of each front surgery involves its **homology coordinate in the original exterior**, namely \(\alpha_c\cdot\tau\). The actual signed clock computations use this coordinate. [Disk and clock charts](disks-and-clock-columns-in-the-mirrored-ear-sphere.md)
