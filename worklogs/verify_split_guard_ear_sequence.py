@@ -223,8 +223,8 @@ def choose_row(tri, names, jobs, row, used, insertions, split):
     raise ValueError(f"No embedded numerical rear route at row {row}")
 
 
-def construct(permutation, recognise_each=False, split=True):
-    sites, jobs = schedule(permutation)
+def construct(permutation, recognise_each=False, split=True, *, sites_jobs=None):
+    sites, jobs = schedule(permutation) if sites_jobs is None else sites_jobs
     tri, names, _ = chart(sites)
     used, insertions, history = set(), {}, []
     numerical = [q(i) for i in range(3 * sites)]
