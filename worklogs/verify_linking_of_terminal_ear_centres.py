@@ -19,14 +19,20 @@ from verify_repeated_radial_splices import R, cycle
 from verify_single_cone_slit import insert_cone
 
 
-def cap_boundary(tri, names, positions):
+def cap_boundary(tri, names, positions, *, opposite=None):
     options = []
     for a, b in cycle(positions):
         role = ("m", a, b)
+        required = opposite(a, b) if opposite is not None else None
         options.append(
             [
                 face_flag(tri, i, tuple(names[z] for z in role))
                 for i in incident_faces(tri, names, role)
+                if required is None
+                or any(
+                    em.simplex().vertex(em.face()).index() == required
+                    for em in tri.triangle(i).embeddings()
+                )
             ]
         )
 

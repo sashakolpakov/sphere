@@ -86,10 +86,11 @@ def history():
     return tri, names
 
 
-def split_centre(tri, names, row):
+def split_centre(tri, names, row, *, old=None, bank_guards=(11, 35)):
     tag = f"z{row}"
     link, inclusion, labels = link_data(tri, names[tag])
-    old = PAIRS[row - 1][0]
+    if old is None:
+        old = PAIRS[row - 1][0]
     breaks = {names[f"h{row}"], names[q(old)]}
     cut = set()
     for edge in link.edges():
@@ -106,7 +107,7 @@ def split_centre(tri, names, row):
     assert all(len(transport[v]) == 1 for k, v in names.items() if k != tag)
     labels = {k: next(iter(transport[v])) for k, v in names.items() if k != tag}
     cell = out.tetrahedron(seam)
-    for bank, guard in (("A", q(11)), ("C", q(35))):
+    for bank, guard in zip(("A", "C"), map(q, bank_guards), strict=True):
         candidates = []
         for j in (0, 1):
             labels["candidate"] = cell.vertex(j).index()
