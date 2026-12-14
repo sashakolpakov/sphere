@@ -243,12 +243,8 @@ def cochain(tri, forbidden):
     return {e for e, k in columns.items() if bits & (1 << k)}
 
 
-def boundary_test(tri, names, jobs, lows, disks, clock, clock_rank, both_ends):
-    """Compute the red data and blue clock images of the selected interface graph."""
-    red = {names[f"z{i}C"]: i for i in range(1, len(jobs))}
-    numeric = {v for k, v in names.items() if k.startswith("q")}
-    cut = {j: f for j, f in disks.items() if j != clock}
-    all_cut = set().union(*cut.values())
+def cut_mixed_chart(tri, red, all_cut):
+    """Cut the mixed-edge midpoints into sectors along the given true faces."""
     mixed = {}
     red_end, blue_end = {}, {}
     for e in tri.edges():
@@ -275,6 +271,17 @@ def boundary_test(tri, names, jobs, lows, disks, clock, clock_rank, both_ends):
                 u, w = root((s, v)), root((t, v))
                 if u != w:
                     parent[w] = u
+
+    return mixed, red_end, blue_end, root
+
+
+def boundary_test(tri, names, jobs, lows, disks, clock, clock_rank, both_ends):
+    """Compute the red data and blue clock images of the selected interface graph."""
+    red = {names[f"z{i}C"]: i for i in range(1, len(jobs))}
+    numeric = {v for k, v in names.items() if k.startswith("q")}
+    cut = {j: f for j, f in disks.items() if j != clock}
+    all_cut = set().union(*cut.values())
+    mixed, red_end, blue_end, root = cut_mixed_chart(tri, red, all_cut)
 
     blue_cochains = [
         cochain(tri, {names[f"z{i}C"] for i in range(j - 1 + shift, j + 3 + shift)})
