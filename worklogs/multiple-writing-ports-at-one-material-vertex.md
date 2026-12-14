@@ -19,3 +19,18 @@ At this stage the sectors around \(XZ_i\) alternate between \(q\) and \(S\). The
 The construction changes the amount of registration needed to obtain a counting bound. For example, take \(d=3\) and \(r\) groups on each side. Assign three colours to the ports on each side. If all triples of bijections between the two sides can be written in \(O(r)\) tetrahedra as actual edges at the designated group vertices, at least \(r!\exp(-O(r))\) unmarked sphere triangulations result in that size range. Indeed the three labelled bijections give \((r!)^3\) choices. A coloured bipartite multigraph on unnamed groups has at most \((r!)^2\) labellings. Distinguishing the two sides and the three sets of written edges in a triangulation of size \(N\) costs at most \(C^N\) choices even for parallel edges, since the triangulation has at most \(6N\) edges and \(4N\) vertices. Restricting to one exact size costs at most a further linear factor.
 
 The multiple-port theorem supplies the initial geometry for this count. The disjoint two-ball substitution on ordinary pages moves the donor contents into the recipient ball. Applying it on overlapping groups requires a new argument for closing cycles while retaining all incidences at the same group vertices. Separated directions in the initial pole links alone do not supply that argument.
+
+## A sparse third set of edges suffices
+
+The same construction accepts different multiplicities \(d_i\ge1\) at the groups. Its exact size is \(4g+2+8\sum_i(d_i-1)\). With \(r\) groups on either side, give two ports to every group and a third port to \(j\) prescribed groups on each side. This takes \(24r+16j+2\) tetrahedra.
+
+Consider the additional geometric hypothesis that two of the port colours can realize a specified alternating Hamiltonian cycle in total size \(O(r)\) while leaving the third ports accessible. Suppose a family of bijections of the third ports, of cardinality at least \(j^{\alpha j}\) for a fixed \(\alpha>0\), can then be written with all cycle and matching incidences preserved. Allow \(O(\log r/H)\) additional tetrahedra **on average over the \(j\) edges of each such output**, where
+\[
+   H=\max(1,\log^* r),\qquad j=\left\lceil\frac{rH}{\log r}\right\rceil .
+\]
+This budget still gives \(N=O(r)\). To read one output, mark the cycle and the third edges with a fixed palette, then choose a start and a direction on the cycle. There are at most \(4r\) such choices on a specified cycle. This recovers the two banks in their prescribed order and the bijection between their selected positions. Accounting for the palette and the possible sizes gives, for some constant \(K\),
+\[
+   \max_{N\le Kr}\log S_N \;\ge\; \alpha j\log j -O(r)
+      = (\alpha-o(1))rH-O(r).
+\]
+The [existence of the extended growth constant](../sphere-growth-alternatives.md) would then imply \(S_N^{1/N}\to\infty\). Thus a proof can spend a growing number of tetrahedra on each exceptional edge and use a vanishing fraction of groups for those edges. A cycle printed in the initial triangulation also suffices if it has these same accessible sites. The geometric cost and multiplicity for the third edges remain hypotheses.

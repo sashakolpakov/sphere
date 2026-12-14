@@ -22,7 +22,7 @@ def add_port(tri, group):
             assert tri.move02(edge, word.index(q), word.index(x))
             break
     else:
-        raise AssertionError('No pair of consecutive pole faces is available')
+        raise AssertionError('No edge has faces at both poles')
 
     # The only edge internal to this pillow has endpoints q and x.
     q, x, sentinel, site = vertices(tri, group)
