@@ -12,6 +12,7 @@ from verify_repeated_radial_splices import (
     fix_duplicate,
     glue,
     images,
+    link_data,
     recontract,
     splice,
 )
@@ -158,11 +159,44 @@ def rooted_orders(state):
     return orders
 
 
+def check_suspended_star(state, remaining):
+    tri, vertices = state
+    v = vertices["v"]
+    poles = {vertices["u"], vertices["m"]}
+    sites = {vertices[f"x{i}"] for i in remaining}
+    private = {vertices[f"w_x{i}"] for i in remaining}
+    link, inclusion, material = link_data(tri, v)
+    assert len(material) == len(set(material.values()))
+    rim = set(material.values()) - poles
+    assert {vertices["a"], vertices["b"]} | sites <= rim
+    assert private.isdisjoint(material.values())
+    sectors = defaultdict(list)
+    for face in link.triangles():
+        points = {material[face.vertex(i).index()] for i in range(3)}
+        assert len(points) == 3 and len(points & poles) == 1
+        sectors[frozenset(points - poles)].extend(points & poles)
+        i = face.index()
+        tet = tri.tetrahedron(inclusion.simpImage(i))
+        opposite = tet.adjacentTetrahedron(inclusion.facetPerm(i)[3])
+        assert all(opposite.vertex(k).index() != v for k in range(4))
+    degrees = Counter()
+    for edge, sides in sectors.items():
+        assert len(sides) == 2 and set(sides) == poles
+        degrees.update(edge)
+        if vertices["a"] in edge:
+            assert sites.isdisjoint(edge)
+    assert set(degrees) == rim and set(degrees.values()) == {2}
+    # The vertex link is connected, and is the suspension of this rim. A
+    # disjoint union of rim cycles would make either pole a singular point.
+    assert link.isSphere()
+
+
 def replay(order, host_flip):
     width = len(order)
     state = stock([f"x{i}" for i in range(width)])
     remaining = set(order)
     prices = []
+    check_suspended_star(state, remaining)
     for age, i in enumerate(order, 1):
         # Every choice must have an actual disk through the same true mva face.
         first_faces = {
@@ -172,7 +206,9 @@ def replay(order, host_flip):
         before = state[0].size()
         state = write(state, f"x{i}", age, host_flip)
         prices.append(state[0].size() - before)
+        assert prices[-1] <= 58
         remaining.remove(i)
+        check_suspended_star(state, remaining)
         for reading in rooted_orders(state):
             sites = [order[birth - 1] for birth in reading]
             assert sites in (sorted(sites), sorted(sites, reverse=True)), sites
