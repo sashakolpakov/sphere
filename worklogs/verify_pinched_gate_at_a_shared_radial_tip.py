@@ -179,12 +179,16 @@ def donor(surface, labels, clock):
     )
 
 
-def verify():
+def prepared_stock():
     stock, v = shared_tip_stock()
     # These nine faces lie opposite the shared tip in the strip between its triangular
     # and quadrilateral link circuits. The normalization verifies their incidences.
     cap = [725, 737, 745, 751, 760, 799, 801, 816, 817]
-    tri, v, inner = pad(stock, v, cap)
+    return pad(stock, v, cap)
+
+
+def verify():
+    tri, v, inner = prepared_stock()
     for i in range(4, 16):
         faces, surface, labels = gate(tri, v, f"x{i}", inner)
         assert len(faces) == 17
@@ -214,6 +218,147 @@ def verify():
             assert result.size() == 473 and result.isSphere()
 
 
+def face_flag(face):
+    flag = face.embedding(0)
+    return flag.simplex().index(), flag.face()
+
+
+def follow_charts(tri, result, active, site, surface, labels, names):
+    """Lift each remaining chart to a coherent shore wherever it meets this cut."""
+    banks = {}
+    for index, face in enumerate(active[site]):
+        model = surface.triangle(index)
+        vertices = [labels[model.vertex(j).index()] for j in range(3)]
+        copies = {}
+        for emb in tri.triangle(face).embeddings():
+            tet = emb.simplex()
+            facet = emb.face()
+            order = [
+                next(j for j in range(4) if j != facet and points(tet)[j] == v)
+                for v in vertices
+            ] + [facet]
+            side = tet.orientation() * R.Perm4(*order).sign() * model.orientation()
+            copies[side] = result.tetrahedron(tet.index()).triangle(facet).index()
+        assert set(copies) == {-1, 1}
+        banks[face] = copies
+
+    next_charts = {}
+    pinches = {names[c] for c in ("u", "a", "t")}
+    for other, chart in active.items():
+        if other == site:
+            continue
+        for side in (-1, 1):
+            candidate = []
+            for face in chart:
+                if face in banks:
+                    candidate.append(banks[face][side])
+                else:
+                    i, j = face_flag(tri.triangle(face))
+                    candidate.append(result.tetrahedron(i).triangle(j).index())
+            normalized = normalize(result, candidate)
+            if normalized:
+                counts = Counter(normalized[1].values())
+                if (
+                    max(counts.values()) == 2
+                    and {v for v, n in counts.items() if n == 2} == pinches
+                ):
+                    next_charts[other] = candidate
+                    break
+        assert other in next_charts, (site, other)
+    return next_charts
+
+
+def write_site(state, site, stamp):
+    tri, names, active = state
+    faces = active[site]
+    surface, labels = normalize(tri, faces)
+    sample, (other_faces, words) = donor(surface, labels, {names["k"], names["t"]})
+    donor_tri, donor_names = sample
+    for tet in donor_tri.tetrahedra():
+        if {donor_names[-1], donor_names[-2]} <= set(points(tet)):
+            tet.setDescription(f"rim receipt {stamp}")
+    result = sew_disks((tri, labels), sample, (faces, words), (other_faces, words), 1)
+    change = images(tri, result, {i: [(i, range(4))] for i in range(tri.size())})
+    current = {
+        s: next(iter(change[v])) for s, v in names.items() if len(change[v]) == 1
+    }
+    assert receipt_wings(result, current, {current["tip"]}) == {
+        2: current["tip"],
+        3: current["tip"],
+    }
+    assert result.size() == tri.size() + 45
+    return (
+        result,
+        current,
+        follow_charts(tri, result, active, site, surface, labels, current),
+    )
+
+
+def ordered_rim_receipts(tri, flag):
+    """Return the chronological labels and the actual opposite edge of each marked flag."""
+    i, j = flag
+    edge = tri.tetrahedron(i).edge(j)
+    labels, opposites = [], {}
+    for emb in edge.embeddings():
+        tet = emb.simplex()
+        description = tet.description()
+        if description.startswith("rim receipt "):
+            stamp = int(description.split()[-1])
+            assert stamp not in opposites
+            labels.append(stamp)
+            opposites[stamp] = tet.edge(5 - emb.edge()).index()
+    return labels, opposites
+
+
+def circular_orders(word):
+    return {tuple(v[i:] + v[:i]) for v in (word, word[::-1]) for i in range(len(v))}
+
+
+def verify_sequence():
+    tri, names, inner = prepared_stock()
+    charts = {i: gate(tri, names, f"x{i}", inner)[0] for i in range(4, 16)}
+    model, _ = normalize(tri, charts[4])
+    rims = set()
+    for i in range(8, 17):
+        for j in range(3):
+            if model.triangle(i).edge(j).isBoundary():
+                rims.add(tri.triangle(charts[4][i]).edge(j).index())
+    (numerical,) = true_edges(tri, names["k"], names["t"])
+    clock = numerical.index()
+    rims.add(clock)
+    # KT and VA, together with the distinct four edges of A-U-G-T-A.
+    assert len(rims) == 6
+    flag = {}
+    for edge in rims:
+        emb = tri.edge(edge).embedding(0)
+        flag[edge] = (emb.simplex().index(), emb.edge())
+    sequence = [9, 5, 12, 4, 7, 11, 14, 6, 10, 13, 8, 15]
+    state = tri, names, charts
+    for i, site in enumerate(sequence):
+        state = write_site(state, site, i)
+        tri, _, charts = state
+        expected = sorted(range(i + 1), key=sequence.__getitem__)
+        admissible = circular_orders(expected)
+        clock_edges = ordered_rim_receipts(tri, flag[clock])[1]
+        for edge in rims:
+            word, private_edges = ordered_rim_receipts(tri, flag[edge])
+            assert tuple(word) in admissible
+            assert private_edges == clock_edges
+        if i == 0:
+            across = [(p, q) for p in charts for q in charts if p < site < q]
+            assert all(set(charts[p]).isdisjoint(charts[q]) for p, q in across)
+            # The two sibling orders can be compared without keeping the stamp colours.
+            reverse = write_site(write_site(state, 12, 1), 5, 2)
+        if i == 2:
+            assert tri.isoSig() == reverse[0].isoSig()
+    assert tri.size() == 968
+    assert expected == [3, 1, 7, 4, 10, 0, 8, 5, 2, 9, 6, 11]
+
+
 if __name__ == "__main__":
     verify()
     print("12 recovered numerical sites, both donor sewings, 473 tetrahedra each")
+    verify_sequence()
+    print(
+        "12 consecutive writes, 968 tetrahedra, matching angular orders on all six edges"
+    )
