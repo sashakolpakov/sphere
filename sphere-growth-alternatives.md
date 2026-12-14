@@ -322,6 +322,12 @@ exists as an extended real number. The same limit holds for the actual sphere-su
 
 Thus a successful construction at arbitrarily sparse sizes with unbounded logarithmic count per tetrahedron would imply \(\log S_N/N\to\infty\) at all sufficiently large exact sizes. No quantitative excess function is asserted without quantitative source bounds. This amplification does not provide the missing source family, and no priority claim is made for the argument.
 
+## Reading pairs after a disk cut
+
+With a fixed zigzag target and two source banks of size $p$, there are $(p!)^2$ chronological inputs on $m=2p$ jobs. If a linear-size cut ball identifies $k$ disjoint pairs of absolute source positions that were consecutive in time, their times and directions can be forgotten. A fixed set of such pairs occurs in exactly $\binom{2p-k}{k}k!((p-k)!)^2$ input words. Thus $k=\omega(m/\log m)$ is enough on a stock whose loss in log size is $O(m)$. In particular a single repeatable construction using a bounded number of writes to retain one arbitrary pair would give $r!$ distinguishable marked outputs in $O(r)$ tetrahedra. [Pair count and marking cost](worklogs/counting-partial-chronological-pairs-on-the-mobile-ear-path.md)
+
+Consecutive cap centres can be joined by genuine degree-four edges while the red first Betti number stays at $m$. The mobile version transfers a chronological path to the blue side. After the cut, the original numerical incidences survive together for one source pair in a four-write sphere. In a six-write example, two of three corresponding closed paths have nonzero mod-two linking with a red petal, which prevents those paths from surviving intact in the cut ball. A uniform family carrying enough variable source pairs still needs a geometric construction. [Chronological edge construction and linking test](worklogs/a-chronological-spine-between-rear-cap-centres.md)
+
 ## Parallel tasks
 
 1. Construct large families of eligible subgroup actions with normal generation built in; retain the index and inverse multiplicity costs.

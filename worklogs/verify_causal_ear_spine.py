@@ -94,8 +94,13 @@ def exchange(tri, names, older, newer, pivot, guard):
     raise ValueError("No 4–4 exchange to the two cap centres")
 
 
-def construct(width, seed, near_targets=False):
-    sites, pivot, jobs = spaced_orders(width, seed, near_targets)
+def construct(width, seed, near_targets=False, *, sites_pivots_jobs=None):
+    if sites_pivots_jobs is None:
+        sites, pivot, jobs = spaced_orders(width, seed, near_targets)
+        pivots = [pivot] * len(jobs)
+    else:
+        sites, pivots, jobs = sites_pivots_jobs
+        pivot = pivots
     tri, names, _ = chart(sites)
     used, inserts, history = set(), {}, []
     numerical = [q(i) for i in range(3 * sites)]
@@ -109,7 +114,9 @@ def construct(width, seed, near_targets=False):
         names[f"h{row}"] = names["middle"]
         rewrite = None
         if row >= 2:
-            rewrite = partial(shorten, pivot=pivot, guard=inner_guard(jobs, row - 1))
+            rewrite = partial(
+                shorten, pivot=pivots[row - 1], guard=inner_guard(jobs, row - 1)
+            )
         tri, names, inserts, source, printed, length = choose_row(
             tri, names, jobs, row, used, inserts, False, rewrite_word=rewrite
         )
@@ -119,12 +126,14 @@ def construct(width, seed, near_targets=False):
                 names,
                 f"time{row - 1}",
                 f"time{row}",
-                pivot,
+                pivots[row - 1],
                 inner_guard(jobs, row - 1),
             )
         posting = 1 <= row < len(jobs) - 1
         if posting:
-            tri, names = post(tri, names, f"time{row}", pivot, inner_guard(jobs, row))
+            tri, names = post(
+                tri, names, f"time{row}", pivots[row], inner_guard(jobs, row)
+            )
         numerical.insert(numerical.index(source) + (source == q(x)), printed)
         assert circular_equal(
             rail(tri, names, "v", "u")[0], [names[k] for k in numerical]
