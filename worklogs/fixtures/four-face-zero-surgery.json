@@ -1,0 +1,38 @@
+{
+  "signature": "-c-iLLzLvvvMwvvAvvwPvwMvwzLLLvvvPzwMvzMzAwzALAwwLvQLPMQvMLLQQPvvAPwzwwPQPAvwvQzzAzLALLwLQvLMLzwAvzLMAwQvAMvMMPwMPLzzvMvLzPvvMQwPAvQvwMPzPPPLLQQMPzzLMLzvLzAPzMwAvMzzwQLwzvMPMQAMvPQPzLMLMPLQwLwwQLPQQMwPvvzQLALvPLAPQMQQPAMLMzPzPPQQAAMzMvQMwLMwvPPwPvzwzAPzAPLzLMvAALvAvLMLzMvMAPzzzLzAMLMPwzwAQAzvwPLAQzvPQvQQMAvPLAAMMPPPvzPMMLPvwQwALPAPQwAPwvPLPQQMwLQQMQALzAAQzwQAQQQAwMPAvMQQwQAzLLQwMAMPPQQccaeaeagaoaoanawazaDaHaJaCaDaJaSaUaYaPa0aabIabb7abbVa9ajb+aQa5aobfbrbsbWa-avb-aqbybAbBbGbob4aEbJbFbKb7anbpbLbNbQbRbebdbSbfbpbfbSbvbWbZblb0bObpb5b6b8bwbub+bxb-bxbQb6bacccgcicecfcgcjcackclc5bscvctc-b-bSb3bEcYbFcucIcJcxcscncncmcbc9bVc+bYcpcXcZc1cpchc0c1c2c3cmc4c5c+cqc3c9cOcOcgdedidndqdCcsdxdzdKcHcAdLcgdCdLcDdedOcxdIdJd+c-cUcMdZcWcYc0cTdSdud6c5c7c7cUdVdtdWdXdQdtd0dXdZddd4dBd9d-dceee7dodbecePdPdOdlefepeWd1dydvexeAdKdDdzeGdFe7dveueRdvexexeweNdRdKeQdVdTdUdVdrepereQeTeOeteQe4dSe6dYeaeye+d+dAe4ede3e4e5eVeoe-eDeke6ejeme7emeNeMebfUeefteweJeLeofAe2ejfufsfwfrfxfifIezf1ePeLeNeAfOeTebfPeAfffjfwfBfcf+eFfmfBfYeCf0eIf3eofnflfEf8e7e9e9eNfnfLfOfvfifAfDfRfDfLfPfifLfMftfEf0fNfNf5f8ftfwf9fVf-fMffgigjg2ffgIfggKfmgPfagqgcgTfUfhgygXfzgpg1fFgEgLg7fMgAgPgQgrgTgdgWgVgwgXgYgpg3gHg7g8gIg3gmg4gog-gVgsgTgMgKg6gXgwgxg5gYgzgkhohGgrhHguhshuhJgahbhAhRgOgBhSgkhDhSgEhdhehdheh0glhHhJh2gLhchNh9gHhghwhQhRhahNh-gbhThXhhhyhBh0hjhGhUh3hChph6h9h8hth+h-hvhciQhThMhPhzh1h0h0hBhEhhiXhWhIhnipiVhfiRh2hPhli1hShShThfitixiZhaiwiai2hkiiieipiyiyigieibibiAiDiciEiFiCidiEisiJiiiqixivimilioioiIiIiJiHiHiJiyiuitiOiwiGiGiFiRiTiCiDiTiKiKiKiIiMiViPiWiOiYiSi0i3i2i1i2iZiXi6iYi7i6i5i4i+i9i5i+i8i7i9i9i+iaaaaaavaaaaavvvaaaaaacaaaaaaacvavaaffafaaaaaaoautacutaaaacbactfaaaavlacaaafbafacfaaaaaaaaaaptuaaaeebracaaaataddgvfabaolaaogaaaacaaabppvvaaaaabuaacbacaafatfaaaddgavfbvalvgcgoaavaafvappbacaaaaaoaaggcaaautcaabcfafataagaeeebgacvbvobvbaafjpbpbagcggcaoaaaefakoaboavgcaeafcbfafieaaataxfttgcbacdlbmvbjafcajpbpbaonggeobovagaakgneaextvxxwxtllaaffaeaaaaajpbpbagkawvfeacaxoamacaxaaqabaamaaaacaajpbpbaocojjxwvfekcaafaoalmgemacbacxafaiiiibeaavlaabgcjaavpbbaavjbacwxavftaacaaceemgtcaaabfaiioaattbjcgrvvbgaacrancwvwfeavscctacaadwlvafviiocogllluulattacorraavftvvgofttatavlaaaaafttaggvalfaaaggf",
+  "cut_faces": [
+    [
+      1,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      13,
+      0
+    ]
+  ],
+  "x_on_rail": [
+    89,
+    1,
+    0,
+    2
+  ],
+  "y_on_rail": [
+    149,
+    2,
+    0,
+    1
+  ],
+  "printed_edge": [
+    14,
+    2,
+    1
+  ]
+}
