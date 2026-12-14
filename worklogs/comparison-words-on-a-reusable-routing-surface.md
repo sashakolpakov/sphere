@@ -1,0 +1,28 @@
+# Comparing words on a reusable routing surface
+
+Let $G$ be a connected simple graph with $h\ge2$ vertices and $e$ edges. Its vertices are the letters. For any $G$-walk $w_1,\ldots,w_m$ there is a marked triangulated three-sphere in which linking recovers the walk, at a cost of
+
+$$
+ O\!\left((h+e)\log(2+h+e)+m+
+ \sum_{t<m}\bigl[\log(1+\deg w_t)+\log(1+\deg w_{t+1})\bigr]\right).
+$$
+
+The same routing surface and the same Heegaard caps serve every walk on $G$. The incidence bands may connect vertices far apart in every circular arrangement of the alphabet. [Two-letter linking decoder](two-letter-linking-comparators-for-words-on-parallel-heegaard-levels.md)
+
+## Geometry and marking
+
+Give each vertex a disk and join its incident slots by a ribbon for each edge of $G$. Choose coherent orientations and cap the boundary circles of this ribbon surface. The result is a closed oriented surface of genus $O(e)$ with a chart of size $O(h+e)$. In each vertex disk reserve a private disk for a connected sum with a punctured torus. Route from a base interval next to the private disk to the $\deg i$ incident ribbons along a thickened plane binary tree. A balanced tree gives $O(1+\log(1+\deg i))$ triangles from the base to any ribbon. The total size of the trees and disks is $O(h+e)$. Fill the face disks with bounded-valence triangulations of linear size, for instance by successively halving the lengths of concentric rings. The charts can be refined a fixed number of times at the ribbon and tree interfaces.
+
+First realize the capped routing surface with its chart on a Heegaard surface of a sphere. At each reserved disk take a connected sum of that splitting with a fixed genus-one splitting of another sphere. The letter tori then have their standard meridian–longitude linkings. The caps and the chosen chart cost $O((h+e)\log(2+h+e))$ once. A subdivision in the Heegaard realization can be exchanged for the original sparse product chart by matching prism walls and coning each face prism, charged to the two compatible chart sizes. [Heegaard realization of a cellular surface map](../surface-map-heegaard-embedding-cost.md)
+
+Write $a_i,b_i$ for the inside longitude and meridian on letter torus $i$. Use the near $a_i$ and far $b_i$ probes, a copy of $a_i$ for each event of letter $i$, and a comparison between successive events $i,j$. On its own level this comparison is the oriented band sum of $b_i$ and $a_j+2b_j$. Its band follows the two local trees and the single ribbon $ij$. Its homology class is the sum of the two local slopes because its two long sides cancel with opposite orientations. In particular the extra routing handles contribute zero to this class. The two comparison weights and the nested linking sets of the event components therefore recover the word by the two-letter decoder. Anonymous probes cost at most one simultaneous alphabet renaming for the entire word. To retain prescribed names, finite marks on $O(\log(2+h))$ local cells at each near probe suffice, within the startup term.
+
+Use horizontal slices only in the triangle prisms occupied at that time. An event is local to one standard letter torus. The comparison has a bounded number of segments per step of the described route. The bounded valences ensure that wall and corner subdivisions of the prisms have total size linear in the base chart and the number of occupied passages. This gives the displayed bound including the three-dimensional word region. [Sparse prism construction](ribbon-expander-hopf-pages.md#cost-of-the-actual-twists-and-fillings)
+
+A frequency-sensitive version uses a separate leaf length at each end of each edge. If $c_f>0$ is the number of transitions using edge $f$ and $n_i=\sum_{f\ni i}c_f$, a binary tree at $i$ gives that leaf depth at most $O(1+\log(n_i/c_f))$. For instance arrange intervals of lengths $c_f/n_i$ in slot order and choose a dyadic subinterval of length at least $c_f/(4n_i)$ inside each. Prune their binary trie and contract unary edges. Unused edges may be removed when building a chart for just this walk. Thus the passage term is $O(m+\sum_i n_i H_i)$, where $H_i$ is the entropy of the incidence frequencies at $i$. The balanced trees give the common hardware bound when the word is chosen after the chart.
+
+## A stock with long jumps in every circular alphabet order
+
+Suppose $G$ is $d$-regular with fixed $d\ge3$, and every set of at most $h/2$ vertices has at least $\eta$ times its size in edges to its complement, for a fixed $\eta>0$. In any cyclic order of the letters, sum the edge cuts of the $h$ intervals of length $\lfloor h/2\rfloor$. An edge of shorter cyclic distance $\delta$ occurs in $2\delta$ of the cuts. The expansion bound implies that a positive fraction of the edges have cyclic distance $\Omega(h)$.
+
+Fix a base letter and an Euler tour $T$ of the symmetric directed graph that uses each orientation of every edge once. Take any walk of length $dh$ from the base, follow it backwards, then perform $T$. Each block of length $3dh$ returns to the base and permits $d^{dh}$ choices. Repeat independently. The fixed third of each block forces $\Omega(m\log h)$ in the circular logarithmic-distance charge for every cyclic order, even if that order can depend on the entire word. The routing surface gives $O(m+h\log h)$ tetrahedra and exponentially many distinct readings in $m$. Choosing the alphabet labels once removes the global renaming. For growing regular degree the new per-step bound is $O(\log d)$ and the branching contributes $\log d$ per independent transition. This family improves the cost of the circular layout on expanding transition graphs. It provides no unbounded logarithmic count per tetrahedron.
