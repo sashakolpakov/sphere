@@ -218,7 +218,7 @@ def eliminate(generators, relators, peripheral):
     return group, peripheral
 
 
-def exterior(tri, routes):
+def exterior(tri, routes, *, edge_indices=None):
     parents = list(range(tri.size()))
     generators, orientations = {}, {}
 
@@ -280,10 +280,14 @@ def exterior(tri, routes):
         return steps[::-1]
 
     removed, peripheral = set(), []
-    for route in routes:
+    for i, route in enumerate(routes):
         flags, edges = [], []
-        for a, b in cycle(route):
-            (edge,) = true_edges(tri, a, b)
+        for j, (a, b) in enumerate(cycle(route)):
+            if edge_indices is None:
+                (edge,) = true_edges(tri, a, b)
+            else:
+                edge = tri.edge(edge_indices[i][j])
+                assert {edge.vertex(k).index() for k in (0, 1)} == {a, b}
             removed.add(edge.index())
             edges.append(edge)
             emb = edge.embedding(0)

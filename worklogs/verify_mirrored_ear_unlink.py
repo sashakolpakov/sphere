@@ -99,7 +99,7 @@ def split_vertex(tri, names, tag, first, second):
     return out, names, cell
 
 
-def fixture(permutation):
+def fixture(permutation, *, full_target_runs=False):
     b = len(permutation)
     assert sorted(permutation) == list(range(1, b + 1))
     heights = [b + 1, b + 2]
@@ -156,6 +156,11 @@ def fixture(permutation):
         tri, mapping, middle = bisect_map(out, cell.edge(0, 1))
         names = {k: mapping[v] for k, v in names.items()}
         names[f"w{i}"] = middle
+    if full_target_runs:
+        from verify_sentinel_ear_cursor import exchange_runs
+
+        names = exchange_runs(tri, names, len(jobs), "C")
+        return tri, names, jobs, lows
     exported = set()
     for j in lows:
         c, d = jobs[j][1], jobs[j - 1][1]
@@ -228,7 +233,7 @@ def confirm_disk(tri, faces, boundary_vertices):
     assert len(vertices) - len(multiplicity) + len(faces) == 1
     rim = [e for e, count in multiplicity.items() if count == 1]
     assert (
-        len(rim) == 5
+        len(rim) == len(boundary_vertices)
         and {tri.edge(e).vertex(i).index() for e in rim for i in (0, 1)}
         == boundary_vertices
     )
@@ -264,8 +269,61 @@ def knot_vertices(names, jobs, j, hub):
     ]
 
 
+def disk_orientation(faces, start, end):
+    incidence = defaultdict(list)
+    for face in faces:
+        for side in range(3):
+            edge = face.edge(side)
+            a = face.vertex((side + 1) % 3).index()
+            b = face.vertex((side + 2) % 3).index()
+            sign = 1 if edge.vertex(0).index() == a else -1
+            incidence[edge.index()].append((face.index(), sign))
+            if {a, b} == {start, end}:
+                root = face.index()
+                first_sign = 1 if a == start else -1
+                root_edge = edge.index()
+    assert len(incidence[root_edge]) == 1
+    neighbours = defaultdict(list)
+    for sides in incidence.values():
+        if len(sides) == 2:
+            (i, a), (j, b) = sides
+            neighbours[i].append((j, -a * b))
+            neighbours[j].append((i, -a * b))
+    orientation = {root: first_sign}
+    queue = [root]
+    for i in queue:
+        for j, sign in neighbours[i]:
+            if j not in orientation:
+                orientation[j] = sign * orientation[i]
+                queue.append(j)
+            assert orientation[j] == sign * orientation[i]
+    assert len(orientation) == len(faces)
+    return orientation
+
+
+def rear_probe(tri, one, names, jobs, row):
+    root = jobs[row][1]
+    patch = ear_disk(one, names, row, root)
+    orientation = disk_orientation(patch, names[q(root)], names[q(root + 2)])
+    apex = names[f"rear_{row}"]
+    centre_faces = {f.index() for f in patch if apex in material(f)}
+    assert len(centre_faces) == 4
+    link, inclusion, labels = link_data(tri, apex)
+    poles = {i for i, v in labels.items() if v == names["t"]}
+    assert len(poles) == 2 and link.size() == 8
+    equator = set()
+    for face in link.triangles():
+        tetrahedron = tri.tetrahedron(inclusion.simpImage(face.index()))
+        perm = inclusion.facetPerm(face.index())
+        (pole,) = [i for i in range(3) if face.vertex(i).index() in poles]
+        equator.add(tetrahedron.triangle(perm[pole]).index())
+    assert equator == centre_faces
+    return apex, {i: orientation[i] for i in centre_faces}
+
+
 def spanning_disks(tri, names, jobs, lows):
     one = face_index(tri)
+    probes = {r: rear_probe(tri, one, names, jobs, r) for r in lows}
     for j in lows:
         c, d = jobs[j][1], jobs[j - 1][1]
         h, A, previous, k, _ = knot_vertices(names, jobs, j, "k")
@@ -285,6 +343,15 @@ def spanning_disks(tri, names, jobs, lows):
                 faces.extend(ear_disk(one, names, row, root))
         faces.extend(one(k, names[q(v)], names[q(v + 1)]) for v in range(c + 2, d + 1))
         vertices = confirm_disk(tri, faces, set(knot_vertices(names, jobs, j, "k")))
+        orientation = disk_orientation(faces, h, A)
+        assert names["t"] not in vertices
+        for r, (apex, equator) in probes.items():
+            crosses = r > j and jobs[r][1] > c
+            assert (apex in vertices) == crosses
+            if crosses:
+                assert all(orientation[f] == sign for f, sign in equator.items())
+        digit = sum(apex in vertices for apex, _ in probes.values())
+        print(f"Row {j}: signed rear-probe inversion digit {digit}")
         all_centres = {names[f"z{i}C"] for i in range(1, len(jobs))}
         assert vertices & all_centres == {C}
         for other in lows:
