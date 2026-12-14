@@ -84,6 +84,34 @@ def cap_rear(tri, names, source, target, frontier):
     raise AssertionError("No four-edge transverse preserved the working circle")
 
 
+def renew_pair(tri, names, frontier, source, target, j):
+    """Apply one pair switch and return its updated working rim."""
+    old_size = tri.size()
+    edge = working_edge(tri, names, frontier)
+    cost = edge.degree()
+    for tet in tri.tetrahedra():
+        tet.setDescription("")
+    tri, image, time = bisect_map(tri, edge)
+    names = {tag: image[v] for tag, v in names.items()}
+    names.update(m=names["oldpole"], t=time, previous=names["mate"])
+    for s in (source, target):
+        names = prepare_site(tri, names, s)
+    tips = [q(3 * s + 1) for s in (source, target)]
+    slits = [slit_face(tri, names, tip) for tip in tips]
+    tri, names = switch_ears(tri, names, *tips, search_faces=slits)
+    flags = next(routes_with_pole(tri, names, "m", ("middle", tips[0])))
+    names, centre = fill(tri, names, flags, False)
+    names[f"front{j}"] = centre
+    frontier = [z for z in frontier if z not in tips]
+    tri, names, centre = cap_rear(tri, names, source, target, frontier)
+    names[f"rear{j}"] = centre
+    names[f"fire{j}"] = names["t"]
+    names[f"receipt{j}"] = names[tips[0]]
+    assert tri.isValid() and tri.isClosed() and tri.isOrientable()
+    assert tri.size() - old_size == cost + 30
+    return tri, names, frontier
+
+
 def construct(sites, jobs, *, recognise=False):
     """Return the native sphere and current material label map before any tip splits."""
     jobs = tuple(jobs)
@@ -101,29 +129,7 @@ def construct(sites, jobs, *, recognise=False):
     )
     frontier = list(rim)
     for j, (source, target) in enumerate(jobs):
-        old_size = tri.size()
-        edge = working_edge(tri, names, frontier)
-        cost = edge.degree()
-        for tet in tri.tetrahedra():
-            tet.setDescription("")
-        tri, image, time = bisect_map(tri, edge)
-        names = {tag: image[v] for tag, v in names.items()}
-        names.update(m=names["oldpole"], t=time, previous=names["mate"])
-        for s in (source, target):
-            names = prepare_site(tri, names, s)
-        tips = [q(3 * s + 1) for s in (source, target)]
-        slits = [slit_face(tri, names, tip) for tip in tips]
-        tri, names = switch_ears(tri, names, *tips, search_faces=slits)
-        flags = next(routes_with_pole(tri, names, "m", ("middle", tips[0])))
-        names, centre = fill(tri, names, flags, False)
-        names[f"front{j}"] = centre
-        frontier = [z for z in frontier if z not in tips]
-        tri, names, centre = cap_rear(tri, names, source, target, frontier)
-        names[f"rear{j}"] = centre
-        names[f"fire{j}"] = names["t"]
-        names[f"receipt{j}"] = names[tips[0]]
-        assert tri.isValid() and tri.isClosed() and tri.isOrientable()
-        assert tri.size() - old_size == cost + 30
+        tri, names, frontier = renew_pair(tri, names, frontier, source, target, j)
         (rail,) = true_edges(tri, names["num1"], names["num2"])
         numeric = rotation(rail)
         assert same_cycle(numeric, [names[z] for z in rim])

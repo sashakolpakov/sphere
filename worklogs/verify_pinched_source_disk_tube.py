@@ -7,7 +7,7 @@ from verify_transport_packet_on_rank_carrier import glue
 from verify_unknotted_crossed_lune import material_loops
 
 
-def source_tube():
+def tube_chart(*, subdivide_gate):
     disk = []
     for a in range(1, 5):
         b = a % 4 + 1
@@ -24,7 +24,7 @@ def source_tube():
                 # The same staircase from the end slice to the midpoint slice
                 # on both longitudinal halves. Only horizontal faces glue across halves.
                 raw = tuple(vertices[:k+1] + [9+x for x in vertices[k:]])
-                if half == 0 and gate.issubset(raw):
+                if subdivide_gate and half == 0 and gate.issubset(raw):
                     # Subdivide the common triangular face in both incident tetrahedra.
                     rows = [tuple(q if y == a else y for y in raw) for a in (g, u, v)]
                 else:
@@ -40,9 +40,14 @@ def source_tube():
                             glue(tube, (i, f, row), pending.pop(key))
                         else:
                             pending[key] = i, f, row
-    assert tube.isSolidTorus() and tube.size() == 76
+    assert tube.isSolidTorus() and tube.size() == (76 if subdivide_gate else 72)
     assert tube.countBoundaryTriangles() == len(pending) == 16
+    return tube, refs, list(pending.values())
 
+
+def source_tube():
+    tube, refs, outer = tube_chart(subdivide_gate=True)
+    g, u, v, q = 0, 10, 11, 40
     table = FaceTable(tube, refs)
     faces = []
     for names in ((q, g, u), (q, g, v), (u, v, q), (u, v, g)):
@@ -53,7 +58,7 @@ def source_tube():
     shores = [(i, f), (te.adjacentTetrahedron(f).index(), te.adjacentFacet(f))]
     roles = {name: 100+name for name in refs}
     roles.update({q: 0, g: 1, u: 4, v: 5})
-    return tube, {roles[a]: site for a, site in refs.items()}, faces, shores, list(pending.values())
+    return tube, {roles[a]: site for a, site in refs.items()}, faces, shores, outer
 
 
 def check():
