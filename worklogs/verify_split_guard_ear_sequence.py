@@ -167,7 +167,7 @@ def numerical_arms(jobs, row, used):
     return [[q(k) for k in (*left, *right) if k % 3 != 1 or k in used]]
 
 
-def choose_row(tri, names, jobs, row, used, insertions, split):
+def choose_row(tri, names, jobs, row, used, insertions, split, *, rewrite_word=None):
     x, y = jobs[row]
     tip = q(x + 1)
     for arm in numerical_arms(jobs, row, used):
@@ -195,6 +195,8 @@ def choose_row(tri, names, jobs, row, used, insertions, split):
                 word.append(a)
                 word.extend(inserts.get((a, b), ()))
             word.append(arm[-1])
+            if rewrite_word is not None:
+                word = rewrite_word(word)
             for flags in routes(out, new, word):
                 capped = R.Triangulation3(out)
                 base = capped.size()

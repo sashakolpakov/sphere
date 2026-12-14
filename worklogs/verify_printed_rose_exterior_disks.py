@@ -138,7 +138,7 @@ def cut_disk(tri, names, history, row, red):
     raise ValueError(f"No sheltered at-most-twelve-face disk in row {row}")
 
 
-def template_disk(tri, names, history, row, red):
+def template_disk(tri, names, history, row, red, *, allow_spare_spokes=False):
     """Resolve the fixed collar on the three sides of the blue h–P–Q disk."""
     x, y, _, printed = history[row]
     if isinstance(printed, str):
@@ -165,7 +165,9 @@ def template_disk(tri, names, history, row, red):
         e.index() for key in ("Z", "N") if key in letters
         for e in true_edges(tri, letters["t"], letters[key])
     }
-    assert len(boundary) == (2 if terminal else 4)
+    boundary_size = 2 if terminal else 4
+    if not allow_spare_spokes:
+        assert len(boundary) == boundary_size
     for choice in product(*(by_material[wanted[word]] for word in words)):
         faces = [*choice, *corner]
         if not terminal and any(
@@ -175,7 +177,8 @@ def template_disk(tri, names, history, row, red):
         ):
             continue
         uses = Counter(f.edge(j).index() for f in faces for j in range(3))
-        if {i for i, n in uses.items() if n == 1} != boundary or max(uses.values()) > 2:
+        used_boundary = {i for i, n in uses.items() if n == 1}
+        if len(used_boundary) != boundary_size or not used_boundary <= boundary or max(uses.values()) > 2:
             continue
         try:
             points = check_disk(faces, red)
