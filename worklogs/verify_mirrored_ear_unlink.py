@@ -31,14 +31,15 @@ from verify_single_cone_slit import insert_cone
 from verify_terminal_ear_centre_split import q
 
 
-def front_cap(tri, names, word, spent):
+def front_cap(tri, names, word, spent, *, roots=None):
     choices = []
     for a, b in cycle(word):
         roles = ("m", a, b)
         faces = incident_faces(tri, names, roles)
         if a.startswith("q") and b.startswith("q"):
             x, y = sorted((int(a[1:]), int(b[1:])))
-            virgin = y == x + 2 and x % 3 == 0 and x + 1 not in spent
+            is_root = x % 3 == 0 if roots is None else x in roots
+            virgin = y == x + 2 and is_root and x + 1 not in spent
             opposite = names[q(x + 1)] if virgin else names["v"]
             faces = [
                 i

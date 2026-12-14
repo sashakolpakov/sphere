@@ -2,10 +2,13 @@
 
 import argparse
 from collections import defaultdict, deque
+from functools import partial
+from itertools import pairwise
 
 from verify_crossed_ear_portal import sphere_chart
 from verify_mirrored_clock_disks import sides
 from verify_mirrored_ear_unlink import (
+    bisect_map,
     cap_word,
     chart,
     check_numerical_rail,
@@ -17,6 +20,7 @@ from verify_mirrored_ear_unlink import (
     switch_ears,
     true_edges,
 )
+from verify_printed_pair_on_private_radial_pages import local_move
 from verify_repeated_radial_splices import cycle, link_data
 
 
@@ -69,7 +73,9 @@ def build_history(tri, names, rim_size, roots, jobs):
             names = prepare_ear(tri, names, tuple(q(root + i) for i in range(3)))
         tri, names = switch_ears(tri, names, q(x + 1), q(y + 1))
         names[f"h{r}"] = names["middle"]
-        tri, names, names[f"z{r}"] = front_cap(tri, names, ("middle", *path), spent, roots=roots)
+        tri, names, names[f"z{r}"] = front_cap(
+            tri, names, ("middle", *path), spent, roots=roots
+        )
         start = tri.size()
         tri, names = cap_word(tri, names, "t", ("middle", q(x + 1)))
         for tag, offset in (("d0", 0), ("d1", 2), ("rear", 4)):
@@ -152,13 +158,21 @@ def t_disk_test(tri, names, jobs, red, one):
     for r, (x, y) in enumerate(jobs):
         h, rear = names[f"h{r}"], names[f"rear_{r}"]
         chambers = {frozenset(polar_sides[e.index()]) for e in true_edges(tri, pole, h)}
-        assert chambers == {frozenset(polar_sides[e.index()]) for e in true_edges(tri, pole, rear)}
-        assert len(chambers) == 2 and frozenset(outer) in chambers and all(len(c) == 1 for c in chambers)
+        assert chambers == {
+            frozenset(polar_sides[e.index()]) for e in true_edges(tri, pole, rear)
+        }
+        assert (
+            len(chambers) == 2
+            and frozenset(outer) in chambers
+            and all(len(c) == 1 for c in chambers)
+        )
         (inner,) = set.union(*(set(c) for c in chambers)) - outer
         assert inner not in private
         private.add(inner)
         for j in (0, 2):
-            assert polar_sides[single_edge(tri, pole, names[q(x + j)])] == outer | {inner}
+            assert polar_sides[single_edge(tri, pole, names[q(x + j)])] == outer | {
+                inner
+            }
             assert polar_sides[single_edge(tri, pole, names[q(y + j)])] == outer
     assert set.union(*polar_sides.values()) == outer | private
     lengths = []
@@ -207,7 +221,8 @@ def bridge_test(tri, names, jobs, red, one):
                         continue
                     face = tri.triangle(f)
                     (hg_other,) = (
-                        face.edge(j).index() for j in range(3)
+                        face.edge(j).index()
+                        for j in range(3)
                         if {face.edge(j).vertex(k).index() for k in (0, 1)} == {h, mat}
                     )
                     if shore[hg_other] == target[0]:
@@ -215,12 +230,12 @@ def bridge_test(tri, names, jobs, red, one):
                     elif mat == names["t"]:
                         polar.add(v)
             for tag in ("k", "u", "v"):
-                polar = {w for v in polar for w, _ in graph[v] if rays[w][0] == names[tag]}
+                polar = {
+                    w for v in polar for w, _ in graph[v] if rays[w][0] == names[tag]
+                }
             assert polar
             assert all(rays[v][0] != names["t"] for v in starts)
-            sectors = {
-                f for v in starts for w, f in graph[v] if rays[w][1] == edge
-            }
+            sectors = {f for v in starts for w, f in graph[v] if rays[w][1] == edge}
             assert sectors
             bridges[edge].append((r, sectors))
 
@@ -232,8 +247,11 @@ def bridge_test(tri, names, jobs, red, one):
         ]
         assert len(set(rim)) == len(rim)
         at = {f: i for i, f in enumerate(rim)}
-        distance = min(min((at[u] - at[v]) % len(rim), (at[v] - at[u]) % len(rim))
-                       for u in first for v in second)
+        distance = min(
+            min((at[u] - at[v]) % len(rim), (at[v] - at[u]) % len(rim))
+            for u in first
+            for v in second
+        )
         costs.append((min(r, s), max(r, s), distance))
     return sorted(costs)
 
@@ -251,23 +269,36 @@ def shared_guards(permutation):
     outer = component[single_edge(tri, pole, names["k"])]
     order = sorted(range(len(jobs)), key=lambda i: jobs[i][0])
     lengths = []
-    for r, s in zip(order, order[1:]):
+    for r, s in pairwise(order):
         x, _ = jobs[r]
         shared, _ = jobs[s]
         assert shared == x + 2
         g = names[q(shared)]
         h, other = names[f"h{r}"], names[f"h{s}"]
         (edge,) = true_edges(tri, g, pole)
-        rim = [em.simplex().vertex(em.vertices()[2]).index() for em in edge.embeddings()]
+        rim = [
+            em.simplex().vertex(em.vertices()[2]).index() for em in edge.embeddings()
+        ]
         expect = [
-            names[q(x + 1)], names["k"], names[q(shared + 1)], other,
-            names[q(shared + 2)], names["H"], names[q(x)], h,
+            names[q(x + 1)],
+            names["k"],
+            names[q(shared + 1)],
+            other,
+            names[q(shared + 2)],
+            names["H"],
+            names[q(x)],
+            h,
         ]
         assert len(rim) == 8
-        assert any(rim == row[k:] + row[:k] for row in (expect, expect[::-1]) for k in range(8))
+        assert any(
+            rim == row[k:] + row[:k] for row in (expect, expect[::-1]) for k in range(8)
+        )
         private = [
-            next(group for e in true_edges(tri, pole, centre)
-                 if (group := component[e.index()]) != outer)
+            next(
+                group
+                for e in true_edges(tri, pole, centre)
+                if (group := component[e.index()]) != outer
+            )
             for centre in (h, other)
         ]
         assert private[0].isdisjoint(private[1])
@@ -284,19 +315,79 @@ def shared_guards(permutation):
                     todo.append(v)
         assert rays[u][0] == other
         lengths.append((min(r, s), max(r, s), dist[u]))
-    print("Shared source guards, tetrahedra, t chambers", tri.size(), len(set.union(*component.values())))
+    print(
+        "Shared source guards, tetrahedra, t chambers",
+        tri.size(),
+        len(set.union(*component.values())),
+    )
     print("Adjacent h-to-h distances in each cut guard link", sorted(lengths))
     if permutation == [2, 3, 1]:
         costs = {(r, s): d for r, s, d in lengths}
         assert tri.size() == 1448 and costs[4, 8] == 6 and costs[4, 12] == 16
 
 
+def polar_contacts(permutation):
+    tri, names, jobs = fixture(permutation)
+    for r, (x, _) in enumerate(jobs):
+        (ray,) = true_edges(tri, names["t"], names[q(x)])
+        tri, mapping, midpoint = bisect_map(tri, ray)
+        names = {key: mapping[v] for key, v in names.items()}
+        names[f"x{r}"] = midpoint
+        for site, opposite in ((f"x{r}", "k"), ("k", "u"), ("u", "v")):
+            face = face_index(tri)(names[site], names[q(x)], names[q(x + 1)])
+            assert {
+                em.simplex().vertex(em.face()).index() for em in face.embeddings()
+            } == {names[f"h{r}"], names[opposite]}
+            names = local_move(tri, names, partial(tri.pachner, face))
+            assert names is not None
+
+    one = face_index(tri)
+    k, u, v = (names[tag] for tag in ("k", "u", "v"))
+    for r, (a, b) in enumerate(jobs):
+        x, g, tip = names[f"x{r}"], names[q(a)], names[q(a + 1)]
+        h, guard = names[f"h{r}"], names[q(b)]
+        original = {f.index() for f in ear_disk(one, names, r, a)}
+        source_face = one(h, g, tip).index()
+        first = one(h, g, x).index()
+        second = one(h, tip, x).index()
+        shifted = (original - {source_face}) | {first, second}
+        dual_disk = {first, second, source_face}
+        assert len(shifted) == 10
+        shifted_shore = sides(tri, h, shifted)
+        target = shifted_shore[single_edge(tri, h, guard)]
+        assert len(target) == 1
+        assert all(shifted_shore[single_edge(tri, h, z)] == target for z in (k, u, v))
+        # The intrinsic h-to-target loop meets the spanning disk for (x,g,tip)
+        # once at h. Its other two vertices do not belong to this three-face disk.
+        source_shore = sides(tri, h, dual_disk)
+        assert source_shore[single_edge(tri, h, guard)].isdisjoint(
+            source_shore[single_edge(tri, h, v)]
+        )
+        assert single_edge(tri, guard, v) >= 0
+        assert one(h, u, v)
+        (spoke,) = true_edges(tri, x, tip)
+        assert spoke.degree() == 3
+        assert {
+            frozenset(em.simplex().vertex(em.vertices()[i]).index() for i in (2, 3))
+            for em in spoke.embeddings()
+        } == {frozenset((names["t"], h)), frozenset((h, k)), frozenset((k, names["t"]))}
+    print("Shifted disks, propagated numerical faces, nonzero linking tests", len(jobs))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("permutation", type=int, nargs="*", default=[2, 3, 1])
-    parser.add_argument("--shared", action="store_true", help="test source ears with shared guards")
+    parser.add_argument(
+        "--shared", action="store_true", help="test source ears with shared guards"
+    )
+    parser.add_argument(
+        "--polar", action="store_true", help="check the three polar flips per source"
+    )
     args = parser.parse_args()
     permutation = args.permutation
+    if args.polar:
+        polar_contacts(permutation)
+        return
     if args.shared:
         shared_guards(permutation)
         return

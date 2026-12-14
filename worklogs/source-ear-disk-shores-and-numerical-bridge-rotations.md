@@ -55,9 +55,20 @@ The four radial faces of the two $t$-cone disks meet that link at $P_l,P_r,b,a$.
 
 Locally the two ear pages define nonalternating pairs of radii in a disk normal to $tg$. The disjoint rounding that joins the two radii of each original ear encloses its own private sector. Joining across the two ears instead can open a passage between those sectors. A cap enclosing the two islands then has the band sum of their circles as boundary. Replacing both source disks by this single band sum only supplies one linear relation on their two original red cycles. Retaining a second relation and a common passage requires another attachment outside this local cap.
 
+## Propagating a source contact through the polar strip
+
+There is a local obstruction even when a blue midpoint is made incident to the numerical edge $uv$. Write the source triangle as $T=(g,P,b)$, and bisect the true $tg$ edge at a new red $x$. Suppose the face $xgP$ has opposite vertices $h,k$. A $2$–$3$ move adds $hk$ and leaves the red cycle $U=(x,g,P)$. The true link of $xP$ consists of the three sectors $(t,h),(h,k),(k,t)$. Its meridian is parallel to the corresponding blue triangle boundary. Its $th$ edge is the source occurrence. The $tk$ corner in this meridian lies in the source numerical sector.
+
+The three faces $h*U$ span $U$. They meet the original source nine-face disk in $hgP$. Replacing that face of the source disk by $hgx,hxP$ gives a ten-face disk $D'$ spanning the symmetric difference of the two red cycles. In the link of $h$ its arc runs through $x$ between $g$ and $P$. In the native 231 chart, after all sixteen such flips, $hk$ belongs to the same $D'$ shore as both target guards at each of the six tested low jobs. The source $th$ direction remains on the other shore.
+
+Now suppose the face $kgP$ has opposite vertices $h,u$ and, after its flip, the face $ugP$ has opposite vertices $h,v$. The two moves add the blue edges $hu,hv$ and the blue face $huv$ at that source position of $uv$. They leave the target guard $c$ and the true edges $hc,vc$ available. The resulting three-edge loop $J=hvc$ has mod-two linking number one with $U$. Indeed the disk $h*U$ meets $J$ only at $h$. In the link of $h$ this disk traces the triangle of directions $x,g,P$. The two polar moves successively insert $u,v$ inside this triangle, on its $k$ side. The original direction $c$ lies outside. Thus $J$ crosses the spanning disk once. This calculation does not require choosing the full system of cut disks.
+
+One can see the two losses separately. To span $U$ downstream, use $kxg,kxP$, the two $ku$ faces toward $g$ and the source occurrence of $P$, the two $uv$ faces toward those same directions, and $vgP$. The $h$ shore retains both the target and the new $huv$ face. The two radial $uv$ faces cut its source occurrence off on a private copy of the numerical edge. An upstream disk uses $kxg,kxP,hkg,hkP,hgP$. At $h$ the $u,v$ directions are separated from the target guard. Each behavior occurs at all three lows of the 231 native chart. The linking calculation applies whenever the stated local moves and true incidences hold, including other choices of complete disk basis. It leaves open fillings on a second copy that preserve all front marks.
+
 Run the checker with a Python interpreter containing Regina, from the repository root.
 
 ```sh
 python worklogs/verify_source_ear_disk_shores.py 2 3 1
 python worklogs/verify_source_ear_disk_shores.py --shared 2 3 1
+python worklogs/verify_source_ear_disk_shores.py --polar 2 3 1
 ```
