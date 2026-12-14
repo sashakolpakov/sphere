@@ -4,8 +4,12 @@ import json
 from itertools import combinations
 from pathlib import Path
 
-from verify_coaxial_class_writes import fill_cycle
+# Some older worklogs alias the regina package while importing its engine.
 from verify_repeated_radial_splices import R
+
+# isort: split
+from verify_coaxial_class_writes import fill_cycle
+from verify_folding_an_embedded_bigon import fold_bigon
 from verify_sphere_mixed_carrier_publication import mixed_pillow
 
 
@@ -17,15 +21,16 @@ def canonical_fillings(table, flags):
     fill_cycle(table, [(n, 2, (0, 1, 3)), (n + 1, 2, (0, 3, 1))])
 
 
-def extract_cells(table, start):
+def extract_cells(table, numbers):
+    indices = {number: i for i, number in enumerate(numbers)}
     block = R.Triangulation3()
-    cells = block.newTetrahedra(table.size() - start)
-    for i, cell in enumerate(cells):
-        original = table.tetrahedron(start + i)
+    cells = block.newTetrahedra(len(numbers))
+    for number, cell in zip(numbers, cells, strict=True):
+        original = table.tetrahedron(number)
         for facet in range(4):
             neighbour = original.adjacentTetrahedron(facet).index()
-            if neighbour >= start and cell.adjacentTetrahedron(facet) is None:
-                cell.join(facet, cells[neighbour - start], original.adjacentGluing(facet))
+            if neighbour in indices and cell.adjacentTetrahedron(facet) is None:
+                cell.join(facet, cells[indices[neighbour]], original.adjacentGluing(facet))
     return block
 
 
@@ -81,6 +86,56 @@ def simplify_relative(block):
     assert reduced.size() == 2 and reduced.isoSig() == "cHaba" and reduced.isBall()
 
 
+def stabilized_filling(old, data):
+    n = old.size()
+    flags = data["stamped_faces"]
+    back = []
+    for i, order in flags:
+        cell = old.tetrahedron(i)
+        gluing = cell.adjacentGluing(order[3])
+        back.append((cell.adjacentTetrahedron(order[3]).index(), [gluing[k] for k in order]))
+
+    mixed = R.Triangulation3(old)
+    mixed_pillow(mixed, flags)
+    disk = []
+    for face in data["publication_faces"]:
+        original = next(em for em in mixed.triangle(face).embeddings() if em.simplex().index() < n)
+        disk.append((original.simplex().index(), original.face()))
+    bare = R.Triangulation3(old)
+    fold_bigon(bare, disk, 0, 2)
+    fold_bigon(mixed, disk, 0, 2)
+    start = mixed.size()
+    i, (o, s, d, facet) = back[1]
+    fill_cycle(mixed, [(n + 1, 3, (1, 0, 2)), (n, 0, (1, 2, 3)), (i, facet, (s, d, o))])
+    i, (o, s, d, facet) = back[0]
+    fill_cycle(mixed, [(i, facet, (o, s, d)), (n, 3, (0, 2, 1))])
+    cylinder = extract_cells(mixed, [n, n + 1, *range(start, mixed.size())])
+    assert cylinder.isValid() and cylinder.isConnected() and cylinder.isOrientable()
+    assert cylinder.countBoundaryComponents() == 2 and cylinder.size() == 12
+    assert cylinder.fundamentalGroup().countGenerators() == 0
+    assert all(b.eulerChar() == 2 and b.countTriangles() == 2
+               for b in cylinder.boundaryComponents())
+    ends = [cylinder.tetrahedron(0).vertex(k).boundaryComponent() for k in (2, 3)]
+    assert ends[0] != ends[1]
+    assert not cylinder.tetrahedron(0).edge(2, 3).isBoundary()
+
+    # Compare ALL corner and edge occurrences of the pre-publication tetrahedra.
+    for dim in (0, 1):
+        seen, inverse = {}, {}
+        for i in range(n):
+            before, after = bare.tetrahedron(i), mixed.tetrahedron(i)
+            for j in range(4 if dim == 0 else 6):
+                old_id, new_id = before.face(dim, j).index(), after.face(dim, j).index()
+                assert seen.setdefault(old_id, new_id) == new_id
+                assert inverse.setdefault(new_id, old_id) == old_id
+    assert bare.isSphere() and mixed.isValid() and mixed.isClosed() and mixed.isOrientable()
+    assert mixed.homology().rank() == 1
+    closed = R.Triangulation3(mixed)
+    closed.simplify()
+    assert [summand.isoSig() for summand in closed.summands()] == [R.Example3.sphereBundle().isoSig()]
+    print(f"Relative S² × I {cylinder.isoSig()} has its new edge on opposite shores.")
+
+
 def verify():
     path = Path(__file__).with_name("fixtures") / "mixed-carrier-before-publication.json"
     data = json.loads(path.read_text())
@@ -92,7 +147,7 @@ def verify():
                 for i, (o, s, d, _) in flags for a, b in ((o, s), (o, d), (s, d))}) == 5
     table = R.Triangulation3(old)
     canonical_fillings(table, flags)
-    block = extract_cells(table, old.size())
+    block = extract_cells(table, range(old.size(), table.size()))
     assert block.size() == 8 and block.isValid() and block.isOrientable()
     assert block.countBoundaryComponents() == 1 and block.countBoundaryTriangles() == 4
     assert block.boundaryComponent(0).eulerChar() == 2 and block.isBall()
@@ -113,6 +168,7 @@ def verify():
     assert old.isSphere() and table.isSphere()
     print(f"Relative ball {block.isoSig()} has four boundary banks with edge triples {edges}.")
     print("Both old carriers survive and the shared diagonal splits into two.")
+    stabilized_filling(old, data)
 
 
 if __name__ == "__main__":

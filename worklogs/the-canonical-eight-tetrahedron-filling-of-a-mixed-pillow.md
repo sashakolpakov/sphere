@@ -78,3 +78,36 @@ The replay reconstructs the patch from the mixed pillow and the two actual
 fan fillings, validates the relative move certificate, and independently checks
 every old edge and vertex occurrence in a closed sphere containing the chart.
 [Verifier](verify_canonical_mixed_pillow.py)
+
+## The closure that preserves all working edges
+
+In the publication fixture there is a second pair of fillings after the
+four-face fold. For clarity, write \(O,S,D\) for the three corner positions of
+an old stamped bank, and write \((c;a,b)\) for the sector at corner \(c\)
+directed from \(a\) to \(b\). The first cap has the three sectors
+\((1;0,2)\) on raw copy 1, facet 3;
+\((1;2,3)\) on raw copy 0, facet 0; and
+\((S;D,O)\) on old bank \(1-\).
+The second cap has \((O;S,D)\) on old bank \(0-\) and
+\((0;2,1)\) on raw copy 0, facet 3.
+These two charts avoid \(q\). On the 351 original tetrahedra the resulting
+equivalence relations on all vertex corners and edge occurrences are exactly
+those obtained by the four-face fold alone.
+
+The twelve tetrahedra of the raw pillow and both caps, with their four
+exterior facets detached, have signature `mHrMvLAPIibddhijkilllaaacfaabafb`.
+They form a connected orientable 3-manifold with two spherical two-triangle
+boundary components and a fundamental-group presentation with zero generators.
+Capping the two spheres gives a simply connected closed 3-manifold.
+Poincaré and Schoenflies identify the original relative patch as
+\(S^2\times I\). The closed fixture has the single prime summand
+\(S^1\times S^2\).
+
+The two ends of the new physical \(D_0D_1\) edge belong to different
+boundary spheres of this patch. Its interior is internal to the patch.
+Consequently the mid-sphere evaluates to \(\pm1\) on any cycle that uses
+this edge once and closes entirely outside the patch. In particular this
+applies when the edges from the two numbered guards to the two published
+vertices were printed before insertion and the return path runs in the old
+register. Such a cycle cannot be disjoint from any representative of the
+waist class.
