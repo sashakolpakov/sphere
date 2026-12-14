@@ -50,3 +50,24 @@ When the pointers range over their full sets, their lag sum can be quadratic. Co
 python worklogs/verify_earlier_time_packet_pointers.py --width 4 --seed 5 --choices 0,0,1,0
 python worklogs/verify_earlier_time_packet_pointers.py --width 5 --seed 17
 ~~~
+
+### Two uses per address preserve the factorial entropy
+
+Put $p=2^h$. Set $b_0=b_1=0$. On each firing block $2^r\le j<2^{r+1}$, for $1\le r<h$, use exactly two copies of every address in $[2^{r-1},2^r)$. Every choice obeys $b_j<j$, and no address occurs more than twice anywhere. The number of pointer words on this stock is
+
+$$
+ \prod_{r=1}^{h-1}\frac{(2^r)!}{2^{2^{r-1}}}
+ \;=\;\exp\big(p\log p-O(p)\big).
+$$
+
+Indeed $\sum_{r=1}^{h-1}2^r=p-2$ and $\sum_{r=1}^{h-1}2^r\log(p/2^r)=O(p)$. The bound $\log(n!)\ge n\log n-n$ gives the estimate. Every spatial firing order remains independent of the address choices.
+
+This matters even for a scheme with **two cut disks per packet**. Suppose the uncut marked object in such a scheme records the firing order and this pointer word. Suppose its cut-and-capped sphere of size at most $T$ identifies the two shores, each with $2p$ spots. At $r$ distinct packets the two spatial spots must be recognizable as companions. For both of their true mates suppose the temporal shore identifies the common address $b_j$ (equality of tags suffices), with at most four temporal spots carrying each such tag. A fixed-palette indication of which spots pass the test costs $O(T)$ bits. On a fully tagged temporal shore the bound of four follows because only two packets use a given address and each contributes two spots.
+
+For each recognizable spatial pair, order its two spots arbitrarily and choose a temporal mate for the first in at most $2p$ ways. There are at most three remaining spots of that tag available for the second. Complete all other matches arbitrarily. This gives at most $(2p)^r3^r(2p-2r)!$ bipartite pairings even if one forgets the packet names of the temporal spots. With the usual exponential cost of marks and disk parametrizations, the sphere count would satisfy
+
+$$
+ \log\sum_{n\le T} S_n\ \ge\ r\log p-O(p+T).
+$$
+
+In particular linear size and $r=\omega(p/\log p)$ recognizable companion pairs suffice. This criterion applies to a proposed split of the two sides of a clock fan at the chosen time. The two new diagonals in the replacement have the same spatial ends and the chosen time occurs in both circular links. The criterion requires these incidences to be readable **on the cut shores**. Their presence before cutting alone gives no bound on the number of sphere outputs. [Clock fan and its spatial diagonal](a-packet-ball-with-all-order-data-and-a-collapsible-clock.md#trading-one-entire-fan-for-one-spare-red-edge)
