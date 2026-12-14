@@ -1,5 +1,6 @@
 """Slit an embedded two-edge disk, add two cones, and identify its material sides."""
 from collections import defaultdict
+
 from verify_two_pool_coned_cut_handlebody import R
 
 
@@ -64,11 +65,12 @@ def disk_sides(t, incidences, cut_faces, sides):
 def fold_bigon(t, faces, pole, black):
     """Modify t in place. Faces are triangle indices or (tet index/description, opposite corner).
 
-    pole and black are current distinct physical vertex indices. Return a list
+    pole and black are current physical vertex indices. If they agree, the
+    two formal ends must give disjoint embedded arcs in that vertex link. Return a list
     of two pre-move side occurrences (tetrahedron index, local a, local b).
     In the new triangulation they represent the very same physical edge.
     """
-    assert t.isValid() and pole != black
+    assert t.isValid()
     named = {x.description(): x for x in t.tetrahedra() if x.description()}
     surface = R.Triangulation2()
     sides, physical_vertices = [], []
@@ -117,9 +119,36 @@ def fold_bigon(t, faces, pole, black):
             key = surface.triangle(i).vertex(k).index()
             assert key not in physical or physical[key] == v
             physical[key] = v
-    assert len(set(physical.values())) == len(physical)
     assert len(rim) == 2
-    assert {physical[v.index()] for v in surface.vertices() if v.isBoundary()} == {pole, black}
+    ends = [v.index() for v in surface.vertices() if v.isBoundary()]
+    assert len(ends) == 2 and {physical[v] for v in ends} == {pole, black}
+    if pole == black:
+        assert len(set(physical.values())) == len(physical) - 1
+        vertex = t.vertex(pole)
+        assert vertex.linkEulerChar() == 2
+        link, inc = vertex.buildLink(), vertex.buildLinkInclusion()
+        charts = {(inc.simpImage(i), inc.facetPerm(i)[3]):
+                  (link.triangle(i), inc.facetPerm(i).inverse()) for i in range(link.size())}
+        paths = {v: [] for v in ends}
+        for i, banks in enumerate(sides):
+            cell, corners = banks[0]
+            triangle = surface.triangle(i)
+            for j in range(3):
+                v = triangle.vertex(j).index()
+                if v in paths:
+                    face, perm = charts[cell, corners[j]]
+                    paths[v].append([face.vertex(perm[corners[h]]).index()
+                                     for h in range(3) if h != j])
+        directions = []
+        for path in paths.values():
+            used = {v for edge in path for v in edge}
+            # The formal link is an interval, so vertex injectivity suffices.
+            assert len(used) == len(path) + 1
+            directions.append(used)
+        assert directions[0].isdisjoint(directions[1])
+    else:
+        assert len(set(physical.values())) == len(physical)
+        ends.sort(key=lambda v: physical[v] == black)
     assert all(not t.vertex(physical[v.index()]).isBoundary()
                for v in surface.vertices() if not v.isBoundary())
     components = disk_sides(t, incidences, cut_faces, sides)
@@ -128,10 +157,10 @@ def fold_bigon(t, faces, pole, black):
     for j in (0, 1):
         standard[0].join(j, standard[1], R.Perm3())
     material = []
-    for cap, (i, k, _, ends) in zip(standard, rim):
+    for cap, (i, k, _, local) in zip(standard, rim):
         te, corners = sides[i][0]
-        material.append((te, corners[ends[0]], corners[ends[1]]))
-        rhs = [2 if j == k else [pole, black].index(physical_vertices[i][j])
+        material.append((te, corners[local[0]], corners[local[1]]))
+        rhs = [2 if j == k else ends.index(surface.triangle(i).vertex(j).index())
                for j in range(3)]
         surface.triangle(i).join(k, cap, R.Perm3(*rhs))
     assert surface.isClosed() and surface.isValid() and surface.eulerChar() == 2
