@@ -1,0 +1,19 @@
+# Keeping matching sites distinct during sphere simplification
+
+In the [four-block construction](crossing-ear-matchings-with-a-geometric-cost.md), a marked edge reads the two permutations from equality of material vertices at every third position of its link. Locking the tetrahedra around that edge protects their individual corners, but a collapse elsewhere can identify vertices at different positions. One can protect every desired distinction by giving each matched vertex its own spherical boundary component. This costs eight tetrahedra per pair before simplification.
+
+For each distinct matched material vertex $x$, choose a tetrahedron outside the reading edge star with one corner at $x$ and no other matched corner, using a different tetrahedron at each vertex. Such choices exist here in the original strip between $v$ and $u$, using one of the two rim edges at an occurrence of $x$. In that tetrahedron perform three stellar subdivisions. At each subdivision retain the child containing $x$ and all private vertices created by the preceding subdivisions, dropping another original corner. Delete the final child. Its closure is an embedded ball with vertices $x$ and three private vertices. Its intersection with the old boundary of the chosen tetrahedron is exactly $x$. The balls for different matched vertices are disjoint. Three subdivisions followed by the deletion increase the size by eight.
+
+The result is a three-sphere with one open ball removed for each pair. Both numerical occurrences of a given pair lie on its boundary sphere. Distinct pairs lie on distinct boundary components. Lock the reading edge star and simplify, keeping its cyclic list of tetrahedron corners. A boundary-preserving retriangulation with that fixed chart cannot merge two such pairs, since it would merge distinct boundary components. At a retained corner all the surviving tetrahedra that met there still meet at one vertex under the simplification moves used here. The verifier checks both the rooted equality partition and the boundary-component partition after simplification. Cone each boundary sphere from its own vertex. This recovers a closed three-sphere and preserves the reading, adding one tetrahedron per boundary triangle. All locks and descriptions may then be forgotten. For cutoff $B$, the number of unmarked outputs is still at least the number of distinct successfully compacted inputs divided by $24B$.
+
+There is also a version for constructions that leave the two occurrences at *different* vertices on the same spherical boundary component. Keep a fixed mark on each cone apex when capping. Each site is incident to the unique marked apex of its boundary component. Equality of those apexes recovers the two permutations, at the cost of at most one bit of marking per vertex and one ordered tetrahedron. This version requires the site vertices to lie on exactly the prescribed boundary components before capping.
+
+The [Regina verifier](verify_punctured_matching_reader.py) builds the punctures, simplifies the compact manifold, caps all its boundary components, reads the result from the same ordered tetrahedron, then independently recognises the closed sphere. With seed 13 the observed sizes are below. The simplifier uses heuristics, so the middle and final columns can vary between Regina builds.
+
+| Permutation width | Joins | Before puncturing | Punctured and simplified | Capped sphere |
+|---:|---:|---:|---:|---:|
+| 3 | 6 | 666 | 96 | 108 |
+| 6 | 12 | 1,464 | 217 | 241 |
+| 12 | 24 | 3,162 | 471 | 519 |
+
+These are individual inputs. A superexponential consequence would require a bound on compacted size for a sufficiently large family, for instance $o(p\log p)$ for $\exp(\Omega(p\log p))$ inputs of width $p$. The construction gives the protected simplification and the counting transfer without such a uniform estimate.
