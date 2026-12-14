@@ -3,7 +3,7 @@
 from argparse import ArgumentParser
 from collections import defaultdict
 from functools import partial
-from itertools import pairwise
+from itertools import pairwise, permutations
 
 import networkx as nx
 from verify_compressed_radial_scar import rotation
@@ -174,7 +174,7 @@ def step(tri, names, s, d):
     return out, names, read, pole, length
 
 
-def check(width, jobs):
+def check(width, jobs, *, report=True):
     assert len({x for pair in jobs for x in pair}) == 2 * len(jobs)
     assert all(1 <= x <= width for pair in jobs for x in pair)
     tri, names, rim = seed(width)
@@ -191,7 +191,25 @@ def check(width, jobs):
         small = R.Triangulation3(tri)
         small.simplify()
         assert small.isSphere()
-    print(f"{len(matches)} printed pairs, separators {steps}, {tri.size()} tetrahedra")
+    if report:
+        print(
+            f"{len(matches)} printed pairs, separators {steps}, {tri.size()} tetrahedra"
+        )
+    return tri, steps
+
+
+def check_three_block_orders():
+    sigs = {}
+    for order in permutations(range(3)):
+        jobs = [(1, 11)]
+        for i in order:
+            jobs.extend(((3 * i + 3, 14 - i), (3 * i + 2, 3 * i + 4)))
+        tri, steps = check(14, jobs, report=False)
+        assert tri.size() == 276 and all(length == 3 for _, length in steps)
+        sig = tri.isoSig()
+        assert sigs.setdefault(order[-1], sig) == sig
+    assert len(set(sigs.values())) == 3
+    print("Six schedules, three unmarked spheres, 276 tetrahedra each.")
 
 
 if __name__ == "__main__":
@@ -200,6 +218,10 @@ if __name__ == "__main__":
     parser.add_argument(
         "--sites", type=int, nargs="+", default=(1, 9, 5, 13, 4, 12, 7, 15)
     )
+    parser.add_argument("--three-block-orders", action="store_true")
     args = parser.parse_args()
+    if args.three_block_orders:
+        check_three_block_orders()
+        raise SystemExit
     assert len(args.sites) >= 2 and len(args.sites) % 2 == 0
     check(args.width, list(pairwise(args.sites))[::2])
