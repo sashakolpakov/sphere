@@ -34,3 +34,14 @@ $$
        =\frac{k!}{(k-t)!}.
 $$
 Its logarithm is at least $t\log k-k$, uniformly from $t=0$ to $t=k$. For example, subtract $(k-t)\log k$ from $\log k!\ge k\log k-k$. This gives the stated threshold. It also quantifies the distinction between keeping a target partition and identifying some of its groups after surgery. The explicit host supplies the original assignments. The remaining geometric question is whether enough names survive together with the entire partition after reducing the rank to $k$.
+
+## Keeping only a prefix of every source name
+
+Partition the $k$ ordered source positions in advance into bins of sizes $b_1,\ldots,b_B$. Suppose the same partial cancellation retains the full target partition and tells which bin owns each pair. Positions inside a bin may become indistinguishable. For any one decorated output the remaining assignment has at most $\prod_i b_i!$ possibilities. Replacing $(k-t)!$ by this product in the calculation above gives
+$$
+       \max_{N\le Ck}\log S_N
+          \ \ge\ \log\frac{k!}{\prod_{i=1}^{B}b_i!}-O(k).
+$$
+All constants in the linear size, cutting area, and marking bounds must be independent of $B$. For equally sized bins, or sizes differing by at most one, the right side is $k\log B-O(k)$, uniformly for $1\le B\le k$. Indeed $b_i\le2k/B$ and $\log k!\ge k\log k-k$. Even $B=\log^*k$ suffices. For consecutive equal-size bins and powers of two this asks for just the leading $\log_2 B$ bits of each source position.
+
+Bins do not need individual names on the output if the loss $\log(B!)$ can be paid. An unlabelled partition of the pairs into target bins has at most $B!$ associations with the original bins. For $B\log B=O(k)$ this changes only the linear error. Thus a slowly growing number of *shared*, physically distinguishable bins would suffice, with no inter-bin labelling scheme. The size of a decoder that writes a separate prefix at every pair has to be counted in the tetrahedron budget. The construction above has yet to retain those common bins through the cancellations.
