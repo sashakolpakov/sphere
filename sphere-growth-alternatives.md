@@ -328,6 +328,12 @@ With a fixed zigzag target and two source banks of size $p$, there are $(p!)^2$ 
 
 Consecutive cap centres can be joined by genuine degree-four edges while the red first Betti number stays at $m$. The mobile version transfers a chronological path to the blue side. After the cut, the original numerical incidences survive together for one source pair in a four-write sphere. In a six-write example, two of three corresponding closed paths have nonzero mod-two linking with a red petal, which prevents those paths from surviving intact in the cut ball. A uniform family carrying enough variable source pairs still needs a geometric construction. [Chronological edge construction and linking test](worklogs/a-chronological-spine-between-rear-cap-centres.md)
 
+## Chronological intervals measured by linking
+
+The shaved four-bank chart of $2p$ writes has a genus-$p$ exterior with a linear mesh after cutting on one two-face disk per even write. Before the cut the two spatial tip positions meet at their own time pole. In the original sphere the mod-two linking between the two different closures of two crossing chords identifies which was written first. For independent source and target orders these directed crossings distinguish at least $(p!)^2\exp(-O(p))$ records. [Geometric construction](worklogs/shaving-both-tip-slots-and-cutting-the-alternating-pole-exterior.md) · [Ambient linking formula](worklogs/directional-linking-of-the-shaved-ear-receipts.md) · [Counting proof](worklogs/counting-chronologies-from-directed-crossings-of-spatially-matched-sites.md)
+
+For $n$ ordinary chords, put $k$ reference chords in prescribed spatial and temporal positions so each crosses every ordinary chord. Recovering the reference interval of each matched pair from the cut ball and its scar pairing would leave at least $n\log(k+1)-O(n+k\log(n+k))$ in the logarithm of the unmarked sphere count through linear size. Even $k=\lceil\log^*n\rceil$ would suffice. Differences between consecutive reference loops have native spanning chains of linear total size. Clipping at the red poles separates pieces belonging to the same chain. The cost of identifying which pieces share a reference interval is the outstanding part of this inverse. [Reference-chain construction](worklogs/differences-between-adjacent-shaved-ear-landmarks.md) · [Chronological spine](worklogs/four-face-clock-disks-on-the-shaved-guard-bank.md)
+
 ## Parallel tasks
 
 1. Construct large families of eligible subgroup actions with normal generation built in; retain the index and inverse multiplicity costs.
