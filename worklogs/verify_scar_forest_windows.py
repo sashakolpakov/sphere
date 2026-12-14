@@ -29,7 +29,7 @@ class Components:
         return True
 
 
-def cut_interface(tri, red, disks):
+def cut_interface(tri, red, disks, *, with_segments=False):
     """Return the native interface graph after cutting and contracting the shores."""
     cut_faces = {}
     for row, faces in enumerate(disks):
@@ -68,19 +68,26 @@ def cut_interface(tri, red, disks):
             shores.join(a, b)
             row_ends[cut_faces[face]].update((a, b))
     terminals = set()
+    labels = {}
     for row in range(len(disks)):
         two = {shores.root(v) for v in row_ends[row]}
         assert len(two) == 2 and two.isdisjoint(terminals)
         terminals.update(two)
+        labels.update(dict.fromkeys(two, row))
 
     graph = defaultdict(dict)
+    endpoints = {}
     for face, a, b in segments:
         if face not in cut_faces:
             a, b = (shores.root(sectors.root(v)) for v in (a, b))
+            if with_segments:
+                endpoints[face] = (a, b)
             if a != b:
                 # A parallel segment is unnecessary in a forest. Keep one true face.
                 graph[a][b] = face
                 graph[b][a] = face
+    if with_segments:
+        return graph, labels, endpoints
     return graph, terminals
 
 
