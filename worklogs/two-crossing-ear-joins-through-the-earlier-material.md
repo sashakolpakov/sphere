@@ -22,3 +22,25 @@ To increase a gap, stellarly subdivide the last rim edge before its terminal roo
 ## The remaining distance question
 
 At the second stage, the numerical fan has exactly one repeated true direction on its rim, at \(S\). The preceding identification survives in the material readout after its two true directions have separated. Thus the number of pinches of this fan returns to one. The upper polygon remains whole. A general iteration would have to bound the length of a path from the next ear in each complementary disk to the last repeated direction, ensure these paths preserve the required ear flags, and identify the resulting fillings. The two-disk topology alone supplies no bound on those lengths.
+
+## A private polygon hub and the older numerical bigon
+
+Replace the central quadrilateral and its four wings by a fan from one interior material \(H\) over the entire remaining rim. Keep the four ears. The first \(m\)-slope is now \(h,a,H,c,h\). For the second use \(h,b,H,c,R,a,H,d,h\). Its two \(H\) entries are different true directions, one on each side of the earlier pinch. With all four gaps equal to three, the two spheres have 116 and 184 tetrahedra. The same numerical material and true-spoke checks hold.
+
+Write \(A,B,C,D\) for the outgoing true \(mH\) edges touching the guards \(a^{++},b^{++},c^{++},d^{++}\). To give the two new numerical intervals one of the old rays each, a direct weld would identify \(B,C\) and \(D,A\). Both of these two-edge loops have odd linking number with the numerical bigon formed by the two true \(vR\) edges. At the first join the two numerical \(mvR\) triangles share their true \(mv\) and \(mR\) edges. They form a disk bounding the \(vR\) bigon. In the link at its interior vertex \(m\), the two outgoing hub rays lie on opposite sides. This gives the first-stage linking parity directly.
+
+The [hub verifier](verify_linking_of_crossed_ear_hubs.py) checks the parity after both joins. For each \(p\in\{v,u,k,t\}\) the full subcomplex on \(p,R\) consists of precisely two edges joining those vertices. Its complement retracts onto the subcomplex of simplices with neither vertex: in barycentric coordinates discard the weights at the forbidden vertices and renormalize the other weights. The straight-line homotopy stays in each closed simplex and is compatible with face identifications. Over \(\mathbb F_2\) the verifier reduces the boundary of every allowed triangle and tests each of the six loops of hub rays against their span. The two rows of classes are \(A=B\) and \(C=D\), with a nonzero difference between the rows. Since the deleted bigon is an embedded circle in a three-sphere, the nonzero class gives odd linking.
+
+Consequently a disk in the complement of any of these numerical bigons cannot give the prescribed weld of two edges with the same endpoints \(m,H\). This restriction concerns the fixed material \(H\). Splitting \(H\) into distinct vertices changes the endpoints on which the calculation depends.
+
+## Renewing two distinct hub materials in a finite sequence
+
+Sixteen guarded ears in a 48-site polygon give an eight-join test of a different repair. At each end of the repair each of the two numerical intervals has a hub material of its own. There is a single true edge from \(m\) to that hub, and its faces reach both guards of every unused ear in the interval. The two hub materials may change at the next join.
+
+After the first two joins, split the private hub into four distinct materials by three simple circles in its spherical link. Each circle has length six. It separates the closed stars of the designated \(Hm\) directions in that link. For the two sectors to be joined across one bank of the latest cap, their hubs \(B,C\) have faces \(mZB,mZC\) on a common true \(mZ\) edge. Perform a zero-to-two move across these faces and collapse the fresh degree-two \(BC\). This joins the two sectors onto one true pole-to-hub edge. Apply the same moves on the other bank. Both pairs of moves have zero net volume. Once there are two hub materials, each subsequent repair requires just one split per material.
+
+The [disposable-hub verifier](verify_renewing_two_disposable_ear_hubs.py) checks the eight root pairs
+\[
+(0,24),(12,36),(6,30),(18,42),(3,27),(9,33),(15,39),(21,45).
+\]
+Each ear site is its root plus one. Every join from the second onward uses eight slope faces at \(m\) and two at \(t\). After each renewal, the verifier checks sphere recognition, the numerical record of every earlier pair, both complementary disks, the two single pole-to-hub edges, and their true faces at both guards of every remaining ear. The split lengths for joins three through eight are \((6,6),(10,10),(9,9),(15,14),(10,10),(13,13)\). The final sphere has 951 tetrahedra. These split lengths are minimum cuts with the entire indicated closed stars constrained to opposite sides. A general bound on their sum, and a family with a superlinear logarithmic count at that cost, remain open.
