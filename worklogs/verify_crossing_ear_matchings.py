@@ -84,8 +84,9 @@ def guard_flags(tri, names, site):
             yield face_flag(tri, face, tuple(names[k] for k in roles))
 
 
-def lower_slope(tri, names, current, previous, unused):
+def lower_slope(tri, names, current, previous, unused, extra_forbidden=()):
     forbidden = {names[k] for k in ("v", "t", "middle")}
+    forbidden.update(extra_forbidden)
     forbidden.update(names[tip(site)] for site in unused | set(current))
     graph = link_graph(tri, names["m"], forbidden)
     if previous is not None:
