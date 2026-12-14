@@ -25,3 +25,23 @@ There is also a distinct way to keep the two target marks together across a chan
 Indeed, in each of the six intervals the station tip and guard are the endpoints of a true edge $I$. Its closed star is the join $I*C_5$. The five vertices of the link pentagon are distinct, and the two interval endpoints are distinct from one another and from that pentagon. The six stars have disjoint tetrahedron sets. Replace $I$ by a path of $2s_I+1$ edges to add $s_I$ tip-guard pairs. This is a subdivision relative to the boundary of the star. It costs $10s_I$ tetrahedra and introduces the new tip-guard pairs, in order, at the same numerical edge $WV$. All radial edges of the pentagon retain their old identifications. None of the faces cut by the pillow, fold or two fillings contains any of the six interval edges. Subdivision leaves each such face intact, even at an interval endpoint, so it commutes with the face operations. The spheres and the old marked edges survive.
 
 In each new station its direction in the link of $q$ is adjacent to the direction of the true $qX$ edge of its own pentagon, by the face from that edge to the new tip. The [verifier](verify_sphere_mixed_carrier_publication.py) checks that those specific donor and target directions are joined by the recorded $qXX$ face. Taking one new tip on either side therefore gives the same length-three route. Extending unused intervals proves uniformity in bank size. Repeatedly consuming arbitrary members of the banks still requires control of the directions and receipts after each new write.
+
+## Counting cross-bank choices with unequal access
+
+Suppose a sphere construction begins with two disjoint, numerically readable banks of $k$ slots apiece. Make $m=\lfloor\delta k\rfloor$ successive writes, with fixed $0<\delta<1$. A write chooses an unused slot in each bank and retires both. Assume the following for every history being counted.
+
+- In round $r$ there are at least $b_r$ different **pairs of slots** that can be written. Multiple routes for the same pair count once. Choose a deterministic successful realization for each pair and history.
+- In the final table each chosen pair is still joined by a three-edge path. All its internal vertices are private to that path, distinct from the registered endpoints. The register, the bank roles and the selected paths can be marked with a fixed finite palette of incidence flags and a bounded number of roots. The final size is at most $Ck$.
+
+Then
+$$
+ \log\max_{N\le Ck} S_N
+ \ \ge\ \sum_{r=1}^m\log b_r-\log(m!)-O(k).
+$$
+The history tree has at least $\prod_r b_r$ leaves. Mark the union of the selected paths. The connected components of this marked edge graph recover the unordered pairs since the endpoints are used once and the path interiors are private. A recovered matching admits at most $m!$ write orders. For each order the slot choices determine the history. Forgetting the finite decorations costs $\exp(O(k))$, including the polynomial costs of the roots and size pigeonhole.
+
+In particular $b_r\ge kL(k)$ throughout these rounds gives
+$$
+\log\max_{N\le Ck} S_N \ \ge\ m\log L(k)-O(k).
+$$
+Any $L(k)\to\infty$ suffices. For instance $L(k)=\log^* k$ gives a gain of order $k\log(\log^* k)$. More generally it suffices that the geometric mean of the $b_r/k$ tends to infinity. Multiple working edges in one bank may realize these pairs, and their identities play no part in this decoding. The geometric requirement is to establish the branching count for a positive fraction of $k$ rounds while keeping the actual paths intact.
