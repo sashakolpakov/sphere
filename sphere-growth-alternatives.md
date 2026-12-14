@@ -338,6 +338,10 @@ Keeping the order of both even banks gives $(p!)^2$ readings on a genus-$2p$ han
 
 For the unrestricted inventory, $r$ compatible cancellations in a mesh of $T$ tetrahedra give $\log\sum_{N\le T}S_N\ge r\log p-O(p+T)$. With $T=O(p)$, any $r=\omega(p/\log p)$ suffices. Restricting the inventory subtracts its logarithmic loss from this estimate. The transfer also permits a cancelling curve to cross meridians outside the chosen pivots, with an explicit cost for extending those disks. [Filling construction, inverse and count](worklogs/partial-complementary-disk-fillings-and-the-scar-count.md)
 
+There is also a family with linearly many simultaneous cancellations. Fix $p$ adjacent source–target pairs on the numerical axis and fire them in an arbitrary order. The blue handlebody records all $p!$ orders. Replacing the unused reset layers over each pair gives $p$ disjoint complementary disks in a linear-size blue mesh. Each costs six passages through blue edge tubes and crosses exactly the two meridians of its own pair, once each. Filling along all of them leaves $p$ meridians. Their anonymous scars admit $(2p-1)!!$ pairings, which has the same leading logarithm as $p!$. The count would benefit from identifying further partners in the cut ball or retaining additional freedom in the spatial pairs. [Construction, disk proof and inverse](worklogs/simultaneous-red-disks-for-permuted-adjacent-packets.md)
+
+In the four-bank family a three-to-two move at every even target also removes the boundary cost of passing through intermediate numerical spokes. The local cost goes onto the target's spent diagonal. Several curves that use the common numerical vertex still require a simultaneous drawing. [Numerical target moves](worklogs/removing-numerical-target-spoke-transfers.md)
+
 ## Parallel tasks
 
 1. Construct large families of eligible subgroup actions with normal generation built in; retain the index and inverse multiplicity costs.

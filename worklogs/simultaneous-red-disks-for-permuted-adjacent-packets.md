@@ -1,0 +1,43 @@
+# One simultaneous red cancellation per spatial packet in arbitrary time order
+
+For every permutation of $p$ fixed adjacent source–target packets, there is a coloured three-sphere whose blue exterior records the permutation. It has a complete system of $2p$ blue meridian disks, two per packet. There are $p$ disjoint red disks, each meeting both blue meridians of its own packet once and missing every other one. All $p$ red boundaries together make $6p$ blue edge-tube passages in the handed chart. Consequently one spatial meridian per packet can be used as a geometric cancellation pivot at linear total cost.
+
+## Spatial and temporal data
+
+Place $p$ ordered pairs of adjacent sites on the shaved guard belt, with spare unselected sites between pairs. For a packet write its four distinct belt guards in order as $a,b,c,d$. Fire its source $ab$ and target $cd$ in the same write. Fire the packets in any order and make the usual archive after every write. Keep the whole belt and the original hub $H$ red. All archived poles $T_0,\ldots,T_{p-1}$, the final active pole $T_p$, the numerical pole $k$, and the two receipt poles per write are blue.
+
+The blue data can record the numerical axis with a root and orientation, the oriented temporal path $T_0\!-\!T_1\!-\cdots\!-\!T_p$, and the two receipt paths from each $T_j$ to its published numerical tips. The guard slots and printed daughters occur in the true circular link of the numerical axis; the surviving blue directions retain their cyclic order in its regular neighbourhood. A fixed local marking distinguishes source tips, target tips and the spare slots. Following the marked receipts reads the numerical positions of the packet fired at every step. These markings have constant size per occurrence. The input has $p!$ orders. [Shaved receipt chart](shaving-both-tip-slots-and-cutting-the-alternating-pole-exterior.md)
+
+## Replacing the unused part of each packet
+
+Write $e_s^-,e_t^-$ for the old true source and target diagonals and $e_s^+,e_t^+$ for their spent replacements. The guard gap $bc$ persists. For the packet fired at time $j$, take its spatial path $P=(e_s^+,bc,e_t^+)$ and temporal path $Q=(T_j,T_{j+1},\ldots,T_p)$. The reset at time $i$ inserts one tetrahedron over every edge of the spatial frontier and the edge between the old and new poles. Each later write is at another packet and leaves these three guard edges on the frontier. Thus the $3(p-j)$ reset tetrahedra are the simplicial join $P*Q$, a ball. Its two types of interior face gluings are exactly those between consecutive guard edges at a fixed time and consecutive time edges at a fixed guard edge. The lower cap is at $T_j$, after the changed edges have entered the reset. Including the incoming reset would require a different local chart. The packet balls have disjoint interiors; different packets can use the same temporal edges on their boundaries.
+
+Replace each such ball by the cone on its boundary with a fresh red interior vertex $C_j$. This is relative to every boundary face. In particular $T_j*e_s^+, T_j*e_t^+$ and the whole temporal path remain on the boundary. The receipt folds and the numerical axis lie outside the replaced interiors. The old large face table had $O(p)$ induced blue flags: the local write and shave templates cost a constant per write, and the reset tetrahedra have two red guards with a single new temporal blue edge per reset. No reconing adds a blue flag since every new interior simplex contains its red apex. This estimate concerns the mesh of the blue exterior; the ambient face table used to construct it may be quadratic. [Blue block mesh](a-cut-ball-from-one-numerical-ear-bank.md#simultaneous-mesh-size)
+
+## A complete pair of spatial disks at every blue time pole
+
+The induced red complex consists of the original $H$-cone over the old belt, the two extra spent edges per packet, and the new red fans $C_j*P$. Indeed the red subcomplex of $\partial(P*Q)$ is exactly $P$, and before reconing the only red triangles were in the original seed disk. The fan $C_j*P$ collapses relative to the path $P$, leaf by leaf. The resulting red regular neighbourhood is a genus-$2p$ handlebody.
+
+At each spatial site the old and spent edges with the same endpoints bound the two triangular pages from $T_j$. Their union is an embedded disk. At a single write the two spatial disks have the same blue apex. In its true link sphere each intersects the sphere in a two-edge circle between the directions of its own two guard spokes. The source and target use four distinct spokes, so these two circles are disjoint. Their complementary regions on the sphere include two disjoint end disks, one bounded by each circle. Inside a small ball at the apex, replace the two original cone tips with disjoint caps pushed in from those end disks. This yields disjoint proper meridians in the blue exterior after truncating along the red neighbourhood. The modification occurs inside the blue vertex ball away from the red interface, hence preserves the intersection marks on that interface. Each link circle uses two edges. In the compressed blue vertex chart the circles and caps can be retained together with its blue attachment directions at cost linear in the number of blue flags and the number of circles.
+
+To check completeness, augment the red complex by these spatial disks, using the separated caps. The disks attach on their own old and spent edges and have disjoint interiors. First collapse each red suffix fan relative to its spatial path. Each added disk then collapses across its own spent edge and its private spokes, keeping the old edge. This leaves the contractible seed cone. Its regular neighbourhood is a ball. The complementary cut blue exterior is the other ball in the ambient three-sphere. In particular the source and target at the same packet are independent members of one complete disk system.
+
+## The simultaneous red disks and their boundary cost
+
+In packet $j$ select the four red edges
+$$
+                    e_s^+,\quad C_j b,\quad C_j c,\quad e_t^+.
+$$
+The selected edges occur in three successive red triangles, precisely the three triangles of $C_j*P$. Each of these triangles contains two selected edges, and there is no all-red tetrahedron. The red normal section therefore thickens a path of three segments to a properly embedded disk. Distinct packets have disjoint supports and no red triangle contains edges from two different supports. Projection to normalized red coordinates gives simultaneous disjoint disks. A spatial meridian rim consists of its old and spent edges, so the geometric row of intersections for this packet is $(1,1)$, with zeros at all other packets. [Red normal section and tube weights](red-normal-disks-and-their-cost-on-the-blue-interface.md#measuring-a-red-section-on-the-interface)
+
+The interior spokes $C_j b$ and $C_j c$ each have zero two-blue sectors. At either interior guard the link in the coned boundary has the two red flanks between the two temporal end directions. In the link of either spent diagonal, reconing replaces the long string $T_j,\ldots,T_p$ by $T_j,C_j,T_p$. On the untouched side of this string the shave has the one numerical pole and one local blue daughter, in cyclic order between the temporal end directions. Hence exactly three remaining sectors have two blue directions. All later writes leave these local sectors alone. The two spent diagonals give six passages in total independent of the length of the removed tail. The four-edge support in the new red cone and the blue meridian pages are bounded at every write.
+
+Choose every source disk as a pivot. Each red disk crosses its own pivot once and misses the others. The remaining target disk crosses the red attaching curve of its own packet once. Cutting the source disks first presents each such red attaching curve as an arc between the two source scars. Reattaching that source handle and its cancelling red handle is a ball chart along the two feet and the arc. The cut target disk extends across this chart in one transverse slice. All of these charts are disjoint; their total cost, including the marked attaching curves, is linear. This leaves $p$ nonpivot meridians.
+
+If their $2p$ scars are treated as anonymous, they have at most $(2p-1)!!=p!\exp(O(p))$ pairings, with another exponential factor for the bounded scar charts. This meets the input's leading $p\log p$ term. A superexponential conclusion from this family requires a smaller reconstruction multiplicity or another independent source of choices.
+
+[Native checker](verify_paired_packet_suffix_disks.py)
+
+~~~sh
+python worklogs/verify_paired_packet_suffix_disks.py --width 5 --seed 3
+~~~
