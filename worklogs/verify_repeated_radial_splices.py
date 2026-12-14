@@ -313,13 +313,13 @@ def route(T, ids, s, D):
     return ports
 
 
-def splice(old, donor, s):
+def splice(old, donor, s, *, search_bypass=True):
     """Exchange the two disk banks using their full oriented face maps."""
     T, I = old
     A, J = donor
     D = finddisk(T, I, s)
     E = finddisk(A, J, "don")
-    routes = [route(T, I, s, D), route(A, J, "don", E)]
+    routes = [route(T, I, s, D), route(A, J, "don", E)] if search_bypass else [(), ()]
     N = R.Triangulation3(T)
     N.insertTriangulation(A)
     off = T.size()
