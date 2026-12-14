@@ -129,20 +129,22 @@ def separating_circle(tri, names, pole, gates):
     ]
 
 
-def step(tri, names, s, d):
-    fs = [gate(tri, names, z) for z in (s, d)]
+def print_on_faces(tri, names, face_ids, flanks, *, preferred=None):
+    """Print one flank from each gate after capping their switched shores."""
+    fs = [tri.triangle(i) for i in face_ids]
     sets = [{f.edge(k).index() for k in range(3)} for f in fs]
     common = sets[0] & sets[1]
     if len(common) != 1:
-        raise ValueError(f"Sites {s},{d} share {len(common)} true sides instead of one")
+        raise ValueError(
+            f"Gates {face_ids} share {len(common)} true sides instead of one"
+        )
     (shared,) = common
     ends = set(vertices(tri.edge(shared), 1))
     assert names["u"] in ends
     (pole,) = [z for z in ("K", "a") if names[z] not in ends]
-    face_ids = [f.index() for f in fs]
     flags = separating_circle(tri, names, pole, face_ids)
     if flags is None:
-        raise ValueError(f"No admissible separator for {s},{d} at {pole}")
+        raise ValueError(f"No admissible separator for gates {face_ids} at {pole}")
     roles = {"m": names["K"], "t": names["a"], "u": names["u"]}
     a, b = [shores(tri, roles, "u", i) for i in face_ids]
     out = R.Triangulation3(tri)
@@ -160,18 +162,27 @@ def step(tri, names, s, d):
     length = len(flags)
     polygon = [("apex", k, (k + 1) % length) for k in range(length)]
     drilled = R.Triangulation3(out)
-    insert_cone(out, polygon, flags)
+    cap_tet, corner = insert_cone(out, polygon, flags)
     names = carry(drilled, out, names)
-    i, p = a[-1]
-    seam = out.tetrahedron(i).triangle(p[3])
-    opposite = {em.simplex().vertex(em.face()).index() for em in seam.embeddings()}
-    read = tuple(
-        q(3 * z + h) for z in (s, d) for h in (-1, 1) if names[q(3 * z + h)] in opposite
-    )
-    assert len(read) == 2
+    names["last_cap"] = out.tetrahedron(cap_tet).vertex(corner).index()
+    for sign in (-1, 1):
+        i, p = a[sign]
+        seam = out.tetrahedron(i).triangle(p[3])
+        opposite = {em.simplex().vertex(em.face()).index() for em in seam.embeddings()}
+        read = tuple(z for z in flanks if names[z] in opposite)
+        if len(read) == 2 and (preferred is None or preferred in read):
+            break
+    else:
+        raise ValueError("No seam has the requested opposite flanks")
     names = local_move(out, names, partial(out.pachner, seam))
     assert names is not None and out.size() == tri.size() + 1 + 2 * length
     return out, names, read, pole, length
+
+
+def step(tri, names, s, d):
+    ids = [gate(tri, names, site).index() for site in (s, d)]
+    flanks = [q(3 * z + h) for z in (s, d) for h in (-1, 1)]
+    return print_on_faces(tri, names, ids, flanks)
 
 
 def check(width, jobs, *, report=True):
