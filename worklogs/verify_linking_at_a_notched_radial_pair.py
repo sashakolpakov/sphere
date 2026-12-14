@@ -76,7 +76,7 @@ def check_triangle(tri, names):
     assert cycles == [(13, 13)]
 
 
-def verify():
+def shared_tip_stock():
     state = write(stock([f"x{i}" for i in range(22)]), "x21", 1, True)
     state = write(state, "x16", 2, True, include_abh=False)
     host, v = use_page(state, "x3")
@@ -109,9 +109,10 @@ def verify():
         assert len(true_edges(joined, names["k"], names["tip"])) == 2
         assert len(true_edges(joined, names["m"], names["v"])) == 2
         check_triangle(joined, names)
-        return joined.size()
+        return joined, names
     raise AssertionError("the two small tetrahedra were not joined")
 
 
 if __name__ == "__main__":
-    print(f"{verify()} tetrahedra, two receipts at one tip, missing cap linked once mod 2")
+    tri, _ = shared_tip_stock()
+    print(f"{tri.size()} tetrahedra, two receipts at one tip, missing cap linked once mod 2")
