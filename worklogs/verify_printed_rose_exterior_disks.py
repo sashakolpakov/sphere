@@ -2,10 +2,12 @@
 
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
+from itertools import product
 from random import Random
 
 from ortools.sat.python import cp_model
 
+from verify_mirrored_clock_disks import sides
 from verify_mirrored_ear_unlink import material, q, true_edges
 from verify_repeated_radial_splices import cycle
 from verify_split_guard_ear_sequence import construct
@@ -136,7 +138,57 @@ def cut_disk(tri, names, history, row, red):
     raise ValueError(f"No sheltered at-most-twelve-face disk in row {row}")
 
 
-def check(width, seed):
+def template_disk(tri, names, history, row, red):
+    """Resolve the fixed collar on the three sides of the blue h–P–Q disk."""
+    x, y, _, printed = history[row]
+    if isinstance(printed, str):
+        printed = int(printed.removeprefix("q"))
+    letters = {
+        "m": names["m"], "t": names["t"], "h": names[f"h{row}"],
+        "Z": names[f"time{row}"], "P": names[q(x + 1)], "Q": names[q(printed)],
+        "C": names[q(2 * y + 2 - printed)],
+    }
+    terminal = row == len(history) - 1
+    if not terminal:
+        letters["N"] = names[f"time{row + 1}"]
+    words = ["mCP", "mPQ", "mQC", "hCP", "hCQ", "thP", "thQ"]
+    words.extend(["tPQ"] if terminal else ["NPQ", "tNP", "tNQ"])
+    wanted = {word: frozenset(letters[a] for a in word) for word in [*words, "tZh"]}
+    by_material = defaultdict(list)
+    for face in tri.triangles():
+        key = frozenset(material(face))
+        if key in wanted.values():
+            by_material[key].append(face)
+    corner = by_material[wanted["tZh"]]
+    assert len(corner) == 2
+    boundary = {
+        e.index() for key in ("Z", "N") if key in letters
+        for e in true_edges(tri, letters["t"], letters[key])
+    }
+    assert len(boundary) == (2 if terminal else 4)
+    for choice in product(*(by_material[wanted[word]] for word in words)):
+        faces = [*choice, *corner]
+        if not terminal and any(
+            letters["t"] in material(face) and
+            any(em.simplex().vertex(em.face()).index() == names["k"] for em in face.embeddings())
+            for face in faces
+        ):
+            continue
+        uses = Counter(f.edge(j).index() for f in faces for j in range(3))
+        if {i for i, n in uses.items() if n == 1} != boundary or max(uses.values()) > 2:
+            continue
+        try:
+            points = check_disk(faces, red)
+        except AssertionError:
+            continue
+        sectors = sides(tri, letters["Q"], {f.index() for f in faces})
+        first, second = true_edges(tri, letters["Q"], names["v"])
+        assert sectors[first.index()].isdisjoint(sectors[second.index()])
+        return faces, points
+    raise ValueError(f"No true flags for the fixed collar in row {row}")
+
+
+def check(width, seed, template=False):
     tri, names, history = construct(None, split=False, sites_jobs=independent_orders(width, seed))
     red = {names["t"], *(names[f"time{i}"] for i in range(len(history)))}
     red_edges = [e for e in tri.edges() if all(e.vertex(k).index() in red for k in (0, 1))]
@@ -145,7 +197,8 @@ def check(width, seed):
     vertices = set()
     lengths = []
     for i in range(len(history)):
-        disk, marked = cut_disk(tri, names, history, i, red)
+        rule = template_disk if template else cut_disk
+        disk, marked = rule(tri, names, history, i, red)
         assert marked & vertices <= {("v", names["m"])}
         assert ("v", names["m"]) in marked
         vertices.update(marked)
@@ -157,5 +210,6 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--width", type=int, default=4)
     parser.add_argument("--seed", type=int, default=3)
+    parser.add_argument("--template", action="store_true", help="use the fixed ear collar")
     args = parser.parse_args()
-    check(args.width, args.seed)
+    check(args.width, args.seed, args.template)
