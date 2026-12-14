@@ -436,6 +436,7 @@ def advance(H, s):
     T, I, C, F, L = splice(H, A, s)
     pre = R.Triangulation3(T)
     st = blowup(T, I["w"], C)
+    T.tetrahedron(st).setDescription("new-connector")
     hist = images(pre, T, {j: [(j, range(4))] for j in range(pre.size())})
     I = {a: next(iter(hist[v])) for a, v in I.items() if a != "w"}
     I["w0"], I["w1"] = [T.tetrahedron(st).vertex(j).index() for j in range(2)]
@@ -475,7 +476,42 @@ def advance(H, s):
         I[fresh] = I[p]
     for a in ["m0", "m1", "w0", "w1", "donoradj"]:
         del I[a]
+    (marked,) = [t for t in T.tetrahedra() if t.description() == "new-connector"]
+    connector = marked.edge(0, 1)
+    assert connector.degree() == L + 1
+    check_connector_ends(T, I, connector.index())
+    marked.setDescription("")
     return (T, I), L
+
+
+def check_connector_ends(table, vertices, connector):
+    """Check the routes from the two new link vertices to the active b direction."""
+    link, inclusion, material = link_data(table, vertices["w"])
+    graph = defaultdict(set)
+    for edge in link.edges():
+        i, j = (edge.vertex(k).index() for k in (0, 1))
+        graph[i].add(j)
+        graph[j].add(i)
+    (midpoint,) = [i for i, x in material.items() if x == vertices["m"]]
+    a, b = [
+        next(i for i in graph[midpoint] if material[i] == vertices[key])
+        for key in ("a", "b")
+    ]
+    assert b in graph[a]
+    ends = []
+    for point in link.vertices():
+        flag = point.embedding(0)
+        i = flag.simplex().index()
+        corners = inclusion.facetPerm(i)
+        tet = table.tetrahedron(inclusion.simpImage(i))
+        if tet.edge(corners[3], corners[flag.vertex()]).index() == connector:
+            ends.append(point.index())
+    assert len(ends) == 2 and any(b in graph[e] for e in ends)
+    for end in ends:
+        if b not in graph[end]:
+            assert any(
+                material[x] == vertices["b"] and a in graph[x] for x in graph[end]
+            )
 
 
 def receipt_orders(state):
