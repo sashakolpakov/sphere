@@ -342,6 +342,8 @@ There is also a family with linearly many simultaneous cancellations. Fix $p$ ad
 
 In the four-bank family a three-to-two move at every even target also removes the boundary cost of passing through intermediate numerical spokes. The local cost goes onto the target's spent diagonal. Several curves that use the common numerical vertex still require a simultaneous drawing. [Numerical target moves](worklogs/removing-numerical-target-spoke-transfers.md)
 
+The fixed-pair construction now carries an earlier-time pointer independently of each firing. A linear-size marked blue handlebody distinguishes $p!(p-1)!$ records and admits $2p$ simultaneous spatial pivots, leaving $p$ meridians. In the proved simultaneous construction the attaching curves make exactly $10p+2\sum_j(j-b_j)$ passages through blue edge tubes, where $b_j$ is the chosen earlier time. The lag sum is the part of the sphere-size bound that can grow quadratically. Restricting the allowed earlier packets to right-turn ancestors in a fixed balanced spatial insertion tree still gives $p!(\log p)^p\exp(-O(p))$ joint records. Reading just one of a growing number of ancestor depths at each named spatial slot after capping would itself suffice. [Pointer construction and exact cost](worklogs/independent-earlier-time-pointers-on-an-ordered-packet-bank.md) · [Ancestor and depth count](worklogs/independent-ancestor-depths-in-a-spatial-packet-order.md) · [Temporal mesh change and individual section costs](worklogs/transferring-a-pointer-interval-to-its-two-endpoints.md)
+
 ## Parallel tasks
 
 1. Construct large families of eligible subgroup actions with normal generation built in; retain the index and inverse multiplicity costs.
