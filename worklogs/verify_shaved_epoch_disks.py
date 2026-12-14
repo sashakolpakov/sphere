@@ -51,7 +51,14 @@ def shave(tri, roles, guards, record):
         del roles[f"remove{j}"]
 
 
-def archive(tri, roles, guards, records, epoch):
+def frontier_materials(tri, roles, letters, tip_on_frontier):
+    if tip_on_frontier is None:
+        return guard_materials(tri, roles, letters)
+    return [reset.one(roles, z) if z == tip_on_frontier
+            else guard_materials(tri, roles, [z])[0] for z in letters]
+
+
+def archive(tri, roles, guards, records, epoch, *, frontier=None, tip_on_frontier=None):
     pole, k = (reset.one(roles, z) for z in ("t", "k"))
     link, inclusion, materials = reset.link_data(tri, pole)
     k_direction, = (v for v in link.vertices() if materials[v.index()] == k)
@@ -74,7 +81,7 @@ def archive(tri, roles, guards, records, epoch):
         j = em.simplex().index()
         perm = inclusion.facetPerm(j)
         boundary.add((inclusion.simpImage(j), perm[em.edge()], perm[3]))
-    belt = guard_materials(tri, roles, guards)
+    belt = frontier_materials(tri, roles, guards if frontier is None else frontier, tip_on_frontier)
     assert len(degrees) == len(belt) and set(degrees.values()) == {2}
     assert {materials[u] for u in degrees} == set(belt)
     before = reset.R.Triangulation3(tri)
