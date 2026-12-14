@@ -195,7 +195,7 @@ def stock(names, age=0):
     return T, ids
 
 
-def finddisk(T, ids, s, *, via_tip=False):
+def finddisk(T, ids, s, *, via_tip=False, include_abh=True):
     """Match the six triangles at s and the four outlet triangles on their true edges."""
     x = ids[s]
     L, inc, mats = link_data(T, x)
@@ -226,6 +226,8 @@ def finddisk(T, ids, s, *, via_tip=False):
         return te.triangle(p[g.edge()]).index()
 
     ear = [("m", "v", "a"), ("m", "a", "b"), ("w", "m", "b"), ("b", "a", "h")]
+    if not include_abh:
+        ear.pop()
     if via_tip:
         ear[:1] = [("m", "v", "tip"), ("m", "tip", "a"), ("tip", "v", "a")]
     eopt = [
@@ -316,15 +318,11 @@ def route(T, ids, s, D):
     return ports
 
 
-def splice(old, donor, s, *, search_bypass=True, via_tip=False, bank_sign=-1):
-    """Exchange the two disk banks using their full oriented face maps."""
+def sew_disks(old, donor, D, E, bank_sign=-1):
+    """Cross-sew two matching embedded disks from their labelled triangle flags."""
     T, I = old
     A, J = donor
     assert bank_sign in (-1, 1)
-    disk_finder = partial(finddisk, via_tip=True) if via_tip else finddisk
-    D = disk_finder(T, I, s)
-    E = disk_finder(A, J, "don")
-    routes = [route(T, I, s, D), route(A, J, "don", E)] if search_bypass else [(), ()]
     N = R.Triangulation3(T)
     N.insertTriangulation(A)
     off = T.size()
@@ -356,6 +354,20 @@ def splice(old, donor, s, *, search_bypass=True, via_tip=False, bank_sign=-1):
                 ns[-1], N.tetrahedron(j), R.Perm4(*[ms[ns.index(k)] for k in range(4)])
             )
     assert N.isValid() and N.isConnected() and N.isClosed() and N.isSphere()
+    return N
+
+
+def splice(old, donor, s, *, search_bypass=True, via_tip=False, bank_sign=-1):
+    """Exchange the two disk banks using their full oriented face maps."""
+    T, I = old
+    A, J = donor
+    assert bank_sign in (-1, 1)
+    disk_finder = partial(finddisk, via_tip=True) if via_tip else finddisk
+    D = disk_finder(T, I, s)
+    E = disk_finder(A, J, "don")
+    routes = [route(T, I, s, D), route(A, J, "don", E)] if search_bypass else [(), ()]
+    N = sew_disks(old, donor, D, E, bank_sign)
+    off = T.size()
     Z = images(T, N, {i: [(i, range(4))] for i in range(T.size())})
     Y = images(A, N, {i: [(off + i, range(4))] for i in range(A.size())})
     cut = {(i + o, f, k) for o, rs in zip([0, off], routes) for i, f, k in rs}
