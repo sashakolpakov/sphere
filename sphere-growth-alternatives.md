@@ -346,6 +346,8 @@ The fixed-pair construction now carries an earlier-time pointer independently of
 
 A separate closed-sphere construction records any spatial word of clock addresses $b_0,\ldots,b_{p-1}$ on $q$ positions in exactly $10p+3q+2+2\sum_{i=1}^{p-1}|b_i-b_{i-1}|$ tetrahedra. One tetrahedron flag reads both orders, giving at most $24N$ readings per unmarked sphere. Shared pulls thus give a linear-size monotone clock in the full sphere. Combining that clock with an independently permuted active bank requires an incidence surviving both sets of operations. [Exact size and decoder](worklogs/a-closed-sphere-clock-priced-by-total-variation.md) · [Two chosen times on one midpoint shore](worklogs/two-chosen-time-ports-on-one-passive-midpoint-shore.md)
 
+There is also a ball retaining all $p!$ packet orders without any scar identifications. Blue bisections of the old spatial diagonals and one spare edge turn the red core into a collapsible complex. Every superlinear contribution to the induced blue cell count is in one collapsible clock with exactly $\binom{p-1}{2}$ triangles. Compressing its neighbourhood while retaining enough associations between spatial slots and time poles would transfer the factorial count. [Ball construction and clock size](worklogs/a-packet-ball-with-all-order-data-and-a-collapsible-clock.md)
+
 ## Parallel tasks
 
 1. Construct large families of eligible subgroup actions with normal generation built in; retain the index and inverse multiplicity costs.
