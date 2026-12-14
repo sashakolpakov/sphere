@@ -154,7 +154,7 @@ def short_target_jobs(a, b):
     return schedule
 
 
-def front_slope(tri, names, rim, schedule, row, short_target=False):
+def front_slope(tri, names, rim, schedule, row, short_target=False, spacing=1):
     pair = schedule[row]
     current = [rim.index(private_site(s)[1]) for s in pair]
     spokes = marked_spokes(tri, names, rim)
@@ -186,6 +186,7 @@ def front_slope(tri, names, rim, schedule, row, short_target=False):
         if not short_target and row + 1 < len(schedule)
         else 0
     )
+    toward = (toward > 0) - (toward < 0)
     if not row:
         segment = min(
             (
@@ -204,7 +205,7 @@ def front_slope(tri, names, rim, schedule, row, short_target=False):
             points = until(len(rim), at, 1 if old_slot > new_slot else -1, old)
             assert points[-1] == rim.index(private_site(old_slot)[1])
             arms.append(arm(points))
-        assert len(arms[1]) <= 15
+        assert len(arms[1]) <= 15 * spacing
         return [*arms[0], *(reverse(f) for f in reversed(arms[1]))]
     near = min((until(len(rim), current[0], d, old) for d in (-1, 1)), key=len)
     far = min(
@@ -235,11 +236,13 @@ def subdivide(tri, names, pair, tag):
     return tri, names
 
 
-def construct(order, other=None, *, wedges=True):
-    total = (3 if other is None else 4) * len(order)
+def construct(order, other=None, *, wedges=True, spacing=1, archive_passive=True):
+    assert spacing >= 1
+    total = (3 if other is None else 4) * len(order) * spacing
     rim = [f"q{i}" for i in range(total)]
     tri, names = sphere_chart(rim, [("H", a, b) for a, b in cycle(rim)])
     schedule = jobs(order) if other is None else short_target_jobs(order, other)
+    schedule = [(spacing * a, spacing * b) for a, b in schedule]
     archived = set()
     lengths = []
     for row, pair in enumerate(schedule):
@@ -249,7 +252,7 @@ def construct(order, other=None, *, wedges=True):
             archived.add(slot)
         tri, names = switch_private_arcs(tri, names, pair)
         front = front_slope(
-            tri, names, rim, schedule, row, short_target=other is not None
+            tri, names, rim, schedule, row, short_target=other is not None, spacing=spacing
         )
         names, centre = fill(tri, names, front, True)
         names[f"centre{row}"] = centre
@@ -271,7 +274,7 @@ def construct(order, other=None, *, wedges=True):
         lengths.append(len(front))
 
     before = tri.size()
-    if wedges:
+    if wedges and archive_passive:
         for slot in set(range(total)) - archived:
             names = archive(tri, names, slot, total)
             rim.insert(rim.index(f"q{slot}") + 1, "u")
@@ -279,7 +282,7 @@ def construct(order, other=None, *, wedges=True):
     tri, names = subdivide(tri, names, ("front_mid", "v"), "rear_mid")
     marked_spokes(tri, names, rim, ("rear_mid", "v"))
     if wedges:
-        validate_wedges(tri, names, range(total), total)
+        validate_wedges(tri, names, range(total) if archive_passive else archived, total)
     groups = {}
     for slot in archived:
         groups.setdefault(names[private_site(slot)[1]], []).append(slot)
