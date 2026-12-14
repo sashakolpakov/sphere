@@ -7,6 +7,7 @@ far vertex link using true edge directions and the specified radial-page disk.
 
 from argparse import ArgumentParser
 from collections import defaultdict, deque
+from functools import partial
 from itertools import pairwise, product
 
 from regina import engine as R
@@ -194,7 +195,7 @@ def stock(names, age=0):
     return T, ids
 
 
-def finddisk(T, ids, s):
+def finddisk(T, ids, s, *, via_tip=False):
     """Match the six triangles at s and the four outlet triangles on their true edges."""
     x = ids[s]
     L, inc, mats = link_data(T, x)
@@ -225,6 +226,8 @@ def finddisk(T, ids, s):
         return te.triangle(p[g.edge()]).index()
 
     ear = [("m", "v", "a"), ("m", "a", "b"), ("w", "m", "b"), ("b", "a", "h")]
+    if via_tip:
+        ear[:1] = [("m", "v", "tip"), ("m", "tip", "a"), ("tip", "v", "a")]
     eopt = [
         [
             f.index()
@@ -313,12 +316,14 @@ def route(T, ids, s, D):
     return ports
 
 
-def splice(old, donor, s, *, search_bypass=True):
+def splice(old, donor, s, *, search_bypass=True, via_tip=False, bank_sign=-1):
     """Exchange the two disk banks using their full oriented face maps."""
     T, I = old
     A, J = donor
-    D = finddisk(T, I, s)
-    E = finddisk(A, J, "don")
+    assert bank_sign in (-1, 1)
+    disk_finder = partial(finddisk, via_tip=True) if via_tip else finddisk
+    D = disk_finder(T, I, s)
+    E = disk_finder(A, J, "don")
     routes = [route(T, I, s, D), route(A, J, "don", E)] if search_bypass else [(), ()]
     N = R.Triangulation3(T)
     N.insertTriangulation(A)
@@ -346,7 +351,7 @@ def splice(old, donor, s, *, search_bypass=True):
             N.tetrahedron(i).unjoin(ns[-1])
         for sign in [1, -1]:
             i, ns = faces[0][sign]
-            j, ms = faces[1][-sign]
+            j, ms = faces[1][bank_sign * sign]
             N.tetrahedron(i).join(
                 ns[-1], N.tetrahedron(j), R.Perm4(*[ms[ns.index(k)] for k in range(4)])
             )

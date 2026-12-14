@@ -21,3 +21,22 @@ The [native replay](verify_degree_one_chronological_edges.py) charges the actual
 Suppose each donor contributes two distinct private material tips $p_i,t_i$ and the numerical register recovers the ordered pairs $(p_i,t_i)$ in numerical slot order. Mark a seed tip $p_0$. At write $j$ record an edge from the preceding packet's $p$ tip to the current packet's $t$ tip. If these edges survive, following the marked records from $p_0$ recovers the complete sequence of packets. The two tips have different roles, so the readout determines the direction of each step.
 
 For counting unmarked triangulations it suffices to exhibit this inverse with finitely many colours on the vertices, edges and tetrahedra, and a bounded number of rooted flags. With $N$ tetrahedra the number of resulting decorations is at most $C^N N^{O(1)}$. For instance the two tip roles and the printed edges can be marked separately; consecutiveness on a rooted true numerical register then pairs the two tips of each packet. This argument requires distinct tips, the stated numerical register and survival of all archived edges. It by itself supplies no size bound on repeated writes. If the construction uses it for factorially many numerical schedules, the sum of the intervening $d$'s and receiver repairs must still be $o(n\log n)$ to yield a superexponential lower bound.
+
+## Sharing a subdivision across a noncrossing batch
+
+Suppose the $ma$ rail has degree $d$, and choose $h$ chords between distinct angular flags, with all $2h$ endpoints different. Suppose their chords in the angular polygon are pairwise noncrossing. Assume the pure local charts used above and distinguishable material tips at the ends of each chord. Perform all $h$ initial $0$–$2$ moves first. Every unused chord still has both endpoints in a single daughter. The $h+1$ daughter rails are indexed by the polygon regions, and their adjacency across the printed chords is a tree.
+
+Keep one root region, and subdivide every other daughter once at its own midpoint $r_C$. Write $r_{\mathrm{root}}=a$. For each child $C$ with parent $P$, process their common chord $XY$ after $P$ has been processed. At its $mXY$ face the opposite corners are now $a$ and $r_C$. Flip there and flatten the fresh three-tetrahedron ball as above, merging $r_C$ with $a$. Chords with other endpoint pairs have separate record tetrahedra; their $mXY$ faces are still present when reached. An interval fan around the rail rejoins its parent in its original order at each flattening. At completion there is one $ma$, with the original cyclic order.
+
+Each chord at the root leaves one exterior $aaXY$ tetrahedron and gives a degree-one record. At an edge joining two originally subdivided daughters, each side contributed an exterior tetrahedron before flattening. Both survive, giving a true degree-two $XY$. All these record tetrahedra lie outside the restored $ma$ star. Thus subsequent noncrossing batches on the same rail may cross the chords of any completed batch and preserve their records, subject to the same local chart hypotheses. An edge whose two tips already had another true edge can still be marked as the fresh record.
+
+Each nonroot region also leaves its own true loop, the old half-edge $ar_C$. All exterior $aaXY$ tetrahedra contributed by that region use this same loop. The fresh-edge flattenings weld at equatorial vertices $m,X,Y$ and never identify two such old half-edges. Thus the recorded edge and loop incidences recover the region tree with the incidence at its root omitted. For a nested batch this recovers a connected path of region loops, even after a second batch crosses the first.
+
+Let $d_C$ be the daughter degree following all $0$–$2$ moves. The net number of tetrahedra added is exactly
+\[
+\sum_{C\ne\mathrm{root}} d_C
+  = d+2h-d_{\mathrm{root}}.
+\]
+Each record creation, flip and three-tetrahedron flattening contributes $2+1-3=0$ to this sum. Only the stellar subdivisions are charged. For nested chords this can save an entire sum of overlapping interval lengths. One independently chosen planar matching of $2h$ ordered flags has at most $\mathrm{Cat}_h$ choices; that entropy alone is linear in $h$.
+
+The [batch replay](verify_batched_degree_one_records.py) executes two nested matchings on alternating subsets of one $25$-flag rail. Chords from the different batches cross. Each batch of six chords costs $33$ tetrahedra. The final $141$-tetrahedron sphere retains all twelve predicted edge degrees and the original angular order.
