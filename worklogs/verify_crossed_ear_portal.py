@@ -67,11 +67,12 @@ def prepare_ear(tri, names, word):
     return result
 
 
-def shores(tri, names, site):
+def shores(tri, names, site, face_id=None):
     word = tuple(names[z] for z in ("m", "t", site))
-    (f,) = incident_faces(tri, names, ("m", "t", site))
+    if face_id is None:
+        (face_id,) = incident_faces(tri, names, ("m", "t", site))
     sides = {}
-    for emb in tri.triangle(f).embeddings():
+    for emb in tri.triangle(face_id).embeddings():
         tet, facet = emb.simplex(), emb.face()
         p = tuple(
             next(j for j in range(4) if j != facet and tet.vertex(j).index() == v)
@@ -82,8 +83,11 @@ def shores(tri, names, site):
     return sides
 
 
-def switch_ears(tri, names, x, y):
-    left, right = (shores(tri, names, s) for s in (x, y))
+def switch_ears(tri, names, x, y, *, search_faces=(None, None)):
+    left, right = (
+        shores(tri, names, site, face_id)
+        for site, face_id in zip((x, y), search_faces, strict=True)
+    )
     for sign in (-1, 1):
         changed = R.Triangulation3(tri)
         for sides in (left, right):
@@ -101,7 +105,11 @@ def switch_ears(tri, names, x, y):
             break
     assert changed.isValid() and changed.countBoundaryComponents() == 2
     labels = carry(tri, changed, names)
-    (axis,) = true_edges(changed, labels["m"], labels["t"])
+    # Follow the surgery edge through a participating tetrahedron. Other
+    # true edges can have the same material endpoints as this one.
+    i, p = left[1]
+    axis = changed.tetrahedron(i).edge(p[0], p[1])
+    assert {axis.vertex(j).index() for j in range(2)} == {labels["m"], labels["t"]}
     out, transport, mid = bisect_map(changed, axis)
     labels = {k: transport[v] for k, v in labels.items()}
     labels["middle"] = mid
