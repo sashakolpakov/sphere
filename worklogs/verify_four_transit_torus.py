@@ -20,6 +20,13 @@ def stock(*, auxiliary=False):
     rng.shuffle(twins)
     rng.shuffle(singles)
     order = [x for a, b in zip(twins, singles) for x in (3*a, 3*a+1, 3*b+2)]
+    return stock_for_order(order, auxiliary=auxiliary)
+
+
+def stock_for_order(order, *, auxiliary=False):
+    """Build the two transverse, midpoint-subdivided stocks in the given page order."""
+    n = len(order)
+    assert n >= 3 and sorted(order) == list(range(n))
     tri, donor = polygon_stock(n), polygon_stock(n)
     for side in (tri, donor):
         for j in range(n):
