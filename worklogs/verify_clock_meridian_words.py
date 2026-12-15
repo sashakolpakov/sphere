@@ -4,8 +4,9 @@ from itertools import combinations
 
 import regina
 
-from verify_bulk_permutation_edge_registers import at
+from verify_bulk_permutation_edge_registers import at, between
 from verify_material_cap_clock import PERMUTATION, STEPS, write_clock
+from verify_two_active_rails_with_named_stations import angular_faces
 
 
 def inverse(word):
@@ -22,6 +23,58 @@ def join(left, right):
     return tuple(letters)
 
 
+def edge_key(cell, a, b):
+    local_edge = regina.Edge3.edgeNumber[a][b]
+    return cell.edge(local_edge).index(), cell.edgeMapping(local_edge)[0] == a
+
+
+def check_rebasing(tri, q, d, h, target_tips, read):
+    """Follow the old edge masks through a nontrivial private-vertex exchange."""
+    qd, = between(tri, q, d)
+
+    def panel_word(panel, tip):
+        triangle, _ = panel
+        emb = triangle.embedding(0)
+        cell, p = emb.simplex(), emb.vertices()
+        corners = {cell.vertex(p[j]).index(): p[j] for j in range(3)}
+        return read(cell, corners[tip], corners[d])
+
+    for tip in sorted(target_tips - {h}):
+        for private in angular_faces(qd, tip):
+            for main in angular_faces(qd, h):
+                path = join(panel_word(private, tip), inverse(panel_word(main, h)))
+                if len(path) != 2:
+                    continue
+                trial = regina.Triangulation3(tri)
+                old_size = tri.size()
+                assert trial.zeroTwoMove(trial.triangle(private[0].index()), private[1],
+                                         trial.triangle(main[0].index()), main[1])
+                new = trial.tetrahedron(old_size)
+                ends = [j for j in range(4) if new.vertex(j).index() in {h, tip}]
+                bridge = new.edge(*ends)
+                if not trial.collapseEdge(bridge):
+                    continue
+                assert trial.size() == old_size and trial.isValid()
+                new_q, new_d = at(trial, (0, 0)), at(trial, (0, 3))
+                assert len(between(trial, new_q, new_d)) == 2
+                assert trial.vertex(new_q).linkEulerChar() == tri.vertex(q).linkEulerChar()
+                rebased = {}
+                for cell in tri.tetrahedra():
+                    final = trial.tetrahedron(cell.index())
+                    regular = [j for j in range(4) if cell.vertex(j).index() != q]
+                    for a, b in combinations(regular, 2):
+                        word = read(cell, a, b)
+                        if cell.vertex(a).index() == tip:
+                            word = join(inverse(path), word)
+                        if cell.vertex(b).index() == tip:
+                            word = join(word, path)
+                        edge, forward = edge_key(final, a, b)
+                        directed = word if forward else inverse(word)
+                        assert rebased.setdefault(edge, directed) == directed
+                return len(path), max(map(len, rebased.values()))
+    raise AssertionError("no nontrivial admissible exchange")
+
+
 def verify(permutation, steps):
     n = len(permutation)
     assert n == 2 * len(steps)
@@ -36,10 +89,6 @@ def verify(permutation, steps):
 
     def letter(group):
         return (group,) if group else ()
-
-    def edge_key(cell, a, b):
-        local_edge = regina.Edge3.edgeNumber[a][b]
-        return cell.edge(local_edge).index(), cell.edgeMapping(local_edge)[0] == a
 
     words = {}
     for t in range(tri.size()):
@@ -86,9 +135,12 @@ def verify(permutation, steps):
             total += sum(len(read(cell, a, b)) for a, b in combinations(regular, 2))
     assert max(map(len, words.values())) <= 2
     assert total % 2 == 0
-    return tri.size(), len(centres) - 1, total // 2
+    target_tips = {at(tri, (4 * n + j, 3)) for j in range(n)}
+    exchange = check_rebasing(tri, q, d, h, target_tips, read)
+    return tri.size(), len(centres) - 1, total // 2, exchange
 
 
 if __name__ == "__main__":
-    size, rank, length = verify(PERMUTATION, STEPS)
+    size, rank, length, (gauge, longest) = verify(PERMUTATION, STEPS)
     print(f"{size} tetrahedra, rank {rank}, total boundary word length {length}")
+    print(f"private-vertex exchange, gauge length {gauge}, maximum edge length {longest}")
