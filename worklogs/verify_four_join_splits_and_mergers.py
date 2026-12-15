@@ -34,7 +34,7 @@ def open_station_disk(table, columns, guards):
     return insert_cone(table, polygon, faces)
 
 
-def merge_page_balls(table, columns, selected):
+def glue_page_boundaries(table, columns, selected):
     """Glue the two ball boundaries and transport old tetrahedron indices."""
     cells = [[columns[p, site] for p in range(3)] for site in selected]
     deleted = set(cells[0] + cells[1])
@@ -72,6 +72,14 @@ def merge_page_balls(table, columns, selected):
     for c in sorted(deleted, reverse=True):
         table.removeSimplexAt(c)
     assert table.isValid() and table.isConnected() and table.isOrientable()
+    def transport(c):
+        return c - sum(h < c for h in deleted)
+
+    return ({flag: transport(c) for flag, c in columns.items() if c not in deleted}, transport)
+
+
+def merge_page_balls(table, columns, selected):
+    columns, transport = glue_page_boundaries(table, columns, selected)
     assert table.countBoundaryComponents() == 2
     assert all(v.linkEulerChar() == 0 for v in table.vertices() if v.isIdeal())
     assert sum(v.isIdeal() for v in table.vertices()) == 2
@@ -79,10 +87,7 @@ def merge_page_balls(table, columns, selected):
     homology_check.simplifyToLocalMinimum()
     assert homology_check.homology().isFree(2)
 
-    def transport(c):
-        return c - sum(h < c for h in deleted)
-
-    return ({flag: transport(c) for flag, c in columns.items() if c not in deleted}, transport)
+    return columns, transport
 
 
 def coupled_caps(table, surface):
