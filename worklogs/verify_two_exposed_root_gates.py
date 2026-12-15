@@ -7,18 +7,17 @@ from verify_realized_red_diagrams import orbits, realize, red_group
 from verify_tree_shore_positive_cycles import compose, cycles, inverse, native_table
 
 
-def stars(permutation):
+def stars(permutation, h=(1, 0, 5, 4, 3, 2), twist=(0, 3, 4, 1, 2, 5)):
     m = len(permutation)
-    total = 12*m
-    h = (1, 0, 5, 4, 3, 2)
-    twist = (0, 3, 4, 1, 2, 5)
+    width = len(h)
+    total = 2*width*m
     mate = tuple(m+i for i in permutation) + inverse(permutation)
-    rho = tuple(6*mate[s//6]+twist[s%6] for s in range(total))
+    rho = tuple(width*mate[s//width]+twist[s%width] for s in range(total))
     q = tuple(4*s+(t+1)%4 for s in range(total) for t in range(4))
     a = tuple(4*rho[s]+3-t for s in range(total) for t in range(4))
     parts = [[4*s+t for s in range(total) for t in (0, 1)]]
     for s in range(total):
-        other = 6*(s//6)+h[s%6]
+        other = width*(s//width)+h[s%width]
         if s < other:
             parts.append([4*s+2, 4*s+3, 4*other+2, 4*other+3])
     r = list(range(4*total))
