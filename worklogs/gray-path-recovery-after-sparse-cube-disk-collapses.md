@@ -1,0 +1,57 @@
+# A Gray path recovers the sparse cube records after the squares are removed
+
+Write \(B=2^d\), with \(d=2m\ge4\). There is a distribution on graphs with a distinguished Hamilton path, including at most one extra parallel edge per vertex pair, with the following properties. The expected number of edges is \(O(B)\). The entropy of their isomorphism classes with the path distinguished and rooted is \(\Omega(B\log d)\). The graphs arise by explicit free-face collapses of the [cube square systems](one-retirement-per-cube-face.md#keeping-factorially-many-records-with-planar-links-and-free-faces). In particular, **the graph left after the collapses retains the entropy**.
+
+Let \(A\) be the minimum number of tetrahedra in a triangulated \(S^3\) whose 1-skeleton contains the underlying simple graph as a minor. The bound \(\mathbb E A=o(B\log d)\) would imply an unbounded exponential rate for unmarked sphere triangulations. This is a sufficient condition on a sparse host. The neighborly cubical sphere containing the entire \(d\)-cube has size \(O(Bd)\).
+
+## The sampling law and the cost of deleting whole disks
+
+Use the even-even parity reporters of the cube square construction. There are \(s=B/4\). Activate them independently with probability \(p=1/d\). At each active reporter choose an independent uniform undirected alternating Hamilton cycle between its \(m\) even and \(m\) odd directions. It specifies exactly \(d\) squares and there are \(L=m!(m-1)!/2\) choices. For large \(d\), the entropy of the initial data \(X\) is at least \(sp\log L=\Omega(B\log d)\). All logarithms are natural.
+
+Apply the two deletion rules in the linked construction. Their sparse estimates are as follows.
+
+* At a nonreporter of parity 10 or 01, suppress the subdivision vertices of the link to get a multigraph with \(m\) independent trials placing one uniform edge with probability \(p\). A minimal connected graph with two independent cycles and \(l\) edges has \(l-1\) vertices and comes from one of three kernels by subdividing at most three chains. This gives \(O((l+1)^2)\) shapes, with \(l\ge3\) even for parallel edges. For one shape the expected number of injective appearances is at most \((2pm/(m-1))^l/m\). At parity 11 the individual potential edges are independent with probability \(2p/m\); the corresponding bound is \((4p)^l/(2m)\). For \(d\to\infty\) the sum over shapes and lengths is \(O(p^3/m)\) per vertex. Mark one supplying reporter per appearance. After removal each link component is a tree or unicyclic apart from the active reporters' own cycles, so all links are outerplanar.
+* Give each active disk a designated outer edge as in the linked construction. At most \(m-1\) other possible reporters compete for it, each with conditional probability \(2p/m\). Mark the owner if any competes. Its expected contribution, summed over owners, is at most \(2p^2s\).
+
+Drop every marked reporter's entire disk. For the surviving records \(Y\), the expected count of erased reporters is \(O(B/d^2)\). Describing their set costs at most \(s\) bits, and their orders have expected description length \(O((B/d^2)\log L)=O(B)\). Thus \(H(Y)\ge H(X)-O(B)=\Omega(B\log d)\). This bound allows dependent erasures.
+
+## The remaining graph and the inverse
+
+Use all \(B\) vertices. For the data edges, use just those occurring in the surviving squares. Add a **separate** edge for each step of the standard binary reflected Gray Hamilton path. Starting at zero, its \(j\)-th vertex, with \(0\le j<B\), is \(j\mathbin{\mathrm{xor}}\lfloor j/2\rfloor\) in the prescribed \(d\) bit positions. The path has its own role and starting endpoint. In particular, if a Gray edge is also a square edge, the two are parallel copies, and the square uses only the data copy. The two parallel edges can equivalently be represented by privately subdivided paths in a simplicial model.
+
+Collapse each disk using its designated free outer edge, then peel the other squares across \(d-1\) of its radial edges. The private Gray copy does not belong to any square and does not change which data edge is free. Call the remaining graph \(H_0\). All its data edges descend from at most \(4d\) edge occurrences per active reporter, so \(\mathbb E|E(H_0)|=O(B)\).
+
+Distinguish the Gray and data edges of \(H_0\) and the starting endpoint. Walking the path gives the exact cube address of every vertex. Even on the simple underlying graph, the three edge roles Gray only, data only and both specify all multiplicities. To decode \(Y\), supply the following advice.
+
+1. Indicate the active *surviving* reporters by a bit set on the possible reporters. For each such reporter, give the two coordinate directions and, if necessary, one side bit specifying its deleted outer edge. This costs \(O(B)\) bits in expectation since the expected number of surviving reporters is at most \(sp=O(B/d)\).
+2. Keep the 10–11 and 01–11 data edges and put back the designated deleted outer edges. They are exactly the union of the outer edges of the surviving disks. At a vertex \(z\) of type 11, every pair of present rays in one even and one odd direction gives exactly one possible square, with reporter at the opposite corner. In lexicographic order on these pairs record one bit for whether this square is present. Each surviving square is decided at its unique type-11 corner.
+
+If \(C_z\) counts original square occurrences at a type-11 vertex, it has the binomial law with parameters \(m^2,2p/m\), of mean \(2mp=1\). The restored degree there is at most \(2C_z\). The expected total number of bits in step 2 is therefore \(O(B)\). The decoder knows the list length at each vertex after step 1. This proves \(H(Y\mid H_0,\text{roles})=O(B)\), with \(H_0\) viewed up to isomorphism. It also proves the same entropy lower bound for the unmarked underlying simple graph after an \(O(B)\) expected loss: the root and finite edge roles specify the path and parallel copies on a graph with \(O(B)\) expected edges. The recovery uses actual coordinate endpoints of outer edges and permits overlapping reporter disks.
+
+## Expected size of a minor host
+
+For each input choose a minimizing unmarked triangulated sphere for the simple \(H_0\). In a minor model use disjoint connected branch trees and one distinct connecting edge per graph edge. A fixed palette on host vertices and edges marks these trees, connecting edges, parallel-copy roles and the Gray root. Contracting the trees recovers the decorated graph; the labels of the original branch trees need not be stored. The number of such markings of a sphere with \(n\) tetrahedra is at most \(e^{C n}\). A subdivision model is a special case.
+
+If \(S_n\le e^{Kn}\) for all \(n\), the entropy of the marked host is at most \(H(A)+(K+C)\mathbb E A\). A nonnegative integer variable of mean \(a\) has entropy at most \((a+1)\log(a+1)-a\log a\le 1+\log(1+a)\), by comparison with the geometric law. The graph inverse would give
+
+\[
+ \Omega(B\log d)\le O(B)+1+\log(1+\mathbb E A)+(K+C)\mathbb E A.
+\]
+
+This proves the expected-size criterion, including contributions from exceptional inputs. It also distinguishes adaptive and fixed choices of host. In a single fixed sphere the palette bound alone forces \(\Omega(B\log d)\) tetrahedra if it is to carry all these residual graphs.
+
+The [inverse checker](verify_sparse_gray_path_inverse.py) randomly relabels the graph vertices before following the rooted path. It tests the square decisions on the recovered coordinates, including instances with parallel Gray and data copies. It runs at even ranks four through twelve.
+
+## Independent cost check using a cone on the remaining graph
+
+The [four-dimensional cancellation construction](cube-square-sphere-thickenings.md#boundary-of-a-four-dimensional-handle-construction) can also use a sphere carrying \(H_0\) as the chart at the apex of the cone on \(H_0\). The same elementary collapses apply before the cone collapses. If the host has \(a\) tetrahedra, all other mesh, including the joins at the cone cylinders, can be bounded by
+
+\[
+ O\!\left(a+B+\#\text{square corners}+\sum_{e:\,q_e>0}q_e^2+\sum_v\deg_{H_0}(v)^2\right).
+\]
+
+Here \(q_e\) counts incident squares at a data edge. The last three terms have expected size \(O(B)\). The square-corner estimate follows by counting active reporters. For radial edges \(q_e\le2\) and only used radials are charged. Each potential outer edge has count before deletion distributed as \(\mathrm{Bin}(m,2p/m)\), with second moment \(O(1/d)\); there are \(O(Bd)\) possibilities. Gray cylinders contribute only \(O(B)\). At an active reporter at most one surviving data radial and two Gray edges occur in \(H_0\), and an inactive reporter has at most its two Gray edges. At type 10 or 01 a vertex lies on twice a \(\mathrm{Bin}(m,p)\) count of squares before deletion; at type 11 the count is \(C_z\) above. Every such vertex has residual degree at most twice its initial square count plus two. These variables have bounded second moments.
+
+For clarity, the sizes of the incoming triangulated feet need to be included even at a degree-one cone cylinder. To pass from a minor host to an apex chart, take disjoint regular ball neighborhoods of its branch trees. A fixed derived refinement of the ambient tetrahedra gives all the frontiers, access stubs and remaining connecting edges total size \(O(a+|E(H_0)|)\), by charging cell flags. In each ball replace the tree by a star to the actual boundary feet, triangulating by a cone on its given boundary. This realizes a subdivision of the graph in a sphere. Where both a Gray and data edge are needed, lay two separate parallel lanes in that edge tube and split its actual two end feet; at most two lanes occur per edge. Attach the matching vertex feet in the new stars. These refinements have the same total linear bound. This operation places the graph in the apex chart; it does not require an edge contraction in the original ambient triangulation.
+
+Around an old cube vertex use an outerplane drawing of the square-link graph, adding the single cone-direction star on the other side of its equator. New Gray directions are separate isolated vertices before the star is added. These vertex charts charge linear total size in directions and incidences. At either actual spherical foot with \(k\) sites and \(f\) triangles, first put the sites on an equator in *some* order at \(O(f+k)\) cost. Truncate distinct small site disks, join those disks by a plane tree of dual arcs outside them, and follow the rim of its regular neighborhood, detouring across each disk through its site. The tree and its two boundary lanes have total linear mesh. Split the two complementary disks and standardize each using a collar triangulated by coning the boundary of its disk prism. This keeps the inherited end, and the new end is a suspension with a marked rim of length \(O(k+1)\): compress intervening unmarked boundary runs across strips with a single opposite rim edge per run. Include one ordinary marked gap when necessary. This construction is also described in [the rim extraction lemma](unordered-contact-blocks-to-a-physical-permutation-tangle.md). For the prescribed bijection at a cylinder, a monotone odd-even braid on \(k\) slots has \(O((1+k)^2)\) mesh, with \(O(k)\) cells on each of \(O(k)\) time layers. Sum the actual foot sizes \(f\) only once, then sum these quadratic bounds over the old and cone cylinders. Thus an expected small minor host suffices by this independent construction too.
