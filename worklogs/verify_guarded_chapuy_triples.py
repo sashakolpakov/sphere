@@ -6,8 +6,8 @@ from regina import engine as regina
 from verify_tree_shore_positive_cycles import compose, cycles, inverse, native_table
 
 
-def guarded_rows(triples, gap_switches, active_switches):
-    n = 3*len(triples)
+def guarded_permutations(triples, gap_switches, active_switches):
+    n = sum(map(len, triples))
     p = 4*n+2
     red = tuple(i ^ 1 for i in range(p))
     blue = tuple(i if i in (0, p-1) else 1 + ((i-1) ^ 1) for i in range(p))
@@ -22,8 +22,14 @@ def guarded_rows(triples, gap_switches, active_switches):
     j = tuple(i ^ (i//2 in selected) for i in range(p))
     b = compose(blue, compose(inverse(a), j))
     assert len(cycles(compose(red, compose(a, compose(blue, inverse(a)))))) == 1
+    return tuple(sigma), red, blue, tuple(a), j, b
+
+
+def guarded_rows(triples, gap_switches, active_switches):
+    sigma, red, blue, a, _, b = guarded_permutations(triples, gap_switches, active_switches)
+    p = len(red)
     new = tuple(range(p, 2*p))
-    return tuple(sigma), native_table(red + new, new + blue, tuple(a) + tuple(p+x for x in b))
+    return sigma, native_table(red + new, new + blue, a + tuple(p+x for x in b))
 
 
 def reduced_group(sigma, gaps, active):
