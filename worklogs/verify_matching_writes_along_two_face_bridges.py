@@ -93,7 +93,7 @@ def cut(tri, flags):
     return opened
 
 
-def cap(tri, flags):
+def cap(tri, flags, *, require_sphere=True):
     """Reglue the entire double boundary to a new cone vertex."""
     opened = cut(tri, flags)
     # The partial ungluing can have pinched boundary. The completed move
@@ -124,7 +124,9 @@ def cap(tri, flags):
         (a, i, first), (b, j, second) = pair
         perm = {3: 3, i: j, **{first[v]: second[v] for v in first}}
         attach(tri, (a, i), (b, j), [perm[k] for k in range(4)])
-    assert tri.isValid() and tri.isClosed() and tri.isSphere()
+    assert tri.isValid() and tri.isOrientable()
+    if require_sphere:
+        assert tri.isClosed() and tri.isSphere()
     return [(start + 2*j, start + 2*j + 1) for j in range(len(flags))]
 
 
