@@ -53,7 +53,23 @@ def build(q, triples):
     return tuple(t)
 
 
-def check_prescribed_gaps(q, exceptional):
+def check_two_orders(c, p, exceptional):
+    q = len(c)
+    step = inverse(c)
+    e_next = dict(zip(exceptional, exceptional[1:] + exceptional[:1]))
+    entries = set(exceptional) | {(i + 1) % q for i in exceptional}
+    for e, successor in e_next.items():
+        length = (successor - e) % q
+        for parity in (0, 1):
+            track = [(e + j) % q for j in range(parity, length, 2)]
+            assert all(step[i] == j for i, j in zip(track, track[1:]))
+            target = successor if parity == length % 2 else (p[successor] + 1) % q
+            assert target in entries and step[track[-1]] == target
+    assert len(cycles(tuple(exceptional.index(p[e_next[i]]) for i in exceptional))) == 1
+
+
+def check_prescribed_gaps(q, exceptional, two_orders=False):
+    exceptional = tuple(exceptional)
     u = tuple(range(1, q)) + (0,)
     actions = set()
     r = len(exceptional) // 3
@@ -63,6 +79,8 @@ def check_prescribed_gaps(q, exceptional):
         assert len(cycles(c)) == 1
         assert compose(inverse(u), compose(inverse(c), inverse(u))) == p
         assert {i for i, j in enumerate(p) if i != j} == set(exceptional)
+        if two_orders:
+            check_two_orders(c, p, exceptional)
         actions.add(c)
     assert len(actions) == factorial(3*r) // (6**r * factorial(r))
 
@@ -91,5 +109,5 @@ if __name__ == "__main__":
         check_map(min(actions), r)
         print("q", q, "triples", r, "distinct partner orders", len(actions), flush=True)
     check_prescribed_gaps(19, range(9))
-    check_prescribed_gaps(19, range(0, 18, 2))
+    check_prescribed_gaps(19, range(0, 18, 2), two_orders=True)
     print("All 280 triple partitions retained at each prescribed gap pattern")
