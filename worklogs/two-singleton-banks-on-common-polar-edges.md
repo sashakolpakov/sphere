@@ -60,38 +60,44 @@ tetrahedron still depends on the cost of reaching the chosen sites.
 
 ### Counting partial matchings in adaptive order
 
-Let (M_{n,r}(q)) be the number of different partial matchings of size
-(r) realized by some schedule on these two rooted banks in at most (q)
+Let $M_{n,r}(q)$ be the number of different partial matchings of size
+$r$ realized by some schedule on these two rooted banks in at most $q$
 total hops. The [two-pole routing proof](routing-every-matching-through-the-two-pole-links.md)
 uses only the private pocket triangles and the common initial edge. It
 therefore applies to this stock as well. A successful schedule with hop
-lengths (d_i) has exactly (4n+5+12r+4sum_i d_i) tetrahedra.
-The simultaneous stock reading above applies unchanged if some sites on
-either path were never used. Writing (L=4n+5+12r+4q) gives
-[
-  max_{Nle L}log S_N ge       log M_{n,r}(q)-Llog C-log(L+1)
-]
-for an absolute (C).
+lengths $d_i$ has exactly $4n+5+12r+4\sum_i d_i$ tetrahedra.
+The simultaneous stock reading above applies even if some sites in
+either bank were never used. Writing $L=4n+5+12r+4q$ gives
 
-Here is a branching test that allows the next source to vary. Start with
-one stock and keep a tree of possible endpoint choices for (r) writes.
-At a given node keep just one actual route and choice of pole for each
-different next pair. Suppose every node at depth (i<r) has at least
-(B_i) such children, and that all resulting paths cost at most (q)
+$$
+  \max_{N\le L}\log S_N \ \ge\
+       \log M_{n,r}(q)-L\log C-\log(L+1)
+$$
+
+for an absolute $C$.
+
+Start with one stock and keep a tree of possible endpoint choices for
+$r$ writes. At each node keep just one actual route and choice of pole
+for each different next pair. Suppose every node at depth $i<r$ has at
+least $B_i$ such children, and all resulting paths cost at most $q$
 hops. Then
-[
-                    M_{n,r}(q) ge rac{prod_{i<r}B_i}{r!}.
-]
-Indeed a completed partial matching has only (r!) possible orders on
-its pairs. For one such order at most one path in the tree can realize it.
-Different orders need not lead to isomorphic intermediate spheres. The
-argument applies even when the next source is determined by the available
-routes.
 
-In particular, take (r) proportional to (n) and (q=O(n)).
-A uniform lower bound (B_ige(r-i)f(n)) with **any**
-(f(n)	oinfty) would suffice. For example (f(n)=log^* n) would
-already give (log M_{n,r}(q)ge rlog(log^* n)). One only needs the
-product bound across the depths, so individual steps may have fewer
-choices. This is a sufficient condition on the geometry of the evolving
-charts; the common initial edges alone prove it only at depth zero.
+$$
+                    M_{n,r}(q) \ \ge\ \frac{\prod_{i<r}B_i}{r!}.
+$$
+
+Indeed a completed partial matching has only $r!$ possible orders on
+its pairs. For one such order at most one path in the tree can realize it.
+Different orders need not lead to isomorphic intermediate spheres.
+If the rule fixes the next source from the current state before seeing
+the next target, the divisor drops to one. Starting at the root, the
+finished matching then specifies the unique partner of each prescribed
+source and hence the next state.
+
+In particular, take $r$ proportional to $n$ and $q=O(n)$.
+A uniform lower bound $B_i\ge(r-i)f(n)$ with any $f(n)\to\infty$
+would suffice even when the source varies among the children. For
+example $f(n)=\log^* n$ gives $\log M_{n,r}(q)\ge r\log(\log^* n)$.
+Only the product across depths enters the estimate. The common initial
+edges give the required branching at depth zero. A lower estimate across
+a linear number of writes would establish the superexponential bound.
