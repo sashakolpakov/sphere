@@ -1,0 +1,40 @@
+# Unordered packet groups suffice for the two Hamilton routes
+
+Let \(m=kd\). On positions \(0,\ldots,m-1\) keep the numerical path \(P\). For a partition \(\mathcal B\) into \(k\) unlabelled blocks of \(d\) positions each, put a fresh vertex in each block and join it to all its positions. Write \(J_{\mathcal B}\) for the union of these stars and \(P\). The input specifies no order on the hubs, their leaves, or the edge ends around a hub. Let \(t(\mathcal B)\) be the minimum tetrahedron count of a triangulated three-sphere carrying a subdivision of this abstract graph. For a permutation \(A\), let \(t(A)\) denote the corresponding cost for the [two Hamilton routes and their seam](a-sphere-cap-for-the-doubled-orders-from-their-two-hamilton-routes.md).
+
+There is an absolute constant \(C\), independent of the hub degrees, such that
+\[
+ C^{-1}t(\mathcal B)\ \le\ \min_{A\,\text{listing the blocks consecutively}}t(A)
+                        \ \le\ C t(\mathcal B).
+\]
+Here \(A\) lists its packets in the order \(A^{-1}(0),\ldots,A^{-1}(m-1)\), and its successive length-\(d\) lists must be precisely the sets of \(\mathcal B\). The constructed order on the right can start at packet zero. Both comparisons use the original \(m\) packets.
+
+## From routes to hubs
+
+Delete the seam and the edges between successive length-\(d\) pieces of the second route. In a small ball about each packet split it into a numerical-path vertex and a group-path vertex joined by an edge; each old direction continues to the appropriate vertex. There are at most four old directions at such a ball. Their local replacement therefore has bounded-size templates, with an \(O(s)\)-size fit to a boundary of mesh size \(s\), as in the [bounded-degree spatial routing proof](a-sphere-cap-for-the-doubled-orders-from-their-two-hamilton-routes.md#the-two-paths-can-carry-any-bounded-degree-sphere-graph). Keep the numerical vertex as the packet. The path inside each group is now disjoint from \(P\). Take disjoint derived regular neighborhoods of the group paths, cutting each of their packet spokes once. Each neighborhood is a ball. Replace it by the cone on its triangulated boundary, using the cone point as the star hub and keeping the cone edges at the spoke ports. Outside this ball each spoke continues to its own packet. This includes one-vertex groups. The sum of the boundary sizes and the changes in the exterior is linear in the starting mesh, by taking a fixed derived subdivision. This gives the left inequality even for parallel occurrences in the two original routes.
+
+## From hubs to exact-length routes
+
+First resolve each high-valence hub into an embedded tree of bounded degree whose leaves serve its original spokes. Take a vertex ball. In a triangulated sphere just inside its boundary cut out one small triangular port disk per spoke and reserve a terminal at a boundary edge of each disk. These disks and the annulus of the collar use \(O(s)\) triangles for an original link mesh of size \(s\); a fixed derived subdivision separates the marked germs. In the connected sphere with those disk interiors removed take a spanning tree of the triangle dual. Add one leaf to the incident triangle centre across each reserved port edge. The resulting tree has degree at most three: at a triangle centre there is at most one used edge or port leaf per side. Prune the parts unneeded to connect the terminals. Connect each leaf to its spoke in its own port and collar. The mesh needed for the dual arcs and their extensions is \(O(s)\). Sum over the disjoint vertex balls and subdivided spokes to get \(O(t(\mathcal B))\) tetrahedra. In the resulting graph let \(F_b\) be the tree for block \(b\), including the spokes to its packet leaves. All \(F_b\) are disjoint, and their union with \(P\) has bounded degree. Degree-two subdivisions of its edges may be kept. One- and two-leaf cases use a point or a single connecting path.
+
+Use the numerical edges between different blocks to form the graph on the blocks. It is connected because \(P\) is connected. Retain one spanning tree with actual numerical edges as witnesses, rooted at the block of packet zero. Enter the root at packet zero. Enter each other block at its endpoint of the parent edge. Run the following walk, beginning and ending each call at its entrance.
+
+1. Traverse a closed depth-first contour of \(F_b\). Record a packet at its first visit on this contour, including the entrance if it is a packet.
+2. Traverse a second contour of \(F_b\). At the first visit to a child attachment point, cross that child's numerical edge, make the recursive call, and return along the same edge. If several children have an attachment there, process each once.
+
+The first contour records every packet in that block before visiting any child. The resulting list starts at zero, contains all \(m\) distinct packets, and visits each block in one interval. Each tree edge is traversed at most four times in the whole walk, and each connecting numerical edge at most twice. Trim the walk after its last recorded packet.
+
+Use parallel lanes along the edge tubes and bounded-size arc systems inside their vertex balls to realize the trimmed walk as a simple spatial path. At each recorded visit make it go through the corresponding numerical-path vertex. All other passages there avoid that vertex. Keep \(P\), and take the seam from the last numerical vertex to zero along a further parallel copy of \(P\). The total congestion and the number of ports in each vertex ball are absolutely bounded, so the standard bounded-degree routing templates apply with an absolute linear total mesh cost. Suppressing unrecorded subdivisions gives exactly the guest \(G_A\), including its seam. For \(m=1\) a fixed local loop supplies the seam. This proves the right inequality.
+
+Equivalently one may start with disjoint material trees reaching the positions of each block as leaves, with all their other points disjoint from \(P\). Coning the neighbourhood of the truncated tree, leaving the last spoke to every packet in place, gives the star model at linear cost.
+
+## Inventory and the size of the hub alphabet
+
+Let \(U_{m,d}(T)\) count these unordered partitions with \(t(\mathcal B)\le T\), and \(R_m(T)\) count the rooted permutations with \(t(A)\le T\). Then
+\[
+ U_{m,d}(T)\le R_m(CT),\qquad
+ R_m(T)\le (d!)^k k!\,U_{m,d}(CT).
+\]
+The first inequality has no loss for the choices of group paths: divide the final order into blocks and forget the orders. In the other direction a fixed partition has exactly \((d!)^k k!\) compatible permutations before imposing any geometric bound. The logarithm of this factor is at most \(m\log d+(m/d)\log m\). Thus for \(d\to\infty\) and \(\log d=o(\log m)\) the formulation with star groups retains \(\exp(\Omega(m\log m))\) orders if the two-route formulation has that many at the stated cost. Along unrestricted arities one may append fewer than \(d\) new packets to make the arity divisible by \(d\): append them in a local parallel pair after the ends of the two paths by extending along the old seam and a parallel copy of the old second path, whose extra mesh is linear in the original carrier.
+
+For a sufficient lower construction the number of hubs can be much smaller still. Given \(\epsilon=1/j\) for fixed \(j\ge2\), take \(m=k^j\) and \(d=k^{j-1}\). The number of all star partitions is \(m!/((d!)^k k!)\), with logarithm \(\epsilon m\log m+O(m)\). Consequently, realizing any \(\exp(\Omega(m\log m))\) of these partitions in \(o(m\log m)\) tetrahedra suffices. To reach the original superexponential sphere goal alone, one may even let \(k\) tend arbitrarily slowly to infinity: at \(m=kd\) and \(d\to\infty\) the full stock has logarithm \((1-o(1))m\log k\). The relative cap converts a construction retaining \(\exp(\Omega(m\log k))\) partitions at \(o(m\log k)\) total tetrahedron cost into a superexponential sphere lower bound. This estimate transfers any actual inexpensive star construction. It supplies no such cost estimate for arbitrary partitions.
