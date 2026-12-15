@@ -95,7 +95,50 @@ def check_formulas(n, d):
     print(n, d, 'verified black and white lift counts', checked, flush=True)
 
 
-def census(n, full):
+def positive_sphere_verdict(words):
+    """Return a proved verdict or None when both short certificates fail."""
+    rows = [sum(1 << i for i in cycle) for word in words for cycle in cycles(word)]
+    remaining = (1 << len(words[0])) - 1
+    while remaining:
+        previous = remaining
+        for row in rows:
+            reduced = remaining & row
+            if reduced and reduced & (reduced - 1) == 0:
+                remaining ^= reduced
+        if remaining == previous:
+            break
+    if not remaining:
+        return True
+    basis = {}
+    for row in rows:
+        while row:
+            pivot = row.bit_length() - 1
+            if pivot not in basis:
+                basis[pivot] = row
+                break
+            row ^= basis[pivot]
+    if len(basis) < len(words[0]):
+        return False
+    return None
+
+
+def check_star_parents(d, e):
+    n = d * e
+    c = tuple(range(1, n)) + (0,)
+    r = tuple((i-d) % n if i % d == d-1 else i for i in range(n))
+    v = compose(c, r)
+    identity = tuple(range(d))
+    counts = Counter()
+    for t in block_permutations(n, d):
+        parent = quotient(t, d)
+        if sphere_at_base(identity, parent):
+            counts[parent] += bool(native_table(r, v, t).isSphere())
+    assert len(counts) == comb(2*d, d) // (d+1)
+    assert len(set(counts.values())) == 1
+    print(n, d, 'star spheres per spherical parent', next(iter(counts.values())), flush=True)
+
+
+def census(n, full, named_only=False):
     divisors = [d for d in range(2, n) if n % d == 0]
     c = tuple(range(1, n)) + (0,)
     partition = defaultdict(set)
@@ -140,14 +183,20 @@ def census(n, full):
             row = stats[ds]
             row['classes'] += 1
             row['rooted'] += weight
-            record = native_table(r, v, t)
-            if not record.isSphere():
+            record = None
+            words = (t, tv, compose(t, inverse(r)), compose(t, c))
+            verdict = positive_sphere_verdict(words) if named_only else None
+            if verdict is None:
+                record = native_table(r, v, t)
+                verdict = record.isSphere()
+            if not verdict:
                 continue
             row['spheres'] += 1
             if ds:
                 local['successes'] += len(t_orbit)
             row['rooted_spheres'] += weight
-            signatures[ds].add(record.isoSig())
+            if not named_only:
+                signatures[ds].add(record.isoSig())
             g = (n+1-cycle_count(t)-cycle_count(compose(t,c)))//2
             h = (n+1-cycle_count(tv)-cycle_count(compose(t,inverse(r))))//2
             if g and h:
@@ -161,10 +210,12 @@ def census(n, full):
             if quantity not in best_templates or value > best_templates[quantity][0]:
                 best_templates[quantity] = value, min(r_orbit)
     for ds in sorted(stats):
-        print(n, ds, dict(stats[ds]), 'unmarked',len(signatures[ds]),flush=True)
+        print(n, ds, dict(stats[ds]), 'unmarked',
+              None if named_only else len(signatures[ds]), flush=True)
     print(n,'largest fixed templates',best_templates,flush=True)
     print(n,'quotient of sphere classes',dict(sorted(base_check.items())),flush=True)
-    print(n,'union unmarked',len(set().union(*signatures.values())),flush=True)
+    if not named_only:
+        print(n, 'union unmarked', len(set().union(*signatures.values())), flush=True)
     cycle_count.cache_clear()
 
 
@@ -172,12 +223,20 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('degrees', type=int, nargs='+')
     cli.add_argument('--full', action='store_true')
+    cli.add_argument('--named-only', action='store_true',
+                     help='use positive-word certificates and skip unmarked signatures')
     cli.add_argument('--verify-formulas', action='store_true',
                      help='check both lift formulas directly before the census')
+    cli.add_argument('--star-parents', action='store_true',
+                     help='check constancy over spherical parents of a single ramified star')
     args = cli.parse_args()
     for degree in args.degrees:
+        if args.star_parents:
+            for d in range(2, degree):
+                if degree % d == 0:
+                    check_star_parents(d, degree//d)
         if args.verify_formulas:
             for d in range(2, degree):
                 if degree % d == 0:
                     check_formulas(degree,d)
-        census(degree,args.full)
+        census(degree, args.full, args.named_only)
