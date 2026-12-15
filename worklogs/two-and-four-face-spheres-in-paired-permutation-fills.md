@@ -2,7 +2,7 @@
 
 A completed sweep of the guarded permutation table can leave a closed connected sum whose full cut system consists of two- and four-triangle spheres. Pairing two labels in one successful reset saves one sphere. If a stock of permutations on $n$ letters has completed sweeps with $s$ successful disjoint pairs, their two exterior reads can be recovered from triangulated three-spheres of size $O(n)$ with at most
 $$
-                        2^{O$n$}s!$n-2s$!
+                        2^{O(n)}s!(n-2s)!
 $$
 inverse records per output. This counts the loss when cutting the closed sums.
 
