@@ -6,7 +6,7 @@ from pathlib import Path
 
 import regina as R
 
-from verify_bulk_meridian_transfer import reading
+from verify_bulk_meridian_transfer import graph_cap, pages, reading
 from verify_bulk_permutation_edge_registers import between, cyclic
 from verify_chronological_meridian_transfers import PERMUTATION, STEPS, replay
 
@@ -78,7 +78,7 @@ def cap_scar_banks(tri, spheres):
 
 
 def singleton_scars(tri, permutation, hub=None):
-    q, h, d, _, rims = reading(tri, permutation)
+    _, h, d, _, rims = reading(tri, permutation)
     stock_size = 24 * len(permutation)
     if hub is None:
         hub = tri.tetrahedron(stock_size).vertex(3).index()
@@ -105,6 +105,17 @@ def singleton_scars(tri, permutation, hub=None):
             result[label] = (tip, faces)
     assert set(result) == set(range(len(rims)))
     return result
+
+
+def cap_unused_banks(tri, permutation, unused):
+    for label in unused:
+        q, h, d, _, rims = reading(tri, permutation)
+        first, second = [entry for entry in pages(tri, q, h, d) if entry[2] == rims[label]]
+        assert first[:2] == second[:2]
+        before = tri.vertex(q).linkEulerChar()
+        graph_cap(tri, [first[3], second[3]])
+        assert tri.vertex(q).linkEulerChar() == before + 2
+    assert tri.isClosed() and not tri.isIdeal()
 
 
 def exterior_registers(before, after, permutation):
@@ -209,6 +220,16 @@ if __name__ == "__main__":
     probe.simplify()
     assert probe.isSphere()
     print(f"200-tetrahedron sphere, chronological edge sides {sides}")
+    prefix = replay(PERMUTATION, STEPS[:-1])
+    cap_unused_banks(prefix, PERMUTATION, [order[-1]])
+    prefix_scars = singleton_scars(prefix, PERMUTATION)
+    completed = cap_scar_banks(prefix, [faces for _, faces in prefix_scars.values()])
+    prefix_copies = scar_copies(prefix, completed, PERMUTATION, prefix_scars)
+    assert between(completed, prefix_copies[2][0], prefix_copies[0][1])
+    assert completed.size() == 192
+    completed.simplify()
+    assert completed.isSphere()
+    print("192-tetrahedron sphere, source 2 to target 0 retained through direct completion")
     packet_sphere, order = read_block_certificate(Path(__file__).with_name("four-crossed-permutation-blocks.json"))
     assert packet_sphere.size() == 322 and order == [1, 3, 2, 0]
     packet_sphere.simplify()
