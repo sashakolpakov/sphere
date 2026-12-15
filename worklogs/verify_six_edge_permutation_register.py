@@ -49,17 +49,30 @@ def rear_path(table, columns, selected):
     return path[::-1]
 
 
-def register_corners(table, frame, count):
+def register_flags(table, frame, count):
     """Walk once around the numerical edge, starting with an ordered tetrahedron."""
     cell, corners = frame
     for _ in range(count):
         v, w, a, b = corners
         tet = table.tetrahedron(cell)
-        yield tet, v, a
+        yield tet, corners
         gluing = tet.adjacentGluing(a)
         cell = tet.adjacentTetrahedron(a).index()
         corners = tuple(gluing[i] for i in (v, w, b, a))
     assert (cell, corners) == frame
+
+
+def register_corners(table, frame, count):
+    for tet, (v, _, a, _) in register_flags(table, frame, count):
+        yield tet, v, a
+
+
+def decode_edges(table, frame, k):
+    edges = [tet.edge(a, b).index()
+             for tet, (_, _, a, b) in register_flags(table, frame, 8*k+2)]
+    right = {edges[4*k+4*j+3]: j for j in range(k)}
+    assert len(right) == k
+    return tuple(right[edges[4*i+2]] for i in range(k))
 
 
 def register_word(table, frame, count):
@@ -111,7 +124,7 @@ def check_digon_homology(table, frame, order):
         pivots[new.bit_length()-1] = new
 
 
-def construct(order):
+def construct(order, rear_filling=None):
     k = len(order)
     assert sorted(order) == list(range(k))
     count = 8*k+2
@@ -119,6 +132,7 @@ def construct(order):
     columns = {(p, i): p*count+i for p in range(6) for i in range(count)}
     guards = (0, 4*k+1)
     lengths = []
+    rear_size = 0
     for job, partner in enumerate(order):
         first, second = guards
         polygon, faces = [], []
@@ -141,17 +155,24 @@ def construct(order):
         assert len(rear) <= sum(edge.degree() for edge in working)
         lengths.append(len(rear))
         columns, transport = merge_page_balls(table, columns, (left, right))
-        for path in (front, rear):
-            curve = [(transport(c), f, corners) for c, f, corners in path]
-            assert all(ends(table, p)[1] == ends(table, q)[0]
-                       for p, q in zip(curve, curve[1:]+curve[:1], strict=True))
+        front = [(transport(c), f, corners) for c, f, corners in front]
+        cap(table, front, False, False)
+        curve = [(transport(c), f, corners) for c, f, corners in rear]
+        assert all(ends(table, p)[1] == ends(table, q)[0]
+                   for p, q in zip(curve, curve[1:]+curve[:1], strict=True))
+        before = table.size()
+        if rear_filling is None:
             cap(table, curve, False, False)
+            assert table.size() == before + 6*len(curve)
+        else:
+            rear_filling(table, curve, columns, job, order)
+        rear_size += table.size() - before
         assert table.isClosed() and table.isValid() and table.isOrientable()
         for row in (0, 1, 2, 4):
             assert len({table.tetrahedron(c).edge(0, 1).index()
                         for (p, _), c in columns.items() if p == row}) == 1
         guards = left-1, left+2
-    assert table.size() == 78*k+12+6*sum(lengths)
+    assert table.size() == 78*k+12+rear_size
     frame = (columns[4, 0], (0, 1, 2, 3))
     return table, frame, lengths
 
