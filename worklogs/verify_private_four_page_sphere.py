@@ -46,16 +46,23 @@ def write_b_mark(tri, width, source):
             if any(f.edge(a) == rail for a in range(3))
         ]
         flags.extend(sector)
+    first = tri.size()
     assert tri.zeroTwoMove(*flags)
+    return first
 
 
-def cap_pages(tri, width, source, i):
+def cap_pages(tri, width, source, i, *, incoming_a=False):
     """The extra source ghost between B and C supplies the ninth panel."""
     a = 7 * i
     q, d, h = (at(tri, z) for z in ((0, 2), (0, 0), (source, 2)))
-    sheets = lambda j: tri.tetrahedron(source + j).triangle(1)
-    compress(tri, q, h, d, sheets(6).index(), sheets(0).index())
-    write_b_mark(tri, width, source)
+    c_bank = tri.tetrahedron(source + 6).triangle(1)
+    a_bank = (
+        tri.tetrahedron(source + 6).triangle(3)
+        if incoming_a
+        else tri.tetrahedron(source).triangle(1)
+    )
+    compress(tri, q, h, d, c_bank.index(), a_bank.index())
+    first_mark_cell = write_b_mark(tri, width, source)
     s, t, t_next, g = (
         at(tri, z) for z in ((source + 3, 3), (a + 1, 3), (a + 3, 3), (source + 5, 3))
     )
@@ -78,6 +85,7 @@ def cap_pages(tri, width, source, i):
         ],
         require_sphere=False,
     )
+    return first_mark_cell
 
 
 def return_donor_edge(tri, width, source, i):
