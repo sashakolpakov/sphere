@@ -1,5 +1,6 @@
 // Exhaustive adaptive search for two noncrossing root permutations that kill
-// every generator by a one-letter relation. Compile with C++17 or newer.
+// each generator by a one-letter relation, or leave one cyclic group of
+// order one. Compile with C++17 or newer.
 #include <algorithm>
 #include <cstdlib>
 #include <iostream>
@@ -174,4 +175,5 @@ int main(int argc, char** argv) {
                   << tested << " permutations, plus " << cyclic_hits
                   << " cyclic certificates" << std::endl;
     }
+    return 0;
 }
