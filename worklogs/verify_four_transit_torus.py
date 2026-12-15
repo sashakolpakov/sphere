@@ -6,7 +6,8 @@ from random import Random
 
 from verify_bulk_meridian_transfer import pages
 from verify_coidentifying_cohort_tips import between, panel, weld_transversely
-from verify_matching_writes_along_two_face_bridges import cap
+from verify_folding_an_embedded_bigon import fold_bigon
+from verify_matching_writes_along_two_face_bridges import cap, triangle_flag
 from verify_renewable_midpoint_spares import subdivide_ear
 from verify_single_rail_path_writes import polygon_stock
 
@@ -36,8 +37,55 @@ def material_edge(tri, flag):
     return tri.tetrahedron(cell).edge(a, b).index()
 
 
+def numerical_order(tri, cell):
+    axis = tri.tetrahedron(cell).edge(0, 2)
+    order = tuple(emb.simplex().index() for emb in axis.embeddings())
+    return min(seq[i:] + seq[:i] for seq in (order, order[::-1]) for i in range(len(seq)))
+
+
+def fill_and_restore(tri, n, q, h, d, p, wheel_orders):
+    cap(tri, [triangle_flag(tri.triangle(i), (q, d, p)) for i in (584, 590)],
+        require_sphere=False)
+    assert not tri.vertex(p).isIdeal()
+
+    # The first two-face disk meets the four-face disk again at H. Retip its
+    # two faces through Z by separating their cycle in the spherical H link.
+    faces = (216, 318, 372, 515, 520, 522)
+    saved = {}
+    for i in faces:
+        emb = tri.triangle(i).embedding(0)
+        saved[i] = emb.simplex().index(), emb.face()
+    first = (216, 520)
+    flags = [triangle_flag(tri.triangle(i), (q, d, h)) for i in first]
+    banks = cap(tri, flags, require_sphere=False)
+    for i, (cell, _) in zip(first, banks, strict=True):
+        saved[i] = cell, 2
+
+    disk = [tri.tetrahedron(cell).triangle(facet).index() for cell, facet in saved.values()]
+    assert disk == [610, 318, 373, 516, 615, 523]
+    q, d = [tri.tetrahedron(0).vertex(j).index() for j in (0, 3)]
+    # The fold verifies true vertex injectivity, both sides of every
+    # interior edge, the disk topology, and equality of the two rim edges.
+    fold_bigon(tri, disk, q, d)
+    assert tri.size() == 324 and tri.isConnected() and tri.isValid() and tri.isOrientable()
+    assert [v.linkEulerChar() for v in tri.vertices() if v.isIdeal()] == [-28]
+    assert tri.homology().isFree(15)
+    assert [numerical_order(tri, i) for i in (n, 11*n)] == wheel_orders
+
+    h = tri.tetrahedron(0).vertex(2).index()
+    remaining = {tri.tetrahedron(n+i).edge(0, 3).index(): i for i in range(3, n)}
+    assert len(remaining) == n-3
+    supports = {}
+    for hh, dd, rim, _ in pages(tri, q, h, d):
+        if rim in remaining:
+            supports.setdefault((hh, dd), Counter())[remaining[rim]] += 1
+    assert supports == {(13, 8): Counter({i: 2 for i in range(3, n)})}
+    print("after six-face fold", tri.size(), "tetrahedra, 15 two-bank labels on (13,8)")
+
+
 def verify():
     tri, n = stock()
+    wheel_orders = [numerical_order(tri, i) for i in (n, 11*n)]
     # Original stock numbering, before any cap cells are appended.
     flags = [(0, 1, (2, 3, 0)), (1, 1, (2, 3, 0)),
              (1, 3, (1, 2, 0)), (77, 0, (3, 1, 2)),
@@ -115,6 +163,7 @@ def verify():
     print("path labels", labels, "cuff vectors", vectors)
     print("QD edges, PQD triangles, signed slope", torus_slopes)
     print("virgin twins (by QH,QD)", {key: sorted(c.items()) for key, c in supports.items()})
+    fill_and_restore(tri, n, q, h, d, p, wheel_orders)
 
 
 if __name__ == "__main__":
