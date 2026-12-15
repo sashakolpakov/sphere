@@ -1,7 +1,7 @@
 """Check the prime symmetric-block construction on the boundary of a 4-simplex."""
 
 from collections import Counter
-from itertools import permutations
+from itertools import combinations, permutations
 from math import isqrt
 
 
@@ -79,12 +79,21 @@ def cycle_type(permutation):
     return profile
 
 
+def signs_of_two_colour_returns(matchings):
+    signs = []
+    for i, j in combinations(range(4), 2):
+        word = two_colour_return(matchings, i, j)
+        signs.append((len(word) - sum(cycle_type(word).values())) % 2)
+    return signs
+
+
 def main():
     original = simplex_chambers()
     m = len(original[0])
     p = next(i for i in range(m + 7, 2 * (m + 6)) if all(i % q for q in range(2, isqrt(i) + 1)))
     assert recover(original)[0] == {}
     assert cycle_type(two_colour_return(original, 0, 2)) == {2: m // 2}
+    assert signs_of_two_colour_returns(original) == [0, 0, 0, 0, 0, 0]
     matchings = [matching.copy() for matching in original]
     counts = {0: 1, 1: 2, 3: p - m - 3}
     for colour, count in counts.items():
@@ -94,6 +103,9 @@ def main():
     observed_counts, restored = recover(matchings)
     assert observed_counts == counts
     assert restored == original
+    assert signs_of_two_colour_returns(matchings) == [1, 1, 1, 0, 0, 0]
+    signatures = {tuple(observed_counts[c] for c in order) for order in permutations(range(4))}
+    assert len(signatures) == 24
     word = two_colour_return(matchings, 0, 2)
     assert cycle_type(word) == {3: 1, 2: m // 2 - 1, 1: p - m - 1}
     assert cycle_type([word[x] for x in word]) == {3: 1, 1: p - 3}
