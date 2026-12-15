@@ -70,3 +70,16 @@ Keep the same assignment of star roles and additionally send the old black star 
 Indeed, the connectivity proof for the \(A,B,F\) letters is unchanged. The 23 orbits on \(D,E\) alternate the two types while applying \(\tau\) at each step, adding \(c(\tau^2)\) cycles. The 23 count is now \(c(\pi)+c(\pi\rho)+c(\tau^2)\). In the 03 words a lap from an \(A_j\) to the next \(A\) visits \(A_{\tau\rho\pi j}\), and a lap between \(F\)'s visits \(F_{\pi\tau j}\). The 03 count is therefore \(c(\pi\tau\rho)+c(\pi\tau)\) by cyclic conjugacy, giving the genus formula.
 
 Consequently a spherical registration in this two-bank sector requires \(\pi,\pi\tau\) both noncrossing and \(\tau^2=1\). There are at most \(\operatorname{Cat}_l^2\) successful choices among \((l!)^2\), since \(\pi\) and \(\pi\tau\) determine \(\tau\). This is a necessary test in the two-bank sector. The one-bank theorem above gives sufficiency when \(\tau=1\). The bounds leave open transports exchanging the two white star roles across pieces.
+
+## Small census allowing the two destination roles to mix
+
+Take all \((2l)!\) bijections from the two marked black stars per piece to the two marked white stars per piece. Keep the canonical cyclic phases of the two six-site seeds: the ordered black pairs are \((1,2)\) and \((3,4)\) within a piece; into the first white role use \((B,F)\), and into the second use \((D,E)\) from the first black role and \((E,D)\) from the second. The colour-1 transport reverses the colour-3 order on each pair. The number of successes by \(k\), the number of first-role black stars sent to second-role white stars, is
+
+| Pieces | Candidates | Sphere counts at \(k=0,1,\ldots,l\) | Total spheres |
+|---:|---:|---|---:|
+|1|2|1, 1|2|
+|2|24|2, 4, 2|8|
+|3|720|5, 15, 15, 5|40|
+|4|40,320|14, 56, 84, 56, 14|224|
+
+Only the destinations of the two marked stars move. The preceding fixed-image proof extends: the two stars have two sites each, the 13 permutation on either shore retains its cycles, and the only equal 1 and 3 exits are still at the entrance and the \(6j+5\)'s. The individual matchings on ports can change sign with the chosen phases, so equality of the signed character throughout this enlarged pool is asserted only after naming colours compatibly. The table agrees with \(\binom{l}{k}\operatorname{Cat}_l\) over this range. No claim for larger \(l\) follows from the finite computation. The [mixed-role verifier](verify_mixed_role_flag_registrations.py) rejects nonzero mod-two homology and applies Regina sphere recognition to all remaining candidates.
