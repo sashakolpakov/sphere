@@ -2,7 +2,7 @@
 
 from collections import Counter
 from itertools import combinations, permutations
-from math import isqrt
+from math import factorial, isqrt, prod
 
 
 def simplex_chambers():
@@ -87,6 +87,86 @@ def signs_of_two_colour_returns(matchings):
     return signs
 
 
+def splice(permutation, root, before):
+    position = permutation.index(root) if before else root
+    fresh = len(permutation)
+    permutation.append(permutation[position])
+    permutation[position] = fresh
+
+
+def extend_returns(old_r, old_v, p, root=0):
+    r, v = old_r.copy(), old_v.copy()
+    for colour, repetitions in ((0, 1), (1, 2), (3, p - len(old_r) - 3)):
+        for _ in range(repetitions):
+            moving, fixed = (r, v) if colour == 0 else (v, r)
+            splice(moving, root, before=colour == 3)
+            fixed.append(len(fixed))
+    return r, v
+
+
+def partitions(total, least=1):
+    if total == 0:
+        yield ()
+    for part in range(least, total + 1):
+        for tail in partitions(total - part, part):
+            yield (part, *tail)
+
+
+def build_matching_pair(parts):
+    r, v = [], []
+    for part in parts:
+        start = len(r)
+        for j in range(2 * part):
+            r.append(start + (j ^ 1))
+            step = -1 if j % 2 == 0 else 1
+            v.append(start + (j + step) % (2 * part))
+    return r, v
+
+
+def rooted_code(r, v, start):
+    """Breadth-first canonical form for a connected two-permutation action."""
+    labels = {start: 0}
+    order = [start]
+    transitions = []
+    for x in order:
+        for y in (r[x], v[x]):
+            if y not in labels:
+                labels[y] = len(order)
+                order.append(y)
+            transitions.append(labels[y])
+    return tuple(transitions), set(order)
+
+
+def centralizer_size(r, v):
+    remaining = set(range(len(r)))
+    multiplicities = Counter()
+    internal = {}
+    while remaining:
+        _, component = rooted_code(r, v, next(iter(remaining)))
+        codes = Counter(rooted_code(r, v, root)[0] for root in component)
+        canon = min(codes)
+        multiplicities[canon] += 1
+        internal[canon] = codes[canon]
+        remaining -= component
+    return prod(factorial(a) * internal[code] ** a for code, a in multiplicities.items())
+
+
+def check_template_centralizers():
+    for size in range(1, 9):
+        for parts in partitions(size):
+            for marked in set(parts):
+                rest = list(parts)
+                rest.remove(marked)
+                old_r, old_v = build_matching_pair([marked, *rest])
+                r, v = extend_returns(old_r, old_v, len(old_r) + 7)
+                expected = prod((2 * h) ** a * factorial(a) for h, a in Counter(rest).items())
+                assert centralizer_size(r, v) == expected
+                originals = {x for x in range(len(r)) if r[x] != x and v[x] != x}
+                assert originals == set(range(len(old_r)))
+                new_in_r = [x for x in range(len(r)) if x != r[x] and v[x] == x]
+                assert len(new_in_r) == 1 and r.index(new_in_r[0]) == 0
+
+
 def main():
     original = simplex_chambers()
     m = len(original[0])
@@ -106,6 +186,15 @@ def main():
     assert signs_of_two_colour_returns(matchings) == [1, 1, 1, 0, 0, 0]
     signatures = {tuple(observed_counts[c] for c in order) for order in permutations(range(4))}
     assert len(signatures) == 24
+    old_returns = tuple(two_colour_return(original, i, j) for i, j in ((0, 2), (1, 3)))
+    r, v = extend_returns(*old_returns, p)
+    assert (r, v) == tuple(two_colour_return(matchings, i, j) for i, j in ((0, 2), (1, 3)))
+    t = two_colour_return(matchings, 3, 2)
+    normalized = [two_colour_return(matchings, c, 2) for c in range(4)]
+    assert normalized == [r, [t[x] for x in v], list(range(p)), t]
+    for i, j in combinations(range(4), 2):
+        assert cycle_type(two_colour_return(matchings, i, j))[1] >= 1
+    check_template_centralizers()
     word = two_colour_return(matchings, 0, 2)
     assert cycle_type(word) == {3: 1, 2: m // 2 - 1, 1: p - m - 1}
     assert cycle_type([word[x] for x in word]) == {3: 1, 1: p - 3}
