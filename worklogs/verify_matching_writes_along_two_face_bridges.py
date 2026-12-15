@@ -152,12 +152,12 @@ def bridge_graph(tri, u, z, cone_cells):
         flag = triangle_flag(tr, (z_id, x, u_id))
         cell, _, (a, b, c) = flag
         key = ed(tri, cell, b, c).index()
-        groups[key].append((ed(tri, cell, a, c).index(), flag, x))
-    for group in groups.values():
-        for (first, fa, tip), (second, fb, _) in combinations(group, 2):
+        groups[key].append((ed(tri, cell, a, c).index(), flag))
+    for direction, group in groups.items():
+        for (first, fa), (second, fb) in combinations(group, 2):
             if first != second:
-                graph[first].append((second, tip, fa, fb))
-                graph[second].append((first, tip, fb, fa))
+                graph[first].append((second, direction, fa, fb))
+                graph[second].append((first, direction, fb, fa))
     return graph
 
 
@@ -180,6 +180,32 @@ def shortest_routes(graph, start, end):
                 yield longer
             else:
                 todo.append((nxt, longer, seen | {nxt}, tips | {tip}))
+
+
+def visited_sectors(tri, flags):
+    """Keep original tetrahedron corners for every visited edge between the poles."""
+    axes = set()
+    for cell, _, (passive, _, active) in [flags[1], flags[4], *flags[6:]]:
+        axes.add(ed(tri, cell, passive, active).index())
+    return [[(em.simplex().index(), em.vertices()[0], em.vertices()[1])
+             for em in tri.edge(axis).embeddings()] for axis in axes]
+
+
+def check_daughters(tri, sectors, active, passive, receipt):
+    """Read both bridge incidences on the completed triangulation."""
+    u, v, x = (point(tri, *r) for r in (active, passive, receipt))
+    contacts = [defaultdict(set), defaultdict(set)]
+    for triangle in tri.triangles():
+        if {triangle.vertex(j).index() for j in range(3)} != {u, v, x}:
+            continue
+        cell, _, (a, b, c) = triangle_flag(triangle, (u, v, x))
+        uv = ed(tri, cell, a, b).index()
+        for by_direction, tip in zip(contacts, (a, b)):
+            by_direction[ed(tri, cell, tip, c).index()].add(uv)
+    children = [{ed(tri, *corner).index() for corner in old} for old in sectors]
+    assert all(len(pair) == 2 for pair in children)
+    assert any(set.union(*children) <= neighbours for neighbours in contacts[0].values())
+    assert all(any(pair <= neighbours for neighbours in contacts[1].values()) for pair in children)
 
 
 def decode(tri, centres, stations):
@@ -236,7 +262,9 @@ def stage(tri, u, z, sources, centres):
             continue
         if len({point(nxt, j, 2) for row in shores for j in row}) != 1:
             continue
-        return nxt, (shores[0][0], 2), (shores[0][0], 3), len(route)
+        active, receipt = (shores[0][0], 2), (shores[0][0], 3)
+        check_daughters(nxt, visited_sectors(tri, flags), active, z, receipt)
+        return nxt, active, receipt, len(route)
     raise ValueError("No verified route and pair of switches at this write")
 
 

@@ -46,7 +46,7 @@ with earlier receipt centres `X_j`. Each hop uses two genuine triangles
 `uvX_j` sharing the indicated true `uX_j`. The two `vX_j` sides may
 differ. Use a path disjoint from the two selected triangles except at its
 ends. The implementation selects a simple path in the graph of `uv`
-directions with distinct intermediate receipt materials. The resulting
+directions with distinct intermediate true helper edges. The resulting
 connected link graph consists of two circles and their joining arc. It has
 three complementary regions in the link sphere.
 
@@ -106,13 +106,15 @@ If a collection of permutations has logarithmic cardinality `H_n` and
 all its members admit runs with `N ≤ M_n`, then some size `N ≤ M_n` has
 at least `exp(H_n − O(M_n))/(M_n + 1)` unmarked spheres. In particular
 a factorial-size collection with total hop count `o(n log n)` would give
-superexponential growth along a subsequence. A bound of this strength
-on the routing cost still needs proof.
+superexponential growth along a subsequence. The [connectivity theorem](routing-every-matching-through-the-two-pole-links.md)
+shows that every permutation can be written, even with the active pole specified
+independently at each write. A fixed active pole gives at most `n(n−1)` total hops.
+The smaller amortized cost needed for counting still needs proof.
 
 The [native verifier](verify_matching_writes_along_two_face_bridges.py)
 extracts both paths from the unordered marked vertex sets, decodes all
 writes after every step, and tests the exact size and sphere type. With
 width 8 and targets `7,3,1,2,5,0,6,4`, alternating the active pole takes
-`0,1,2,3,1,2,1,1` hops and gives a 330-tetrahedron sphere. The verifier
+`0,1,2,2,2,3,2,1` hops in one run and gives a 338-tetrahedron sphere. The verifier
 also accepts a prescribed permutation and can choose the shorter of the
 two available pole routes at a write.
