@@ -1,0 +1,27 @@
+# Linear fillings for doubled donor pairings
+
+There is a linear-size family of finitely marked genus-\((3r-1)\) handlebodies from at least
+\[
+                         2^{2r}(2r)!(2r-1)!!
+\]
+different permutations on \(4r\) pages, for every \(r\ge1\). Each resulting handlebody has a linear-size complete boundary-meridian chart. The construction implements \(r\) simultaneous primitive comparisons and keeps the original permutation. It gives one explicit family for the [bouquet filling criterion](filling-the-primitive-bouquet-and-counting-its-inputs.md).
+
+## The curves to fill
+
+Double each of \(2r\) cyclic donor sites, giving consecutive positions \((s,0),(s,1)\). Choose any perfect matching \(m\) of the sites. For each pair \(s,t=m(s)\), join \((s,0)\) to \((t,0)\) with one petal and \((s,1)\) to \((t,1)\) with another. Assign the \(2r\) consecutive host pairs bijectively to the resulting petals and orient them independently. The rooted registers distinguish the different input permutations. The geometry uses the [embedded common-vertex bouquet](a-bouquet-of-primitive-page-comparisons-on-the-original-boundary.md) in a genus-\((4r-1)\) input handlebody.
+
+Thicken the bouquet to a surface \(F\) with one vertex disk and \(2r\) bands. Its oriented boundary walk sends the dart \((s,0)\) to \((m(s),1)\), then to \((s+1,0)\), with site indices cyclic. This is the permutation obtained by crossing the paired band and taking the next dart at the vertex. It is one cycle. Thus \(F\) has one boundary circle and genus \(r\).
+
+For each matched pair orient its bands \(x,y\) from the same site to the other, labelling the \(0\)-band \(x\). Traverse \(x\) forward and \(y\) backward. Join these band-centre arcs at their ends inside the sector between successive darts at each site. The resulting closed curve represents \(xy^{-1}\) up to conjugacy. These \(r\) curves are embedded and disjoint. Each uses two private bands and two disjoint sectors. They have linear combined mesh size. Their mod-two classes are independent in \(H_1(F)\), and in the surface \(P\) obtained by capping the one boundary circle of \(F\). Cutting on all \(r\) leaves \(P\) connected and planar. Consequently they give meridians of a genus-\(r\) handlebody on \(P\) constructible at linear size by attaching the \(r\) two-handles behind a collar and coning the resulting sphere. The face of the bouquet can use a cone disk on the single boundary walk, of length \(4r\).
+
+Equivalently, directly attach the \(r\) two-handles to the original boundary along these curves, through a collar that preserves the old numerical registers. The image of each curve in the input free group is the difference between two distinct, suitably oriented basis petals. Identifying them for every matched pair leaves a free group of rank \(3r-1\). Independence implies the compressed boundary is connected of the same genus, so the output is a handlebody. In the description with a filling of \(P\), the part of its boundary exposed on the output is a single disk.
+
+## A short word chart on the outer boundary
+
+Here is an explicit estimate for the meridian certificate. In the two-vertex theta chart of the original stock take the first even page as the tree edge. Let \(a_j\) denote the word on the even page of host pair \(j\), with the tree page labelled by the empty word. Give each of the \(r\) matched donor-site pairs a new letter \(u\). The odd page of host pair \(j\) receives \(a_j u^{\epsilon_j}\), where \(\epsilon_j\) makes travel along its petal from the chosen first donor site to its mate represent \(u\). The \(2r-1\) non-tree even pages and the \(r\) letters \(u\) give a free basis of the quotient. All page words have length at most two.
+
+The original chart maps its stock chambers to stars and reads at most a bounded number of theta edges on each boundary simplex; replace those edges by the words just specified. A rounded sector has bounded length. On each added two-handle the attaching word freely reduces to the identity, and its attaching loop has bounded length. Extend its map across both cap disks in the universal covering tree with bounded word length on the new edges. All collars have linear size, and these updates occur on disjoint bounded arcs except for the already subdivided vertex disk. The total boundary word length is \(O(r)\). The free-group map is faithful by the quotient presentation. The [boundary fibre construction](amplifying-handlebody-inventories-with-short-boundary-meridians.md#a-boundary-certificate-in-free-group-coordinates) now gives a complete boundary-meridian chart of size \(O(r)\).
+
+On the single new face there is also a direct word calculation. Group its boundary traversal into the two successive bands starting with dart \((s,0)\). They contribute \(u^{\pm1}u^{\mp1}\). Every complete pair has trivial product, so the prefix values on the band endpoints have length at most one. Subdividing each traversal at its old six link edges adds only bounded-length partial words. Thus coning this face preserves a linear boundary word budget.
+
+For this subfamily the logarithm of the displayed inventory is \(3r\log r+O(r)\). The comparison term \(\log((6r-3)!!)\) in the sphere amplification estimate has the same leading term. An additional \(s\) primitive reductions with the same markings and linear costs would contribute \(s\log r-O(r)\), provided the input restriction required to make them has logarithmic loss \(O(r)\).
