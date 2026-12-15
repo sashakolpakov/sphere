@@ -139,7 +139,8 @@ def separating_faces(table, flags, choices, donors):
     return surface
 
 
-def cap_and_collapse(table, flags, surface, choices):
+def cap_both_shores(table, surface):
+    """Cut a two-pole sphere and fill its shores with the two poles joined to the rim."""
     banks = lift_banks(table, surface)
     for (i, cs), _ in banks:
         table.tetrahedron(i).unjoin(cs[3])
@@ -155,6 +156,11 @@ def cap_and_collapse(table, flags, surface, choices):
                 perm = R.Perm4(d, f, x, y) if side == 0 else R.Perm4(f, d, y, x)
                 tet.join(1-side, table.tetrahedron(h), perm)
     assert table.isValid() and table.isClosed() and table.isOrientable()
+    return original
+
+
+def cap_and_collapse(table, flags, surface, choices):
+    original = cap_both_shores(table, surface)
     live = {vertex(table, flags[f'a0.{j}']) for j in range(SITES)}
     active, = (original + bank*ROWS for bank in (0, 1)
                if live.issubset(rotation(table.tetrahedron(original + bank*ROWS).edge(2, 3))))

@@ -32,4 +32,22 @@ distinct **unordered sets of jobs** even if all rows must agree on every compari
 
 Partition each numerical path into the same \(b\) consecutive bands of size \(\ell\). Use bands \(1,\ldots,b\) in that order and repeat for \(\ell\) rounds. On each path and within each band independently, use its stations in any order. Jobs fewer than \(b\) positions apart are in different bands, so their comparison agrees on all paths. Within a band, forgetting time leaves an arbitrary perfect matching of the first row to each of the other \(m-1\) rows. These matchings determine the job set, and different bands have disjoint numerical supports. This proves the displayed count even when successive visits to a band cannot be distinguished by time. For \(b=2\) the family alternates between low and high stations in every row.
 
+The same count survives a stronger restriction. Set \(b=2L\) and in each period visit the upper \(L\) bands in increasing order, then the lower \(L\) bands in decreasing order. Each new station is either above every one of the preceding \(L\) stations on its row or below every one of them. Indeed, earlier stations from the same run lie strictly behind it in the indicated order, and all the others in the window belong to the opposite half. For \(L=2\) this is the cyclic band order \(1,3,4,2\), up to a choice of origin.
+
 Consequently, a uniform sphere construction that realizes this family in at most \(C_m k\) tetrahedra, with a fixed palette recovering the paths and job sets, would suffice whenever \(\ell\to\infty\). The logarithm of the displayed count divided by \(k\) is \((m-1)(\log\ell-1+o(1))\). Removing the palette and selecting one exact tetrahedron count cost \(O_m(k)\) in the logarithm. In particular taking \(\ell\) as slowly growing as an iterated logarithm would suffice. The geometric requirement is access to the prescribed bands on successive jobs, including a return to a previously visited band, with the numerical orders still recoverable in the output.
+
+## Preserving the original numbered paths through three writes
+
+A change to the initial books preserves a physical order. In a row with poles \(P,Q,D\), let \(A_0,\ldots,A_{k-1}\) be its stations. Each station has two copies of the tetrahedron \(PQDA_j\). The outgoing copy of station \(j\) meets the incoming copy of \(j+1\) across \(PQD\). A \(2\to3\) move on that face introduces the edge \(A_jA_{j+1}\). The \(k-1\) moves have disjoint tetrahedron interiors because the incoming and outgoing copies at each station are different. Their replacements retain the boundary faces \(PDA_j,QDA_j,PQA_j\). The resulting ordered path costs exactly \(k-1\) additional tetrahedra per row.
+
+Here is a three-write example with four rows and seven stations per row. The table gives the actual stations seen on the four new archive edges after each job. The station identities come from the same numerical paths at every stage.
+
+| Job | Stations on its four archive edges | Tetrahedra |
+| --- | --- | ---: |
+| 1 | 5, 4, 6, 5 | 184 |
+| 2 | 1, 0, 1, 2 | 268 |
+| 3 | 3, 2, 3, 4 | 352 |
+
+The verifier starts at the first output and reconstructs both later writes. In the final sphere it checks that the 28 numerical vertices are distinct, that all 24 consecutive numerical edges exist, and that each of the 12 archive edges has exactly the indicated station from its row in its link. Specifying the four directed paths and the three four-tetrahedron caps identifies the jobs in this example. The checks retain the cap flags from one operation to the next. [Starting table and exact face flags](fixtures/registered-numerical-path-sweeps.json) · [Native replay and sphere recognition](verify_registered_numerical_path_sweeps.py)
+
+Opening the clock fan for job 2 splits its old central vertex into two. In each row the triangles from one daughter to both poles and a numerical station exist precisely for stations up to and including job 1's choice. The other daughter gives the complementary inclusive upper interval. Job 2 uses the lower interval in all four rows. Job 3 uses a numerical donor off the working edges, with a separate vertex supporting the clock fan. Thus retaining the numbered paths permits a later return to the interval between two previous choices. Counting an asymptotic family would require control of the common donor intervals as the number of jobs grows, or a separate way to read additional chronological information.
