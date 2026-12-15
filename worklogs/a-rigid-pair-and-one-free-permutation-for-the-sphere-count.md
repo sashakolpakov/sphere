@@ -14,7 +14,7 @@ For each \(n\ge1\), take the least prime \(p>18n+14\). There is a collection of 
   \]
   The left-hand stock can be restricted to outputs whose mother-group image equals the fixed imprimitive group \(P_p\) of order \(192|A_p|^{24}\).
 
-Thus superexponential sphere growth is equivalent to finding, on a sequence of these pairs, \(\exp(p f(p))\) sphere-admissible values of a **single** permutation, for any \(f(p)\to\infty\). There is no factorial denominator. For instance, a success probability at least \(\exp(p\log^*p)/p!\) on such a sequence suffices. The theorem locates the family to count and proves all relabelling costs.
+Thus superexponential sphere growth is equivalent to finding, along an unbounded sequence of primes and one pair at each prime, at least \(\exp(p f(p))\) sphere-admissible values of a **single** permutation for **some** \(f(p)\to\infty\). The lower comparison gives necessity because \(p=O(n)\) and the decoding loss is exponential. The upper comparison gives sufficiency for any specified diverging rate, including a success probability of at least \(\exp(p\log^*p)/p!\). Such a sequence forces the unflagged growth limit \(\lim_NS_N^{1/N}\) to be infinite. Indeed the fully flagged counts \(F_N\) satisfy \(S_N\le F_N\le24N S_N\), and their shifted supermultiplicative inequality gives an extended limit at all sizes. [Growth-limit proof at vertex weight one](unrestricted-sphere-ratios-from-pillows-and-stellar-centres.md#weighting-the-number-of-vertices)
 
 ## Splicing the two returns through the same sheet
 
