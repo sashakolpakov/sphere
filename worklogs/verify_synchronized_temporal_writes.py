@@ -22,11 +22,17 @@ def v(tri, flag):
     return tri.tetrahedron(flag[0]).vertex(flag[1]).index()
 
 
-def face_with_vertices(cell, vertices):
-    order = [cell.vertex(c).index() for c in range(4)]
-    corners = tuple(order.index(name) for name in vertices)
+def face_with_vertices(cell, vertices, *, opposite=None):
+    """Orient a specified facet by its three distinct material vertices."""
+    assert len(vertices) == len(set(vertices)) == 3
+    allowed = [corner for corner in range(4) if corner != opposite]
+    materials = {corner: cell.vertex(corner).index() for corner in allowed}
+    corners = []
+    for name in vertices:
+        corner, = [c for c in allowed if materials[c] == name]
+        corners.append(corner)
     other, = set(range(4)) - set(corners)
-    return cell.index(), other, corners
+    return cell.index(), other, tuple(corners)
 
 
 def edges_of(tri, flags):

@@ -30,7 +30,7 @@ def unique_face(table, names):
         em = face.embedding(0)
         tet, opposite = em.simplex(), em.face()
         if {tet.vertex(c).index() for c in range(4) if c != opposite} == set(names):
-            found.append(face_with_vertices(tet, names))
+            found.append(face_with_vertices(tet, names, opposite=opposite))
     result, = found
     return result
 
@@ -120,7 +120,7 @@ def separating_faces(table, flags, choices, donors):
         chosen = vertex(table, flags[f'a{i}.{j}'])
         assert chosen == vertex(table, flags[f'r{i}'])
         rail = edge(table, flags[f'rail{i}'])
-        sectors = [(em.simplex().vertex(em.vertices()[2]).index(), em.simplex()) for em in rail.embeddings()]
+        sectors = [(em.simplex().vertex(em.vertices()[2]).index(), em) for em in rail.embeddings()]
         occurrences = [h for h, (mat, _) in enumerate(sectors) if mat in donors]
         pairs = []
         for a, b in zip(occurrences, occurrences[1:] + occurrences[:1], strict=True):
@@ -131,8 +131,9 @@ def separating_faces(table, flags, choices, donors):
             if [v for v in between if v in names] == [chosen, chosen]:
                 pairs.append({sectors[t][0]: sectors[t][1] for t in (a, b)})
         match, = pairs
-        surface.extend([face_with_vertices(match[donors[0]], (donors[0], p, q)),
-                        face_with_vertices(match[donors[1]], (donors[1], q, p))])
+        for donor, ends in zip(donors, ((p, q), (q, p)), strict=True):
+            emb = match[donor]
+            surface.append(face_with_vertices(emb.simplex(), (donor, *ends), opposite=emb.vertices()[3]))
     counts, incidences = edges_of(table, surface)
     assert set(counts.values()) == {2} and all(len(group) == 1 for group in incidences.values())
     return surface

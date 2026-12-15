@@ -21,3 +21,15 @@ In a variant with a separate seven-station register at each of four rows, fix th
 The 168-tetrahedron starting table includes the four records of the first sweep and the new centre for the second. Four pillow insertions create the new records. Folding the two faces through each target restores the working edge and separates that target into two vertices. Two disjoint disks each meet one copy of every target on their rims. Pairing the boundaries of their slit neighbourhoods identifies corresponding target copies. The replay then cuts a nonseparating eight-triangle sphere, caps both sides and contracts the central edge on the side containing the unused stations. Sphere recognition and the cyclic links of the eight archive edges verify the topology and both sets of incident material vertices. Finally the replay applies a tetrahedron isomorphism to each entire output table and checks equality of all face pairings and all eight marked rails.
 
 The records identify the chosen materials while the input station flags are available. Forgetting those flags sends all six original first-row positions to the same marked isomorphism class. [Starting face table and flags](fixtures/two-sweep-lens-selector.json) · [Six isomorphisms and recognition checks](verify_two_sweep_lens_collision.py)
+
+## How much relative order a repeated write needs
+
+Suppose a fixed number \(m\ge2\) of paths each carries \(k=b\ell\) numbered stations, and a job records one previously unused station on each path. There is a family of exactly
+\[
+                         (\ell!)^{b(m-1)}
+\]
+distinct **unordered sets of jobs** even if all rows must agree on every comparison between jobs fewer than \(b\) positions apart.
+
+Partition each numerical path into the same \(b\) consecutive bands of size \(\ell\). Use bands \(1,\ldots,b\) in that order and repeat for \(\ell\) rounds. On each path and within each band independently, use its stations in any order. Jobs fewer than \(b\) positions apart are in different bands, so their comparison agrees on all paths. Within a band, forgetting time leaves an arbitrary perfect matching of the first row to each of the other \(m-1\) rows. These matchings determine the job set, and different bands have disjoint numerical supports. This proves the displayed count even when successive visits to a band cannot be distinguished by time. For \(b=2\) the family alternates between low and high stations in every row.
+
+Consequently, a uniform sphere construction that realizes this family in at most \(C_m k\) tetrahedra, with a fixed palette recovering the paths and job sets, would suffice whenever \(\ell\to\infty\). The logarithm of the displayed count divided by \(k\) is \((m-1)(\log\ell-1+o(1))\). Removing the palette and selecting one exact tetrahedron count cost \(O_m(k)\) in the logarithm. In particular taking \(\ell\) as slowly growing as an iterated logarithm would suffice. The geometric requirement is access to the prescribed bands on successive jobs, including a return to a previously visited band, with the numerical orders still recoverable in the output.
