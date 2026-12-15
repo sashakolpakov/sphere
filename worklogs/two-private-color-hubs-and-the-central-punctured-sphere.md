@@ -1,0 +1,27 @@
+# The two private color hubs and their central punctured sphere
+
+Use the [registered product](the-surface-product-inside-the-private-beta-fillings.md) on \(2m\) positions ordered \(O_0,A_0,O_1,A_1,\ldots,O_{m-1},A_{m-1}\). Write \(S(j)=j+1\) modulo \(m\) and \(\rho\) for the successor of all \(2m\) positions. For any permutation \(v\) of the \(m\) indices put
+\[
+ p(O_j)=O_{j-1},\qquad p(A_j)=A_{v(j)}.
+\]
+Let \(L\) be the number of cycles of \(v\). The middle surface consists of a central sphere with \(m\) holes and one private sphere with \(|C|\) holes for each cycle \(C\) of \(v\). Each central hole at \(O_{j+1}\) meets one private hole of the color of \(j\). Its genus is \(m-L\). This decomposition identifies which private arcs on a single side can contribute to a subsequent genus reduction.
+
+## The two rotations
+
+Use the dual one-face ribbon graph of the matching bouquet. It has one edge per position. The primary vertices \(X\) have rotation \(p^{-1}\) and the secondary vertices \(Y\) have rotation \(\rho p\). These are the two classes of direct polar paths in the registered quadrilaterals. Equivalently, expanding its oriented face walk into two half-steps gives \((\rho p)p^{-1}=\rho\), which is the old numerical order.
+
+There is one primary vertex \(X_O\) with the increasing order on all \(O_j\), and one primary \(X_C\) per color, with its \(A\) edges in order \(v^{-1}\). On the other shore
+\[
+(\rho p)(O_j)=A_{j-1},\qquad (\rho p)(A_j)=O_{v(j)+1}.
+\]
+Thus \(Y_C\) has the \(A\) edges of the same color in order \(v\), with the single edge \(O_{v(j)+1}\) between \(A_j\) and \(A_{v(j)}\). Each \(O_{j+1}\) runs between \(X_O\) and \(Y_C\) for \(j\in C\).
+
+Take a regular neighbourhood \(K_C\) of the \(A\) edges of color \(C\) and their two endpoints. The opposite orders on its two vertices make the dipole planar. If \(r=|C|\), its \(r\) boundary components are the consecutive bigon sectors, with one \(O\) germ at each. This also works for a singleton, when the neighbourhood of a single edge is a disk. The neighborhoods for different colors are disjoint. The complement is connected since every boundary circle reaches the same \(X_O\) disk along its own \(O\) band and the sole complementary face disk meets those bands. There are \(2m\) edges, \(1+2L\) vertices and one face, so the whole surface has Euler characteristic \(2-2m+2L\). Removing the private pieces, whose characteristics sum to \(2L-m\), leaves characteristic \(2-m\) and precisely \(m\) boundary curves. Hence the central piece \(P\) has genus zero. Trimming regular neighbourhoods uses bounded templates per dart, even when consecutive occurrences lie at one material vertex.
+
+## One end and the location of a complementary circuit
+
+Attach a handlebody at one end of the registered product by spanning the \(m\) interface cuffs with disjoint disks. Its spine is the multigraph with one vertex for \(P\), one for each \(K_C\), and one edge for each cuff, from the central vertex to its color. Explicitly, thicken each planar piece to a ball after closing its holes by disks and attach a one-handle per matching pair of cuff disks. This realizes its original marked boundary with linear mesh. The co-core of one such handle is the named cuff disk. In the spine retraction the two types of planar pieces land in their respective vertex balls. In particular every closed curve contained in a single private piece maps trivially in the handlebody. Opposite cyclic orders at the two private hubs alone provide no complementary generator.
+
+One criterion for paying generators on the other end can be expressed entirely on these pieces. Pair disjoint central holes by disjoint arcs in \(P\), for example by pairing successive numerical holes. Regard each such arc as an edge between the colors of its two holes. Take edge-disjoint simple circuits in this graph, allowing loops and two-edge circuits. In each \(K_C\) join the two holes of each circuit passage by an arc. Suppose all the private arcs can be chosen simultaneously disjoint. The resulting boundary circles form a primitive system. Each uses a separate cuff for every incidence along its circuit. Choose one cuff on each circle. The co-core disks at these chosen cuffs have geometric intersection matrix the identity with the circles. Each such co-core is nonseparating after cutting all the other chosen disks, as witnessed by its dual circle. Cutting the handlebody on those disks displays one cancelling one-handle for each attached two-handle. The result is a handlebody of genus \(m-L-q\) for \(q\) circuits.
+
+The circle collars cost linear size when the chosen families admit a simultaneous linear mesh relative to the given charts. Private arcs connecting arbitrary prescribed pairs of distinct holes exist disjointly on an abstract planar surface, by moving a model configuration of disks and arcs by a homeomorphism. The mesh of that homeomorphism relative to the two marked dipole rotations matters. Using a common private vertex once gives a short path between any two incident holes. Several such paths using the same vertex must be separated in its link to give the required simultaneous collar. The original product and its numerical matching are retained inside the handlebody. A sphere-counting application additionally needs the short meridian inventory for its remaining boundary and a large enough set of inputs compared with its residual genus. [Meridian counting comparison](amplifying-handlebody-inventories-with-short-boundary-meridians.md)
