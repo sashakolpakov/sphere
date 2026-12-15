@@ -39,4 +39,17 @@ Let \(W\) be a private first-loop vertex in the donor room on the negative cap. 
 
 One second attaching path uses \(d,C,B_2\) and a spare arm from \(B_2\) into the same room. Around the boundary of the disk \(\operatorname{lk}(C)\) the relevant order is \(d,V,A_2,W,\ldots,B_2,d\). The last consecutive pair bounds the old spare \(\delta_b^-\) triangle on the first cap. The two actual faces \(dCO,A_2CO\) give the proper two-edge arc \(d,O,A_2\) in this link. The boundary directions \(V,W\) are on opposite sides. A retriangulation of the local link joining those two directions while preserving that arc must leave this disk or meet the arc. A proposed inverse via the other daughter of \(C\) has to specify the surviving true faces after the second reset.
 
+The shared edge \(dC\) also gives a precise candidate for a reverse construction. Suppose the long \(C\) daughter has the old \(V\)-side triangle on its copy \(e\) of this edge and the new cap with centre \(C_2\) on the other side. The interval \(\operatorname{lk}(e)\) has endpoints \(V,C_2\) and contains \(O\). A legal boundary-edge contraction leaves the interval as a seam in the link of the merged vertex. The two registered portions of this seam run to the common \(dO\) direction. Distinct cuts can visit that direction.
+
+Here is the local order calculation for this proposed inverse. In \(\operatorname{lk}(O)\) the opening gives a transverse edge \(E\) between the two copies of the main direction. Up to reversal, let their two rotations be
+\[
+              (E_+,a_+,I,p,J,e^-),\qquad
+              (E_-,e^+,I',a_-).
+\]
+The \(a_\pm\) flank the second data mouth, \(p\) is the other rim edge at \(d\), and \(e^+\) is the copy of \(dC\) to be contracted. The intervals \(I,I'\) lead to the other stock. Contract the path starting with \(p\) at the first copy and ending with \(e^+\) at the second. Its two sides contribute lists \(U,U'\) of the intervening corner germs. Reading the boundary of a neighbourhood of the path gives the rotation
+\[
+               (a_+,I,U,I',a_-,E_-,U',J,e^-,E_+).
+\]
+In particular the two appearances of the same face \(EO\) locate the second data mouth. To reverse this splice one must also distinguish the join \(I,U,I'\) near the first data mouth. The endpoint calculation alone supplies one of these two locations.
+
 The ordinary tube picture also gives a useful check. Two transit tubes and one two-handle joining their core paths have one residual transit tube. A meridian disk in that tube separates a host-side point from a room-side point within the tube. A proposed protected connection between the two sides must use another tube, cross the meridian with recoverable data, or use a different support. Adding a second data tube to the room makes the first possibility topologically available. The size and marked incidences of such a connection remain to be proved.
