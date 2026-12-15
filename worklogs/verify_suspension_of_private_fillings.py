@@ -129,6 +129,25 @@ def assemble(permutation, patch):
         [2 - 2 * genus] * 2 if genus else []
     )
 
+    # The direct A+ ray labels the permutation orbit of its numerical station.
+    actual_orbits = defaultdict(set)
+    for j in range(size):
+        direct, _ = packet_port(j, "A+", 0)
+        numerical, _ = packet_port(j, "A+", 2)
+        assert direct.vertex(1) == numerical.vertex(1)
+        actual_orbits[direct.edge(0, 2).index()].add(j)
+    expected_orbits = []
+    remaining = set(range(size))
+    while remaining:
+        j = next(iter(remaining))
+        orbit = set()
+        while j in remaining:
+            remaining.remove(j)
+            orbit.add(j)
+            j = permutation[j]
+        expected_orbits.append(orbit)
+    assert set(map(frozenset, actual_orbits.values())) == set(map(frozenset, expected_orbits))
+
     rail = tri.tetrahedron(next(iter(station))).edge(0, 2)
     visits = [station[em.simplex().index()] for em in rail.embeddings() if em.simplex().index() in station]
     expected = [entry for j, b in enumerate(order) for entry in ((j, "A"), (b, "B"))]
