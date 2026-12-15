@@ -37,3 +37,24 @@ The group of this presentation on the \(y_i\) is exactly a closed surface group.
 In particular, the stock with logarithm \((1+o(1))qf(q)\) has a linear-size realization in which the noncyclic part of the group is supported on the exceptional sites. A sphere bound from this family requires a further modification that kills this group while retaining enough of the partner orders.
 
 The [permutation and presentation check](verify_sparse_cubic_partner_orders.py) exhausts the triple sets in five parameter choices, including all 4,620 distinct partner orders at \((q,r)=(11,2)\). It constructs both planar maps on one example at each parameter choice and verifies the predicted torsion-free abelianization of rank \(4r+1\).
+
+## Prescribing every gap between the surviving sites
+
+There is enough freedom to specify the locations of the exceptions in the cycle order of \(u\) as well. Fix \(u\) to be a particular \(q\)-cycle, and fix any set \(E\) of \(3r\) indices. Choose a partition of \(E\) into triples. This time orient those triples to form \(P\) so that \(u^2P\) is full, using the same successive orientation rule with initial full cycle \(u^2\). Set \(c=(uPu)^{-1}\). Since \(uPu\) is conjugate to \(u^2P\), the result is a full cycle and can be renumbered to the standard shift. Now \(P=u^{-1}c^{-1}u^{-1}=u\sigma u^{-1}\). These are actions of the same family with the support of \(P\) exactly as prescribed in the \(u\)-order.
+
+For a given unlabelled pair, the two possible banks are the two orbits of \(s^2\). Once the first bank is named, the step of \(s\) from it identifies the two sets of indices, and the partner involution on that step recovers the index permutation \(u\). Identifying this cycle with the fixed \(u\) allows only \(q\) rotations. Both \(c\) and \(P\) are then recoverable. This gives at least
+
+\[
+                 \frac{(3r)!}{2q\,6^r r!}
+\]
+
+classes for **every** prescribed gap pattern. Its logarithm is \(2r\log r+O(r+\log q)\); at the thin scale above it is still \((1+o(1))qf(q)\). The exceptions can occupy one interval, or the gaps can have any specified lengths summing to \(q\).
+
+The gap control has an interpretation in the [second planar modification](independent-root-channels-and-a-nonorientable-surface-group.md). That modification gives generators \(a_i\) and one word \(\prod_{i\in C}a_i a_{u^{-1}i}\) per cycle \(C\) of \(P\). For \(r>0\), denote by \(b(i)\) the preceding exceptional index in \(u\)-order and by \(\ell(i)\) its positive step distance to \(i\). The singleton words eliminate every generator off \(E\), because at such a site \(a_j=a_{u^{-1}j}^{-1}\). Each triple \(B\) leaves exactly the six-letter word
+
+\[
+                   \prod_{i\in B}^{P\text{-order}}
+                      a_i\,a_{b(i)}^{(-1)^{\ell(i)-1}} .
+\]
+
+Thus the signs on the incoming letters can be fixed in advance by the chosen gaps, while all the triple partners counted above remain available. In particular, if \(q\ge6r-1\) one can make every gap but one even.

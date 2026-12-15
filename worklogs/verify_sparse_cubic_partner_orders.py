@@ -19,20 +19,26 @@ def triple_sets(sites, remaining):
                 yield ((first, b, c),) + tail
 
 
-def build(q, triples):
-    ids = tuple(range(q))
-    c = ids[1:] + (0,)
+def orient_triples(initial, triples):
+    ids = tuple(range(len(initial)))
     sigma = ids
     for x, y, z in triples:
         for a, b in ((y, z), (z, y)):
             turn = list(ids)
             turn[x], turn[a], turn[b] = a, b, x
             candidate = compose(sigma, turn)
-            if len(cycles(compose(c, candidate))) == 1:
+            if len(cycles(compose(initial, candidate))) == 1:
                 sigma = candidate
                 break
         else:
             raise AssertionError("Neither triple orientation preserves the full cycle")
+    return sigma
+
+
+def build(q, triples):
+    ids = tuple(range(q))
+    c = ids[1:] + (0,)
+    sigma = orient_triples(c, triples)
     circle, = cycles(inverse(compose(sigma, c)))
     t = [None] * (2 * q)
     for i, src in enumerate(circle):
@@ -45,6 +51,20 @@ def build(q, triples):
     r = len(triples)
     assert sorted(map(len, cycles(d))) == [1] * (2 * q - 6 * r) + [3] * (2 * r)
     return tuple(t)
+
+
+def check_prescribed_gaps(q, exceptional):
+    u = tuple(range(1, q)) + (0,)
+    actions = set()
+    r = len(exceptional) // 3
+    for parts in triple_sets(exceptional, r):
+        p = orient_triples(compose(u, u), parts)
+        c = inverse(compose(u, compose(p, u)))
+        assert len(cycles(c)) == 1
+        assert compose(inverse(u), compose(inverse(c), inverse(u))) == p
+        assert {i for i, j in enumerate(p) if i != j} == set(exceptional)
+        actions.add(c)
+    assert len(actions) == factorial(3*r) // (6**r * factorial(r))
 
 
 def check_map(t, r):
@@ -70,3 +90,6 @@ if __name__ == "__main__":
         assert len(actions) == factorial(q) // (factorial(q - 3*r) * 6**r * factorial(r))
         check_map(min(actions), r)
         print("q", q, "triples", r, "distinct partner orders", len(actions), flush=True)
+    check_prescribed_gaps(19, range(9))
+    check_prescribed_gaps(19, range(0, 18, 2))
+    print("All 280 triple partitions retained at each prescribed gap pattern")
