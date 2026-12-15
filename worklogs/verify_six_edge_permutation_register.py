@@ -49,19 +49,21 @@ def rear_path(table, columns, selected):
     return path[::-1]
 
 
-def register_word(table, frame, count):
-    """Read one revolution from the given temporal edge and its first two spatial corners."""
+def register_corners(table, frame, count):
+    """Walk once around the numerical edge, starting with an ordered tetrahedron."""
     cell, corners = frame
-    result = []
     for _ in range(count):
         v, w, a, b = corners
         tet = table.tetrahedron(cell)
-        result.append(tet.vertex(a).index())
+        yield tet, v, a
         gluing = tet.adjacentGluing(a)
         cell = tet.adjacentTetrahedron(a).index()
         corners = tuple(gluing[i] for i in (v, w, b, a))
     assert (cell, corners) == frame
-    return result
+
+
+def register_word(table, frame, count):
+    return [tet.vertex(a).index() for tet, _, a in register_corners(table, frame, count)]
 
 
 def decode(table, frame, k):
@@ -69,6 +71,44 @@ def decode(table, frame, k):
     right = {(word[4*k+4*j+4], word[4*k+4*j+3]): j for j in range(k)}
     assert len(right) == k
     return tuple(right[word[4*i+2], word[4*i+3]] for i in range(k))
+
+
+def check_digon_homology(table, frame, order):
+    """Verify that either endpoint at each job gives a basis over the two-element field."""
+    k = len(order)
+    spokes = [tet.edge(v, a) for tet, v, a in register_corners(table, frame, 8*k+2)]
+    pivots = {}
+
+    def remainder(row):
+        while row:
+            leading = row.bit_length() - 1
+            if leading not in pivots:
+                break
+            row ^= pivots[leading]
+        return row
+
+    for triangle in table.triangles():
+        boundary = 0
+        for side in range(3):
+            boundary ^= 1 << triangle.edge(side).index()
+        row = remainder(boundary)
+        if row:
+            pivots[row.bit_length()-1] = row
+    generators = []
+    for i, j in enumerate(order):
+        left, right = 4*i+2, 4*k+4*j+3
+        loops = []
+        for a, b in ((left, right+1), (left+1, right)):
+            e, f = spokes[a], spokes[b]
+            assert e != f and e.isBoundary() and f.isBoundary()
+            assert {e.vertex(v).index() for v in (0, 1)} == {f.vertex(v).index() for v in (0, 1)}
+            loops.append((1 << e.index()) ^ (1 << f.index()))
+        assert remainder(loops[0] ^ loops[1]) == 0
+        generators.append(loops[0])
+    for generator in generators:
+        new = remainder(generator)
+        assert new
+        pivots[new.bit_length()-1] = new
 
 
 def construct(order):
@@ -139,6 +179,7 @@ def exterior_certificate(order):
     k = len(order)
     assert table.size() == 60*k+8 and table.isValid() and table.isConnected()
     assert decode(table, frame, k) == order
+    check_digon_homology(table, frame, order)
     assert table.countBoundaryComponents() == 1
     boundary = table.boundaryComponent(0)
     assert boundary.countTriangles() == 18*k+4 and boundary.eulerChar() == 2-2*k
