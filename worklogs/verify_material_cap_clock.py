@@ -49,7 +49,7 @@ def check_read(tri, permutation, centres):
         old = centre
 
 
-def replay(permutation, steps, closures):
+def write_clock(permutation, steps):
     tri = bulk(permutation)
     centres = []
     for bank_a, bank_b, previous_face, reset in steps:
@@ -69,6 +69,11 @@ def replay(permutation, steps, closures):
         assert len(between(tri, q, d)) == 1
         check_read(tri, permutation, centres)
 
+    return tri, centres
+
+
+def replay(permutation, steps, closures):
+    tri, centres = write_clock(permutation, steps)
     for pair in closures:
         faces = [tri.tetrahedron(t).triangle(f) for t, f in pair]
         q, d = at(tri, (0, 0)), at(tri, (0, 3))
