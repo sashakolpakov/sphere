@@ -137,3 +137,54 @@ chronological edges in the final triangulation, and recognizes the sphere.
 At width eight and seed 23, its order is $8,4,2,3,6,1,7,5$. The numbers
 of wheel moves, including the final two flips when present, are
 $3,5,18,4,20,6,4,10$, giving a 360-tetrahedron sphere.
+
+## Entropy of the direct sweeps
+
+For the one-edge ascents and literal wheel sweeps just described, the
+complete input order has a description of length $O(n+k+S)$ bits.
+This holds if the order, the choice between available ascents, and the
+side of the initial sweep depend on the desired output.
+
+Orient the link sphere. At a data direction each virgin station occupies
+a two-dart unit in the circular edge link. These are the two angular faces
+of its unchanged private $uvKW_i$ tetrahedron. No ascent to a hub passes
+between the two darts of a virgin unit. The chosen ascent has a hub at its
+other end, different from both $K$ and $W_i$ as a material. When a station
+is spent, break the circular list at the chosen ascent. The surviving units
+before and after the spent station go to the two respective daughters.
+Indeed, the three cuts at the data direction are its two pocket darts and
+the ascent dart. The sector between the pocket darts contains no other
+virgin station. The direct guard switch attaches that sector to one of the
+other two. It leaves their station lists separate.
+
+Record the binary tree of successive splits of the one initial data
+direction. Order the two daughters at each node by the orientation starting
+from its chosen ascent. A terminal node records the number of stations
+still unused in that daughter. The shape has at most $2k+1$ nodes and the
+sum of the terminal counts is at most $n$. A parentheses code and unary
+terminal counts therefore use $O(n+k)$ bits. This tree gives the number
+of station units each daughter receives, including its future spends.
+
+For each write give the terminal hub, sweep sign and number of intermediate
+positions in unary. These words have total length $O(k+S)$. To decode in the
+known *prelookup* triangulation, read this entry from $F$ on the indicated
+wheel. The lookup replaces the single occurrence of the ascent dart by its
+two shores with the new receipt between them. Every position the sweep passes
+before the receipt is removed from the front of this very interval. Thus
+if the old ascent was the $j$-th occurrence after $F$, there are exactly
+$j$ intermediate positions before the new receipt. This identifies the
+old dart itself, also when another dart has the same material tip. The
+protected $F$ tetrahedron does not contain the data direction.
+
+The dart determines the current true data direction. Start its list of
+virgin stations from this known dart. Its genealogy gives the two surviving
+sublist sizes, hence the identity of the station between them. The decoder
+now performs the actual specified lookup and flips and continues.
+Possible orientation conventions at a split need at most one additional
+bit per write. The fixed stock and its marked start are known at width $n$.
+
+In particular, any family of $\exp(\Omega(n\log n))$ distinct orders in
+this precise protocol requires $\Omega(n\log n)$ moves in the worst case.
+The register with one true edge, in which spokes can be retired to earlier
+receipts and a later lookup can follow several such receipts, has additional
+route choices that the one-edge argument does not encode.
