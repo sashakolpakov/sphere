@@ -75,7 +75,9 @@ def merge_page_balls(table, columns, selected):
     assert table.countBoundaryComponents() == 2
     assert all(v.linkEulerChar() == 0 for v in table.vertices() if v.isIdeal())
     assert sum(v.isIdeal() for v in table.vertices()) == 2
-    assert table.homology().isFree(2)
+    homology_check = R.Triangulation3(table)
+    homology_check.simplifyToLocalMinimum()
+    assert homology_check.homology().isFree(2)
 
     def transport(c):
         return c - sum(h < c for h in deleted)

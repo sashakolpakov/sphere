@@ -95,6 +95,10 @@ def construct(order):
                  facet(columns[5, second], (1, 2, 0)), facet(columns[5, first], (1, 0, 2))]
         left, right = 4*job+2, 4*k+4*partner+3
         rear = rear_path(table, columns, (left, right))
+        working = [table.tetrahedron(columns[2, s]).edge(0, 1) for s in (left, right)]
+        assert working[0] != working[1]
+        assert sum(edge.degree() for edge in working) == 8*k+6+2*job
+        assert len(rear) <= sum(edge.degree() for edge in working)
         lengths.append(len(rear))
         columns, transport = merge_page_balls(table, columns, (left, right))
         for path in (front, rear):
