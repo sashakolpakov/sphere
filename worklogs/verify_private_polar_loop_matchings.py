@@ -14,8 +14,12 @@ def edge_at(tri, ref):
     return tri.tetrahedron(tet).edge(a, b)
 
 
-def seed(width):
-    count = 3 * width + 2
+def seed_with_sources(count, starts):
+    """Insert a private loop at each selected edge of a spatial circle."""
+    starts = tuple(starts)
+    selected = set(starts)
+    assert count >= 3 and len(selected) == len(starts)
+    assert all(0 <= i < count and (i + 1) % count not in selected for i in starts)
     tri = R.Triangulation3()
     tri.newTetrahedra(2 * count)
     for side in range(2):
@@ -26,8 +30,8 @@ def seed(width):
             if side == 0:
                 for face in (0, 1):
                     tet.join(face, tri.tetrahedron(count + i), R.Perm4())
-    for i in range(width):
-        donor = next(tet for tet in tri.tetrahedra() if tet.description() == f"rim {2*i}")
+    for i in starts:
+        donor = next(tet for tet in tri.tetrahedra() if tet.description() == f"rim {i}")
         assert tri.pachner(donor.triangle(1))
     sites = {}
     for tet in tri.tetrahedra():
@@ -42,12 +46,18 @@ def seed(width):
         if edge.vertex(0) != edge.vertex(1):
             continue
         tips = [occ.simplex().vertex(occ.vertices()[2]).index() for occ in edge.embeddings()]
-        written = sorted(names[tip] for tip in tips if tip in names)
-        assert len(written) == 2 and written[1] == written[0] + 1 and written[0] % 2 == 0
+        written = {names[tip] for tip in tips if tip in names}
+        (start,) = written & selected
+        assert written == {start, (start + 1) % count}
         emb = edge.embedding(0)
-        loops[written[0] // 2] = (emb.simplex().index(), emb.vertices()[0], emb.vertices()[1])
-    assert len(loops) == width and tri.isSphere()
+        loops[start] = (emb.simplex().index(), emb.vertices()[0], emb.vertices()[1])
+    assert loops.keys() == selected and tri.isSphere()
     return tri, active, loops, sites
+
+
+def seed(width):
+    tri, active, loops, sites = seed_with_sources(3 * width + 2, range(0, 2 * width, 2))
+    return tri, active, {i // 2: ref for i, ref in loops.items()}, sites
 
 
 def rim_marks(tri, sites):
