@@ -4,7 +4,8 @@ In an ordinary triangulated three-sphere, a single triangular lookup can reach
 one of two fixed true edges in one step in a vertex link. Successive lookups
 can record their order by ordinary edges between their centres. The whole
 cost beyond the initial stock and a constant per lookup is the number of
-specified moves around the two edge links.
+specified moves around the two edge links. The chronological order itself
+admits a linear-size description in that total cost for the direct sweeps.
 
 ## Initial data
 
@@ -129,7 +130,7 @@ uniform $S=o(n\log n)$ would give a superexponential sphere count
 after forgetting the marks and choosing an exact size. A sweep decreases
 the degree of its own wheel and increases that of the other. A later
 sweep on the second wheel can therefore traverse the transferred spokes
-again. No sublogarithmic amortized estimate is asserted here.
+again. The encoding below bounds the savings available from these direct sweeps.
 
 The [Regina checker](verify_writing_a_station_order_at_two_persistent_edges.py)
 tracks the true edges, prints the costs, checks the station-to-receipt and
