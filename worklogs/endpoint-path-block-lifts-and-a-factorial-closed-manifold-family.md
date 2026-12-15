@@ -27,6 +27,16 @@ This is an invertible change of three variables. The \(A\)-link is spherical exa
 \]
 Equivalently the ordered points \(1,D,E,S\) lie on one minimal transposition path. Thus \(D,E\) are noncrossing with \(D\le E\) in the refinement order. There are \(F_b\) such pairs. Indeed, for each noncrossing \(E\), its refinements number \(\prod_{J\in E} C_{|J|}\). Decomposing the weighted noncrossing partitions at the block of their first point gives their generating function \(M(z)=\sum_{j\ge0} C_j(zM)^j=1+zM^3\), and coefficient extraction gives \(F_b\). For \(Z=1\) one has instead \(D=E\), giving \(C_b\) possibilities. The independent \(P\) contributes the other \(C_b\). [Full-cycle geodesics and noncrossing permutations](two-planar-permutation-maps-and-the-remaining-sphere-relators.md)
 
+## The full fourth-level reduction to three positive families
+
+For arbitrary internal permutations \(X,Y,Z,W\) put \(K=WZ\). As in the three-level calculation, require the 123 link on \(A\) and the global 013 link to be spheres. The same Euler counts apply with \(K\) in place of \(Z\): the 013 marginal has \(2b+1\) cycles of \(V\), \(c(X^{-1}Y^{-1})+c(K)\) cycles of \(T^{-1}R\), and \(c(S^{-1}X^{-1}K^{-1}Y^{-1})\) cycles of their return. This surface is connected since the 013 generators give the full cycle when one stays on the first block, and the parent generators are transitive. With \(P=X^{-1},D=X^{-1}Y^{-1},E=X^{-1}K^{-1}Y^{-1}\), its Euler test and the test on \(A\) are exactly \(P\) noncrossing and \(D\le E\) noncrossing. Therefore, before testing the remaining relators, the data consist of the same \(C_bF_b\) triples as at level three and **one arbitrary new permutation** \(Z\). Explicitly \(Y=D^{-1}P, K=P^{-1}DE^{-1}P\) and \(W=KZ^{-1}\).
+
+Under these two required link conditions, the exact fundamental group of the vertex-truncated output is
+\[
+  \langle c_1,\dots,c_b\mid \mathcal W(Z),\ \mathcal W(ZY),\ \mathcal W(ZK^{-1})\rangle,
+\]
+where \(\mathcal W\) lists one positive word for each permutation cycle. To prove this, collapse the simply connected 013 link in the dual spine. It contains all chambers and all non-2 edges. With the remaining edges oriented consistently, the 02,12,23 polygons now read the cycle words of \(R,TV,T\), respectively. Write the surviving generators in the four layers as \(a_i,b_i,c_i,d_i\). The \(X\) and \(XS\) cycle words kill all the \(a_i\), since their two positive word families present the one-vertex surface group of genus \((b+1-c(X)-c(XS))/2=0\). The 02 squares give \(b_i=a_i^{-1}=1\) and \(d_i=c_i^{-1}\). The 23 words at levels 3 and 4 therefore become \(\mathcal W(Z)\) and \(\mathcal W(W^{-1})\), the latter by inverting the relators. The 12 cycles on levels 2 and 3 read \(B_i,C_{Zi},B_{YZi},\ldots\). Erasing the \(B\) letters gives \(\mathcal W(ZY)\). The level-4 12 words repeat the level-4 23 words. This proves the presentation and the exact criterion that its group be trivial.
+
 ## A factorial family at the fourth level
 
 Now take \((X,Y,Z,W)=(S^{-1},Y,Z,Y^{-1}Z^{-1})\) with \(Y\) any fixed noncrossing permutation in order \(S\) and \(Z\) arbitrary. Here the whole fourth-level group can be evaluated. Write \(\mathcal W(U)\) for the positive cycle words of a permutation. The vertex-truncated fundamental group is
@@ -35,11 +45,7 @@ Now take \((X,Y,Z,W)=(S^{-1},Y,Z,Y^{-1}Z^{-1})\) with \(Y\) any fixed noncrossin
 \]
 In particular, for \(Y=1\), all \(b!\) choices give closed manifolds. Their groups are free of rank \(b-c(Z)\), so exactly the identity gives a sphere. A single fixed pair of shore trees therefore supports at least \(b!/b\) inequivalent named triangulations of closed manifolds on \(8b\) tetrahedra.
 
-For the group calculation label the four layers' generators \(a_i,b_i,c_i,d_i\). Use the four families \(T,TV,TR^{-1},TVR^{-1}\) of the [tree presentation](positive-cycle-presentations-on-tree-shore-maps.md). The \(A\) part of \(TV\) fixes its sites, killing all \(a_i\). The \(B\) part of \(T\) and the \(A,B\) part of \(TR^{-1}\) then give \(\mathcal W(Y),\mathcal W(YS^{-1})\) on \(b_i\). The ratio is a full cycle and the common surface has genus zero by noncrossing of \(Y\), hence all \(b_i\) die. The \(TVR^{-1}\) cycles are the quadrilaterals
-\[
-                       A_i,\ C_{Zi},\ D_{Y^{-1}i},\ B_i.
-\]
-Thus \(d_j=c_{ZYj}^{-1}\). In the \(C,D\) part of \(TR^{-1}\) every adjacent pair now cancels as \(c_i d_{Wi}=1\). The remaining \(T\) words give \(\mathcal W(Z)\) and, from the inverse \(d\)-letters, \(\mathcal W(ZY)\). The remaining \(TV\) words supply the same families or duplicates. This proves the presentation.
+Indeed \(P=S, E=S, D=SY^{-1}\) pass both link tests because \(Y\) is noncrossing. In this case \(K=Y^{-1}\), so the third positive family coincides with the second.
 
 Gluing one polygon per \(Z\)-cycle to the oppositely oriented polygons for \(ZY\) gives one orientable surface per joint orbit of \(Y,Z\). Its vertex cycles are those of \(Z^{-1}ZY=Y\). The presentation identifies all those vertices to one vertex. Consequently its group is the free product of the orbit surface groups and a free group of rank \(c(Y)-o(Y,Z)\), where \(o\) counts joint orbits. It is trivial exactly when \(Z\) preserves each \(Y\)-cycle and restricts there to a noncrossing permutation in the inverse cyclic order. Thus on this entire fourth-layer slice the exact sphere count is \(\prod_{J\in Y} C_{|J|}\). The free rank measures exactly how many independent identifications remain from mixing different cycles.
 
@@ -56,7 +62,21 @@ A named count below identifies simultaneous cyclic relabellings. The [verifier](
 | 4 | 196 | 60 | 770 | 218 |
 | 5 | 1,764 | 356 | 11,466 | 2,298 |
 
-For four levels, merely multiplying two independent length-two noncrossing-chain counts already disagrees with the full native census: at \(b=2\) it predicts nine and the actual count is ten; at \(b=3\) it predicts 144 and the actual count is 208. The fourth level first permits these additional solutions as well as the closed factorial slice. A count of sphere solutions growing faster than every fixed exponential in \(Lb\) would require additional cancellations beyond the independent Catalan or Fuss–Catalan counts proved here.
+The full fourth-level counts below include choices outside the explicit factorial subfamily. The closed-manifold column requires all four vertex-link families to be spherical. The positive presentation then distinguishes spheres among them. The native recognition and residual group tests are independent. The verifier supports both, including a full native replay with `--native-four`.
+
+| Fibre size | All four-block transports | Closed-manifold transports | Sphere transports | Named sphere covers |
+|---:|---:|---:|---:|---:|
+| 2 | 16 | 11 | 10 | 10 |
+| 3 | 1,296 | 270 | 208 | 76 |
+| 4 | 331,776 | 10,277 | 6,386 | 1,692 |
+
+For reproducibility, after passing the \(P,D,E\) tests the remaining local two-level links are planar exactly when \((Y,Z)\) and \((Z,W)\) are planar on each orbit. The \(A,B\) link is also planar: since \(X=P^{-1},Y=D^{-1}P\), its rotations give the three cycle counts of the noncrossing pair \(P,D\) relative to their separate orbit components. One can see this directly by drawing the noncrossing blocks of \(P\) above the original cyclically ordered sites, the blocks of \(D\) below, and joining the two copies of each site. The rotations reverse on opposite sides, and \(Y=D^{-1}P\) gives the face cycles. For the global 012 family put \(a=XS, j=YZ,h=Z^{-1}K,f=YKXS\). Its component count is \(o(a,j,h)\): implicit 02 matching pairs identify \(A_i\) with \(B_i\) and \(C_i\) with \(D_i\); the 12 move from \(B_i\) identifies the second pair at \(Zi\) with the first at \(i\). Its Euler test is
+\[
+                  c(a)+c(j)+c(W)+c(f)=2b+2o(a,j,h).
+\]
+The three bicoloured cycle counts are \(2b, c(a)+c(j)+c(W), c(f)\), respectively. These tests enumerate exactly the closed sector.
+
+Multiplying two independent length-two noncrossing-chain counts already disagrees with the full census: at \(b=2\) it predicts nine versus ten, and at \(b=3\) it predicts 144 versus 208. The fourth level first permits these additional solutions as well as the factorial family of closed-manifold triangulations. A count growing faster than every fixed exponential in \(Lb\) would require enough of the additional permutations to pass the three-family test.
 
 ## How much can change along a longer path?
 

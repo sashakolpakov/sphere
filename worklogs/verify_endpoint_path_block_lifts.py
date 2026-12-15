@@ -5,6 +5,8 @@ from functools import cache
 from itertools import permutations, product
 from math import comb
 
+from regina import engine as regina
+
 from verify_tree_incidence_transports import compose, cycles, inverse
 from verify_triangular_partition_sphere_transfer import sphere_table
 
@@ -118,7 +120,28 @@ def check_fourth_seam(b):
     return checked
 
 
-def four_level_census(b):
+def residual_verdict(*perms):
+    group = regina.GroupPresentation(len(perms[0]))
+    for perm in perms:
+        seen = set()
+        for i in range(len(perm)):
+            if i in seen:
+                continue
+            word = regina.GroupExpression()
+            while i not in seen:
+                seen.add(i)
+                word.addTermLast(i, 1)
+                i = perm[i]
+            group.addRelation(word)
+    group.simplify()
+    if group.countGenerators() == 0:
+        return True
+    if not group.abelianisation().isTrivial():
+        return False
+    return None
+
+
+def four_level_census(b, recognize_all=False):
     perms = list(permutations(range(b)))
     nc = list(filter(noncrossing, perms))
     counts = Counter()
@@ -136,24 +159,28 @@ def four_level_census(b):
             j, h = compose(y, z), compose(inverse(z), k)
             if cycles(a) + cycles(j) + cycles(w) + cycles(f) != 2 * b + 2 * orbit_count(a, j, h):
                 continue
-            tri = block_table((x, y, z, w))
-            assert tri.isClosed() and tri.isValid()
+            passes = residual_verdict(z, inverse(w), compose(z, y))
+            if passes is None or recognize_all or b <= 3:
+                tri = block_table((x, y, z, w))
+                assert tri.isClosed() and tri.isValid()
+                native = tri.isSphere()
+                assert passes is None or passes == native
+                passes = native
             counts['manifolds'] += 1
-            if tri.isSphere():
+            if passes:
                 counts['spheres'] += 1
                 counts['named spheres'] += canonical_rotation((x, y, z, w))
-            elif tri.homology().isTrivial():
-                counts['other homology spheres'] += 1
     return counts
 
 
 if __name__ == '__main__':
     parser = ArgumentParser()
     parser.add_argument('--four-levels', action='store_true', help='recognize the full fourth-level stocks through b=4')
+    parser.add_argument('--native-four', action='store_true', help='also run native recognition on every closed fourth-level table')
     args = parser.parse_args()
     for degree in range(1, 6):
         print(degree, two_three_count(degree, 2), two_three_count(degree, 3), flush=True)
     print('Native fourth-seam cases:', sum(check_fourth_seam(b) for b in range(1, 5)), flush=True)
-    if args.four_levels:
+    if args.four_levels or args.native_four:
         for degree in range(2, 5):
-            print(degree, four_level_census(degree), flush=True)
+            print(degree, four_level_census(degree, args.native_four), flush=True)
