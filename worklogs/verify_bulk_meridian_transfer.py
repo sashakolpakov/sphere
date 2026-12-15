@@ -34,7 +34,7 @@ def reading(tri, permutation):
     return q, h, d, ref, host
 
 
-def transfer(tri, permutation, hub_flag, i):
+def transfer(tri, permutation, hub_flag, first_reference_cell, i):
     q, h, d, _, data = reading(tri, permutation)
     x = at(tri, hub_flag)
     port, = between(tri, q, x)
@@ -42,9 +42,11 @@ def transfer(tri, permutation, hub_flag, i):
     (a, b, first), (a2, b2, second) = banks
     assert (a, b) == (a2, b2)
     arms = []
-    for endpoint, direction in ((h, a), (d, b)):
-        arms.append(next(f for u, v, _, f in pages(tri, q, x, endpoint)
-                         if (u, v) == (port.index(), direction)))
+    original = tri.tetrahedron(first_reference_cell)
+    for corner, endpoint, direction in ((0, h, a), (1, d, b)):
+        compact = original.edge(corner, 3).index()
+        arms.append(next(f for u, v, rim, f in pages(tri, q, x, endpoint)
+                         if (u, v, rim) == (port.index(), direction, compact)))
     sectors = graph_cap(tri, [first, second, *arms])
     y = at(tri, (sectors[0][0], 3))
     assert tri.vertex(y).buildLink().eulerChar() == 0
@@ -76,7 +78,25 @@ def check_archive(tri, hub, private_cells):
         assert petal == {e.index() for e in between(tri, hub, tip.index())}
 
 
-def verify(permutation, close_recognition=False):
+def check_common_wheels(tri, initial, n):
+    _, h, d, _, host, donor = reference_read(tri, n)
+    cell = tri.tetrahedron(initial)
+    for corner, other, order in ((0, d, host), (1, h, donor)):
+        axis = cell.edge(corner, 3)
+        base = cell.vertex(corner).index()
+        word = []
+        for emb in axis.embeddings():
+            tet, flags = emb.simplex(), emb.vertices()
+            if tet.vertex(flags[2]).index() != other:
+                continue
+            endpoint = next(v for v in (flags[0], flags[1]) if tet.vertex(v).index() == base)
+            rim = tet.edge(endpoint, flags[2]).index()
+            if rim in order:
+                word.append(rim)
+        assert cyclic(word) == cyclic([letter for letter in order for _ in range(2)])
+
+
+def verify(permutation, close_recognition=False, order_seed=None):
     n = len(permutation)
     tri = reference_bulk(permutation)
     q, h, d, ref, _ = reading(tri, permutation)
@@ -84,15 +104,19 @@ def verify(permutation, close_recognition=False):
     initial = graph_cap(tri, [first_ref])
     hub_flag = initial[0][0], 3
     private_cells = []
-    for i in range(n):
-        hub_flag, first = transfer(tri, permutation, hub_flag, i)
+    order = list(range(n))
+    if order_seed is not None:
+        Random(order_seed).shuffle(order)
+    for job, i in enumerate(order, 1):
+        hub_flag, first = transfer(tri, permutation, hub_flag, initial[0][0], i)
         private_cells.append(first)
         q, _, _, _, _ = reading(tri, permutation)
         hub = at(tri, hub_flag)
         assert len(between(tri, q, hub)) == 1
-        assert tri.vertex(q).buildLink().eulerChar() == 2 - 2 * (n - i - 1)
-        assert tri.size() == 24 * n + 2 + 8 * (i + 1)
+        assert tri.vertex(q).buildLink().eulerChar() == 2 - 2 * (n - job)
+        assert tri.size() == 24 * n + 2 + 8 * job
     check_archive(tri, hub, private_cells)
+    check_common_wheels(tri, initial[0][0], n)
     assert tri.isClosed() and not tri.isIdeal()
     assert tri.homology().rank() == n and tri.homology().countInvariantFactors() == 0
     if close_recognition:
@@ -108,6 +132,7 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--width", type=int, default=6)
     parser.add_argument("--seed", type=int, default=23)
+    parser.add_argument("--order-seed", type=int)
     parser.add_argument("--all", action="store_true")
     parser.add_argument("--recognise", action="store_true")
     args = parser.parse_args()
@@ -118,6 +143,6 @@ if __name__ == "__main__":
     stock = permutations(range(args.width)) if args.all else [order]
     count = 0
     for permutation in stock:
-        size, cells = verify(permutation, args.recognise)
+        size, cells = verify(permutation, args.recognise, args.order_seed)
         count += 1
     print(f"{count} input(s), {size} tetrahedra, {len(cells)} distinct archived core petals")
