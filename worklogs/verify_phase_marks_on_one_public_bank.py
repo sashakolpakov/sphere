@@ -1,7 +1,7 @@
 """Recover an ordered word after marking successive letter classes on one public bank."""
 
 from argparse import ArgumentParser
-from collections import deque
+from collections import defaultdict, deque
 
 from verify_matching_writes_through_receipt_links import link_edges, slot_faces, split_lookup
 from verify_nested_pair_register_reset import ed, faces, getface, hub_at, point, split, transfer
@@ -79,6 +79,58 @@ def direct_targets(tri, public, z, active, source):
     return result
 
 
+def check_two_link_read(tri, public, active, z, sources, receipts):
+    """Read the marked path in the active link and match its rays across the common edge."""
+    a = point(tri, *public)
+    names = {point(tri, *source): i for i, source in enumerate(sources)}
+    neighbours = defaultdict(list)
+    source_at = {}
+    for cell, _, _, tips in link_edges(tri, active).values():
+        ends = {point(tri, cell, corner): ray for ray, corner in tips.items()}
+        if a not in ends:
+            continue
+        for material in ends.keys() & names.keys():
+            au, uc = ends[a], ends[material]
+            neighbours[au].append(uc)
+            neighbours[uc].append(au)
+            source_at[uc] = names[material]
+    assert len(source_at) == len(sources)
+    endpoints = [ray for ray, adjacent in neighbours.items() if len(adjacent) == 1]
+    assert len(endpoints) == 2
+    assert all(len(adjacent) <= 2 for adjacent in neighbours.values())
+    current, previous = endpoints[0], None
+    order = []
+    while True:
+        if current in source_at:
+            order.append(source_at[current])
+        onward = [other for other in neighbours[current] if other != previous]
+        if not onward:
+            break
+        following, = onward
+        previous, current = current, following
+    assert sorted(order) == list(range(len(sources)))
+    assert order == sorted(order) or order[::-1] == sorted(order)
+
+    # Both final links see exactly these tetrahedron sectors in the common axis rotation.
+    axis, = connecting_edges(tri, active, z)
+    hub = point(tri, *active)
+    zw = {point(tri, *w): (i, connecting_edges(tri, z, w)) for i, _, w in receipts}
+    assert all(len(edges) == 1 for _, edges in zw.values())
+    matched = set()
+    for emb in axis.embeddings():
+        tet, p = emb.simplex(), emb.vertices()
+        u, pole = (p[0], p[1]) if tet.vertex(p[0]).index() == hub else (p[1], p[0])
+        for c, w in ((p[2], p[3]), (p[3], p[2])):
+            material = tet.vertex(w).index()
+            if tet.vertex(c).index() not in names or material not in zw:
+                continue
+            i, (receipt_edge,) = zw[material]
+            uc = ed(tri, tet.index(), u, c).index()
+            assert source_at[uc] == i and ed(tri, tet.index(), pole, w) == receipt_edge
+            matched.add(i)
+    assert matched == set(order)
+
+
 def build(word):
     assert word and min(word) >= 0
     tri, ports, sources, public, active, passive = prepare(len(word), 1)
@@ -128,6 +180,7 @@ def build(word):
                 assert connecting_edges(tri, sources[j], receipt)
                 assert connecting_edges(tri, receipt, stamps[old_symbol])
             assert all(connecting_edges(tri, v, w) for v, w in zip(stamps, stamps[1:]))
+    check_two_link_read(tri, public, active, z, sources, receipts)
     assert tri.isSphere()
     assert tri.size() == 24*len(word) + 2 + 2*len(stamps) + 2*sum(costs)
     return tri.size(), costs

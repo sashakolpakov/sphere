@@ -4,7 +4,7 @@ All source lookups in the [ordered word construction](a-source-clock-for-words-o
 \[
                          N=24n+2+2g+2Q .
 \]
-There is an increasing path of length at most \(g\) for each request, and shortcuts can be shared by different requests. Making a letter legible takes only one final two-tetrahedron move once its phase vertex is accessible. An amortized bound \(Q=o(n\log g)\) on sufficiently many words would give the requested lower bound.
+There is an increasing path of length at most \(g\) for each request, and shortcuts can be shared by different requests. Making a letter legible takes only one final two-tetrahedron move once its phase vertex is accessible. The [two-link decoding argument](reading-public-bank-words-from-two-planar-links.md) proves that writing a fraction \(e^{-O(n)}\) of all words in this construction requires a shortcut budget of order at least \(n\log g\) when \(g\le n\) tends to infinity.
 
 ## The common bank and the phase vertices
 
