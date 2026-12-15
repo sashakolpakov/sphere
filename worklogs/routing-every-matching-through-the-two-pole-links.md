@@ -32,4 +32,19 @@ Both graphs start connected, which proves the assertion for arbitrary choices of
 \]
 tetrahedra, where \(d_i\) are the actual hop counts. The fixed vertex colours and the two path starts suffice to decode the matching in the final sphere. Consequently the number of possible readings per unmarked sphere of size \(N\) is at most \(\exp(O(N))\). To obtain the target bound it would suffice, for instance, to route \(\exp(\Omega(n\log n))\) different matchings using \(o(n\log n)\) total hops each. The connectivity argument removes any possibility that a requested pair is unreachable, while leaving this amortized estimate to be determined.
 
-The [native checker](verify_matching_writes_along_two_face_bridges.py) tracks every original tetrahedron sector on each visited \(uv\) edge through the write. It checks the two daughters, their common exterior helper in the active chart, their common helper per parent in the passive chart, the sphere topology and the read from the final material edges.
+## What choosing a route records
+
+The route choices can add information independently of the permutation. Write the left stations in numerical order and let \(Y_i\) be the receipt of position \(i\). Let \(H_i\subseteq\{1,\ldots,i-1\}\) be the set of indices of old receipt materials used as helpers at this write. Then the marked finished sphere recovers the whole object
+\[
+                       (\pi,H_1,\ldots,H_n).
+\]
+Indeed the left station neighbour identifies \(Y_i\) and the right station neighbour gives \(\pi(i)\). For \(j<i\), the final material edge \(Y_iY_j\) exists precisely when \(j\in H_i\). Coning the cut graph gives \(Y_i\) an edge to precisely the older receipts occurring as vertices of that graph. The disk switches involve only the two poles and a bank pole. A later cap introduces edges incident to its own fresh receipt and preserves true edges between old receipts on the outer boundary of its parameter ball. Thus later writes neither add nor erase \(Y_iY_j\). This read also works for nonshortest simple routes. It recovers the set of helper materials regardless of their order or of which true direction to a material was used.
+
+Let \(E_n(q)\) count distinct such tuples that can be written in at most \(q\) total hops. With \(L=36n-2+4q\) and an absolute constant \(C\), the colouring bound now gives
+\[
+                 \max_{N\le L}\log S_N
+                   \ \ge\ \log E_n(q)-CL-\log(L+1).
+\]
+In particular one can count different routes even for a fixed endpoint matching when their sets of older neighbours differ. An unbounded ratio \(\log E_n(q)/(n+q)\) would suffice. This criterion allows long routes if they record enough distinct choices per traversed helper. It requires an estimate on the actual recoverable sets; different geometric routes with the same sets contribute a single tuple.
+
+The [native checker](verify_matching_writes_along_two_face_bridges.py) tracks every original tetrahedron sector on each visited \(uv\) edge through the write. It checks the two daughters, their common exterior helper in the active chart, their common helper per parent in the passive chart, the sphere topology, and the reads of the permutation and all helper sets from the material edges.

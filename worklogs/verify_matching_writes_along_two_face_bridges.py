@@ -208,7 +208,7 @@ def check_daughters(tri, sectors, active, passive, receipt):
     assert all(any(pair <= neighbours for neighbours in contacts[1].values()) for pair in children)
 
 
-def decode(tri, centres, stations):
+def decode(tri, centres, stations, include_helpers=False):
     """Read only the final material vertices, edges and two marked path starts."""
     order = []
     for path in stations:
@@ -238,16 +238,23 @@ def decode(tri, centres, stations):
         for hub, other in ((a, b), (b, a)):
             if hub in centres:
                 neighbours[hub].add(other)
-    result = {}
+    result, source_of = {}, {}
     for hub in centres:
         (left,), (right,) = [neighbours[hub].intersection(bank) for bank in order]
         source, target = order[0][left], order[1][right]
         assert source not in result
         result[source] = target
-    return result
+        source_of[hub] = source
+    if not include_helpers:
+        return result
+    old_helpers = {
+        i: {source_of[v] for v in neighbours[hub] & centres if source_of[v] < i}
+        for hub, i in source_of.items()
+    }
+    return result, old_helpers
 
 
-def stage(tri, u, z, sources, centres):
+def stage(tri, u, z, sources, centres, include_helpers=False):
     graph = bridge_graph(tri, u, z, [cell for cell, _ in centres])
     (a, aa), (b, bb) = [private_lens(tri, pole, u, z, station, port) for pole, station, port in sources]
     for route in shortest_routes(graph, aa, bb):
@@ -264,7 +271,12 @@ def stage(tri, u, z, sources, centres):
             continue
         active, receipt = (shores[0][0], 2), (shores[0][0], 3)
         check_daughters(nxt, visited_sectors(tri, flags), active, z, receipt)
-        return nxt, active, receipt, len(route)
+        result = nxt, active, receipt, len(route)
+        if include_helpers:
+            ids = {point(tri, *centre): j for j, centre in enumerate(centres)}
+            helpers = {ids[point(tri, cell, corners[1])] for (cell, _, corners), _ in route}
+            return *result, helpers
+        return result
     raise ValueError("No verified route and pair of switches at this write")
 
 
@@ -275,7 +287,7 @@ def run(width, seed, permutation=None, policy="first"):
         Random(seed).shuffle(permutation)
     if sorted(permutation) != list(range(width)):
         raise ValueError("The targets must form a permutation")
-    counts, centres = [], []
+    counts, centres, helper_sets = [], [], {}
     for i, j in enumerate(permutation):
         sources = [(poles[h], stations[h][v], ports[h][v]) for h, v in enumerate((i, j))]
         if policy == 'first':
@@ -290,15 +302,17 @@ def run(width, seed, permutation=None, policy="first"):
         for side in sides:
             active, passive = (u, z) if side == 0 else (z, u)
             try:
-                results.append(stage(tri, active, passive, sources, centres))
+                results.append(stage(tri, active, passive, sources, centres, include_helpers=True))
             except ValueError:
                 continue
         if not results:
             raise ValueError(f"No verified write at stations {i}, {j}")
-        tri, _, centre, length = min(results, key=lambda result: result[-1])
+        tri, _, centre, length, helper_sets[i] = min(results, key=lambda result: result[3])
         counts.append(length)
         centres.append(centre)
-        assert decode(tri, centres, stations) == dict(enumerate(permutation[:i + 1]))
+        assert decode(tri, centres, stations, include_helpers=True) == (
+            dict(enumerate(permutation[:i + 1])), helper_sets
+        )
     assert tri.size() == 36 * width - 2 + 4 * sum(counts)
     return list(permutation), counts, tri.size()
 
