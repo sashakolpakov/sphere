@@ -110,17 +110,19 @@ bool feasible_prefix(const Instance& input, const Ports& block, int length, int 
 // Read a noncrossing partition in circular order, starting at 0. Returning
 // to an existing block permanently closes every open block nested after it.
 bool search(const Instance& input, int length, int blocks, Ports open, int depth,
-            Ports& block) {
+            Ports& block, std::uint64_t& nodes, std::uint64_t limit) {
+    if (limit && nodes >= limit) return false;
+    ++nodes;
     if (length >= 7 && !feasible_prefix(input, block, length, blocks)) return false;
     if (length == 2 * input.columns)
         return length >= 7 || feasible_prefix(input, block, length, blocks);
     for (int k = 0; k < depth; ++k) {
         block[length] = open[k];
-        if (search(input, length + 1, blocks, open, k + 1, block)) return true;
+        if (search(input, length + 1, blocks, open, k + 1, block, nodes, limit)) return true;
     }
     block[length] = blocks;
     open[depth] = blocks;
-    return search(input, length + 1, blocks + 1, open, depth + 1, block);
+    return search(input, length + 1, blocks + 1, open, depth + 1, block, nodes, limit);
 }
 
 // Recheck transported witnesses without relying on prefix-search state.
@@ -183,6 +185,44 @@ void record_orbit(const Matching& f, const Ports* witness, std::set<Matching>& o
     }
 }
 
+// Bounded passes only change the order of search. If all are inconclusive
+// the last pass has no limit and settles the orbit exactly.
+void classify(const Matching& f, std::set<Matching>& verified, std::set<Matching>& impossible) {
+    const int b = static_cast<int>(f.size());
+    std::vector<Matching> orders;
+    for (int sign : {1, -1}) {
+        for (int shift = 0; shift < b; ++shift) {
+            Matching rotated(b);
+            for (int i = 0; i < b; ++i)
+                rotated[(shift + b + sign * i) % b] = (shift + b + sign * f[i]) % b;
+            if (std::find(orders.begin(), orders.end(), rotated) == orders.end())
+                orders.push_back(rotated);
+        }
+    }
+    auto first_return = [](const Matching& p) {
+        int i = 0;
+        while (i < static_cast<int>(p.size()) && p[i] > i) ++i;
+        return i;
+    };
+    std::stable_sort(orders.begin(), orders.end(), [&](const auto& x, const auto& y) {
+        return first_return(x) > first_return(y);
+    });
+    for (std::uint64_t limit : {20000, 1800000, 0}) {
+        for (const auto& order : orders) {
+            Ports witness{};
+            std::uint64_t nodes = 0;
+            if (search(Instance(order), 0, 0, {}, 0, witness, nodes, limit)) {
+                record_orbit(order, &witness, verified);
+                return;
+            }
+            if (!limit || nodes < limit) {
+                record_orbit(order, nullptr, impossible);
+                return;
+            }
+        }
+    }
+}
+
 bool census(int b) {
     const auto start = std::chrono::steady_clock::now();
     Matching f(b, -1);
@@ -191,11 +231,7 @@ bool census(int b) {
     std::set<Matching> verified, impossible;
     for (const auto& matching : inputs) {
         if (verified.contains(matching) || impossible.contains(matching)) continue;
-        Ports witness{};
-        if (search(Instance(matching), 0, 0, {}, 0, witness))
-            record_orbit(matching, &witness, verified);
-        else
-            record_orbit(matching, nullptr, impossible);
+        classify(matching, verified, impossible);
     }
     const std::chrono::duration<double> elapsed = std::chrono::steady_clock::now() - start;
     std::cout << "b=" << b << ": " << verified.size() << " of " << inputs.size()
@@ -205,7 +241,7 @@ bool census(int b) {
     for (int count = 1; count < b; count += 2) expected *= count;
     return static_cast<int>(inputs.size()) == expected &&
            verified.size() + impossible.size() == inputs.size() &&
-           (b > 10 || impossible.empty());
+           impossible.empty();
 }
 } // namespace
 
