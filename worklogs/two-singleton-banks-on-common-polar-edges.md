@@ -57,3 +57,41 @@ table after every write, including the gluing permutations. It also checks
 each then-existing unordered station pair. A run with width 8 and seed 23
 uses 177 cells. This supplies a smaller, symmetric stock; the entropy per
 tetrahedron still depends on the cost of reaching the chosen sites.
+
+### Counting partial matchings in adaptive order
+
+Let (M_{n,r}(q)) be the number of different partial matchings of size
+(r) realized by some schedule on these two rooted banks in at most (q)
+total hops. The [two-pole routing proof](routing-every-matching-through-the-two-pole-links.md)
+uses only the private pocket triangles and the common initial edge. It
+therefore applies to this stock as well. A successful schedule with hop
+lengths (d_i) has exactly (4n+5+12r+4sum_i d_i) tetrahedra.
+The simultaneous stock reading above applies unchanged if some sites on
+either path were never used. Writing (L=4n+5+12r+4q) gives
+[
+  max_{Nle L}log S_N ge       log M_{n,r}(q)-Llog C-log(L+1)
+]
+for an absolute (C).
+
+Here is a branching test that allows the next source to vary. Start with
+one stock and keep a tree of possible endpoint choices for (r) writes.
+At a given node keep just one actual route and choice of pole for each
+different next pair. Suppose every node at depth (i<r) has at least
+(B_i) such children, and that all resulting paths cost at most (q)
+hops. Then
+[
+                    M_{n,r}(q) ge rac{prod_{i<r}B_i}{r!}.
+]
+Indeed a completed partial matching has only (r!) possible orders on
+its pairs. For one such order at most one path in the tree can realize it.
+Different orders need not lead to isomorphic intermediate spheres. The
+argument applies even when the next source is determined by the available
+routes.
+
+In particular, take (r) proportional to (n) and (q=O(n)).
+A uniform lower bound (B_ige(r-i)f(n)) with **any**
+(f(n)	oinfty) would suffice. For example (f(n)=log^* n) would
+already give (log M_{n,r}(q)ge rlog(log^* n)). One only needs the
+product bound across the depths, so individual steps may have fewer
+choices. This is a sufficient condition on the geometry of the evolving
+charts; the common initial edges alone prove it only at depth zero.
