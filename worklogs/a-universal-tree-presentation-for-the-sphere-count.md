@@ -70,3 +70,14 @@ Indeed, the \(p\) red slots in the \(R\)-stars are individually named, as are th
  \frac{(b-1)!(l-1)!}{\prod_i(d_i-1)!\prod_j(e_j-1)!}.
 \]
 For a short derivation give the \(ij\) edge of the complete bipartite graph weight \(x_i y_j\). The matrix-tree determinant is \((\prod_i x_i)(\prod_j y_j)(\sum_i x_i)^{b-1}(\sum_j y_j)^{l-1}\). To compute it, delete the last blue row and column and eliminate the red diagonal block \((\sum_j y_j)\operatorname{diag}(x)\). The remaining block is \((\sum_i x_i)(\operatorname{diag}(y')-y'y'^{\mathsf t}/\sum_j y_j)\), where \(y'\) omits the last blue variable. The rank-one determinant formula gives the stated polynomial. Extract the coefficient of the prescribed degrees and multiply by the slot factorials. Finally \((l-1)!(b-1)!/p!=1/[p\binom{p-1}{l-1}]\), which proves the probability estimate.
+
+## A noncrossing partition and one free permutation
+
+The [simultaneous tree construction](simultaneous-tree-shores-for-sphere-triangulations.md) proves that one can require **both** shore maps to be trees in the equivalence with unrestricted sphere growth, still at linear cost. Its prime-degree construction makes \(R\) odd and a power of \(R\) a single prime cycle fixing at least three sites. For those black templates every white tree counted by the slot formula above also has full symmetric rotation group. Indeed it is transitive, has prime degree, and has the very same \(R\) after normalizing colour 2. Thus at least \(p!/[p2^{p-1}]\) distinct completions have both rigid trees before imposing (1).
+
+There is a version using only permutations of a standard cyclically ordered set. Put \(C=(1\,2\,\cdots\,p)\) and relabel the black tree so \(VR^{-1}=C\). This is possible because the tree has a single face. Then \(V=CR\) and \(c(R)+c(CR)=p+1\). Equivalently \(R\) is a noncrossing partition read in the order \(C^{-1}\). Conversely every such \(R\) gives a black tree: the face permutation is full, and there is one more vertex than edges. The white incidence graph is a tree precisely when \(RT R^{-1} C^{-1}T^{-1}\) is a full cycle, by the same vertex count and the white rotation pair. For a fixed such \(R\) with \(\langle R,C\rangle=S_p\), count the \(T\)'s satisfying that full-cycle requirement and
+\[
+ \langle y_1,\ldots,y_p\mid
+       \mathcal W(T),\ \mathcal W(TCR),\ \mathcal W(TR^{-1}),\ \mathcal W(TC)\rangle=1.
+\]
+The maximum of this count has unbounded logarithm divided by \(p\) along a sequence of primes if and only if the original sphere count has unbounded logarithm per tetrahedron. The extra relabelling used to name \(C\) chooses a representative of the black template. Once \(R,C\) are fixed their joint centralizer is trivial. Actual positive-genus successes in these coordinates include [exponentially many distinct vertex bijections with both surface genera linear](extensive-surface-genus-in-successful-star-bijections.md).
