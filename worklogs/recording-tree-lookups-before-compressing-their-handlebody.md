@@ -1,0 +1,23 @@
+# Recording tree lookups before compressing their handlebody
+
+The source and target orders can both remain readable in a handlebody even when their lookup faces lie on different radial edges. For the permutation $(3,0,6,1,7,4,5,2)$, the construction below gives all eight reads in a 384-tetrahedron handlebody of genus six. Four corrections through previously recorded vertices retain the same reads and give a 400-tetrahedron handlebody of genus two. Regina recognises both handlebodies after simplification. The marked output always refers to the original unsimplified triangulation. [Verifier](verify_recorded_pendant_compressions.py)
+
+## The two windows
+
+For each $i$ take two stations $a_i,b_i$, with two windows each. The source strand of the numerical edge $VU$ sees the stations in blocks $b_{i,0},a_{i,0},b_{i,1}$. The second strand sees $a_{i,1}$ in the specified target order. Each station is a cone from its private point $x$ over four quadrilaterals with corners $Q,V,D,U$. A quadrilateral facing a window of type 0 has diagonal $DV$; the others have diagonal $QU$. The verifier glues the four quadrilaterals around their six boundary seam edges, and then glues the half-windows in the specified circular order. The preparation across the two $DVU$ faces at $a_{i,0}$ gives the two working $DVx_{b_i}$ faces the same true $DV$ edge. This takes eight additional tetrahedra per pair, bringing the total to $24n$ before any read.
+
+In the link of $Q$ take the two arcs $QV-Qx_{a_i}$ at its two windows, and the pendant arc $QV-Qx_{b_i}$ at the first source window. Cut and cone their frontier with a new centre $Z_i$. At $D$ compress the two $DVx_{b_i}$ banks. The four-face return disk uses the first shore of the pendant face, the opposite $b_i$ window, and the two new faces from the compression at $D$. Its fold preserves the compact topology. A final two-tetrahedron move along the target $Vx_{a_i}$ edge puts $Z_i$ on a tetrahedron incident to the numerical $VU$ edge. The numerical source $x_{b_i}$ is joined by a true edge to $Z_i$. Both incidences and the two independent cyclic orders are checked directly in the final output.
+
+When the $a_i$ windows use two different $QV$ edges, the graph in the $Q$ link is a tree. Its regular neighborhood is a disk. Cutting that disk out and coning its boundary leaves the genus of the link unchanged and still records the pair. If the two windows use the same $QV$ edge, they instead form a cycle with a pendant edge. A compression along a nonseparating cycle lowers the genus by one. The verifier measures both links and counts all true numerical reads separately from this test.
+
+## Using an earlier centre
+
+Suppose a previous centre $Z$ supplies one true $QZ$ direction and two $QVZ$ faces leading to the two $QV$ directions of the proposed comparison. Add those faces to its polar cap. The two arcs through $x_{a_i}$ and the two through $Z$ now close to a cycle. Only the $QZ$ direction has to agree. Its two $VZ$ edges may differ. The compact correction follows one $VZ$ edge towards $Z$, returning along the other. A common $VZ$ makes this correction trivial. When $Z$ came from an earlier tree read, the path can also contribute that earlier page word. The current page still occurs once.
+
+In the width-eight comparison the raw procedure misses six genus drops. The corrected procedure misses two. Four extra pairs of polar faces add sixteen tetrahedra. The decisions in the verifier are deterministic. The `--recognise` option tests the compact topology as well as the Euler characteristics of the ideal vertex links.
+
+## A short meridian at a recorded source
+
+For each of the six raw tree reads the verifier finds two distinct faces $QVZ_i$ with the same true $QV,QZ_i,VZ_i$. Truncating the ideal corner cuts the resulting two-face sphere to a proper disk. Its boundary has two edges in the $Q$ link. At the source $QV$ the two boundary germs enclose exactly nine sectors, including both surviving $a_i$ lookup representatives. The two selected meridian faces have the same compact $VZ_i$ edge. The donor $QVZ_i$ face has a different $VZ_i$ edge. The six nine-sector intervals have disjoint interiors on each true numerical-source direction.
+
+This supplies an actual dual curve for a further boundary compression after the source and target radial directions have been joined. A short representative in the link does not by itself bound the tetrahedra needed to perform that later operation on a compact boundary collar. It also matters whether a fold through $Z_i$ separates the two numerical marks of that job. The finite rate improvement above uses the earlier-centre corrections while the marks still lie in the original polar construction.
