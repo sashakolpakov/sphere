@@ -45,13 +45,13 @@ The three middle pairs are precisely the three nontrivial fibres of the vertex q
 
 ## How much of the matching suffices
 
-Take a rooted, oriented reading edge with two sets of marked sectors, each of size (g). Read the two sets in angular order. Suppose their opposite corners give (2g) distinct materials and the marked edges form vertex-disjoint paths pairing the two sets. Walking those paths recovers a permutation on (g) letters. Numbered colours on individual paths and an order on the paths themselves are unnecessary.
+Take a rooted, oriented reading edge with two sets of marked sectors, each of size $g$. Read the two sets in angular order. Suppose their opposite corners give $2g$ distinct materials and the marked edges form vertex-disjoint paths pairing the two sets. Walking those paths recovers a permutation on $g$ letters. The decoder uses the same mark on every path edge.
 
-Let (P_g) be the number of distinct permutations realized in this way on sphere tables of at most (B_g) tetrahedra. Each tetrahedron has only a fixed number of local sectors and edges to mark. The choice of root and orientation costs (O(B_g)), and all subsets of local marks together cost at most (C^{B_g}) for an absolute constant (C). Thus, writing (S_n) for the number of unmarked spheres with exactly (n) tetrahedra,
+Let $P_g$ be the number of distinct permutations realized in this way on sphere tables of at most $B_g$ tetrahedra. Each tetrahedron has only a fixed number of local sectors and edges to mark. The choice of root and orientation costs $O(B_g)$, and all subsets of local marks together cost at most $C^{B_g}$ for an absolute constant $C$. Thus, writing $S_n$ for the number of unmarked spheres with exactly $n$ tetrahedra,
 
-[
- max_{1le nle B_g}log S_n
-  ge log P_g-B_glog C-O(log(2+B_g)).
-]
+$$
+\max_{1\le n\le B_g}\log S_n
+\ \ge\ \log P_g-B_g\log C-O(\log(2+B_g)).
+$$
 
-In particular, if (log P_g/B_g) is unbounded, the unmarked sphere growth has unbounded exponential bases along a subsequence. When (P_g=g!), a linear-size initial table and total attaching-curve length (o(glog g)) suffice, since the native cap adds six tetrahedra per traversed link edge. This criterion allows both the mean curve length and the number of tetrahedra per pair to tend to infinity. [Native cap construction](shortening-reference-paths-on-a-compressed-permutation-link.md)
+In particular, if $\log P_g/B_g$ is unbounded, the unmarked sphere growth has unbounded exponential bases along a subsequence. When $P_g=g!$, a linear-size initial table and total attaching-curve length $o(g\log g)$ suffice, since the native cap adds six tetrahedra per traversed link edge. This criterion allows both the mean curve length and the number of tetrahedra per pair to tend to infinity. [Native cap construction](shortening-reference-paths-on-a-compressed-permutation-link.md)
