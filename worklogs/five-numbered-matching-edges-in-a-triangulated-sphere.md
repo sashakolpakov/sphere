@@ -68,3 +68,41 @@ chart. The five recorded closures do not bound the cost or the number of
 choices over an unbounded sequence of writes.
 
 [Five native face traces](fixtures/numbered-book-matching.json) · [Regina replay](verify_numbered_book_matching.py)
+
+## Interleaving many ports at the same numbered vertices
+
+For any \(n\ge3\) and \(d\ge1\) there is a sphere of \(d(7n-2)\)
+tetrahedra with the same \(n+4\) distinct vertices as the original book.
+The link of one true \(XS\) reads
+\[
+       (Z_0,Z_1,\ldots,Z_{n-1})^d .
+\]
+For each \(i<n-1\), all \(d\) lifts of its private writing edge have
+exactly the same physical endpoints \(q,X\) and read \(R,Z_i,R\).
+Their marked triangles use \(d\) different true \(qZ_i\) and \(XZ_i\)
+edges.
+
+**Proof.** Take the upper fan from \(S\) on the numerical path from
+\(Z_0\) to \(Z_{n-1}\), and attach the triangle \(XSZ_{n-1}\) along
+\(SZ_{n-1}\). Attach \(XZ_{n-1}q\) along \(XZ_{n-1}\), and finally
+\(qZ_{n-1}R\) along \(qZ_{n-1}\). These true edges agree with their
+predecessors. The upper 2–3 flips preserve the old \(XZ_i\) edges; the
+lower isolation cuts use \(qxR\) faces away from \(Z_i\). Each flap adds
+a previously absent material vertex, so the union is an embedded disk.
+Its boundary
+\[
+       X,S,Z_0,\ldots,Z_{n-1},R,q,X
+\]
+is therefore an unknot through every vertex. Slit along the disk and glue
+\(d\) copies cyclically. This is the cyclic branched cover over the unknot,
+hence a sphere. Equivalently the slit sphere is a ball with two disk banks
+meeting along their rims, and cyclically joining such balls gives the
+standard cover.
+
+Each branch edge has one lift of ramification index \(d\). This gives
+the stated \(XS\) word from the ordinary cyclic cover of its normal
+circle. Edges outside the branch circle have \(d\) different open-edge
+lifts. In particular the isolated working edges, and their \(qZ_i\)
+and \(XZ_i\) arms for \(i<n-1\), each lift \(d\) times. Their endpoint
+materials all lie on the branch circle and have unique lifts.
+[Branched-cover construction and replay](verify_interleaved_branched_book.py)
