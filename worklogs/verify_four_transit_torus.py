@@ -12,7 +12,7 @@ from verify_renewable_midpoint_spares import subdivide_ear
 from verify_single_rail_path_writes import polygon_stock
 
 
-def stock():
+def stock(*, auxiliary=False):
     n = 18
     rng = Random(5)
     twins = list(range(n // 3))
@@ -26,8 +26,17 @@ def stock():
             tet = side.tetrahedron(j)
             subdivide_ear(side, tet.edge(1, 3).index(), tet.vertex(3).index(),
                           tet.vertex(1).index(), 4)
+    if auxiliary:
+        ghost, neighbour = (4, 1), (5, 3)
+        g = donor.tetrahedron(ghost[0]).vertex(ghost[1]).index()
+        h = donor.tetrahedron(neighbour[0]).vertex(neighbour[1]).index()
+        edge, = between(donor, g, h)
+        cell, corner, _ = subdivide_ear(donor, edge.index(), g, h, 4)
     host = [panel(tri, (0, 0), (0, 2), (i, 3)) for i in range(n)]
     target = [panel(donor, (0, 2), (j, 3), (0, 0)) for j in order]
+    if auxiliary:
+        host.append(panel(tri, (0, 0), (0, 2), (n-1, 1)))
+        target.append(panel(donor, (0, 2), (cell, corner), (0, 0)))
     weld_transversely(tri, donor, host, target)
     return tri, n
 
