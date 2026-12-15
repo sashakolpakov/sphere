@@ -39,3 +39,15 @@ Read a working edge by its circular list of tetrahedral sectors. Splitting the g
 After the slit write $u_+,u_-$ for the two directions to $U$ in the link of $L$. Both have the same new direction $h$ to $H$ as a neighbour. The two endpoints of each selected spatial edge are consecutive neighbours of its $u_\pm$. Each occurs once there and neither occurs on the other circle, because its numerical block is fresh. To go from the matched endpoint to $h$, take the arc of the neighbour walk that avoids the other endpoint of that page. All its edges are link edges opposite $u_\pm$ in incident triangles. Concatenate the two walks at $h$ and erase loops. The result joins the matched endpoints, avoids $u_+,u_-$ and both other endpoints, and misses the interiors of the two mouth triangles. The construction can therefore always take the rear slope above. A shortest admissible path is at most the sum of the degrees of the two true $LU$ edges.
 
 The initial degree is $8k+2$. The slit adds four incident tetrahedra in total and the page merger removes two. Neither cap adds a tetrahedron incident to this edge. At the $j$th lookup, numbered from one, the two degrees sum to $8k+6+2(j-1)$. This gives the unconditional estimate $\sum d_j\le 9k^2+5k$. It also permits replacing the full circular walks by shortcuts in the actual link without any assumptions on the next unspent pages. A superexponential consequence still requires the stronger total-length estimate above.
+
+## The portion carrying the record has linear size
+
+Delete the tetrahedra incident to $L$, with their mutual face pairings, and retain the face table on the remaining tetrahedra. Its size is exactly $60k+8$ after all $k$ jobs, independently of the rear path lengths. Initially four of the six rows avoid $L$, giving $4(8k+2)$ tetrahedra. Eight of the twelve slit tetrahedra avoid $L$. Four of the six deleted page tetrahedra avoid it. All 24 front cap tetrahedra avoid it and every rear cap tetrahedron contains it. This gives $28$ additional retained tetrahedra per job.
+
+The remaining table still contains the full $VW$ circle. Equality of the selected spatial edges already takes place among retained faces. In the page gluing there are faces with the two chosen spatial corners and $K$. The original $VW$ and $WK$ tetrahedra at either occurrence carry the identification of the corresponding spatial edge to that face, without passing through $L$. Thus deleting the rear tetrahedra retains both endpoint comparisons in the decoder.
+
+At width four the 24 resulting pieces each have 248 tetrahedra. Regina recognizes every one as a genus-four handlebody, with 76 boundary triangles. Their 24 boundary triangulations have different unmarked isomorphism signatures. The verifier repeats the numerical read after deletion. A smaller complementary filling only has to match this boundary and give $S^3$ with the retained piece. Its effect on the relative meridians matters even if both pieces are handlebodies. Run the full comparison with the following command.
+
+```sh
+python worklogs/verify_six_edge_permutation_register.py --exteriors
+```

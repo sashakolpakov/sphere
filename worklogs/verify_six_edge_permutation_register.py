@@ -126,11 +126,38 @@ def check(order):
     return signature, table.size(), lengths
 
 
+def exterior_certificate(order):
+    table, (cell, corners), _ = construct(order)
+    first = table.tetrahedron(cell)
+    neighbour = first.adjacentTetrahedron(1)
+    pole = neighbour.vertex(first.adjacentGluing(1)[1]).index()
+    removed = [tet.index() for tet in table.tetrahedra()
+               if any(tet.vertex(i).index() == pole for i in range(4))]
+    for index in reversed(removed):
+        table.removeSimplexAt(index)
+    frame = cell - sum(index < cell for index in removed), corners
+    k = len(order)
+    assert table.size() == 60*k+8 and table.isValid() and table.isConnected()
+    assert decode(table, frame, k) == order
+    assert table.countBoundaryComponents() == 1
+    boundary = table.boundaryComponent(0)
+    assert boundary.countTriangles() == 18*k+4 and boundary.eulerChar() == 2-2*k
+    assert table.recogniseHandlebody() == k
+    return boundary.build().isoSig()
+
+
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--order', type=int, nargs='+')
+    parser.add_argument('--exteriors', action='store_true')
     args = parser.parse_args()
-    if args.order:
+    if args.exteriors:
+        orders = [tuple(args.order)] if args.order else list(permutations(range(4)))
+        boundaries = {exterior_certificate(order) for order in orders}
+        if not args.order:
+            assert len(boundaries) == 24
+        print(f'{len(orders)} handlebodies checked, {len(boundaries)} boundary isomorphism classes.')
+    elif args.order:
         _, size, lengths = check(tuple(args.order))
         print(f'{size} tetrahedra, rear path lengths {lengths}.')
     else:
