@@ -1,0 +1,29 @@
+# Marking the letters at one public bank
+
+All source lookups in the [ordered word construction](a-source-clock-for-words-on-reusable-target-edges.md) can have length **one**, even on a growing alphabet. The letter record is a separate material edge. For \(n\) sources, \(g\) letter phases and \(Q\) shortcut moves as defined below, the resulting three-sphere has exactly
+\[
+                         N=24n+2+2g+2Q .
+\]
+There is an increasing path of length at most \(g\) for each request, and shortcuts can be shared by different requests. Making a letter legible takes only one final two-tetrahedron move once its phase vertex is accessible. An amortized bound \(Q=o(n\log g)\) on sufficiently many words would give the requested lower bound.
+
+## The common bank and the phase vertices
+
+Initialize the named source construction with just one public \(Az\) edge. Its preparations cost \(12n+2\) tetrahedra. The public bank will consist of all daughters of that one edge. At a new phase create a fresh material vertex \(R_t\) by inserting a two-tetrahedron pillow. For the first phase use the public \(AzU\) face. At the other phases use an \(AzR_{t-1}\) face on the previous root. Each pillow leaves the old edges and face roles available and creates one true \(zR_t\) edge. There is a face \(zR_{t-1}R_t\) and a permanent material edge \(R_{t-1}R_t\) whenever \(t>1\). Keep the edge chain marked to order the letters, even for empty phases.
+
+Write all sources of the present letter in any order. A virgin source has its direct link edge from \(C_i\) to a public \(A\) direction, and that public direction has a bank face at the common \(z\) direction. Use the one-edge lookup followed by the usual passive reset at the two \(C_i z\) guards. Its cost is ten. Its fresh vertex \(w_i\) is materially joined to \(C_i\) and has a face at the selected bank edge. Both copies of the public direction get a bank face addressing that edge. The phase-marking moves below cut only stamp or bank edges. Their chosen faces have no active or passive tip, so each previously available \(AzU\) face persists on some bank daughter with its old \(AU, zU\) rays. This proves the direct-access assertion inductively.
+
+## Transporting the phase to the selected edge
+
+In the actual link of \(z\), a vertex of interest is a *true direction*. Distinct \(zR_s\) edges leading to the same material stamp can therefore be different vertices. An edge of this link is a true face containing \(z\). Each bank direction has a path to the unique direction of the current stamp. The first step runs from that bank direction to a stamp direction; subsequent steps have strictly increasing phase numbers. Initially the first pillow supplies such a path. Adding a new phase appends the new edge from the old root.
+
+Take such a path from the requested bank direction. If it contains an intermediate stamp, let \(zR_j\) be the last such direction. In the cyclic star of this **specific** true edge select its two faces on the path, with third vertices the predecessor and \(R_t\). The predecessor can be the material \(A\). The usual \(0\to2\) move at these faces prints a face joining the predecessor direction to the root in the \(z\)-link, using their original true edges at \(z\). Both daughters of \(zR_j\) now have a face to the very same root direction. The path from the selected bank shortens by at least one. Any path from a different bank formerly visiting \(zR_j\) can stop at its inherited daughter and go directly to the current root. Other paths retain their incidences. These are distinct face positions, with distinct predecessor, intermediate and root materials. The move is the local two-tetrahedron lune in the edge star. Iterate until the selected physical bank edge has an \(AzR_t\) face. Each such move contributes one to \(Q\).
+
+Perform one final lune at the selected bank edge itself between the \(AzR_t\) and \(Azw_i\) faces. This prints the actual material edge \(w_iR_t\). Both bank daughters have a face to the current stamp using the same true \(zR_t\). Every other bank still has an increasing path. In particular some \(AzR_t\) face remains available for the next phase. No shortcut or marking step splits the current root direction during its own phase.
+
+Pillows, lunes, the polygon lookup and the two distinct-tip switches preserve the sphere. Each query uses ten tetrahedra for its source lookup and reset together and two for its final stamp edge. The phase pillows and intermediate stamp lunes each cost two. This gives the claimed size.
+
+## The read and the cost that remains
+
+The directed long passive edge still reads the material sources in their original order. The printed, marked edges \(C_iw_i\) and \(w_iR_t\) give the letter at the \(i\)-th position; later moves do not split either edge. Mark the consecutive stamp edges at their birth and an endpoint for reading their order. All these marks use fixed cell and corner roles, independently of \(g\) and the number of physical copies of any bank edge. The [native construction](verify_phase_marks_on_one_public_bank.py) finds genuine increasing paths, verifies strict shortening on every intermediate move, checks all source-to-letter incidences and the stamp chain, and recognizes the completed sphere.
+
+For a fraction \(p\) of words with \(Q\le q\), set \(L=24n+2+2g+2q\). Then \(\log\sum_{k\le L}S_k\ge n\log g+\log p-O(L)\). One may choose the order within each letter and the available bank incidence after seeing the whole word. Bounding an ordinary disjoint-set find does not directly bound this cost. A traversed stamp direction can split into two live directions, with its other incident branches divided between them. Both new directions point at the root at that moment. The unconditional estimate furnished by path length alone is \(Q\le n(g-1)\). The construction and its inverse do not rely on a conjectured sharper amortization.
