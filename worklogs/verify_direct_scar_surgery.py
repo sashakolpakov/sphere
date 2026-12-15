@@ -155,8 +155,8 @@ def scar_copies(before, after, permutation, scars):
     return copies
 
 
-def read_block_certificate(path):
-    """Decode the two exterior orders and the unordered receipt flags on the sphere alone."""
+def read_marked_sectors(path, names):
+    """Collect numerical edge positions and receipt pairs from the sphere alone."""
     with path.open() as stream:
         certificate = json.load(stream)
     tri = R.Triangulation3.tightDecoding(certificate["sphere"])
@@ -165,7 +165,7 @@ def read_block_certificate(path):
     axis = tri.tetrahedron(cell).edge(a, b)
     around = [emb.simplex().triangle(emb.vertices()[3]).index() for emb in axis.embeddings()]
     registers = []
-    for name in ("source", "target"):
+    for name in names:
         markings = certificate[name]
         by_face = {}
         for cell, facet, base, tip in markings["flags"]:
@@ -183,23 +183,34 @@ def read_block_certificate(path):
         rims = [by_face[face] for face in order[k:] + order[:k]]
         assert len(rims) == len(set(rims))
         registers.append({rim: i for i, rim in enumerate(rims)})
-    host, donor = registers
-    assert host.keys().isdisjoint(donor)
     receipts = defaultdict(list)
     for cell, facet, tip in certificate["read_faces"]:
         tet = tri.tetrahedron(cell)
         assert facet != tip
         a, b = [j for j in range(4) if j not in (facet, tip)]
         receipts[tet.vertex(tip).index()].append(tet.edge(a, b).index())
+    assert all(len(rims) == 2 for rims in receipts.values())
+    return tri, registers, receipts.values()
+
+
+def read_block_certificate(path):
+    tri, (host, donor), receipts = read_marked_sectors(path, ("source", "target"))
+    assert host.keys().isdisjoint(donor)
     packets = {}
-    for rims in receipts.values():
-        assert len(rims) == 2
+    for rims in receipts:
         source, = [host[rim] for rim in rims if rim in host]
         target, = [donor[rim] for rim in rims if rim in donor]
         assert source // 2 not in packets
         packets[source // 2] = target // 2
     assert set(packets) == set(packets.values()) == set(range(len(host) // 2))
     return tri, [packets[i] for i in range(len(packets))]
+
+
+def read_target_matching(path):
+    tri, (donor,), receipts = read_marked_sectors(path, ("target",))
+    matching = sorted(tuple(sorted(donor[rim] for rim in pair)) for pair in receipts)
+    assert sorted(v for pair in matching for v in pair) == list(range(len(donor)))
+    return tri, matching
 
 
 if __name__ == "__main__":
@@ -235,3 +246,8 @@ if __name__ == "__main__":
     packet_sphere.simplify()
     assert packet_sphere.isSphere()
     print(f"322-tetrahedron sphere, directly decoded packet permutation {order}")
+    target_sphere, matching = read_target_matching(Path(__file__).with_name("five-pairs-on-one-sphere-register.json"))
+    assert target_sphere.size() == 394 and matching == [(0, 7), (1, 6), (2, 4), (3, 8), (5, 9)]
+    target_sphere.simplify()
+    assert target_sphere.isSphere()
+    print(f"394-tetrahedron sphere, target matching {matching}")

@@ -60,3 +60,21 @@ For each unused pair, open its two panels and cone their banks to a fresh $W$. T
 The two new $WHD$ faces have the same three true sides. Their two-triangle sphere has a dual loop from the two $QW$ spokes, as the two directions to $Q$ are on opposite sides of its bigon in the spherical link of $W$. Later direct caps do not touch these spokes or any earlier private tip. They change no tetrahedral sector around an already written data edge. Thus the direct face surgery applies to all the old and new spheres together. The dual loops give independence, and prime decomposition gives $S^3$ after the cuts. If the partially written table has $T$ tetrahedra and $m$ unwritten labels, the final size is $T+4m+2F$, where $F$ is the total area of the full face-sphere system. In the singleton construction $F=2n$. Direct crossed reads from the written part persist, because their edge rotations and the faces at their private tips are unchanged.
 
 In the chronological fixture, stopping after the fourth job and filling the fifth by this rule gives a recognized 192-tetrahedron sphere. The edge from source 2 to target 0 still exists in that sphere. Consequently the counting criterion above only needs a sufficiently large readable **prefix** whenever the untouched pairs satisfy these hypotheses.
+
+## A complete matching on a single numerical circle
+
+The [394-tetrahedron sphere](five-pairs-on-one-sphere-register.json) carries just one marked numerical register. Its ten marked receipt faces have no supplied pairing or source names. Grouping the faces by their marked material vertex and reading their opposite edges on the register gives
+\[
+              (0,7),\quad(1,6),\quad(2,4),\quad(3,8),\quad(5,9).
+\]
+The [decoder](verify_direct_scar_surgery.py) checks that every position occurs once and Regina recognizes the closed triangulation as a sphere. In particular the three chords $(1,6),(3,8),(5,9)$ interleave pairwise. Two noncrossing classes of chords cannot accommodate this matching in the displayed order. In the construction the source pairs were fixed consecutive pairs. The different positions in this read are all target positions. The certificate supplies one complete matching and leaves its growth with size to be determined.
+
+## Pricing an ambiguous read in two independent orders
+
+A short list of possible partners can also suffice. Consider two permutations $\sigma,\tau$ of $k$ symbols on distinct marked target subsequences. Suppose a stock realizes at least $(k!)^2\exp(-\delta_k)$ such pairs in marked handlebodies of at most $T=O(k)$ tetrahedra, with a linear-size boundary meridian chart as in the [handlebody inventory bound](amplifying-handlebody-inventories-with-short-boundary-meridians.md). Suppose the genus is $r=2k-1-s$ for $0\le s\le k$. From each output recover $\sigma$ and all but $s$ entries of $\tau$ exactly. For each of those remaining entries let $L_i$ be a set of candidate target positions read from the output. The actual partner must belong to it. Allow the set of unresolved indices to depend on the output.
+
+The inverse multiplicity of one marked output is at most $\min(s!,\prod_i |L_i|)$. Indeed the missing positions form a known $s$-element set, and every completion is both a bijection onto it and a choice of one candidate per list. Let $A$ bound the logarithm of this minimum uniformly over the outputs. If the sphere counts have a fixed exponential upper bound, there is a constant $C$ such that
+\[
+       (s+1)\log k-\delta_k-A\le Ck .
+\]
+This follows by comparing the input stock with $\exp(O(T))(2r-1)!!$ times the inverse multiplicity. Here $2\log(k!)-\log((2r-1)!!)=(s+1)\log k+O(k)$ uniformly in this genus range. Thus lists can yield the superexponential conclusion even when no missing entry is identified exactly. For example, when $s$ is a positive fraction of $k$ and $\delta_k=O(k)$, a uniform bound $|L_i|\le k/f(k)$ with $f(k)\to\infty$ suffices. The lists must be calculable from finite marks on the output. A presumed correspondence between old tetrahedron numbers in the two input orders does not supply them.
