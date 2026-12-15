@@ -88,14 +88,16 @@ def invert(word):
     return [-v for v in reversed(word)]
 
 
-def presentation(pi, chosen):
+def presentation(pi, chosen, pivot=1):
     g = len(pi)
     rows, labels, first = filling_data(pi)
     p = len(first)//2
     word1 = labels[1]
     word2 = (0,)*p + word1[p:]
-    long_step = compose(rows[1], inverse(first))
-    zero_step = compose(rows[0], inverse(first))
+    long_step = compose(rows[pivot], inverse(first))
+    zero_step = compose(rows[1-pivot], inverse(first))
+    pivot_letters = labels[pivot]
+    other_letters = labels[1-pivot]
     phase = tuple(chosen(long_step, word1, word2))
     assert sorted(phase) == list(range(2*p))
     assert len(cycles(phase)) + len(cycles(compose(long_step, inverse(phase)))) == 2*p + len(cycles(long_step))
@@ -119,13 +121,15 @@ def presentation(pi, chosen):
         for i in orbit:
             potentials[i] = prefix
             j = long_step[i]
-            prefix = multiply(prefix, [v for v in (-word2[i], word1[j]) if v])
+            prefix = multiply(prefix, [v for v in (-word2[i], pivot_letters[j]) if v])
     for orbit in cycles(compose(inverse(phase), zero_step)):
         word = []
         for i in orbit:
             word = multiply(word, potentials[i])
             word = multiply(word, [-word2[i]] if word2[i] else [])
-            word = multiply(word, invert(potentials[zero_step[i]]))
+            j = zero_step[i]
+            word = multiply(word, [other_letters[j]] if other_letters[j] else [])
+            word = multiply(word, invert(potentials[j]))
         add(word)
     group.simplify()
     return group, rows, first, compose(phase, first)
