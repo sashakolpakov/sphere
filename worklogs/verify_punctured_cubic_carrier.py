@@ -52,12 +52,8 @@ def hexagons(partition):
     return dual
 
 
-def join_carrier(dual):
-    r = len(dual) // 3
-    left = max(3, r)
-    right = 6 * r
-    cells = [tuple(sorted((i, (i + 1) % left, left + j, left + (j + 1) % right)))
-             for i in range(left) for j in range(right)]
+def native(cells):
+    cells = sorted(tuple(sorted(cell)) for cell in cells)
     triangulation = regina.Triangulation3()
     tetrahedra = triangulation.newTetrahedra(len(cells))
     unmatched = {}
@@ -72,12 +68,36 @@ def join_carrier(dual):
                 gluing = [other if i == omitted else cells[u].index(cell[i]) for i in range(4)]
                 tetrahedra[t].join(omitted, tetrahedra[u], regina.Perm4(*gluing))
     assert not unmatched and triangulation.isValid() and triangulation.isClosed()
-    one_skeleton = {e for tet in cells for e in combinations(tet, 2)}
+    return triangulation
+
+
+def join_cell(left, right, i, j):
+    return frozenset((i, (i + 1) % left, left + j, left + (j + 1) % right))
+
+
+def join_carrier(dual, partition):
+    r = len(partition)
+    left = max(3, r)
+    right = 6 * r
+    cells = {join_cell(left, right, i, j) for i in range(left) for j in range(right)}
+    one_skeleton = {e for tet in cells for e in combinations(sorted(tet), 2)}
     for i, (v, w) in enumerate(dual):
         path = (v, left + 2*i, left + 2*i + 1, w)
         assert all(tuple(sorted(edge)) in one_skeleton for edge in zip(path, path[1:]))
-    triangulation.simplify()
-    assert triangulation.isSphere()
+    owner = {i: f for f, triple in enumerate(partition) for i in triple}
+    fresh = left + right
+    for i in range(3*r):
+        parent = join_cell(left, right, owner[i], 2*i)
+        triangle = frozenset(sorted(parent)[:3])
+        height = 2 if i == 0 else 3 if i == 1 else 1
+        for _ in range(height):
+            cells.remove(parent)
+            cells.update((parent - {v}) | {fresh} for v in parent)
+            parent = triangle | {fresh}
+            fresh += 1
+    triangulation = native(cells)
+    assert triangulation.size() == left * right + 9*r + 9
+    return triangulation
 
 
 def test_palette():
@@ -121,11 +141,19 @@ def test_palette():
 if __name__ == "__main__":
     for r in (1, 2, 3, 4):
         checked = 0
+        signatures = set()
         for partition in triple_sets(range(3 * r), r):
             graph = hexagons(partition)
-            if checked == 0:
-                join_carrier(graph)
+            if r <= 3 or checked == 0:
+                sphere = join_carrier(graph, partition)
+                signature = sphere.isoSig()
+                assert signature not in signatures
+                signatures.add(signature)
+                if checked == 0:
+                    sphere.simplify()
+                    assert sphere.isSphere()
             checked += 1
-        print("triples", r, "surface and Euler-tour recoveries", checked, flush=True)
+        print("triples", r, "surface and Euler-tour recoveries", checked,
+              "distinct native sphere signatures checked", len(signatures), flush=True)
     test_palette()
     print("All 120 chamber heights recovered after relabelling")
