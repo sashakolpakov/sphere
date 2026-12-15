@@ -26,6 +26,12 @@ which is nonsingular for every \(H\), including the empty case. On a connected o
 
 The words of \(UT\) include both singleton letters of each \(D_i\). Set all these letters to the identity. Just before \(r_i\) the only completed pairs are \(E_j,D_j\) for \(j<i\). Their band surface has one boundary component. Including \(r_i\) attaches the orientable band \(E_i\) with both ends on that component. The boundary splits in two; each new boundary word traverses the new band exactly once. All its other letters come from earlier completed pairs. Induction using either boundary word sets \(E_i=1\). This proves triviality in the group itself, with no homology-sphere inference.
 
+The \(m\) cuts are independent even as nonabelian relations. Orient \(L_{\pi(a)}\) positively on \(E_a\). In a prefix containing both \(E_a,D_a\), the return starting at \(L_{\pi(a)}\) reads three consecutive sites
+\[
+                 L_{\pi(a)},\quad v_a,\quad r_a
+\]
+and continues at the forward successor of \(L_{\pi(a)}\). After setting the guard letters to the identity this reads \(E_a E_a^{-1}\). The remaining site \(u_a\) reads a guard and continues at the successor of \(v_a\). Deleting these four sites therefore has exactly the effect of deleting this complete pair from the numerical circle and from the band diagram. One-ended pairs also read the empty word as above. At the prefix through \(r_i\), only the band \(E_i\) is left after these deletions. Its annulus has boundary words \(E_i\) and \(E_i^{-1}\). At the full circle every pair is complete and all boundary words disappear. Consequently if just the prefixes indexed by \(J\subseteq\{1,\ldots,m\}\) are retained alongside \(W(T), W(UT), W(KT)\), the group is **exactly free on the letters \(E_i\) for \(i\notin J\)**. This uses none of the other prefix relations in reducing the words at \(i\).
+
 There is also a realization of the \(D\)-erasure by the opposite star sweep. Grow the numerical suffix from the fixed dummy site. When the entire right block and no left sites are included, the completed bands are exactly the noncrossing \(D_i\). Their planar band surface has boundary words killing every generator: each short band cuts off a one-letter boundary. Thus the full forward and backward star sweeps work uniformly on the same \(m!\) involutions.
 
 ## Geometric cost required from the forward sweep

@@ -58,7 +58,7 @@ def check(order):
                          for mate in partner]
         words = []
         for orbit in cycles(prefix_return):
-            word = cyclically_reduce(letters[s] for s in orbit if abs(letters[s]) >= i)
+            word = cyclically_reduce(letters[s] for s in orbit if letters[s])
             if word:
                 words.append(word)
         assert sorted(words) == [(-i,), (i,)], (order, i, words)
