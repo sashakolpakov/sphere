@@ -10,6 +10,8 @@ In the torus link of $Y$, the two data banks give the meridian between the actua
 
 The resulting two data faces $W'HD$ have the same rim $e_i$. When they also have the same two other true edges, they form an embedded two-triangle sphere. The edge to the preceding tip and one flagged data face at each tip then read the chronological list of data edges. The original exterior reference edge reads both of the other lists. These reads only require finite flag markings on the final table.
 
+One can check the topology of a pendant separately. Suppose the graph already capped has polar vertex $U$, new tip $Z$, and the proposed leaf is a fresh link edge from $x$ to $y$. Its interior misses the existing graph and its new endpoint is outside that graph. In the chosen sector at $x$, the old face $Uxy$ and the new cap face $UxZ$ share a true $Ux$. Insert a $0$-to-$2$ lune on that edge between these faces. Its new edge is $yZ$. Its two tetrahedra have precisely the corners $U,x,y,Z$; the two outer banks on $Uxy$ are the two new leaf panels, and the two outer banks on $UxZ$ place them on the prescribed sides of the old sector. Pairing their $xyZ$ and $UyZ$ faces gives respectively the two banks over the material rim and the turn at the end of the leaf. This is the expanded graph cap. Induction adds a pendant path whenever successive tips are fresh and the indicated faces exist. The branch can therefore change the numerical read and the available lookup directions while preserving the underlying attachment.
+
 ## Counting the third order
 
 Suppose $A_n$ distinct pairs of an exterior permutation and a visitation order have closed tables of size $O(n)$ with these three reads. Suppose also that the $n$ two-face spheres give a complete nonseparating sphere system, with the disjoint end resolutions at $H,D$ of the [paired-fill construction](two-and-four-face-spheres-in-paired-permutation-fills.md). Cutting and capping then gives triangulations of $S^3$ of size at most $Cn$. The capping scars have bounded size. Inverting the cut takes at most $(2n-1)!!$ pairings, constantly many gluing flags per pair, and a finite palette on the resulting linear-size subdivisions. Therefore
@@ -18,6 +20,12 @@ Suppose $A_n$ distinct pairs of an exterior permutation and a visitation order h
                   \frac{A_n}{\exp(O(n))(2n-1)!!}.
 \]
 Since $(2n-1)!!/n!=2^{-n}\binom{2n}{n}\le2^n$, a superexponential *average number of recoverable orders per input permutation*, counting failed inputs as zero, suffices. It would even suffice to record the first $k\gg n/\log n$ visits if almost all ordered prefixes and exterior permutations coexist up to an $\exp(O(n))$ loss and each extends to a certified closure. The exterior count pays the pairing loss just once. This argument permits the chronological path itself to be cut by the spheres because the inverse first reconstructs their registered closed table.
+
+There is also an exact way to price partial success. Draw the exterior permutation uniformly. At each step let a deterministic rule pick one local implementation per admissible next label, and draw uniformly among those $b_t$ labels. Stop according to a deterministic rule; include in the success event only those readable histories with certified closures. If success has probability $p_n>0$, a successful recorded history has unconditional probability $(n!\prod_t b_t)^{-1}$. The entropy of the law conditioned on success is therefore
+\[
+        \log(n!)+\mathbb E\!\left[\sum_t\log b_t\,\middle|\,\mathrm{success}\right]+\log p_n .
+\]
+This entropy bounds $\log A_n$ from below when distinct recorded histories give distinct pairs of readings. Thus a diverging per-label surplus in the last two terms would prove the desired lower bound. It permits failures and variation in the number of available next letters. A single observed trajectory with many choices gives neither term of this estimate.
 
 ## A completed native transfer
 
