@@ -104,6 +104,37 @@ def decode(size, length, metadata, tokens):
     return tuple(result)
 
 
+def check_comb_depths(word):
+    keys = set(word)
+    last = {x: i-len(word) for i, x in enumerate(word)}
+    depths = 0
+    for i, x in enumerate(word):
+        active = keys
+        while (root := max(active, key=last.get)) != x:
+            depths += 1
+            active = {v for v in active if (v < root) == (x < root)}
+            active.discard(root)
+        last[x] = i
+    record_total = 0
+    for j in keys:
+        start = word.index(j)
+        run = []
+        for t in range(start+1, start+len(word)+1):
+            x = word[t % len(word)]
+            if x < j:
+                run.append(x)
+            elif x == j:
+                for seq in (run, reversed(run)):
+                    previous = -1
+                    for y in seq:
+                        if y > previous:
+                            record_total += 1
+                            previous = y
+                run = []
+    assert record_total == depths
+    return depths
+
+
 def check():
     checked = 0
     for size, length in ((2, 7), (3, 7), (4, 7), (5, 6), (8, 5)):
@@ -128,6 +159,10 @@ def check():
             first = {}
             partitions.add(tuple(first.setdefault(v, i) for i, v in enumerate(word)))
         assert len(partitions) == factorial(levels)
+    for word in product(range(4), repeat=6):
+        check_comb_depths(word)
+    for levels in range(2, 12):
+        assert check_comb_depths(tuple(range(levels))) == (levels+2)*(levels-1)//2
     print(f"Decoded {checked} extremal-return words and checked the star laps through 6 levels.")
 
 
