@@ -1,0 +1,55 @@
+# One cheap chord order and a tree exchange for the other
+
+There are factorially many distinct registered matchings for which one entire arm of the two-order certificate costs at most one extra layer. The other arm can be built on the same input by exchanging edges of two trees. Arbitrarily many exchanges may share a single paid layer when the indicated cycle test holds. Below, all lengths count actual sites remaining after the common site-tree projection.
+
+## Completing a prescribed first order
+
+Let $P$ and $PD$ be full cycles, with $D$ a matching. **Every prescribed order of the chords can serve as the first arm of a successful pair.** The partner can be constructed without reversing any step of the prescribed arm. Use the chord differences and the nonabelian [relative presentation](registering-one-face-chord-matchings-by-two-cyclic-layers.md).
+
+Write $e$ for the first chord and $f$ for the earliest chord in the list crossing $e$ in the current full circle. Such an $f$ exists. Otherwise all the subsequent switches would preserve the two sets of sites of the daughters of $Pe$, in contradiction to the full final cycle. The second arm begins with $f,e$. Together, the first split on each arm kills $z_e,z_f$. The common reduced problem starts on the full circle $Pef$, deletes these two chords from the prescribed list, and has the same full endpoint as before.
+
+To justify using this reduced problem, compare its first arm with the actual prescribed one. At a prefix after $e$ and before $f$, all other toggled chords lie within the two original daughters of $Pe$. The two sites of $f$ still lie in different cycles. Turning on $f$ concatenates two existing cycle words and changes no others. Thus the actual first-arm words imply every word needed in the reduced first arm, including its starting word. After the original position of $f$ the permutations agree. With $z_e=z_f=1$, the old prefixes $q_i$ are also valid prefixes on $Pef$, up to a common left multiplier, since $q_{ef(i)}=q_i$. The vanishing of each remaining chord difference in the reduced presentation therefore gives its vanishing in the original presentation. This proves the induction, with an empty arm as base case. In particular one is free to optimize a prescribed first arm before constructing a partner. This assertion alone gives no cost estimate for that partner.
+
+## A factorial count with one paid midpoint
+
+On a fixed circle $P$ with $4g$ sites, choose $g$ disjoint noncrossing chords $A$, leaving $2g$ unused sites. Write $X=PA$. It has $g+1$ cycles, since all these switches split. Let $d_v$ count unused sites on cycle $v$ of $X$. Suppose every $d_v>0$. Match the unused sites in pairs $B$, imposing just the condition that the resulting edges form a tree on the cycles of $X$. Activating all of $B$ now joins distinct cycles at every step, in any order. In particular $D=AB$ is a perfect matching with $PD$ full. Also, $A$ itself forms a tree on the same vertices, as undoing all its switches joins them back to $P$.
+
+The number of distinct $D$ for this **fixed** $P,A$ is exactly
+
+$$
+                 (g-1)!\prod_v d_v.
+$$
+
+Indeed the abstract tree must have degrees $d_v$. Its Prüfer sequence contains $d_v-1$ copies of $v$, giving $(g-1)!/\prod_v(d_v-1)!$ choices. At each vertex its incident edges are bijected to the actual free sites in $d_v!$ ways. The completed matching determines the tree and those bijections. For instance, take $g$ disjoint three-site intervals with a chord on the outside sites of each. The $g$ inner cycles have one free site each and the outside cycle has $g$. This gives exactly $g!$ completions, with no division by the number of histories. A bounded-degree version uses nested chords so that the cycles of $X$ form a path under $A$. Place one free site at each terminal cycle and two at each internal cycle, by inserting sites in the corresponding gaps of the initial circle. The second tree is then a Hamiltonian path with the same prescribed ends, with $2^{g-1}(g-1)!$ possible site matchings.
+
+Use the first order $A$ then $B$. All its words follow from the single midpoint $X$ by undoing splits on one side and doing joins on the other. These words force every $A$-difference. At each split a daughter contains one end of the new chord and every previously toggled difference has already vanished. In the presence of the protected starting word, any one midpoint cycle can be omitted. Its sister subtrees in the split history follow from their leaves, and the known parent and the sister word imply the missing daughter at each fork. This argument works after the [site-tree projection](projecting-chord-relations-along-a-spanning-tree-of-pins.md) as well.
+
+## Paying once per compatible batch on the second arm
+
+A mixed spanning tree $T$ consists of still-present $A$-edges and already-installed $B$-edges on the vertices of $X$. Its full circle on the original sites is $XT$, with a set of disjoint chords interpreted as their product. Start at $T=A$ and finish at $T=B$. For a forward transition to another spanning tree $T'$, add $Y=T'\setminus T\subseteq B$ and remove $T\setminus T'\subseteq A$. Both differences have the same size $k>0$. Put $M=X(T\cup Y)$. Accept the transition if
+
+$$
+                            c(M)=k+1.
+$$
+
+Starting at $XT$ this forces all $k$ insertions to split, in every order. Finishing at the full $XT'$ then forces all $k$ removals to join. Each inserted $B$-chord has a daughter containing exactly one of its ends. In the original relative coordinates its other letters come from already toggled chords, whose differences are trivial by induction, including the $A$-differences from the first arm. The daughter kills the new $B$-difference in the full group. All the split words follow from $M$ and all the following join words do too. The two arms therefore certify the matching. To construct a path, add any outstanding $B$-edge to $T$ and remove an $A$-edge on its fundamental circuit. There is an $A$-edge on that circuit because $B$ is a tree. The initial contour is full, so the one insertion splits and passes the test.
+
+For a fixed site tree $U$ of the matching graph, let $H$ be its complement and $h=|H|=2g+1$. For a midpoint $M$, write
+
+$$
+                   w_H(M)=h-\max_{C\text{ cycle of }M}|C\cap H|.
+$$
+
+For any path of accepted batches, the exact projected whole-word cost with both endpoint layers protected is
+
+$$
+                2h+w_H(X)+\sum_{\text{second-arm batches}} w_H(M).
+$$
+
+In particular the first arm adds at most $g$ words with total length at most $h-1$. To see exactness, the lifetime graph within a batch is a split tree and a join tree connected at their $k+1$ midpoint leaves. The leaf weights are the projected cycle lengths. Each internal edge has the sum of its descendant leaf weights on its side. For any positive integer threshold, if $t\ge1$ leaves survive, the two trees still connect those leaves on each side, producing cycle rank at least $t-1$. Conversely, keeping all but the heaviest midpoint leaf as optional relators suffices by the missing-daughter argument. The threshold lower bound summed over all thresholds gives exactly their total weight. Full-circle lifetimes between successive batches are bridges, and cutting at the protected ends separates the arms. Apply the [lifetime forest formula](minimum-retained-length-from-the-cycle-lifetime-graph.md). The same argument prices the single batch on the first arm. No terminal singleton correction is needed here because both endpoint cycles are full.
+
+For a given input and $U$ this computes the cheapest cost in the stated class by a shortest path on mixed spanning trees, graded by the number of installed $B$-edges. Assign each accepted transition the weight $w_H(M)$. Across all pairs $T,T'$, each of the $2g$ edges has only three possible membership histories, hence there are at most $3^{2g}$ candidate transitions. Minimizing also over the fewer than $2^{4g}$ site trees gives an exact search in $144^g\operatorname{poly}(g)$ time for this batch construction. The formula neither requires guessing the two chord orders nor counts different paths on one matching as distinct inputs. General successful second orders can have still smaller costs.
+
+For the $g!$ example, obtaining second-arm weight $o(g\log g)$ on $\exp(\Omega(g\log g))$ of the actual completions would give the requested sphere bound by the [unmarked inverse](projecting-chord-relations-along-a-spanning-tree-of-pins.md). The tree inventory and the first-arm estimate are unconditional. They do not give that estimate on the second arm.
+
+The [checker](verify_one_cheap_chord_order.py) performs signed free-group eliminations for every prescribed order on the one-face perfect matchings through eight sites. It also compares the midpoint sum with a separate lifetime-graph calculation on 533 projected exchange paths and site-tree choices, including batches of up to three exchanges.
