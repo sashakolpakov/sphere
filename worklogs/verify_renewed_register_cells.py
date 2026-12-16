@@ -63,7 +63,7 @@ def compiled_inverse(reads, owner, words, cells, marker, firings, packets, expec
     return raw_cost, len(r)
 
 
-def check(visit, simplify, compile_ranges=False):
+def check(visit, simplify, compile_ranges=False, compiler=compiled_inverse):
     special = max(visit)+1
     visits = visit+(special,)
     d = len(visits)
@@ -163,7 +163,7 @@ def check(visit, simplify, compile_ranges=False):
     if compile_ranges:
         for pair in reversed(reverse_reads):
             reads.extend(pair)
-        return compiled_inverse(reads,owner,words,G,marker,firings,packets,answer)
+        return compiler(reads,owner,words,G,marker,firings,packets,answer)
 
 
 if __name__ == '__main__':
