@@ -23,12 +23,24 @@ def erase(data, pin, row):
     ring.remove(target)
 
 
-def verify(reads, owner, words, G, marker, firings, packets, answer):
+def verify(reads, owner, words, G, marker, firings, packets, answer, *,
+           open_targets=False, inspect=None):
     d = len(packets)
     g = G-1
     guard = list(range(marker+1, marker+1+g))
     degree = marker+1+g
-    initial = reads[1].state
+    extra = list(range(degree, degree+g)) if open_targets else []
+    degree += len(extra)
+    if open_targets:
+        assert all(not H for H, _, _ in packets) and g + 1 == d
+
+    def register_state(state):
+        if not open_targets:
+            return state
+        return tuple((core[0], extra[i], core[1]) if i < g and len(core) == 2 else core
+                     for i, core in enumerate(state))
+
+    initial = register_state(reads[1].state)
     rotor = [a for i, cell in enumerate(initial)
              for a in (guard[i:i+1]+list(cell))]
     start = circle(words[0]+rotor, degree)
@@ -43,8 +55,9 @@ def verify(reads, owner, words, G, marker, firings, packets, answer):
     ledger = [marker]
     for t, ((H,w,J), (B,_)) in enumerate(zip(packets, firings, strict=True)):
         i = owner[J[0]]
-        state = reads[1+2*t].state
-        D, R = list(state[i][:1]), list(state[i][1:])
+        state = register_state(reads[1+2*t].state)
+        width = 2 if open_targets and i < g else 1
+        D, R = list(state[i][:width]), list(state[i][width:])
         split = rotor.index(R[0])
         L = rotor[:split]
         rotated = rotor[split:]+L
@@ -57,12 +70,20 @@ def verify(reads, owner, words, G, marker, firings, packets, answer):
         second, undo = move(full,L,L,R[0])
         assert undo == forward[-1]
         forward.extend([middle, full, busy, end])
-        returning.append([other, full, second, undo])
+        back = [other, full]
+        return_rows = [V]
+        if open_targets and i < g:
+            target_pin = [guard[i], D[0]]
+            daughter = toggle(full, [(inverse(full)[target_pin[0]], target_pin[-1])])
+            assert all(daughter[x] == y for x, y in zip(target_pin, target_pin[::-1]))
+            back.extend([daughter, full])
+            return_rows.append(target_pin)
+        returning.append(back + [second, undo])
         ais.append(len(rows))
         active.append(i)
         states.append(state)
         rows.extend([rotor, B])
-        reverse_words.append([V,L])
+        reverse_words.append(return_rows + [L])
         rotor = H+U+J
         ledger = R+[w]+D+ledger
     schedule = forward+[v for step in reversed(returning) for v in step]
@@ -119,6 +140,8 @@ def verify(reads, owner, words, G, marker, firings, packets, answer):
     data.permutations()
     if d <= 7:
         check_trivial_presentation(data.next_name, [[data.names[s] for s in row] for row in data.rows])
+    if inspect is not None:
+        return inspect(data, states, ais, guard, active, reps, definitions, all_pins, reverse_words)
     return len(all_pins)
 
 
