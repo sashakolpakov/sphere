@@ -85,3 +85,27 @@ Here the masks select $P$ and $X$ in a numbered native pair. The endpoint $Q$ is
 For example take $X$ to consist of one singleton and $k$ bigons $(x_j,y_j)$, so $m=2k+1$. On imposing $W(X)$ the singleton dies and $y_j=x_j^{-1}$. A positive cut word containing exactly one end of pair $j$, and otherwise just complete consecutive bigons (in either orientation) and possibly the singleton, imposes $x_j=1$. If each pair serves once in this role, triviality is automatic in the full group. The unique unmatched pair identifies the row, so the other pairs it visits are recorded even without marking $Q$. Many executions giving different row assignments would therefore count separately. To obtain a superexponential bound this way, the final $Q$ must pass the join test for sufficiently many distinct assignments with logarithmic count dominating $m+\sum_i|L_i|$. Free insertion positions by themselves do not establish this.
 
 The distinction between counting endpoints and counting rows already occurs for all $k$ at $Q=P$. Start with the bigons consecutive around $P$. At step $j$ cut either $x_j$ or $y_j$ as a singleton, then reinsert it in the same gap. This gives $2^k$ different numbered row multisets at identical cost and the very same endpoint, and $P^{-1}Q$ is the identity. This count illustrates the decoder; its rate alone is exponential.
+
+**A short prefix can suffice.** In the bigon model perform just $t\le k$ moves, each with one end of a different pivot pair and otherwise complete consecutive bigons and possibly the singleton. A sufficient and necessary condition for finishing by moving one dart of each remaining pair is that the $t$ pivot pairs are noncrossing in their induced cyclic order at the end of the prefix. Necessity follows since the finishing moves cannot change the relative order of those $2t$ sites. For sufficiency, cut one site of an unused pair and reinsert it immediately beside its mate. No two previous pivots start crossing, and the new pivot crosses none of them. Repeat this until all the bigons are noncrossing. Now $X$ can be joined to the resulting full $Q$ in $k$ joins, by the noncrossing permutation criterion. Each singleton cut kills its remaining generator.
+
+This gives total cost $2m+\sum_{i\le t}|L_i|+k-t$. If every prefix word has length greater than one, the prefix rows are exactly the nonsingleton optional relators, even after forgetting their chronology and the endpoint. Consequently a family of distinct admissible prefix row multisets with $\log M/(k+\sum_{i\le t}|L_i|)\to\infty$ suffices. For instance, $t\asymp k\log^*k/\log k$ and constant-length rows would already work if the number of different such multisets were at least $\exp(c\,t\log t)$ for a positive constant $c$. Crossings involving an unused pair at the end of the prefix do not enter this test. Establishing the count with the pivot pairs noncrossing is essential.
+
+### A prefix test for closing a sequence of moves
+
+After $t$ moves let $R$ be the current full circle, $s=k-t$ the remaining moves, and $K=R^{-1}X$. Define the nonnegative integer $h$ by
+
+$$
+                   2h=|K|-(c(X)-1).
+$$
+
+The triangle inequality for transposition length gives nonnegativity, and permutation sign gives parity. From $R$ to either full endpoint compatible with $X$, the distance to $X$ must drop by $2h$. In the remaining $2s$ individual transpositions there must therefore be exactly $s-h$ joins of cycles of the evolving residual permutation and $s+h$ splits. A swap $w$ on the right of the current circle acts by $w$ on the left of its residual permutation.
+
+Suppose $r$ distinct bigons of $X$ each still have their two sites consecutive in $R$, and each previous cut word contained either both sites of that bigon or neither. Then every successful completion satisfies
+
+$$
+                                r+h\le s.
+$$
+
+Orient each such bigon $(u_i,v_i)$ so that $R(u_i)=v_i=X(u_i)$. Then $K$ fixes all $u_i$. Start with the components of $K$ and add the remaining switch edges one at a time. No final component can be a nonempty set $I$ contained entirely in the $u_i$. Indeed, send each site in $I$ to $+1$, each site in $R(I)$ to $-1$, and all others to zero. This nonzero character kills $W(X)$ and the previous cut words by hypothesis. Every remaining snapshot has the form $RV$ with $V(I)=I$, hence sends $I$ bijectively to $R(I)$. On each of its cycles the two signed counts cancel. Also $W(P)$ has total zero since $P$ is full. This contradicts even finite abelianization of the selected group.
+
+Consequently adjoining the remaining switch edges must decrease the component count by at least $r$: each of these initially isolated vertices must connect to some other initial component outside the designated set. A switch that joins two graph components also joins two cycles of the residual permutation, since each current residual preserves all current graph components. This proves $r\le s-h$. In particular, if all $s$ independent pairs left to kill have been transported as intact adjacent pairs and $h>0$, the half-built sequence cannot be closed with the allowed moves, regardless of their word lengths.

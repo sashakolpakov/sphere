@@ -3,9 +3,9 @@
 from collections import Counter
 from itertools import combinations, permutations
 
-from verify_adaptive_cycle_certificates import first_return, protected_kruskal_cost
+from verify_adaptive_cycle_certificates import compose, first_return, length, protected_kruskal_cost
 from verify_batched_rotation_faces import UnionFind, cyclic_reduce
-from verify_clock_cycle_substitution import cycles
+from verify_clock_cycle_substitution import cycles, inverse
 
 
 def matchings(sites):
@@ -198,8 +198,38 @@ def check_prices():
     return counts, sorted(profiles)
 
 
+def check_singleton_completion():
+    """Test each induced pivot matching on every rooted seven-site circle."""
+    bigons = ((1, 2), (3, 4), (5, 6))
+    size = 2 * len(bigons) + 1
+    midpoint = toggle(range(size), bigons)
+    tested = accepted = 0
+    for tail in permutations(range(1, size)):
+        order = (0, *tail)
+        initial = [0] * size
+        for i, site in enumerate(order):
+            initial[site] = order[(i + 1) % size]
+        for pivot_count in range(len(bigons) + 1):
+            for pivots in combinations(bigons, pivot_count):
+                # On one full circle this is maximal splitting on the pivots.
+                noncrossing = len(cycles(toggle(initial, pivots))) == 1 + pivot_count
+                current = initial
+                for dart, mate in bigons:
+                    if (dart, mate) in pivots:
+                        continue
+                    predecessor = inverse(current)[dart]
+                    current = toggle(current, [(predecessor, dart), (dart, mate)])
+                    assert current[mate] == dart
+                distance = length(compose(inverse(midpoint), current))
+                assert (distance == len(cycles(midpoint)) - 1) == noncrossing
+                accepted += noncrossing
+                tested += 1
+    return accepted, tested
+
+
 if __name__ == "__main__":
     print("Sites and (one-face matchings, prescribed orders):", check_prescribed_orders())
     counts, profiles = check_prices()
     print("Tree-exchange checks:", dict(counts))
     print("Batch size sequences:", profiles)
+    print("Closable pivot sets and total checked:", check_singleton_completion())
