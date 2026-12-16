@@ -175,6 +175,7 @@ def check(order):
     depth = (k - 1).bit_length()
     assert len(columns.beta) <= len(order) + k * (depth + 1) + 5 * k * depth
     assert all(len(row) <= depth + 1 for row in columns.queries)
+    assert sum(map(len, columns.queries)) == 1 + sum(j.bit_count() for j in range(k))
 
 
 if __name__ == "__main__":

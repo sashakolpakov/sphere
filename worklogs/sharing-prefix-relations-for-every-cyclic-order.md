@@ -20,6 +20,12 @@ $$
 $$
 Failing to charge the final query lengths would omit the middle term. The added definitions give precisely the old group by eliminating the fresh variables. The fixed full layer and its column order survive every substitution.
 
+For the implemented midpoint split the contribution from the final queries is exact and independent of the input. Write $Q(k)$ for this number of letters, excluding the protected word and all definitions. The left subtree has $l=\lceil k/2\rceil$ leaves and the right has $r=\lfloor k/2\rfloor$. Each proper nonempty prefix of the right subtree uses one extra left token; the full prefix is already one root token. Hence $Q(1)=1$ and $Q(k)=Q(l)+Q(r)+r-1$. Separating even and odd integers gives the same recurrence and initial value for
+$$
+                     Q(k)=1+\sum_{j=0}^{k-1}\operatorname{popcount}(j).
+$$
+In particular $Q(2^d)=1+d2^{d-1}$, and $Q(k)=\tfrac12 k\log_2 k+O(k)$ at all sizes. For the latter estimate, each binary position below $\lfloor\log_2 k\rfloor$ contributes $k/2$ up to an error bounded by its period; those errors sum to $O(k)$. Consequently the midpoint construction itself spends order $m\log m$ even before paying for definitions. With only one selected output per cyclic input, thinning the input or sharpening the bound on its definition count alone cannot yield an unbounded rate. The [joint matching construction](terminal-singletons-and-the-joint-matching-cost.md) has a different residual cost.
+
 ## Recovering the input with polynomial ambiguity
 
 For $m\ge4$, the protected relator is the **unique** cycle of length $m$ in the final relator permutation. Each query has length at most $d+1<m$ and each definition has length two or three. Hence, after recovering the numbered native pair in at most $48B$ ways, the decoder reads the entire protected layer without any choice of a marked subset. Its inherited column order is the original fixed order on that layer, independent of $T$. Choosing its cyclic start costs at most $m$ possibilities and recovers $T$ in its original numerical names. For any $M_B$ distinct inputs at size $B$ this gives
