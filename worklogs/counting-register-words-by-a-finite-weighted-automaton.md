@@ -44,6 +44,8 @@ $$
 $$
 At positive real $z$ the sum of the matrix powers converges exactly when every accessible and coaccessible cyclic component has spectral radius less than one. Each nonzero cyclic component has strictly increasing spectral radius because all its edges have positive weight. A first crossing exists since there are arbitrarily long accepted words and each edge is a positive monomial at $z>0$. Trimming and nonnegativity prevent cancellation at this first crossing. This proves the radius formula.
 
+The [matrix builder](register_word_transfer_matrix.py) constructs and trims this graph and sums its polynomial transitions at any specified input length. It omits the seen-label mask by default. Prepending one fixed naming pass and applying the join bound shows that this has the same radius. Its path checks include inputs that create virtual visits, and compare both uniqueness and cost against direct run decomposition. For the balanced eight-leaf tree the implemented graph has 197,893 trimmed states. A finite matrix witness for $r_T<z$ at rational $z>0$ is a diagonal entry $(M_T(z)^m)_{ii}>1$. Such a witness always exists if $\rho(M_T(z))>1$, by restricting to a maximal irreducible component and taking powers divisible by its period.
+
 ## Passing the rate to unmarked spheres
 
 For fixed $T$, different named words can give the same anonymous visit partition in at most $g!$ ways. All words of cost at most $t$ give native arrays with at most $C_0t+D_T$ columns. At any one size, the marked inverse has at most exponentially many readings per unmarked sphere, with absolute exponential base. Summing over the possible sizes costs a further polynomial in $C_0t+D_T$. On the other hand the limsup of the logarithm of the cumulative accepted count, divided by $t$, is $\log(1/r_T)$ by the radius formula (including the case $r_T=1$). Taking $t$ to infinity *before varying $T$* absorbs both $g!$ and $D_T$. Translating columns into ten tetrahedra each and absorbing the marking loss gives the displayed inequality. No uniform bound on the dimension of the finite matrix or the size of the setup is required.
@@ -64,4 +66,17 @@ Indeed at $z=e^{-a}$ the logarithm of the cost-weighted sum over length-$n$ word
 
 The prescribed initial distribution is stationary: the updated root preference is fair, and, conditional on the chosen side, updating just that child preserves the independent fair state of both subtrees by induction. Conditional on the initial bits the same entropy calculation applies, giving at least $nhH(p)$ unconditionally. Let $a_m=\mathbb E K_0(w_m)$. Stationarity and the join bound give $|a_{m+n}-a_m-a_n|\le J$. Applying subadditivity to $a_n+J$ and superadditivity to $a_n-J$ gives a common limit $\lambda=\lim a_n/n$, with $|\lambda-a_m/m|\le J/m$. Since $\mathbb E A(w_n)/n\to hp$, we have $D_h=\lambda-hp$. At rational $p$ each $a_m$ is a finite rational sum over the initial bits and the flip choices; the error estimate does not rely on a fitted distribution.
 
+In fact $D_h$ itself is rational at $p=1/h$. Retain the input letter on each machine transition before collecting parallel edges. Run the preferred bits alongside this machine and weight the finite set of initial preference assignments uniformly. On a transition reading one genuine leaf, use its source probability conditional on those bits, times $s\,u^d$, where $d$ is the increment in $K_0$ alone. Update the preferred bits at the genuine leaf only. Use all words, with no seen-label filter. The resolvent now gives a rational function
+$$
+              G_h(s,u)=\sum_{n\ge0}s^n\,\mathbb E[u^{K_0(w_n)}].
+$$
+Consequently
+$$
+              D_h=\lim_{s\uparrow1}(1-s)^2
+                      \frac{\partial G_h}{\partial u}(s,1)-hp .
+$$
+Indeed the derivative has coefficients $a_n=\lambda n+O(J)$, and $(1-s)^2\sum n s^n\to1$. All finite transition probabilities are rational. After cancellation the limit of this rational function at $s=1$ is a rational number. This gives an exact fixed-height target even when the full transition system is too large for practical symbolic elimination.
+
 As exact checks at heights one and two, every possible bookend has an empty numerical open interval. Then $K_0=A$. With initialized preferences the sum of outgoing weights from each state is $z(1+z)^h$, since every stay/flip vector specifies one leaf. Thus at these heights $r_{T_h}$ is exactly the positive root of $z(1+z)^h=1$. Initializing first runs changes only a bounded cost. For larger heights actual record changes enter the calculation.
+
+The [geometric-window calculation](preferred-child-flips-and-the-register-record-cost.md) gives an exact recursion for expected records in the original projected lists. With $p=1/h$, their total grows at least as $\sqrt h$ per genuine visit. Inserts and splits alter the comparisons in the augmented lists priced by $K_0$, so this raw estimate cannot be used as a lower bound for $D_h$.
