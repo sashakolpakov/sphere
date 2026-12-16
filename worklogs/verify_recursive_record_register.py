@@ -23,7 +23,7 @@ class Edge:
     slot:Fraction
 
 
-def compile_register(data,values,state,back,owner,marker,firings,packets,answer,comb=False):
+def compile_register(data,values,state,back,owner,marker,firings,packets,answer,comb=False,prepare=None):
     g=values[-1]
     n=len(values)-1
     stats=Counter(arrays=1)
@@ -141,7 +141,9 @@ def compile_register(data,values,state,back,owner,marker,firings,packets,answer,
                 solve(a,b,expanded[after:],rows[after:],depth+1)
     times=[Visit(key,Fraction(t)) for t,key in enumerate(values[:-1])]
     initial=[Edge(back(t)+1,t,Fraction(2*t-1,2)) for t in range(1,n)]
-    solve(0,g,times,initial,0)
+    components = [(0,g,times,initial)] if prepare is None else prepare(data,times,initial,interval,extract,stats)
+    for lo,hi,visits,edges in components:
+        solve(lo,hi,visits,edges,0)
     r,_,physical=data.permutations()
     names={s:i for i,ring in enumerate(cycles(r)) for s in ring}
     old_names={data.names[s]:names[physical[s]] for s in data.rows[0]}
