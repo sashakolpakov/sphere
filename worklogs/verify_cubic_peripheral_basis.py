@@ -196,5 +196,25 @@ def check_path_and_enrichment():
     print("Nested decorations with the same group observables:", decorated_count)
 
 
+def check_order_two_lift():
+    edge_words = peripheral_basis()
+    for size in (4, 8):
+        values = dict.fromkeys(BASIS, tuple(range(size)))
+        for label, mask in ((14, 1), (16, 3), (19, 1 if size == 4 else 5)):
+            values[label] = tuple(i ^ mask for i in range(size))
+        for group in (graph_group(values, size), full_group(values, edge_words, size)):
+            group.simplify()
+            if size == 4:
+                assert group.countGenerators() == 1 and group.abelianisation().str() == "Z_2"
+            else:
+                assert group.countGenerators() == 0
+        if size == 8:
+            for word in [*((i,) for i in BASIS), *CHECKS.values()]:
+                for orbit in cycles(arrows(word, values, size)):
+                    assert {i ^ 4 for i in orbit}.isdisjoint(orbit)
+    print("Verified order-two quotient, its passing double, and deck freeness on every return.")
+
+
 if __name__ == '__main__':
     check_path_and_enrichment()
+    check_order_two_lift()
