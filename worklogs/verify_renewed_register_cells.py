@@ -5,10 +5,11 @@ from math import factorial
 from random import Random
 
 from verify_adaptive_cycle_certificates import check_trivial_presentation, compose, inverse, length
-from verify_clock_cycle_substitution import transitive
+from verify_clock_cycle_substitution import cycles, transitive
+from verify_dyadic_dispatch import Read, runs
 from verify_one_cheap_chord_order import toggle
 from verify_register_visit_return import circle, move
-from verify_repeated_register_visits import restricted_orders
+from verify_repeated_register_visits import compile_checked_words, restricted_orders
 
 
 def recover(clock, origin, time_marks, marked_firings):
@@ -35,7 +36,34 @@ def recover(clock, origin, time_marks, marked_firings):
     return roots
 
 
-def check(visit, simplify):
+def compiled_inverse(reads, owner, words, cells, marker, firings, packets, expected):
+    data,r,f,physical,raw_cost = compile_checked_words(reads, owner, words, cells)
+    named = {site:i for i,cycle in enumerate(cycles(r)) for site in cycle}
+    clock_anchor = physical[data.rows[0][0]]
+    assert data.names[data.rows[0][0]] == marker
+    clock_names = {w for _,w,_ in packets}
+    time_marks = {named[physical[s]] for s in data.rows[0] if data.names[s] in clock_names}
+    marked = {physical[data.rows[h][0]] for h,read in enumerate(reads) if read.tag == 'B'}
+    outgoing = set()
+    marked_rows = (row for row,read in zip(data.rows,reads) if read.tag == 'B')
+    for row,(_,q) in zip(marked_rows,firings,strict=True):
+        if q is not None:
+            site, = [s for s in row if data.names[s] == q]
+            outgoing.add(physical[site])
+    records = []
+    for row in cycles(f):
+        if clock_anchor in row:
+            clock = [named[s] for s in row]
+        if marked.intersection(row):
+            qsites = outgoing.intersection(row)
+            assert len(qsites) <= 1
+            q = named[qsites.pop()] if qsites else None
+            records.append(([named[s] for s in row],q))
+    assert recover(clock,named[clock_anchor],time_marks,records) == expected
+    return raw_cost, len(r)
+
+
+def check(visit, simplify, compile_ranges=False):
     special = max(visit)+1
     visits = visit+(special,)
     d = len(visits)
@@ -60,6 +88,12 @@ def check(visit, simplify):
     assert size == 4*d+1
     time = [a for H,w,J in reversed(packets) for a in H+[w]+J]
     clock = [marker]+time
+    G = len(current)
+    cells = [tuple(D+R) for D,R in current.values()]
+    owner = {name:i for i,cell in enumerate(cells) for name in cell}
+    reads = [Read('T',tuple(cells),[],clock)]
+    reverse_reads = []
+    previous, previous_suffix = G-1, []
     start = circle(clock+rotor,size)
     forward,back = [start],[]
     rows,firings = [],[]
@@ -78,6 +112,18 @@ def check(visit, simplify):
         busy,end = move(full,B,J+R+[w],D[0])
         alternate = toggle(end,[(inverse(full)[w],R[-1])])
         V = U+J+R
+        if compile_ranges:
+            state = tuple(cells)
+            assert state[block] == tuple(D+R)
+            others = [(block+j)%G for j in range(1,G)]
+            prefix = [(previous+j)%G for j in range(1,1+(block-previous-1)%G)]
+            reads.extend([Read('A',state,[list(range(G))],[]),Read('B',state,[],B)])
+            # Cyclically move the partial preceding cell from the start of L to its end.
+            reverse_reads.append([Read('V',state,runs(others),J+R),
+                                  Read('L',state,runs(prefix),D+previous_suffix)])
+            cells[block] = tuple(J+H)
+            owner.update({name:block for name in J+H})
+            previous, previous_suffix = block, H
         assert all(alternate[x] == y for x,y in zip(V,V[1:]+V[:1]))
         separate,undo = move(full,L,L,R[0])
         assert undo == forward[-1]
@@ -109,17 +155,26 @@ def check(visit, simplify):
     answer = recover(rename(clock),labels[marker],{labels[w] for _,w,_ in packets},records)
     source = {}
     assert answer == [source.setdefault(block,t) for t,block in enumerate(visits)]
-    if simplify:
+    if simplify or compile_ranges:
         words = [clock] + [w for A,B,_,_ in rows for w in (A,B)]
         words += [w for _,_,V,L in reversed(rows) for w in (V,L)]
+    if simplify:
         check_trivial_presentation(size,words)
+    if compile_ranges:
+        for pair in reversed(reverse_reads):
+            reads.extend(pair)
+        return compiled_inverse(reads,owner,words,G,marker,firings,packets,answer)
 
 
 if __name__ == '__main__':
     for g,b in [(1,1),(1,2),(2,2),(2,3),(3,2),(3,3),(4,2)]:
         checks = 0
         for visits in restricted_orders(g,b):
-            check(visits,simplify=g*b<=6)
+            check(visits,simplify=g*b<=6,compile_ranges=g*b<=6 or (g,b)==(4,2))
             checks += 1
         assert checks==factorial(g*b)//(factorial(b)**g*factorial(g))
         print(g,b,checks)
+    for g,b in [(4,4),(8,4),(16,4)]:
+        visit = tuple(range(g))*b
+        raw,compiled = check(visit,simplify=False,compile_ranges=True)
+        print(g,b,'round-robin raw',raw,'compiled',compiled)

@@ -64,8 +64,8 @@ def renamed_inverse(clock, marker, packets, firing, expected):
     assert decode(row(clock), markers, rows) == expected
 
 
-def check_compiled(reads, owner, expected_words, clock, marker, packets, expected):
-    """Verify the physical macro rows, their rotations and the protected readout."""
+def compile_checked_words(reads, owner, expected_words, cell_count):
+    """Rebuild the raw physical words, compile their ranges and verify every definition."""
     def cyclically_equal(a, b):
         if len(a) != len(b):
             return False
@@ -76,7 +76,7 @@ def check_compiled(reads, owner, expected_words, clock, marker, packets, expecte
     raw = [[data.names[s] for s in row] for row in data.rows]
     assert all(cyclically_equal(a, b) for a, b in zip(raw, expected_words, strict=True))
     data.permutations()
-    compile_nodes(data, reads, 0, len(packets), owner)
+    compile_nodes(data, reads, 0, cell_count, owner)
     r, f, physical = data.permutations()
     expansions = {name: [name] for row in raw for name in row}
     for i, (names, new, helper) in enumerate(data.definitions):
@@ -86,7 +86,13 @@ def check_compiled(reads, owner, expected_words, clock, marker, packets, expecte
         expansions[new] = [name for x in names for name in expansions[x]]
     for i, row in enumerate(raw):
         assert row == [name for s in data.rows[i] for name in expansions[data.names[s]]]
+    assert len(r) == sum(len(row) for row in data.rows)
+    return data, r, f, physical, sum(map(len, raw))
 
+
+def check_compiled(reads, owner, expected_words, clock, marker, packets, expected):
+    """Verify the anonymous inverse from the compiled rotations and protected rows."""
+    data, r, f, physical, raw_cost = compile_checked_words(reads, owner, expected_words, len(packets))
     poles = {s: k for k, cycle in enumerate(cycles(r)) for s in cycle}
     rows = cycles(f)
     clock_sites = [physical[s] for s in data.rows[0]]
@@ -97,8 +103,7 @@ def check_compiled(reads, owner, expected_words, clock, marker, packets, expecte
     marked = {physical[data.rows[h][0]] for h,read in enumerate(reads) if read.tag=='B'}
     firing = [[poles[s] for s in row] for row in rows if marked.intersection(row)]
     assert decode([poles[s] for s in clock_row], packet_mask, firing) == expected
-    assert len(r) == sum(len(row) for row in data.rows)
-    return sum(map(len, raw)), len(r)
+    return raw_cost, len(r)
 
 
 def check(visit, simplify=True, compile_ranges=False):
