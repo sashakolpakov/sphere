@@ -46,6 +46,12 @@ Thus equivalence of the doubled actions is exactly simultaneous conjugacy of the
 \]
 There are at most 24 propagated colour assignments and two shores on an unmarked result. Conversely the recoverable prime encoding gives \(S_n\le\sum_{(R,V)} L/D\), summed over the partition-and-distinguished-part templates, of which there are \(e^{O(\sqrt n)}\). Thus unbounded \(p^{-1}\log(L/D)\) on these templates suffices and is necessary for unbounded sphere entropy. Before the sphere test, the [prime-template count](one-free-permutation-in-prime-block-sphere-actions.md#the-pool-before-the-sphere-test) gives at least \((1-O(1/p))p!/D\) classes mapping onto the full wreath product. Surjectivity is settled at this stage.
 
+For a quantitative thin-margin target, let \(\delta_p\) be the fraction of transitive candidate classes that pass. The number of candidates on each such template has logarithm at least \(\tfrac12 p\log p-O(p)\), using the uniform bound on \(D\) in the prime-template count. Thus
+\[
+          \log S_{4p}\ \ge\ \tfrac12 p\log p+\log\delta_p-O(p).
+\]
+For instance the survival estimate \(\delta_p\ge p^{-p/2}\exp(p\log^*p)\) on an unbounded sequence of templates would give \(\log S_{4p}\ge p\log^*p-O(p)\). The transfer proves the inequality; the stated survival estimate is a sufficient target.
+
 The test can be written entirely on the original \(p\) sheet indices. First check the spherical Euler equality in each orbit of \(\langle V,T^{-1}\rangle\) and of \(\langle V,T^{-1}R\rangle\). Make the bipartite incidence graph with those components as vertices and an edge \(d_j\) for the \(V\)-cycle containing \(j\), with a common orientation. Contract any spanning tree of it. For each fixed cycle of \(R\) impose
 \[
                           \prod_{j\text{ around the cycle}}
