@@ -20,7 +20,9 @@ $$
                  (g-1)!\prod_v d_v.
 $$
 
-Indeed the abstract tree must have degrees $d_v$. Its Prüfer sequence contains $d_v-1$ copies of $v$, giving $(g-1)!/\prod_v(d_v-1)!$ choices. At each vertex its incident edges are bijected to the actual free sites in $d_v!$ ways. The completed matching determines the tree and those bijections. For instance, take $g$ disjoint three-site intervals with a chord on the outside sites of each. The $g$ inner cycles have one free site each and the outside cycle has $g$. This gives exactly $g!$ completions, with no division by the number of histories. A bounded-degree version uses nested chords so that the cycles of $X$ form a path under $A$. Place one free site at each terminal cycle and two at each internal cycle, by inserting sites in the corresponding gaps of the initial circle. The second tree is then a Hamiltonian path with the same prescribed ends, with $2^{g-1}(g-1)!$ possible site matchings.
+Indeed the abstract tree must have degrees $d_v$. Its Prüfer sequence contains $d_v-1$ copies of $v$, giving $(g-1)!/\prod_v(d_v-1)!$ choices. At each vertex its incident edges are bijected to the actual free sites in $d_v!$ ways. The completed matching determines the tree and those bijections. [Prüfer degree formula](https://cadmo.ethz.ch/education/lectures/FS13/graph_algo/solution2.pdf#page=3)
+
+For instance, take $g$ disjoint three-site intervals with a chord on the outside sites of each. The $g$ inner cycles have one free site each and the outside cycle has $g$. This gives exactly $g!$ completions, with no division by the number of histories. A bounded-degree version uses nested chords so that the cycles of $X$ form a path under $A$. Place one free site at each terminal cycle and two at each internal cycle, by inserting sites in the corresponding gaps of the initial circle. The second tree is then a Hamiltonian path with the same prescribed ends, with $2^{g-1}(g-1)!$ possible site matchings.
 
 Use the first order $A$ then $B$. All its words follow from the single midpoint $X$ by undoing splits on one side and doing joins on the other. These words force every $A$-difference. At each split a daughter contains one end of the new chord and every previously toggled difference has already vanished. In the presence of the protected starting word, any one midpoint cycle can be omitted. Its sister subtrees in the split history follow from their leaves, and the known parent and the sister word imply the missing daughter at each fork. This argument works after the [site-tree projection](projecting-chord-relations-along-a-spanning-tree-of-pins.md) as well.
 
@@ -53,3 +55,33 @@ For a given input and $U$ this computes the cheapest cost in the stated class by
 For the $g!$ example, obtaining second-arm weight $o(g\log g)$ on $\exp(\Omega(g\log g))$ of the actual completions would give the requested sphere bound by the [unmarked inverse](projecting-chord-relations-along-a-spanning-tree-of-pins.md). The tree inventory and the first-arm estimate are unconditional. They do not give that estimate on the second arm.
 
 The [checker](verify_one_cheap_chord_order.py) performs signed free-group eliminations for every prescribed order on the one-face perfect matchings through eight sites. It also compares the midpoint sum with a separate lifetime-graph calculation on 533 projected exchange paths and site-tree choices, including batches of up to three exchanges.
+
+## Counting the words when different executions have the same endpoint
+
+Here is a second way to use the cheap first arm. Work directly on $m$ names after projection. Fix a numbered full circle $P$ and a permutation $X$ reached from it by splits only. Put $k=m-c(X)$. Starting at $P$, perform $k$ block moves. Each cuts a nonempty proper contiguous interval $L_i$ from the current circle and reinserts it into the complementary circle at any gap, allowing any cyclic rotation of the cut interval. The first transposition splits the two circles, exposing $L_i$ as a positive relator, and the second joins them. This includes leaving the order unchanged by undoing the cut.
+
+Write $Q$ for the resulting full circle. Suppose $X$ can be joined to $Q$ by joins only. This can be tested by $|X^{-1}Q|=c(X)-1$. Suppose also that the actual group on the $m$ names with relators $W(X),W(L_1),\ldots,W(L_k)$ is trivial. Then the construction gives a sphere at
+
+$$
+                    B=2m+\sum_{i=1}^k |L_i|,\qquad N=10B.
+$$
+
+Use the block moves on one arm and the path $P\longrightarrow X\longrightarrow Q$ on the other. The resulting closed schedule has $2k+2(c(X)-1)=2(m-1)$ transpositions. Its transpositions automatically generate a transitive subgroup. Indeed, let $[i]$ be the component of $i$ under all switches and give each component any integer value $t_{[i]}$. At every snapshot $PV$ the assignment
+
+$$
+                       a_i\longmapsto t_{[i]}-t_{[P^{-1}i]}
+$$
+
+sums to zero around every cycle since $[V(i)]=[i]$. If there were two components, some edge of the full $P$-circle would cross between them. Choosing the potentials to differ there would give a nonzero homomorphism to $\mathbb Z$, contradicting triviality. This verifies the hypotheses of the [native selective realization](realizing-selected-permutation-cycles-in-the-six-word-action.md) even when $P^{-1}Q$ has several cycles.
+
+Keep the full $P$ and $X$ layers and the cut words only. Each marked layer meets each name once; an origin on $P$ numbers all the names. The remaining relator cycles recover the **multiset of cut words in these names**, up to cyclic shifts within each word. No order of execution is assumed recoverable. If the same word occurs twice, its two occurrences contribute the same multiset entry with multiplicity two. For $M_B$ distinct word multisets at size $B$ this gives
+
+$$
+                       S_{10B}\ge \frac{M_B}{48Bm\,3^B}.
+$$
+
+Here the masks select $P$ and $X$ in a numbered native pair. The endpoint $Q$ is used only to close the schedule; it may be shared by every counted input.
+
+For example take $X$ to consist of one singleton and $k$ bigons $(x_j,y_j)$, so $m=2k+1$. On imposing $W(X)$ the singleton dies and $y_j=x_j^{-1}$. A positive cut word containing exactly one end of pair $j$, and otherwise just complete consecutive bigons (in either orientation) and possibly the singleton, imposes $x_j=1$. If each pair serves once in this role, triviality is automatic in the full group. The unique unmatched pair identifies the row, so the other pairs it visits are recorded even without marking $Q$. Many executions giving different row assignments would therefore count separately. To obtain a superexponential bound this way, the final $Q$ must pass the join test for sufficiently many distinct assignments with logarithmic count dominating $m+\sum_i|L_i|$. Free insertion positions by themselves do not establish this.
+
+The distinction between counting endpoints and counting rows already occurs for all $k$ at $Q=P$. Start with the bigons consecutive around $P$. At step $j$ cut either $x_j$ or $y_j$ as a singleton, then reinsert it in the same gap. This gives $2^k$ different numbered row multisets at identical cost and the very same endpoint, and $P^{-1}Q$ is the identity. This count illustrates the decoder; its rate alone is exponential.
