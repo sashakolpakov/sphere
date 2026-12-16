@@ -41,4 +41,17 @@ Mark $h$, the $w$ sites in $T$, and the firing words. Mark the outgoing $q_t$ in
 
 Every $A_t,V_t,L_t$ consists of a bounded number of complete-cell intervals and bounded-length fragments from at most two cells. The $B_t$ have length at most five and are preserved. The clock is protected and has length $O(d)$. All incarnations of each cell are disjoint from the names of other cells. Every cell has bounded word length and changes once per firing on each arm. The [aligned range construction](retaining-aligned-range-products-in-the-permutation-dispatch.md) on the $G$ cells consequently gives $O(d\log(2g))$ columns. The complete replacement of names and the two distinct cuts provide additional structure for compression; the stated bound on its own does not prove a divergent sphere-count rate.
 
+## The setup may depend arbitrarily on the number of blocks
+
+Put $n=gb$. For fixed $g$, the logarithm of the anonymous inventory divided by $n$ tends to $\log g$ as $b$ grows. Indeed, among words of length $n$ on $g$ symbols, the uniform count vector maximizes the multinomial coefficient. There are at most $(n+1)^g$ count vectors, so its coefficient lies between $g^n/(n+1)^g$ and $g^n$. Forgetting the names divides it by $g!$.
+
+This gives an amortized sufficient condition with **no upper bound on the one-time setup** $F(g)$. Suppose a realization preserving this readout used at most $F(g)+n h(g)$ columns for all these inputs at arbitrarily large $b$ for each of an unbounded sequence of $g$. Assume the marking alphabet has fixed size independent of $g$ and the same polynomial reading multiplicity applies. Pigeonholing on the integer column count loses at most a factor $1+\lfloor F(g)+n h(g)\rfloor$. The marker and inverse loss at the chosen size $B$ is at most $\exp(C B+O(\log B))$ for an absolute $C$. Letting $b$ grow **first**, with $g$ fixed, yields
+
+$$
+  \limsup_{N\to\infty}\frac{\log S_N}{N}
+      \ \ge\ \frac1{10}\left(\frac{\log g}{h(g)}-C\right).
+$$
+
+Here $B$ tends to infinity on the selected sequence since the marked clock retains the distinct firing times. Thus it would suffice to save any unbounded factor in the per-visit $O(\log g)$ charge for unbounded $g$, even with an arbitrarily expensive dictionary prepared once for each $g$. The proved range substitution pays $O(\log g)$ per visit.
+
 The [permutation and inverse check](verify_renewed_register_cells.py) implements both return splits, tests each transposition and the closed schedule, and reads the partition from randomly renamed and rotated clocks and shuffled firing words. It includes immediate revisits and checks signed Tietze reduction directly when $gb\leq6$.
