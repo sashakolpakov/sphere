@@ -11,7 +11,7 @@ def partitions(n, word=(), k=0):
             yield from partitions(n, word+(i,), max(i+1, k))
 
 
-def check(word, order, reset=False, extra=False, pair_test=False, parking=False):
+def check(word, order, reset=False, extra=False, pair_test=False, parking=False, staged=False):
     order = tuple(order)
     n = len(word)
     times = {i: [t for t, b in enumerate(word) if i == b] for i in order}
@@ -87,9 +87,14 @@ def check(word, order, reset=False, extra=False, pair_test=False, parking=False)
     pinned = set()
     ranked_rows = []
     parked = set()
+    paused = set()
     if parking:
         assert extra and pair_test
         assert all(word[v] < word[v+1] for v in range(n//2,n,2))
+    def at_slot(t, restored):
+        if t in paused:
+            return [f"s{word[t]}", tail[t]]
+        return old[t] if restored else new[t]
     def live_guards(t):
         return [delta[t]] if t in parked else guards(t)
     def pin(t):
@@ -103,9 +108,13 @@ def check(word, order, reset=False, extra=False, pair_test=False, parking=False)
         if parking and hist[0] in parked:
             parked.remove(hist[0])
             sw((delta[hist[0]], f[hist[0]]))
-        sw(back[hist[0]][0])
+        if hist[0] not in paused:
+            sw(back[hist[0]][0])
         for index,v in enumerate(hist):
-            sw(back[v][1])
+            if v in paused:
+                paused.remove(v)
+            else:
+                sw(back[v][1])
             row(firing[v])
             sw(back[v][2])
             if index+1 < len(hist):
@@ -113,22 +122,23 @@ def check(word, order, reset=False, extra=False, pair_test=False, parking=False)
                 sw(back[u][0])
                 gap = new[u]+[g[u]]
                 for t in range(u+1,v):
-                    gap.extend([*live_guards(t),*(old[t] if word[t] in done else new[t]),g[t]])
+                    gap.extend([*live_guards(t),*at_slot(t, word[t] in done),g[t]])
                 row(gap+guards(v)+old[v]+[f"q{u}"])
                 outer = [f[u], f"y{u}", f"s{bank}", f"x{u}", g[v]]
                 for t in range(v+1, n):
                     restored = word[t] in done or word[t] == bank
-                    outer.extend([*live_guards(t), *(old[t] if restored else new[t]), g[t]])
+                    outer.extend([*live_guards(t), *at_slot(t, restored), g[t]])
                 outer.append("h")
                 for t in range(u):
-                    outer.extend([*live_guards(t), *(old[t] if word[t] in done else new[t]), g[t]])
+                    outer.extend([*live_guards(t), *at_slot(t, word[t] in done), g[t]])
                 if extra:
                     outer.append(delta[u])
                 row(outer)
                 if pair_test:
                     half = n//2
                     is_left = (v-half)%2 == 0
-                    marked = f[v+1] if is_left else f[v]
+                    address = v+1 if is_left else v
+                    marked = f"w{address}" if staged else f[address]
                     literal = outer if is_left else gap+guards(v)+old[v]+[f"q{u}"]
                     sentinel = "h" if is_left else g[half-1]
                     assert marked in literal and sentinel in literal
@@ -146,6 +156,12 @@ def check(word, order, reset=False, extra=False, pair_test=False, parking=False)
             row([f[target]])
             parked.add(target)
             pinned.add(target)
+        if staged and hist[0]%2 == 0:
+            target = hist[0]+1
+            sw(back[target][0])
+            sw(back[target][1])
+            row(firing[target])
+            paused.add(target)
         done.add(bank)
     if pair_test:
         # Strip all name/time labels except the two anchor orders, their
@@ -157,7 +173,7 @@ def check(word, order, reset=False, extra=False, pair_test=False, parking=False)
         recovered = {frozenset([t,targets[guard]]) for t,((left,_),guard) in enumerate(zip(ranked_rows,read)) if left}
         expected = {frozenset([word[t],word[t+1]]) for t in range(n//2,n,2)}
         assert recovered == expected
-    assert not parked
+    assert not parked and not paused
     assert orig == perm
     assert count == 2*(len(perm)-1) == 2*((6+int(extra))*n+len(order))
     stack, seen = ["h"], {"h"}
@@ -192,4 +208,5 @@ if __name__ == "__main__":
             pairs += 1
             if all(end[t]<end[t+1] for t in range(0,k,2)):
                 check(tuple(range(k))+end,range(k),True,True,True,True)
+                check(tuple(range(k))+end,range(k),True,True,True,False,True)
     print(f"Verified {count} closed switch schedules and {pairs} paired terminal orders.")
