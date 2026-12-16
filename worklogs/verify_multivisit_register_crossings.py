@@ -9,7 +9,7 @@ from verify_renewed_register_cells import check, recover, restricted_orders
 from verify_swapped_register_arms import erase_earlier
 
 
-def verify(reads, owner, words, group_count, marker, firings, packets, answer, split, recursive=None):
+def verify(reads, owner, words, group_count, marker, firings, packets, answer, split, recursive=None, share_records=False):
     n = len(firings)
     front_count = 1 + 2*n
     def back(t):
@@ -54,6 +54,7 @@ def verify(reads, owner, words, group_count, marker, firings, packets, answer, s
     crossings = [t for t in range(1,n) if (visits[t-1]<split)!=(visits[t]<split)]
     stats = Counter(arrays=1,crossings=len(crossings))
     tail_mass = 0
+    bookends = []
     for earlier,later in zip(crossings[-2::-1],crossings[:0:-1]):
         run = visits[earlier:later]
         p,q = visits[earlier-1],visits[later]
@@ -77,17 +78,47 @@ def verify(reads, owner, words, group_count, marker, firings, packets, answer, s
             assert len(names)-len(expected)<=13
             # Materialize child intervals separately. A fresh defining row
             # takes the original physical position in every old name rotation.
-            for span in spans:
+            for side,span in enumerate(spans):
                 piece = [x for i in span for x in state(time)[i]]
                 if piece:
                     sites = align(data,idx,piece)
                     data.replace([(idx,sites)])
                     assert [data.names[s] for s in data.rows[-2][:-1]]==piece
+                    if share_records and side==int(right_run):
+                        bookends.append((earlier,later,time,right_run,len(data.rows)-2))
         stats['exchanges'] += 1
         stats['multiple'] += len(run)>1
         stats['nonempty_common'] += bool(common)
         stats['both_ends_extremal'] += run[0]==run[-1]==extremum
         tail_mass += abs(run[0]-extremum)+abs(run[-1]-extremum)
+    if share_records:
+        for earlier,later,time,right_run,tail_row in bookends:
+            forward=time==earlier
+            run_times=range(earlier,later) if forward else range(later-1,earlier-1,-1)
+            record=visits[run_times[0]]
+            residual=len(data.rows[tail_row])-1
+            record_count=0
+            for t in run_times[1:]:
+                value=visits[t]
+                if value>=record if right_run else value<=record:
+                    continue
+                record_count+=1
+                lo,hi=sorted((record,value))
+                edge_time=t if forward else t+1
+                hit=back(edge_time)+1
+                chunk=[x for i in range(lo+1,hi) for x in state(time)[i]]
+                assert chunk==[x for i in range(lo+1,hi) for x in state(edge_time)[i]]
+                if chunk:
+                    tail_sites=align(data,tail_row,chunk)
+                    hit_sites=align(data,hit,chunk)
+                    copies=[(hit,hit_sites),(tail_row,tail_sites)]
+                    data.replace(copies if forward else copies[::-1])
+                    residual-=len(chunk)
+                    stats['shared_chunks']+=1
+                    stats['shared_literal_sites']+=len(chunk)
+                record=value
+            assert residual<=3*max(0,record_count-1)
+            stats['bookend_records']+=record_count
     r, f, physical = data.permutations()
     names = {site:i for i,cycle in enumerate(cycles(r)) for site in cycle}
     clock = [names[physical[s]] for s in data.rows[0]]
@@ -97,7 +128,7 @@ def verify(reads, owner, words, group_count, marker, firings, packets, answer, s
     assert recover(clock,old_names[marker],{old_names[w] for _,w,_ in packets},records)==answer
     variation = lambda sequence:sum(abs(i-j) for i,j in zip(sequence,sequence[1:]))
     projected = sum(variation([a for a in visits if (a<split)==left_side]) for left_side in (False,True))
-    assert len(f)<=100*n+10*group_count+3*(projected+tail_mass)
+    assert len(f)<=100*n+10*group_count+3*(projected+(0 if share_records else tail_mass))
     return stats
 
 
