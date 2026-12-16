@@ -98,6 +98,37 @@ def peels(words, chord_count):
         killed.update(new)
 
 
+def binary_basis(rows):
+    pivots = {}
+    for row in rows:
+        while row:
+            i = row.bit_length() - 1
+            if i not in pivots:
+                pivots[i] = row
+                break
+            row ^= pivots[i]
+    return list(pivots.values())
+
+
+def state_basis(n, pairs, mask):
+    sites = [i for i in range(len(pairs)) if mask & (1 << i)]
+    words = chord_words(n, [pairs[i] for i in sites])
+    rows = []
+    for word in words:
+        row = 0
+        for x in word:
+            row ^= 1 << sites[abs(x) - 1]
+        rows.append(row)
+    basis = binary_basis(rows)
+    crossing_rows = []
+    for i in sites:
+        neighbours = sum(1 << j for j in sites if not noncrossing([pairs[i], pairs[j]]))
+        crossing_rows.append(neighbours)
+        assert all((neighbours & v).bit_count() % 2 == 0 for v in basis)
+    assert len(basis) + len(binary_basis(crossing_rows)) == len(sites)
+    return basis
+
+
 def check_folds(d):
     n = len(d)
     # For pi the full forward cycle, a=D. Paired ends induce one tree.
@@ -132,12 +163,21 @@ def main():
             for d in diagrams:
                 check_folds(d)
                 pairs = [(i, j) for i, j in enumerate(d) if i < j]
+                bases = []
                 for mask in range(1 << k):
                     chosen = [p for j, p in enumerate(pairs) if mask & (1 << j)]
                     words = chord_words(n, chosen)
                     assert sum(map(len, words)) == 2 * len(chosen)
                     if noncrossing(chosen):
                         assert peels(words, len(chosen))
+                    bases.append(state_basis(n, pairs, mask))
+                for red in range(1 << k):
+                    blue = (1 << k) - 1 - red
+                    full = len(binary_basis(bases[red] + bases[blue] + bases[-1])) == k
+                    assert full == all(
+                        noncrossing([p for j, p in enumerate(pairs) if mask & (1 << j)])
+                        for mask in (red, blue)
+                    )
         print(k, len(diagrams))
 
 
