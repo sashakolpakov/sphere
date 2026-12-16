@@ -90,12 +90,38 @@ def check(perm, masks):
         remaining.append(word)
     residual_rank = len(outer) + len(set(p12)) - len(set(p1)) - len(set(p2)) + 1
     assert len(binary_basis(remaining)) == residual_rank
-    return True
+    j_edges = [((2, c), (kind, h)) for c, kind, h in incidence]
+    j_edges.extend(((2, p12[edges[j][0]]), (2, p12[edges[j][1]])) for j in outer)
+    uses = [sum(bool(three & (1 << j) and routes[j] & (1 << e)) for j in range(k))
+            for e in range(len(j_edges))]
+    roots = {v: v for edge in j_edges for v in edge}
+
+    def root(x):
+        while x != roots[x]:
+            x = roots[x]
+        return x
+
+    cotree = []
+    for e in sorted(range(len(j_edges)), key=uses.__getitem__, reverse=True):
+        a, b = map(root, j_edges[e])
+        if a == b:
+            if uses[e] >= 2:
+                return 1
+            cotree.append(e)
+        else:
+            roots[a] = b
+    active = set(cotree)
+    while active:
+        leaves = [{e for e in active if word & (1 << e)} for word in remaining]
+        singles = {next(iter(s)) for s in leaves if len(s) == 1}
+        assert singles
+        active -= singles
+    return 2
 
 
 def main():
     rng = Random(20261216)
-    total = full = many = 0
+    total = full = many = forests = 0
     for m in (3, 5, 7, 9, 13):
         k = m // 2
         perms = permutations(range(m)) if m <= 5 else (
@@ -108,10 +134,13 @@ def main():
                 if one & two & ~three:
                     continue
                 total += 1
-                if check(perm, (one, two, three)):
+                result = check(perm, (one, two, three))
+                if result:
                     full += 1
                     many += len(cycles(perm)) > 1
-    print(f"{total} cases, {full} connected full-rank cases, {many} with multiple base circuits")
+                    forests += result == 2
+    print(f"{total} cases, {full} connected full-rank cases, {many} with multiple base circuits,"
+          f" {forests} two-forest certificates")
 
 
 if __name__ == "__main__":
