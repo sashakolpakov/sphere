@@ -6,7 +6,7 @@ from verify_dyadic_dispatch import Array, Read
 from verify_guarded_one_lap_returns import erase_copy
 
 
-def check(lap):
+def check(lap, inspect=None):
     m = len(lap)
     assert m % 2 == 0 and set(lap) == set(range(m))
     n = 2*m
@@ -204,6 +204,8 @@ def check(lap):
         q = values(('Q',i))
         assert all(x not in guards or x in keep for x in q)
         assert ('h' if (v-m)%2==0 else g[m-1]) in q
+    if inspect is not None:
+        inspect(data, rows, slots, park_ranges, f, delta, g)
     return count, erased_guards
 
 
