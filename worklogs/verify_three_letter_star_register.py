@@ -82,11 +82,68 @@ def check(order, use_alternate):
     assert len({root(v) for v in base}) == 1
 
 
+def check_two_clocks(order, alternating):
+    m = len(order)
+    z, q = ("z", 0), ("q", 0)
+    a = [("a", i) for i in range(1, m + 1)]
+    x = [z] + [("b", i) for i in range(1, m + 1)]
+    y = [q] + [("y", i) for i in range(1, m + 1)]
+    p = rotate([z, *(t for i in range(1, m + 1) for t in (a[i-1], y[i], x[i])), q])
+    initial = p.copy()
+    steps = 2*(m + 2)  # singleton excursions
+    reads = []
+    def swap(i, j):
+        nonlocal steps
+        p[i], p[j] = p[j], p[i]
+        steps += 1
+
+    last = 0
+    for i in order:
+        if last:
+            swap(z, x[i-1])
+        swap(y[last], y[i])
+        assert p[z] == a[i-1] and p[a[i-1]] == y[i] and p[y[i]] == z
+        reads.append(i)
+        last = i
+    assert tuple(reads) == order
+    swap(y[0], y[last])
+    u = rotate(list(order))
+    v = u.copy()
+    h = list(range(1, m + 1))
+
+    def check_rows():
+        vinv = {v[i]: i for i in h}
+        for i in h:
+            j = p[x[i]]
+            while j not in x[1:]:
+                j = p[j]
+            assert j == x[u[vinv[i % m + 1]]]
+    check_rows()
+    events = [(side, i) for i in h for side in (0, 1)]
+    if not alternating:
+        events = sorted(events, reverse=True)
+    for side, i in events:
+        cur = (u,v)[side]
+        if cur[i] == i:
+            continue
+        j = next(j for j in h if cur[j] == i)
+        if side == 0:
+            swap(y[i], y[j])
+        else:
+            # Inverting a right swap interchanges the two current image
+            # names as sources. Conjugation by C moves each to its predecessor.
+            swap(x[cur[i]-1], x[cur[j]-1])
+        cur[i], cur[j] = cur[j], cur[i]
+        check_rows()
+    assert p == initial and steps == 2*(3*m+1)
+
+
 if __name__ == "__main__":
     total = 0
     for m in range(2, 8):
         for suffix in permutations(range(1, m)):
             for alternate in (False, True):
                 check((0, *suffix), alternate)
-                total += 1
+                check_two_clocks(tuple(i + 1 for i in (0, *suffix)), alternate)
+                total += 2
     print(f"Verified {total} physical hub walks.")
