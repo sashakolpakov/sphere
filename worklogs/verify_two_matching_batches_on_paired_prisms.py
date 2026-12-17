@@ -139,16 +139,23 @@ def port_chart(mu):
     return f, q, words, paths
 
 
-def verify(pi):
+def first_matching(pi):
     h = len(pi)
-    assert all(pi[pi[i]] == i for i in range(h))
-    mu = [b for t in pi for b in (2*t+1, 2*t)]
+    previous = inverse(pi)
+    mu = [b for i in range(h) for b in (2*pi[i]+1, 2*previous[i])]
     f, q, words, paths = port_chart(mu)
     first = [(*paths['A', 2*i], *(q[x] for x in reversed(paths['B', mu[2*i]])))
              for i in range(h)]
     f, q, words, history = cap_batch(f, q, words, first)
     words = replace(words, {2*mu[b]+2: -(2*b+2) for b in range(0, 2*h, 2)})
     verify_flat(f, q, words)
+    return f, q, words, paths, history
+
+
+def verify(pi):
+    h = len(pi)
+    assert all(pi[pi[i]] == i for i in range(h))
+    f, q, words, paths, history = first_matching(pi)
     copies = defaultdict(list)
     for x, old in enumerate(history):
         copies[old].append(x)
