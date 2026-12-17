@@ -49,6 +49,52 @@ def cyclic_eq(xs, ys):
     return len(xs) == len(ys) and any(xs == ys[k:] + ys[:k] for k in range(len(ys)))
 
 
+def check_rotation(rows):
+    """Euler test on the actual column permutations after the erasures."""
+    poles = {}
+    relators = []
+    size = 0
+    for row in rows:
+        if not row:
+            continue
+        relators.append(list(range(size, size + len(row))))
+        for variable_name in row:
+            poles.setdefault(variable_name, []).append(size)
+            size += 1
+    r = rotation(poles.values())
+    f = rotation(relators)
+    fi = {j:i for i,j in f.items()}
+    ri = {j:i for i,j in r.items()}
+    s = {i:fi[r[f[i]]] for i in f}
+    faces = {i:ri[s[i]] for i in f}
+    comp = Components(size)
+    for i in f:
+        comp.join(i,r[i])
+        comp.join(i,s[i])
+    components = len({comp.root(i) for i in f})
+    assert 2*len(poles) + len(list(cycles(faces))) == size + 2*components
+
+
+def shortened_rows(records, use_y):
+    for kind,row in records:
+        if kind in ('pin','bigon'):
+            yield row
+            continue
+        keep = []
+        for k,(role,j) in enumerate(row):
+            if (role == 'a' and j != 0) or (role == 'y' and not use_y):
+                continue
+            if role in ('x','d'):
+                if kind == 'heavy' or (use_y and kind == 'clock'):
+                    continue
+                if use_y and kind == 'light':
+                    neighbour = row[(k + (1 if role == 'd' else -1)) % len(row)]
+                    if neighbour == ('x' if role == 'd' else 'd', j):
+                        continue
+            keep.append((role,j))
+        yield keep
+
+
 def check(order):
     n = len(order)
     # A negative name -j is the guard between variables j and j+1 in C.
@@ -107,6 +153,7 @@ def check(order):
         return out, paid
 
     b = physical()
+    records = [('clock',row) for row in cycles(b)]
     for j in a_order[1:]:
         a = ('a', j)
         pred = next(x for x in b if b[x] == a)
@@ -115,23 +162,28 @@ def check(order):
         switched = b.copy()
         switched[pred], switched[a] = switched[a], switched[pred]
         assert switched[a] == a
+        records.append(('pin',[a]))
     for j in range(1, n+1):
         change(variable(j,'H1'))
         assert cyclic_eq(row_at(('x',j)), [('x',j),('d',j)])
+        records.append(('bigon',row_at(('x',j))))
         change(variable(j,'H2'))
     change(variable(1,'H3'))
     early_y = 0
     for j in range(1, n):
         change(variable(j+1,'H3'))
         daughter = row_at(('c',j+1))
+        records.append(('heavy',daughter))
         early_y += sum(role == 'y' and i < j for role,i in daughter)
         heavy, _ = short_row(daughter, 'xd', False)
         assert cyclic_eq(heavy, [('c',-j),('c',j+1)])
         change(variable(j,'T'))
     change(guard(0,True))
     assert short_row(row_at(('c',0)), 'xd', False)[0] == [('c',0)]
+    records.append(('heavy',row_at(('c',0))))
     change(variable(n,'T'))
     t = physical()
+    records.extend(('clock',row) for row in cycles(t))
     assert len(list(cycles(b))) == 2 and len(list(cycles(t))) == 1
     x_orders = lambda p: [[j for role,j in row if role == 'x'] for row in cycles(p)]
     assert any(cyclic_eq(seq,list(order)) for seq in x_orders(b))
@@ -144,10 +196,12 @@ def check(order):
     for j in range(1, n+1):
         change(variable(j,'L1'))
         assert row_at(('y',j)) == [('y',j)]
+        records.append(('pin',[('y',j)]))
     total_paid = 0
     for left,right in zip(c_order, c_order[1:]):
         change(variable(right,'L2') if right > 0 else guard(right,True))
         reduced, paid = short_row(row_at(('c',right)), 'dx', True)
+        records.append(('light',row_at(('c',right))))
         expected = [('c',right)]
         if right > 0:
             expected.append(('x',right))
@@ -170,6 +224,9 @@ def check(order):
             insertion_sum += p < j
             p = previous[p]
     assert insertion_sum == total_paid == early_y
+    check_rotation(row for _,row in records)
+    check_rotation(shortened_rows(records, use_y=False))
+    check_rotation(shortened_rows(records, use_y=True))
     return total_paid
 
 
