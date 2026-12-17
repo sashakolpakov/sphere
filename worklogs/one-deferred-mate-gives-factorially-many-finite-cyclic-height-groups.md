@@ -47,3 +47,18 @@ The long prefix in the daughter containing \(u\) has an explicit middle word. Wr
 In fact the mate factor at \(MH_0z\) is \(x_{H_0z}^{-1}F_z^{-1}x_z\), so the whole reversed mate portion telescopes from \(Mj\) through \(MH_0l\). The next site is \(u\), followed by the initial portion of \(O\). Even when \(l=H_0p\), the displayed middle element has odd parity. Deletion of that element as an identity is unavailable in the preceding native group.
 
 The [integer verifier](verify_deferred_mate_clock.py) constructs 32 growing charts and computes every split height directly on the two true first-return orders. Its 1,408 stages check interlacing against the literal small charts and validate the exponent congruence at each size through 46 total pairs.
+
+## A single persistent even anchor gives trivial group
+
+There is a stronger variant inside the same phase realization. Use only the odd phase-one sites for the core, together with the even phase-zero site \(E_s\) at a distinguished numerical index \(s\). For example, with four phases, first use the all-even mask to equate even heights, then keep the phase-zero sites and add all phase-one sites for the mate comparisons. Close all phase-zero sites except \(E_s\) and use a decreasing sequence of odd supports ending at \(E_s\). This uses only one interval per site. Take \(E_s\) as final positive site so the common height is pinned to one. The retained owner comparison already gives all mate inversions and reads the numerical matching. No other work phase is needed.
+
+In the increasing construction add pairs on a single alternating component as above, starting at \(E_s\) alone. At the first pair choose \(s\) as one of its odd numerical indices and keep that core index at subsequent stages. The restricted \(P\)-roster places \(E_s\) immediately before the odd site \(s\). The other roster \(Q\) places it immediately before \(Ms\): the phase successor in the inverse \(A\)-clock from \((s,0)\) is \((Ms,1)\). Thus the two anchor gaps follow \(p=P_0^{-1}s\) and \(Mp\) respectively. The anchor merges the two halves for every single-component core, so the live return is always full. Every insertion at distinct \(i,j\) in one half away from the anchor cuts works as before; it gives a split followed by a merge. In this case one can use the half containing \(p\) and every two distinct slots in that half other than \(p\), since the two linear order cuts coincide after deleting \(p\). Repeated same-gap additions initialize arbitrarily large fixed seeds. The first fresh odd height at each stage is solved in the prior heights and the second is its inverse. Induction from the pinned even anchor gives the trivial group at every size. This produces factorially many recoverable sphere comparisons at the established quadratic cost.
+
+The group word on an anchored daughter is shorter than in the deferred odd construction. Here \(l=p\) and \(x_{E_s}=1\); tracing the companion arc gives the middle element \(F_p\). For \(i,j\ne p\) in the half containing \(p\), the formula hence becomes
+
+\[
+       x_i x_{r'}^{-1}x_j^{-1}
+              D_{H_0p,j}^{-1}D_{H_0p,i}.
+\]
+
+The shared prefix cancels in this height word. When \(j=H_0i\) without crossing the cut, it is cyclically just \(x_{r'}^{-1}x_j^{-1}x_{P_0i}\). This is an algebraic identity after mate inversions and the neutral-letter substitutions. The corresponding daughter in the native occurrence table can still traverse a long arc through the anchor. Recovering its chronological position and preserving a short physical certificate for the cancellations are additional requirements for an improved size estimate.

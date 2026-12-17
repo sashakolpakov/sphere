@@ -3,6 +3,7 @@
 from random import Random
 
 from verify_mate_pair_insertions import snapshot
+from verify_phase_inflated_height_clocks import cyclic_word, restrict
 
 
 def stage(order, matching, removed):
@@ -100,7 +101,62 @@ def run(seed):
         assert closing_exponent % 4 == 2 * (h % 2)
 
 
+def anchored_snapshot(order, mate, active):
+    names = [(i, u) for i in order for u in range(4)]
+    c = dict(zip(names, names[1:] + names[:1]))
+    q = {site: c[mate[site[0]], site[1]] for site in names}
+    selected = {(0, 0)} | {(i, 1) for i in active}
+    c_s, q_s = restrict(c, selected), restrict(q, selected)
+
+    def index_cycle(p):
+        answer = []
+        z = (0, 0)
+        while not answer or z != (0, 0):
+            answer.append(-1 if z[1] == 0 else z[0])
+            z = p[z]
+        return answer
+
+    return snapshot(index_cycle(c_s), index_cycle(q_s))
+
+
+def check_anchored(seed):
+    rng = Random(seed)
+    order = [0, 1]
+    mate = {0: 1, 1: 0}
+    value = {0: 1, 1: -1, -1: 0}
+    for k in range(1, 28):
+        core = snapshot(order, [mate[i] for i in order])
+        p_old, cycles, orbit = core
+        p = order[order.index(0) - 1]
+        half = cycles[orbit[p]]
+        ours = anchored_snapshot(order, mate, order)
+        assert len(ours[1]) == 1 and len(cycles) == 2
+        options = [i for i in half if i != p]
+        local = False
+        if len(options) >= 2:
+            i, j = rng.sample(options, 2)
+            if rng.randrange(2):
+                h_i = half[(half.index(i) + 1) % k]
+                if h_i != p:
+                    j, local = h_i, True
+        else:
+            i = j = next(z for z in order if z != p)
+        r, s = len(order), len(order) + 1
+        child, cm = insert_pair(order, mate, i, j)
+        value[r], value[s] = k + 1, -(k + 1)
+        first = anchored_snapshot(child, cm, set(child) - {s})
+        assert len(first[1]) == 2
+        assert len(anchored_snapshot(child, cm, child)[1]) == 1
+        if local:
+            pp, cc, oo = first
+            owner = cc[oo[-1]]
+            raw = [z for v in owner for z in (value[v], -value[pp[v]]) if z]
+            assert cyclic_word(raw) == cyclic_word([-value[r], -value[j], value[p_old[i]]])
+        order, mate = child, cm
+
+
 if __name__ == "__main__":
     for seed in range(32):
         run(seed)
-    print("Checked 1,408 split pivots, interval crossings, and signed cyclic closures.")
+        check_anchored(seed)
+    print("Checked 1,408 deferred-mate pivots and 864 actual four-phase anchored pivots.")
