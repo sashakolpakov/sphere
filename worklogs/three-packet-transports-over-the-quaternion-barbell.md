@@ -50,3 +50,24 @@ At fixed \(S\) there are at most \(L\varphi(L)^2\) choices for \(z\) for each fi
 These transport conditions concern the packet resolution of a fixed-point-free cubic original \(Y\). The [near-involutive bound](an-exponential-bound-near-involutive-full-cycle-barbell-readings.md) instead counts original sites on long cycles; here every original site lies on such a cycle.
 
 [Executable packet and genus identities](verify_cubic_seed_packet_equations.py)
+
+## Erasing a sparse set of long transport cycles
+
+Let \(s=|\operatorname{supp}(t_0^2)|\) in a full planar input. The number of such readings is bounded by \(C^d d^{O(s+1)}\). In particular a superexponential sequence requires more than \(O(d/\log(2+d))\) sites on long cycles in each of the three transports.
+
+Replace \(a=t_0\) by the involution \(a_0\) that fixes its long cycles. Keep \(t_1,t_2\) and recompute the visible permutations \(w'_i\). Each changes by at most \(s\) transpositions since \(t_0\) or its inverse occurs once in each word. Put \(V=w'_1,W=w'_2,p=a_0t_1^{-1}\). The same identities give \(p^2=w'_0W\) and conjugacy between \(K=pW^{-1}\) and \(L=pV\). The new full product may split into at most \(1+3s\) cycles, and \(\sum\delta(w'_i)\le d-1+3s\). Thus
+\[
+  1-3s\le B:=c(p^2)+c(V)-d\le1+3s,\qquad
+  \eta:=\delta(w'_0)+\delta(W)-\delta(p^2)\le 6s.
+\]
+The second inequality follows by subtracting \(\delta(Vp^2)\ge d-1-3s\) from the total defect bound.
+
+In the map \((w'_0,W)\), Euler's identity gives \(\eta=2g'+2(c(p^2)-o')\), where \(o'\) counts the connected components. Thus \(W\) joins at most \(3s\) pairs of \(p^2\)-cycles beyond their original partition. Starting instead with the coarser \(p\)-cycle partition, the number of joins cannot increase. Write \(m=\#\operatorname{orb}(p,W)\), so \(c(K)\ge m\ge c(p)-3s\).
+
+Now put \(o=\#\operatorname{orb}(p,V)\le c(Vp^2)\le1+3s\) and let \(g\) be the total genus of \((p,V)\). The conjugacy gives
+\[
+ c(K)=c(L)=c(p^2)-c(p)-B+2o-2g\le c(p)-B+2o-2g.
+\]
+The bounds above imply \(g\le6s\) and \(c(K)-m\le1+12s\). If the \(K\)-cycles are joined into their \((p,W)\)-orbits, adding \(L\) then generates a partition coarser than the \((p,V)=(p,L)\)-partition. Undoing these at most \(c(K)-m\) joins shows that \((K,L)\) has at most \(2+15s\) orbits. Hence one can record \(a_0\) on at most that many darts.
+
+The collection of maps \((p,V)\) of total size \(d\) and total genus \(O(s)\) has a code of size \(C^d d^{O(s)}\) by the [spanning-tree and dual-tree count](an-exponential-bound-near-involutive-full-cycle-barbell-readings.md#encoding-the-defects). To specify \(W\) with \(p^2\) fixed and \(\eta\le6s\), record the partition of its named face cycles into the \(o'\) map components of \((w'_0,W)\), using at most \(3s\) joins. These maps have total genus at most \(3s\). Assign the named faces to the reconstructed maps and align their cyclic origins. The face assignments within components of \(m_i\) faces cost at most \(\prod m_i!\le d^{2\sum(m_i-1)}\). The origin choices cost at most the product of face lengths, exponential in \(d\). This recovers the factor \(W\) on the named darts. Finally recover \(t_1,t_2\) from \(p,a_0,W\), mark the erased sites and restore \(t_0\) there. Their permutation costs at most \(s!\).
