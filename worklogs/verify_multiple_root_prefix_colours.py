@@ -1,9 +1,9 @@
 """Literal two-rail colour charts with a shared correction prefix per lower block."""
 
-from itertools import combinations, product
+from itertools import permutations, product
 from random import Random
 
-from collections import Counter
+from collections import Counter, defaultdict
 from verify_alternating_guard_returns import (
     cycles,
     rotation,
@@ -179,6 +179,18 @@ def representations(chart):
             inverse(values[id_]),
         )
         assign(binary, v, binary[ia], binary[pb], binary[pc], binary[id_])
+    # The two parity orbits of an even data cycle impose its single
+    # all-ones sum. Distinct cycles have disjoint constraints.
+    masks = [
+        sum(1 << data.index(i) for i in orbit)
+        for orbit in cycles({i: perm[i] for i in data})
+        if len(orbit) % 2 == 0
+    ]
+    for letter, value in binary.items():
+        for mask in masks:
+            if value & (mask & -mask):
+                value ^= mask
+        binary[letter] = value
     return values, binary, colours
 
 
@@ -188,7 +200,7 @@ def check(p, colour):
     h, m, g = small["h"], small["m"], len(small["controls"])
     I, phi = small["I"], small["phi"]
     q = small["Q"]
-    gg = small["G"]
+    paired = {small["data"][i] for i in range(len(p)) if p[i] != i and p[p[i]] == i}
     for chart in (full, small):
         check_rotation([w for _, w in chart["rows"]])
     vals, binary, col = representations(small)
@@ -230,7 +242,8 @@ def check(p, colour):
         end = (multiply(col[i], vals[a], vals[bl]), binary[a] ^ binary[bl])
         assert mid == (multiply(vals[up], vals[ub]), binary[up] ^ binary[ub])
         assert end == (vals[up], binary[up])
-        assert mid not in middle and end not in tips
+        if i not in paired:
+            assert mid not in middle and end not in tips
         middle[mid] = i
         tips[end] = b
     assert not middle.keys() & tips.keys()
@@ -238,9 +251,48 @@ def check(p, colour):
     return sum(len(w) for _, w in full["rows"]), sum(len(w) for _, w in small["rows"])
 
 
+def check_double_occurrences():
+    colours = (0, 0, 1, 1, 2, 2)
+    words = set(permutations(colours))
+    readings = 0
+    for word in words:
+        positions = {c: iter([i for i, v in enumerate(colours) if v == c]) for c in set(colours)}
+        p = [next(positions[c]) for c in word]
+        chart = table(p, colours)
+        _, binary, _ = representations(chart)
+        slots = defaultdict(list)
+        for j, i in enumerate(p):
+            a = chart["Q"](chart["data"][i])[0]
+            slots[binary[a]].append(j)
+        pairs = []
+        for group in slots.values():
+            if len(group) > 1:
+                j, k = group
+                assert (p[j], p[k]) == (k, j)
+                pairs.append((j, k))
+        # The actual group may separate either pair that the quotient merges.
+        for mask in range(1 << len(pairs)):
+            recovered = [colours[i] for i in p]
+            for bit, (j, k) in enumerate(pairs):
+                if mask & (1 << bit):
+                    recovered[j], recovered[k] = colours[k], colours[j]
+            assert tuple(recovered) == word
+            readings += 1
+    return len(words), readings
+
+
 if __name__ == "__main__":
+    print("colour words and permitted fold patterns", check_double_occurrences())
     for g, k in [(2, 2), (3, 5), (4, 15), (6, 40)]:
         p, c = necklaces(g, k, 731)
         # The colour-rank decoder uses inverse monotonicity of the input shift.
         p = [p.index(i) for i in range(len(p))]
         print(g, k, "fully priced and shortened sizes", check(p, c))
+
+    for lengths in ((1, 4, 5), (7, 6), (9,), (2, 4, 7)):
+        p = []
+        for length in lengths:
+            i = len(p)
+            p.extend(i + (j + 1) % length for j in range(length))
+        colours = [5 * j // len(p) for j in range(len(p))]
+        print("mixed data cycle lengths", lengths, check(p, colours))
