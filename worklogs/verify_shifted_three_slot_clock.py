@@ -40,7 +40,7 @@ def clock(sigma, phases):
     return words, first_return
 
 
-def disk_words(sigma, phases, outer=None):
+def disk_words(sigma, phases, outer=None, outer_phases=None):
     degree = len(sigma)
     edge, pairing, label = {}, {}, {}
 
@@ -57,7 +57,9 @@ def disk_words(sigma, phases, outer=None):
         join(edge, ('X', i, 1), ('Y', i, 1))
         join(edge, ('X', i, 2), ('Y', following, 2))
         for k in range(3):
-            join(pairing, ('L', i, k), ('U', i if outer is None else outer[i], k))
+            shift = 0 if outer_phases is None else outer_phases[i]
+            join(pairing, ('L', i, k),
+                 ('U', i if outer is None else outer[i], (k + shift) % 3))
             join(pairing, ('X', i, k), ('Y', target, (phases[i] - k) % 3))
         outer_letter = degree + 1 if outer is None else degree + i + 1
         label['L', i] = outer_letter
@@ -124,7 +126,36 @@ def two_registrations(r):
         map(unoriented_circuit, expected))
 
 
+def test_characters():
+    degree = 3
+    offsets = [((-1, -1), (-2, -1), (1, 0)),
+               ((3, -1), (0, -1), (3, 0)),
+               ((-5, -1), (-4, -1), (-1, 0))]
+    phase_rows = list(product(range(3), repeat=degree))
+    arrangements = list(permutations(range(degree)))
+    for si, sigma in enumerate(arrangements):
+        for ti, tau in enumerate(arrangements):
+            for p, q in product(range(3), repeat=2):
+                words = disk_words(sigma, [q] * degree, tau, [p] * degree)
+                scale = 2 if q == 0 else 1
+                ca, cx = offsets[p][q]
+                weights = [scale * (j - i) + cx for i, j in enumerate(sigma)]
+                weights += [scale * (j - i) + ca for i, j in enumerate(tau)]
+                for word in words:
+                    assert sum((1 if a > 0 else -1) * weights[abs(a) - 1]
+                               for a in word) % (scale * degree) == 0
+            for k, q in enumerate(phase_rows):
+                p = phase_rows[(k + si + 2 * ti) % len(phase_rows)]
+                words = disk_words(sigma, q, tau, p)
+                weights = [j - i + 1 + q[i] for i, j in enumerate(sigma)]
+                weights += [j - i + 1 - p[i] for i, j in enumerate(tau)]
+                for word in words:
+                    assert sum((1 if a > 0 else -1) * weights[abs(a) - 1]
+                               for a in word) % 3 == 0
+
+
 def main():
+    test_characters()
     assert clock((1, 2, 0), (0, 1, 1))[0] == [
         [1, -4, 2, 3, -4], [1, 1, 2, -4, 3], [2], [3]]
     for degree in (3, 4, 5):

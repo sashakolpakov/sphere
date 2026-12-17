@@ -67,3 +67,38 @@ The comparison equation holds since \(\sigma i=1+ri\) and the two differences ad
 Thus the only perfect group in this entire sector occurs at \(\sigma=1\), where all passive words are units and \(Q=1\).
 
 This character also bounds all universal sphere covers obtained from the sector, including those of unbounded degree. For fixed \(n,d\), the permutation \(\sigma\) preserves every congruence class modulo \(n/d\), so the number of named inputs is at most \((d!)^{n/d}\le d^n\). There are no further choices of \(r,\tau\) after \(\sigma\) is specified. A finite group of order \(q\) in this sector has \(q\ge d\). Its universal cover of the native table on \(24n\) tetrahedra has \(N=24nq\) tetrahedra. Hence for each admissible \(n,d,q\) the log inventory is at most \(n\log d\le N/24\). The possible size parameters cost a polynomial factor in \(N\). In particular even allowing arbitrarily large finite native groups cannot give an unbounded exponential base by this conversion.
+
+## Independent partners and arbitrary local phases
+
+More generally pair \(L_i\) to \(U_{\tau i}\) by the slot shift \(k\mapsto k+p_i\), and \(X_i\) to \(Y_{\sigma i}\) by \(k\mapsto q_i-k\). Both permutations are now independent. To obtain a homomorphism to an additive cyclic group, put a height at each flag, constant across each physical edge. Require the differences across the three flags of a disk pairing to agree. Assign that difference to its generator. Each physical circuit then telescopes, so this is a character of the full native group.
+
+When \(p_i=p, q_i=q\) are constant, choose rational flag heights \(i+v_{s,k}\), with \(s\) the disk type. Constants \(A,X\) for the two types of pairing must satisfy
+\[
+ v_{U,k+p}-v_{L,k}=A,\qquad v_{Y,q-k}-v_{X,k}=X.
+\]
+Here and below slot subscripts are modulo 3. The physical edges impose
+\[
+ v_{L,1}=v_{L,2}+1,\quad v_{U,1}=v_{U,2}+1,\quad
+ v_{L,0}=v_{X,0},\ v_{U,0}=v_{Y,0},\quad
+ v_{X,1}=v_{Y,1},\quad v_{X,2}=v_{Y,2}+1.
+\]
+These linear equations have the following solutions for \((A,X)\).
+
+| \(p\) | \(q=0\) | \(q=1\) | \(q=2\) |
+|---|---|---|---|
+| 0 | \((-1/2,-1/2)\) | \((-2,-1)\) | \((1,0)\) |
+| 1 | \((3/2,-1/2)\) | \((0,-1)\) | \((3,0)\) |
+| 2 | \((-5/2,-1/2)\) | \((-4,-1)\) | \((-1,0)\) |
+
+For a direct verification set \(v_{X,0}=0\), \(v_{X,1}=v_{Y,1}=w\), \(v_{X,2}=v_{Y,2}+1=z\). For \(q=0\) take \((v_{Y,0},z,w)=(-1/2,0,-1/2)\); for \(q=1\) take \((-2,z,-1)\) with arbitrary \(z\); for \(q=2\) take \((1,1,w)\) with arbitrary \(w\). Writing \(v=v_{Y,0}\), take \((v_{L,2},v_{U,2})=(0,v),(-2,v+1),(1,v-2)\) for \(p=0,1,2\) respectively. All offsets can thus be chosen integral after clearing the single denominator 2 when \(q=0\).
+
+Let \(h=2\) when \(q=0\), otherwise \(h=1\). In \(\mathbb Z/(hn)\) the images are now \(h(\tau i-i+A)\) and \(h(\sigma i-i+X)\). For a cyclic image of order \(d\), these expressions vanish modulo \(hn/d\). Each input site therefore has at most \(d\) possible targets under each of the two permutations. The number of inputs with this \(d\) is at most \(d^{2n}\), and the preceding exponential bound on all finite sphere promotions still applies.
+
+There is also a character for fully variable phases whenever \(3\mid n\). In \(\mathbb F_3\) put \(v_{L,k}=v_{X,k}=-k\), \(v_{U,k}=1-k\), and \(v_{Y,k}=1+k\). Each physical edge preserves height. The two differences are
+\[
+ \chi(a_i)=\tau i-i+1-p_i,\qquad
+ \chi(x_i)=\sigma i-i+1+q_i\pmod3.
+\]
+A perfect group forces precisely one candidate assignment of phases for each pair of permutations. Every edge and every pairing then preserves the three colours given by its flag heights. Each of the three sets of physical returns uses every generator exactly once in total.
+
+For instance take \(\tau=S^{-1}\) in this three-colour case. Then \(p_i=0\) and the outside generators again coincide with \(a\). For each colour \(h\), let \(\phi_h\) swap the consecutive pairs of sites with residues \(h-1,h\) and fix the sites of the remaining residue. Read one word on each cycle of \(\phi_h\sigma\), with letter \(x_i a^{-[\sigma i\equiv h-1]}\) at \(i\). These are exactly the three remaining word families: at \(Y_j\) the unique slot of colour \(h\) is \(h-j-1\), which sends the path one step forward on slot 0, one back on slot 2 and nowhere on slot 1. In particular a model with all sites of residue 2 fixed and arbitrary exchanges \(A_i=3i\leftrightarrow B_{\eta i}=3\eta i+1\) gives \(F_{m-c(\eta)}\times\mathbb Z\) for \(m=n/3\). Indeed its two mixed families give \(x_{B_{\eta i}}=a x_{A_i}^{-1}=x_{A_i}^{-1}a\); the residue-2 letters are units. The other words are exactly \(\prod_{i\in C}x_{A_i}\) over \(\eta\)-cycles and their inverses. Eliminating one \(A\) per cycle proves the formula.
