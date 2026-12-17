@@ -1,0 +1,42 @@
+# Local conjugation returns and conjugate projective links
+
+Let \(P=P_h\) be the group of a plane-map pairing and \(\epsilon\) its parity. The presentation comes from the 0-, 1- and 2-handles of a compact connected nonorientable 3-manifold \(W\), with \(\epsilon\) its orientation character. Retaining any subset of the raw rows still gives such a manifold, by retaining the corresponding 2-handles. Throughout, a projective link means a boundary component of \(W\) homeomorphic to the real projective plane. Its nontrivial loop defines a conjugacy class of odd involutions in \(P\). The loop has odd parity since the normal bundle of a boundary is trivial. [Handle and orientation calculation](the-orientation-double-of-the-half-presentation.md)
+
+## Finding odd torsion on the rational rank-zero slice
+
+Write \(r=b_1(P;\mathbb Q)\) and let \(k\) count projective links. Then
+\[
+ k\ \ge\ 2-2r+\sum_{\chi(F)<0}(-\chi(F)),
+\]
+where \(F\) ranges over the boundary components. Cap every spherical boundary by a ball. The resulting nonorientable manifold has Euler characteristic \(1-r+b_2\) over the rationals, including when closed. Its boundary has twice its Euler characteristic by doubling and the vanishing of the Euler characteristic of the closed double. Only projective planes supply positive Euler characteristic among the remaining components.
+
+In particular \(r=0\) supplies at least two odd involution representatives, one per projective link, without any torsion relator assumption. The ordinary mod-two Betti number \(s=b_1(P;\mathbb F_2)\) is at least half the sum of the mod-two first Betti numbers of the boundary components, by the pair exact sequence and duality over \(\mathbb F_2\). For \(s=1,r=0\) there are exactly two projective links, and the remaining links are spheres. An odd involution rules out a parity lift to \(C_4\). Consequently the [two binary tests](odd-central-elements-and-two-block-tests-in-the-pairing-sum.md#the-two-binary-systems-and-the-odd-torsion) on native inputs are equivalent to the two ordinary rank conditions \(s=1,r=0\). In the other direction \(s=1\) and positive rational rank give an infinite cyclic abelian factor whose reduction is the unique nonzero binary character and lifts to \(C_4\).
+
+On a projective [Petrie surface](petrie-surfaces-and-pairings-on-a-tree-of-parallel-bundles.md) for either \(A\) or \(Ac\), take an odd closed walk in the graph of rotation vertices and paired \(h\)-edges, reading each edge using its signed literal. The half-twist on every band makes such a walk orientation reversing. It represents the nontrivial projective loop and its signed word is the image in \(P\). A breadth-first search on vertex and parity produces a representative. For the second rotation the local factor uses \(cA^{-1}i\) in place of \(A^{-1}i\), with exactly the same literal.
+
+## A local equality from a finite conjugation return
+
+For every odd involution \(t\) of \(P\),
+\[
+             C_P(t)\cap\ker(P\longrightarrow H_1(P;\mathbb Q))
+                   =\langle t\rangle.
+\]
+In particular when \(r=0\), if \(w^d t w^{-d}=t\) for some integer \(d>0\), then \(w\) has finite order and \(w^d=t^{d\epsilon(w)}\). The implication also holds when only the rational homology class of \(w\) vanishes.
+
+Take the closed double of \(W\) along its boundary. Its group \(D\) contains \(P\) as a retract by folding the two copies. For a closed \(W\) take \(D=P\). If \(C_D(t)\) is infinite, it is \(\langle t\rangle\times\mathbb Z\), and \(D\) admits a retraction onto this subgroup. One may see both statements for manifolds by prime decomposition. In the free product of the prime groups, \(t\) lies in a unique conjugate factor and its centralizer lies there. A prime with such an infinite centralizer is irreducible, since the exceptions have torsion-free cyclic group. Hillman's closed-manifold corollary identifies the prime as \(\mathbb {RP}^2\times S^1\). Retraction to this free factor and projection onto its infinite cyclic coordinate detect every infinite-order element of \(C_P(t)\) in rational homology. If \(C_P(t)\) is finite then its even kernel is a finite subgroup normalized by the odd element \(t\), hence trivial by Epstein's torsion consequence. The same argument excludes any other finite-order element in an infinite centralizer. [Hillman, centralizer theorem and manifold corollary](https://arxiv.org/pdf/2111.01284#page=1) · [Even torsion factors](the-orientation-double-of-the-half-presentation.md#every-even-torsion-factor-has-a-separate-mate)
+
+For example, a commutator commuting with an odd involution is trivial. Iterated commutators ending in \(t\) can be shortened repeatedly under this test. An actual partial group cannot contain \(C_2\times F_2\) with the indicated odd central involution, independently of any uninstalled rows.
+
+There is a sphere test allowing different orbits for every word. Suppose \(r=0\). For every generator \(x_i\) certify a finite orbit under conjugation by \(x_i\) of some odd involution. Certify such a finite orbit under each \(x_i x_j\) on the edges of a connected graph of the generator names. The witnesses may vary with the vertex or edge. Each \(x_i\) now has finite order and, being odd, is an involution. Each certified product has finite order. Distinct odd involutions have infinite-order product, so all the names coincide and \(P=C_2\). Identities for a positive power returning one witness to itself suffice at each test. The number of possible permutation witnesses is not charged as a count of distinct pairings.
+
+## A single comparison between two different boundary links
+
+**Theorem.** If two different projective links represent conjugate involutions \(t\), then \(P=\langle t\rangle*J\) for some group \(J\). At most two distinct projective links represent a given conjugacy class. These statements hold without any rank restriction.
+
+Use the graph of groups for the closed double, with two vertex groups \(P\) and one edge per boundary component. Even when a boundary is compressible, take its image in \(P\) as edge group. The two maps from its fundamental group have identical kernels under reflection, and the resulting graph-of-groups presentation is exactly van Kampen's presentation. Each of the two named projective edges has group \(C_2\). Conjugate their inclusions in each of the two vertex groups to the same subgroups. Traversing the first edge in one direction and the second in reverse, with the conjugating paths inside the vertex spaces, supplies an element \(z\) centralizing \(t\). Its image in the fundamental group of the underlying graph is a primitive nontrivial two-edge loop.
+
+By the preceding closed-manifold centralizer result, \(t\) lies in a prime free factor \(G_0=\langle t\rangle\times\mathbb Z=C_D(t)\). The graph projection kills \(P\), whereas its restriction to \(G_0\) is nonzero on \(z\). Its kernel in \(G_0\) is consequently exactly \(\langle t\rangle\). Hence \(P\cap G_0=\langle t\rangle\), which splits off \(P\) by the subgroup theorem for free products, applied to \(P\le D\). With three conjugate boundary edges the same argument using the first edge and each of the others gives two commuting elements of \(C_D(t)\) mapping to independent free generators in the underlying graph, which is impossible.
+
+Thus if \(P\) is normally generated by such a shared peripheral involution then \(P=C_2\). More generally suppose \(s=1\) and \(P\) is normally generated by odd torsion elements. In the displayed splitting parity vanishes on \(J\), since \(H_1(J;\mathbb F_2)=0\). Every odd torsion element in the free product is conjugate to \(t\), so their normal generation gives \(J=1\). For instance it suffices that the named quartet generators have finite order. In this case the single peripheral conjugacy replaces the whole graph of product tests. Conjugacy can be an arbitrary derived word equality; equality of the two abelianized peripheral vectors by itself is insufficient.
+
+[Rank and peripheral-word verifier](verify_peripheral_conjugation_returns.py) compares both rank bounds to actual boundary surfaces on all 692 pairings through four edges. It obtains 212 rational-rank-zero inputs. Where the presentation simplifies to a free product of cyclic groups of order two and a free group, it checks 636 projective words by exact normal form. There are 159 shared classes in this test, including 30 with a nontrivial complementary free factor.
