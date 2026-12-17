@@ -6,7 +6,6 @@ from random import Random
 from verify_localized_hexagon_clock import cycles, material_links, residual_words
 from verify_twelve_sheet_cusp_meridian import event_table, free_rank, mul, neg, normals
 
-
 RUNS = (
     ("P", 1),
     ("C", 4),
