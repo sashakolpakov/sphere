@@ -1,0 +1,26 @@
+# Four clock visits give four occurrences of a single free generator
+
+On a circle mark four visits per packet. In each packet the two $A$-visits alternate with the two $B$-visits. The matching of the two $A$-visits in each packet is noncrossing on the circle after forgetting the $B$'s, and the analogous matching of the $B$'s is separately noncrossing. The correspondence between $A$-pairs and $B$-pairs is part of the input. There is a four-coloured action of at most $32m$ tetrahedra for $m$ packets, from which this correspondence and both sets of pairs can be recovered. Its native group has the following presentation.
+
+* There is one generator $g_i$ for each packet.
+* In each packet choose as its local port permutation either the forward or backward four-cycle of its alternating visits. Follow this permutation through the packet, then advance to the next slot round the global clock.
+* Give an $A$-to-$B$ passage in packet $i$ letter $g_i$ and a $B$-to-$A$ passage letter $g_i^{-1}$. Read a relator round every cycle of the transfer. These are all the remaining relators.
+
+One may also use identity padding between visits. Any choice for which the resulting presentation is trivial produces a sphere. The total number of inputs of cost at most $N$ that produce spheres is bounded by $\exp(O(N))\sum_{t\le N} S_t$, by the coloured inverse below. Thus this is a linear-cost sufficient construction. The four occurrences need not distribute among four different relators.
+
+## Packet table and local calculation
+
+Give every packet distinct private sheets $a,b,j$ and let all packets share clock sheet $0$. An $A$-visit uses the red transposition $(0\,a)$ and blue transposition $(a\,j)$; a $B$-visit uses the blue transposition $(0\,b)$ and red transposition $(b\,j)$. In each visit the two operations may be ordered either way. For a local positive operation at $A$, choose the order whose full holonomy is $(0\,a\,j)$ and use its inverse for a negative operation. Similarly at $B$ the positive holonomy is $(0\,b\,j)$. All supports together have size $16m$, and the [idle-seam transfer](compressing-idle-seams-in-alternating-permutation-actions.md) gives the stated size bound. The clock can be marked by one incident chamber. Its chronological trace records its four contacts per packet. The private arrows connect $a$ to $j$ to $b$, so they recover the actual $A$–$B$ correspondence.
+
+After collapsing the identity wires, replace each transposition's two inverse arrows by one unoriented edge, using its two-colour return. A bank has the sheet/switch ribbon surface described in the [two-visit calculation](two-separated-visits-to-one-clock-force-a-chord-surface-quotient.md#two-visits-with-several-packet-types). In red its components are one central star on $0$ and all $a$'s, with each edge occurring twice, and $m$ private pairs $b,j$ with their two edges. The star's duplicate occurrences are noncrossing, so its ribbon embedding is planar: draw each pair of parallel bands in the disk exterior at the two corresponding clock slots without intersections, with its leaf vertex on this arc. Every private pair is planar as well. In blue the same statements hold after exchanging $a$ with $b$ and the two visit classes. Attaching the pure-selector cycles closes each planar bank component to a sphere. The two collections of spheres are identified only at the $1+3m$ sheet points. Their incidence graph consists of one central edge (sheet $0$) between the two main components, together with one internally disjoint length-three path (sheets $a,j,b$) per packet connecting those same vertices. Its fundamental group is free of rank $m$.
+
+A generator can be read by assigning $g_i^{\mathbf1_{x=0}-\mathbf1_{y=0}}$ to an $A$-visit switch arrow from sheet $x$ to $y$ in packet $i$, and identity to the others. On the red star these voltages telescope along each closed traversal, since every arrow from $0$ to the same $a_i$ has voltage $g_i$ and its reverse has inverse voltage. On each other bank component they are trivial. A loop departing $0$ at an $A$-visit, traversing the private chain $a,j,b$, and returning at a $B$-visit has voltage $g_i$. Such loops give precisely the $m$ fundamental circuits of the incidence graph.
+
+For the remaining full selector follow private strands between consecutive visits of their packet. Starting at a clock entrance stop at the first clock exit. The two choices below give the indicated exit permutations on the numbered circular order $A_0,B_0,A_1,B_1$:
+
+| Orientations in that circular order | Exit reached from entrances 0, 1, 2, 3 |
+| --- | --- |
+| $+,+,+,+$ | $3,0,1,2$ |
+| $+,-,+,-$ | $1,2,3,0$ |
+
+For example with all signs positive, entrance 0 passes through sheets $a,a,j,0$ in those successive visits. Starting at entrance 1 passes through $b,b,j,0$ and exits at 0 after wrapping around. Rotation by two visits gives the other entries. With alternating signs, entrance 0 visits $a,a,j,b, b,0$ and exits at 1, and entrance 1 visits $j,0$ and exits at 2. Any internal circle starts and ends every complete $A$ traversal on private sheets and has zero total exponent. A path between clock ports receives one positive letter if it enters at $A$ and exits at $B$, and one negative letter in reverse, by counting its clock entrances and exits among all $A$-visits. This proves the presentation.
