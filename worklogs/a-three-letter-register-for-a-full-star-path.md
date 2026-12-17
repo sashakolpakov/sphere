@@ -198,3 +198,39 @@ constant cost. Thus the initial rows read $P$ on the registered
 positive names regardless of their number of cycles. Equivalently the
 input is a pair $(T,P)$ up to simultaneous conjugacy and at most a
 choice of $T$ origin.
+
+## A matched edge against a circle of pinned reference sites
+
+A different choice of $P$ gives a sparse algebraic test with only
+reference letters in the long intervals. Take a hidden order
+\[
+ T=(h_1,a_1,h_2,a_2,\ldots,h_d,a_d),\qquad M=\prod_i(h_i\ a_i).
+\]
+On the $h$ sites let $P$ be the full numerical successor $H$. On the
+$a$ sites let it be any fixed-point-free involution $\pi$. Distinct
+matchings are read from $(T,P)$ up to at most $2d$ choices of root.
+At $U=M,V=T$, the effective $M T^{-1}$ acts by $H^{-1}$ on the $h$
+sites and fixes all $a$ sites. Consequently each $h_i$ is an effective
+singleton at this stage, and the $a$ pairs are unchanged.
+
+Bring $V$ to $M$. For each matched pair $\{i,j\}$, remove the two
+corresponding transpositions first in $U$ and then in $V$. Between
+these removals the effective permutation is
+$(h_i\ a_i)(h_j\ a_j)P$. Its two cycles meeting that matched pair
+are complementary numerical $h$ intervals, one with the sole data
+letter $a_i$, the other with the sole data letter $a_j$. This follows
+by starting at $a_i$: its next site is $h_j$; numerical $h$ steps
+continue until the step whose old target was $h_i$, which now returns
+to $a_i$. All other data edges are separate two-cycles. Thus the
+initial matching words, the reference singleton words and one of the
+two daughters per edge present the trivial group for every matching.
+
+One can always choose the shorter daughter. The total raw physical
+cost is $O(d+\sum_{\{i,j\}}\operatorname{dist}_H(i,j))$ with
+universal constants, using the two-letter lift. Choosing a different
+root on $T$ changes only the seam terms. At the reference stage the
+literal word for $h_i$ is $(Y_{a_i},X_{h_i})$, apart from the
+distinguished seam. In later intervals the same shoulder precedes
+$X_{h_i}$ until $i$ is processed, after which $Y_{h_i}$ precedes it.
+An effective singleton therefore cannot automatically be erased from
+every subsequent physical comparison row.
