@@ -87,3 +87,5 @@ A labelled tree with degrees \(d_i\) has \(\prod_i(4)_{d_i}\) face assignments, 
 For any fixed finite target group, the moments of its homomorphism count weighted by the number of final return cycles have a [face inventory formula](finite-group-moments-on-the-inverse-conjugate-sphere-slice.md) on this entire slice. It includes the folded contributions and uses polynomially many arithmetic operations at fixed palette and group.
 
 A sufficient lower-bound construction now accepts [prescribed normal-generating walks on abstract graphs](normal-generating-walks-on-the-core-of-a-face-pairing.md). At most three inserted tetrahedra per edge realize any requested partial matching with fewer than three through strands. The calculation also gives [all sphere-producing self-pair phases on the looped cycle](all-loop-phases-on-the-maximal-rank-sphere-ring.md).
+
+The [fixed-rank count](fixed-rank-asymptotics-of-the-symmetric-conjugator-sum.md) gives the order of the full sphere contribution at each fixed graph rank, the proportion passing the group test there, and an exact two-parameter lower subfamily before any limiting operation.
