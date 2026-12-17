@@ -42,3 +42,27 @@ In particular \(b\le r\) for sphere tables. The \(C^n(2b-1)!!\) code recovers th
 To recover the edge map \(f\), each discarded copy must be assigned to a retained edge with its endpoints. If the largest number of target edges on a common pair of endpoints is \(p\), there are at most \(p^r\) assignments. Alternatively mark the retained representatives which actually receive another edge. At most \(r\) of them are marked, so the assignment costs at most \(2^{O(n)}\max(1,r)^r\). For simple targets the edge assignment is forced by endpoints. The cyclic order of the sheets in each target-edge fibre, used by the third permutation in the partition sum, is additional data. A general upper bound for these orders after \(f\) is known is \(\prod_{e\in E(Y)} (|f^{-1}(e)|-1)!\). The graph estimate alone does not pay for those choices when fibres are large.
 
 Even the triangular subcase of the general counting question has been posed independently. For bounded-degree simple graphs there are only \(O_D(n)\) triangles, so choosing a triangular simplicial complex on an eligible graph costs at most \(2^{O_D(n)}\). In particular an exponential bound for all bounded-degree targets with linear total normal-generating length would imply an exponential bound on the number of bounded-degree simply connected two-dimensional simplicial complexes. The congestion estimate above treats a restricted range of that question. [Adiprasito's counting question](https://mathoverflow.net/questions/374298/is-being-simply-connected-very-rare)
+
+## A direct code for the cyclic orders at small incidence rank
+
+There is a stronger bound on **full plane triples** from the number of source vertices identified at a single shore. Put
+\[
+ d_A=\#\{A\text{-parts}\}-\#\{AC\text{-components}\},\qquad
+ d_B=\#\{B\text{-parts}\}-\#\{BC\text{-components}\},\qquad
+ u=\min(d_A,d_B).
+\]
+The number of triples up to simultaneous conjugacy with \(n\) sheets, all three pair maps planar and \(u\le U\), is at most
+\[
+ C^n\max(1,2U)^U.
+\]
+No assumption on the triangle group or on the degrees is required.
+
+Encode \(M\) as a sequence of rooted plane \(AB\)-maps with \(n\) edges in total. There are exponentially many such sequences, and their traversals now name every sheet and every old \(A\)-part. Choose the \(A\) shore. Root each local \(AC\) map and list its \(A\)-vertices by first appearance in a traversal. Each list consists of distinct old \(A\)-part names. All lists together partition those names. The total number of entries other than list starts is \(d_A\). Mark the names in lists of size at least two, together with the starts of those lists. There are at most \(2d_A\) marked names in the first mask. For every marked nonstart specify its predecessor among those names. These \(d_A\) choices recover the ordered lists, including all singleton lists, at cost at most \(2^{O(n)}\max(1,2d_A)^{d_A}\).
+
+Sort the lists by starting name and record the rooted plane \(AC\)-maps in that order. Again their sizes sum to \(n\). Assign the listed names to the \(A\)-vertices in traversal order. The local rotation at an \(A\)-vertex then matches its named old cycle after one choice of starting sheet. Their product costs at most \(\prod_{a\in\mathcal A}|a|\le 2^n\). The orientations of the bipartite map specify a fixed convention for reading both rows, or an orientation flag can be added per component. This recovers the permutation \(C\) itself. Use the \(B\) shore instead whenever \(d_B<d_A\), at one extra choice of shore.
+
+For a transitive table, \(\kappa(M)-1\le b\) with \(b\) as above. Form the connected graph on the source components joining two components if the same \(C\)-part has sheets in both. Connectivity follows from transitivity since an \(A\)- or \(B\)-step stays in a source component. Add source components in a spanning-tree order. In the incidence graph \(K\), each new component node shares at least two existing target-vertex neighbours with the earlier union, the \(AC\) and \(BC\) endpoints of the shared \(C\)-part. They have different types. Adding the new node with all its incidences and any previously unseen target vertices therefore adds at least one to \(\beta_1(K)\). Consequently
+\[
+ d_A+d_B=b+\kappa(M)-1\le 2b,\qquad u\le b.
+\]
+This supplies an exponential bound for the complete triples whenever \(b=O(n/\log(2+n))\). It can also apply with larger \(b\) when one shore accounts for most identifications.
