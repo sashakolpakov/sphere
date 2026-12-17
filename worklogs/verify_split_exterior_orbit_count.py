@@ -4,7 +4,7 @@ from collections import Counter
 from itertools import permutations
 
 
-def residual_cycles(order):
+def exterior_words(order, gaps=()):
     m = len(order)
     size = 4 * m + 1
     sigma = list(range(size))
@@ -19,17 +19,26 @@ def residual_cycles(order):
         signed_dart[b] = i + 1
         signed_dart[a + 1] = -(i + 1)
 
-    blocks = [block for i in range(size)
+    t = [sigma[theta[sigma[i]]] for i in range(size)]
+    inserts = {gap: size + j for j, gap in enumerate(gaps)}
+    sites = [j for i in range(size) for j in ((i, inserts[i]) if i in inserts else (i,))]
+    for i in range(size, len(sites)):
+        theta.append(i)
+        sigma.append(i)
+    blocks = [block for i in sites
               for block in (('A', theta[i]), ('Q', i), ('R', sigma[i]))]
     successor = dict(zip(blocks, blocks[1:] + blocks[:1]))
     role = {'A': 'Q', 'Q': 'R', 'R': 'A'}
     exterior = {site: successor[role[site[0]], site[1]] for site in blocks}
-    unseen = set(range(size))
+    unseen = set(sites)
     words = []
+    even_gaps = []
     while unseen:
         start = pos = min(unseen)
         word = []
+        steps = 0
         while pos in unseen:
+            steps += 1
             unseen.remove(pos)
             r = exterior['A', pos]
             q = exterior[r]
@@ -49,6 +58,8 @@ def residual_cycles(order):
         if start not in private:
             assert word
             words.append(word)
+            if steps % 2 == 0:
+                even_gaps.append(t[start])
 
     # Each face word comes from the true exterior. Pair opposite occurrences
     # before taking its cyclic successor to recover the single vertex order.
@@ -61,6 +72,15 @@ def residual_cycles(order):
         seen.add(dart)
         dart = face[-dart]
     assert len(seen) == 2 * m and dart == 1
+    return words, even_gaps
+
+
+def residual_cycles(order):
+    words, gaps = exterior_words(order)
+    assert len(gaps) % 2 == 0 and len(set(gaps)) == len(gaps)
+    if gaps:
+        repaired, remaining = exterior_words(order, gaps)
+        assert repaired == words and not remaining
     return len(words)
 
 
