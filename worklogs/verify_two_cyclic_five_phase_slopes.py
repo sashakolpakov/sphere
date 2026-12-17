@@ -1,6 +1,6 @@
 """Check the five-phase group elimination and the two cyclic slopes."""
 
-from itertools import permutations
+from itertools import combinations, permutations
 
 from verify_imprimitive_phase_schreier_group import construct
 from verify_removed_exceptional_cycle import orbit_sets
@@ -48,7 +48,26 @@ def check(size):
     return planar
 
 
+def check_nested_successes(t):
+    size = 3 * t + 1
+    one = tuple(range(size))
+    y = tuple((k + 2*t + 1) % size for k in one)
+    cube = tuple((k + 1) % size for k in one)
+    for j in range(0, t, 2):
+        for selected in combinations(range(t + 1, 2*t), j):
+            f = list(one)
+            for u, v in zip(selected[::2], reversed(selected[1::2])):
+                a = u - t - 1
+                f[a], f[v] = v, a
+            d = compose(inverse(y), compose(cube, compose(f, y)))
+            clock = compose(f, d)
+            assert len(orbit_sets([clock])) == 1
+            assert len(orbit_sets([f])) + len(orbit_sets([d])) == size + 1
+
+
 if __name__ == "__main__":
+    for t in range(2, 13):
+        check_nested_successes(t)
     values = [check(m) for m in range(1, 6)]
     assert values == [1, 2, 3, 6, 22]
     print(f"Checked every phase extension through five blocks, with planar counts {values}.")

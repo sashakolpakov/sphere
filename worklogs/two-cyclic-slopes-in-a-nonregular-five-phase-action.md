@@ -67,3 +67,19 @@ The same splitting argument works for any fixed exponent \(e\) and comparing pri
 This covers the entire width-five sector above in which the second port return is an involution, even without initially requiring its outer block permutation \(C\) to be full. Indeed the outer \(0,4\) chords cut the disk into regions. The interval from 0 to 4 *within* block \(i\) lies in the region obtained by tracing such intervals through the \(C\)-cycle of \(i\). Distinct cycles give distinct such regions. Every inner \(1,3\) chord lies in one region, so \(f\) preserves each \(C\)-cycle. On a transitive block component the exact Schreier free factor therefore excludes two or more \(C\)-cycles. If there are several block components, each of their groups surjects onto \(C_3\) by sending every remaining \(b\)-edge letter to the same generator, since each row contains three positive occurrences. Their free product is infinite. Thus finiteness forces a single outer cycle, whose noncrossing chords force the inverse numerical block order.
 
 [Literal phase and homology verifier](verify_two_cyclic_five_phase_slopes.py)
+
+## Counted nonregular successes
+
+Take \(m=3t+1\) and normalize \(Y\) to the ascending cycle on \(0,\ldots,3t\). Its cube root is \(y=Y^{2t+1}\), so \(y^2\) is translation by \(t+1\). Choose any even subset of the interval \([t+1,2t-1]\), of size \(2j\), and write its sites in order
+\[
+                    u_1<v_1<u_2<v_2<\cdots<u_j<v_j .
+\]
+Let \(a_i=u_i-(t+1)\). Define the involution \(f\) by matching \(a_i\) to \(v_{j+1-i}\), fixing all other sites. The original chords are nested. Their \(y^2\)-translates join the \(u_i\) to the sites \(v_{j+1-i}+t+1\) of the third interval and are nested as well. All \(4j\) endpoints of these two families are distinct. An original chord ending at \(v_i\) crosses a translated chord beginning at \(u_k\) exactly when \(k\le i\).
+
+Put \(f'=y^2 f y^{-2}\). The cyclic permutation \(C=f y^2 f y=f f'Y\) has one cycle. To check this, attach one untwisted band to a disk along each of the \(2j\) chords of \(f,f'\), with boundary marks in \(Y\)-order. Its boundary components are the cycles of \(f f'Y\). The core loops of the bands give a basis for the first homology over \(\mathbb F_2\). The two diagonal blocks of their intersection matrix vanish, and the two off-diagonal blocks are a lower unitriangular matrix and its transpose by the crossing calculation. The radical has dimension zero, which is one less than the number of boundary components of a connected orientable surface. This also proves the assertion for the empty subset.
+
+The involution \(f\) is noncrossing on the \(Y\)-circle, so \(c(f)+c(Yf)=m+1\). With \(d=y^{-1}(Yf)y\) and the full \(C=fd\), the required five-phase diagram is planar. Restore the inverse numerical order using this \(C\). The exact criterion gives material group \(C_3\) for every subset. A nonempty subset makes the transitive comparison action nonregular since \(f\) is nonidentity and has fixed sites. The rooted \(Y\)-clock and \(f\) read back the subset. Its centralizer in the permutation group has size \(m\) for the clock alone, so there are at least
+\[
+                       \frac{2^{t-2}-1}{m}
+\]
+simultaneous conjugacy classes of successful nonregular block actions for \(t\ge2\). This is a count of actions with the phase data, before transfer to unmarked triangulations.
