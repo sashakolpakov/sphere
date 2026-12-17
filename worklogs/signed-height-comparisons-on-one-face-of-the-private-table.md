@@ -1,0 +1,44 @@
+# Signed height comparisons on one face of the private table
+
+Fix odd \(k\) and the fifteen-square private chart with triples \(A_i,Q_i,R_{\sigma(i)}\), for arbitrary \(\sigma\in S_k\). Allow any number \(m\) of inserted squares of the form \((E,d,E,e)\), including cyclic rotations and reversals. Each ordinary sector may use **any** of the raw height aliases \(0,4,10,11,13\), in any phase, on any bank. Preserve the cyclic subsequences of original slots on the ordinary edges. Choose the cyclic order of the exceptional edge \(E\) after seeing all the squares and \(\sigma\). Require planarity of both completed pole links. [Original chart](the-height-ribbon-and-private-three-cycle-returns.md) · [Completion from the joint map](verify_removed_exceptional_cycle.py)
+
+The number of distinct graphs of **signed comparisons on the based numerical rosters** supplied by these simultaneous rows is at most \(\exp(O(k+m))\). The same estimate holds for their equality closures. It allows different signs at each row, independent choices of both ordinary indices, and sequential choices preserving the old cyclic orders. In particular these direct rows cannot supply superexponentially many partial matches of the kind used in the [linear-cost sphere transfer](sphere-transfer-for-comparisons-of-two-raw-height-letters.md). This bound concerns the height equalities. The pairing between two remote occurrences belonging to the same physical square can still carry information beyond the equality graph.
+
+## The two oriented readings
+
+For an abstract signed arm \(p^\epsilon\), let \(L(p,\epsilon)\) be the following coordinate in the xor-3 register. Each arm is also marked by its bank and its sign, so each column for a fixed bank names \(k\) distinct arms.
+
+| Private arm | \(L(p,+)\) | \(L(p,-)\) |
+|---|---:|---:|
+| \(A_i\) | \(i\) | \(i\) |
+| \(Q_i\) | \(i\) | \(\sigma(i)\) |
+| \(R_{\sigma(i)}\) | \(\sigma(i)\) | \(i\) |
+
+At the xor-1 pole the numerical readings are \(L(p,-\epsilon)\). This change agrees with reversal of the native edge. To obtain the table, follow the based port paths from flag zero in the common reference chart, then the ordinary edge rotation and the pole matching to the height alias. For a formal displacement \(w\) along this path, the reference displacement drops all occurrences of \(s=\sigma\) and \(S=\sigma^{-1}\). Compose the inverse of \(w\) with this reference displacement to read the numerical position of the chosen true raw site. Do this at each of the nine initial bank-phase types on either pole. The result for each bank and sign is unique across all its aliases. [Reference chart paths](verify_private_state_reference_turns.py) · [Formal check](verify_signed_height_squares_on_one_joint_face.py)
+
+## Deleting \(E\) detects every material comparison
+
+Let \(c\) be the rotation on the ordinary labels, fixing every old occurrence of \(E\). For \(a=1,3\) trace \(d\mapsto c(d\mathbin{\mathrm{xor}}a)\) to first return on these fixed occurrences. Write \(u,v\) for the respective returns. Use rotations \(u,v^{-1}\) in their joint bipartite map. Inserting a new slot after an ordinary dart creates a leaf on each cut chart when the new \(E\) occurrences are treated as fixed. Every original cut component contains an \(E\) port. This follows on the nine-type base chart by orbit traversal, and lifts because every component over a connected base surjects. Both new leaves must therefore lie on the previous exposed faces to share those faces with the old ports. The first-return insertion point for a leaf is the last old port at or before \(d\mathbin{\mathrm{xor}}a\) on the exposed face. This rule respects any order of several insertions in the same gap.
+
+In the joint map write \(P(d)\) for this gap at rotation \(u\) and \(M(d)\) for this gap at rotation \(v^{-1}\). One inserted raw square adds edges \(P(d)M(e)\) and \(P(e)M(d)\), as follows directly by crossing its two xor pairings. Its new edges must have a simultaneous planar placement on the old joint map. Removing any of the other newly inserted leaves and edges preserves that necessary condition. In a single connected old component, both ends of each new edge must lie on one old face. [Joint-map incidence check](verify_simultaneous_mixed_height_squares.py)
+
+Here is the full classification needed for counting. There is a face with \(96k\) corners in \(k\) successive packets of width 96, ordered by the decreasing numerical shift. Every doubly exposed raw alias is in the component of this face. For a pair of raw aliases at sites \(p,q\) of signs \(\epsilon,\eta\), respectively, simultaneous cofaciality of the two new edges requires one of the following.
+
+* Both edges lie on the \(96k\)-corner face. The \(P(d)\) endpoint belongs to packet \(L(p,-\epsilon)+1\), and \(M(d)\) belongs to packet \(L(p,\epsilon)+1\). An endpoint for the \(A\) bank can instead have offset zero. The same formulas hold at \(e\).
+* Both aliases have the same bank, opposite signs, and the **same true site**. The raw row is the identity.
+
+In particular for the proposed opposite-sign comparisons of \(Q_i,R_{\sigma(i)}\), the two new edges both run between packets \(i+1\) and \(\sigma(i)+1\). For the same raw signs, one edge returns to each of those packets and its signed arms have the same numerical label there. The inverting comparison supplies precisely those two local equalities.
+
+### Finite symbolic proof of the classification
+
+The included [verifier](verify_signed_height_squares_on_one_joint_face.py) uses \(s=\sigma\) and \(t\) the shift by \((k+1)/2\). Write capitals for inverses, so \(tt\) is the numerical successor. Each transport on a bank-phase address is a permutation of the nine types annotated by a free word in \(s,t\). Composition freely reduces the words. The [exact transport rules](verify_private_height_meridian_tracks.py) come from the two internal three-cycle phases and the exterior sequence \(A_j,R_j,Q_{\sigma^{-1}(j)},A_{j+1}\). In particular no order or cycle relation on \(s\) enters the check.
+
+On \(60\cdot9=540\) base darts form both cut returns and walk the joint faces with first-return permutation \(v^{-1}u\). For each gap record its base face, position and the word from that face's origin to the gap. The face based at square 0, slot 0, bank \(A\), phase 2 has 48 steps, each with two corners, and monodromy \(TT\). It has exactly one lift on \(k\) sheets since \(TT\) is the numerical predecessor. Every double-exposed alias belongs to this base component, so its whole fibre lies in that connected lifted component.
+
+For all ordered pairs of raw aliases on the nine types, first require that \(P(d),M(e)\) project to the same face and that \(P(e),M(d)\) do also. There are 345 candidate role pairs. In 120 there is a face of trivial monodromy on which the words for the two origin addresses are identical, with the same bank and opposite signs. In a lift of a trivial-monodromy face, equality of the origins forces the two underlying indices equal since each word acts by a permutation. The remaining 225 use the long face for both edges. On that face the two origin words for an alias are, in order, exactly its negative-sign and its own-sign coordinate words from the reading table, followed by \(tt\), with the stated zero-offset exception on \(A\). For opposite raw signs in the \(Q,R\) banks there are four roles in each direction. For two negative signs there is one, and for two positive signs there are sixteen. These are necessary cofaciality tests, so extra crossing exclusions could only shrink the inventory.
+
+## Counting arbitrary chains of rows
+
+On the long face, each physical chord from \(P(d)\) to \(M(e)\) records \(p^{-\epsilon}=q^{\eta}\) on the named rosters. Its companion records \(q^{-\eta}=p^\epsilon\). These are exactly the two signed comparisons implied by the raw square \(p^\epsilon q^\eta=1\). Mark each endpoint by bank, sign, and the possible one-step numerical correction. Local sign readings at the second pole use the same data. The small-face identity cases contribute no comparison between distinct signed arms.
+
+Draw the at most \(2m\) long-face chords simultaneously in the old face disk. Repeated endpoints can be separated in its boundary order. The numbers of ends in the \(k\) packets have at most \(2^{k+4m}\) possibilities by stars and bars. Their cyclic noncrossing matching has at most \(4^{2m}\) possibilities, and each end has a constant-size label. Rooting the circle and recording the number of ends costs \(O(k+m)\) more bits. This list recovers every signed equality edge without knowing \(\sigma\) or which two edges arose from one square. Taking the equality closure is deterministic and proves the claimed bound. Additional information read from state letters, ordinary-only native rows or literal square incidence is outside this count.
