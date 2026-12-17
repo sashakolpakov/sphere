@@ -7,13 +7,16 @@ from verify_reversing_cycle_registrations import (
 from verify_two_rim_triangle_returns import rim_chart
 
 
-def bounded_rim_data(d, h, seed):
+def bounded_rim_data(d, h, seed, order=None):
     k = d*h
     rho = tuple(d*(i//d)+(i+1)%d for i in range(2*k)) + tuple(range(2*k,3*k))
     rng = Random(seed)
+    if order is not None and sorted(order) != list(range(k)):
+        raise ValueError("The partner order must be a permutation of the bank")
     while True:
-        perm = list(range(k))
-        rng.shuffle(perm)
+        perm = list(range(k)) if order is None else order
+        if order is None:
+            rng.shuffle(perm)
         tau = list(range(3*k))
         triples = []
         for i, v in enumerate(perm):
@@ -22,12 +25,14 @@ def bounded_rim_data(d, h, seed):
             triples.append((i,j,dummy))
         if len(list(cycles(compose(rho,tau)))) == 1:
             return rho, tuple(tau), triples
+        if order is not None:
+            raise ValueError("The supplied partner order has more than one main contour")
 
 
-def build_root_broken_prism(d, h, seed):
+def build_root_broken_prism(d, h, seed, order=None):
     if d < 3 or not d%2 or h < 1 or not h%2:
         raise ValueError('The banks require odd d ≥ 3 and odd positive h')
-    rho, tau, triples = bounded_rim_data(d, h, seed)
+    rho, tau, triples = bounded_rim_data(d, h, seed, order)
     previous = inverse(rho)
     k, m = d*h, len(rho)
     perimeter, physical, _, _, letters = rim_chart(tau, rho)
