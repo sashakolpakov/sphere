@@ -1,0 +1,41 @@
+# Reverse sphere switches in one direction and across alternating colours
+
+Use a fixed connected planar anchor with retained rows \(I,A,B\) and sphere partner \(X\). A reverse switch right multiplies \(X\) by a transposition. Its two sites are on the same return of exactly one retained colour \(D\) and in different components of the residue formed by \(X\) and the other two retained colours. This criterion uses the actual vertex residues. [Local reverse test](one-colour-sphere-switch-action.md)
+
+## An exact endpoint test for a fixed split colour
+
+Fix \(D\), put \(u=D^{-1}X\), and let \(\mathcal O\) be the component partition for the other two colours together with \(X\). If the other colours are \(L,M\), it is the orbit partition of \(\langle L^{-1}M,L^{-1}X\rangle\). A proposed endpoint \(X\tau\) is reachable by reverse steps all splitting colour \(D\) exactly when
+\[
+ \begin{split}
+       |\tau|+|\tau^{-1}u^{-1}|&=|u|,\\
+       |\mathcal O|-\big|\mathcal O\vee\operatorname{cyc}(\tau)\big|&=|\tau|.
+ \end{split}
+\]
+Here permutation length is the minimum transposition length, and the join of partitions means their common coarsening obtained by taking the transitive closure. Every minimal transposition factorization of a successful \(\tau\) works.
+
+Each step splits a cycle of \(u\) and hence increases its cycle count by one. The total number of steps \(s\) is at most \(|\tau|\) by the triangle inequality and at least \(|\tau|\) by its word in switches. Thus the history is minimal and gives the geodesic equality. Each step also merges its two distinct complementary residue components, leaving all others alone. The transposition graph of a minimal factorization of \(\tau\) has components exactly \(\operatorname{cyc}(\tau)\), since each successive transposition merges two orbits of the prefix. The second equality follows. Conversely a geodesic forces every prefix of a minimal factorization to split a cycle of \(u\). The join count forces every next pair to join two different components, since each edge can cause at most one merge. Induction with the local reverse test makes all prefixes genuine sphere states.
+
+At \(s=|\tau|\) there are at most \(\binom ds^2\) such endpoints. A cycle of length \(l\) on the geodesic contributes the Narayana number \(l^{-1}\binom ls\binom l{s+1}\) at its local length \(s\) and this is at most \(\binom ls^2\). Summing products over the cycles is bounded by independently choosing two \(s\)-subsets of the whole site set. The component test can only lower the count.
+
+Similarly, over one fixed degree-\(d\) history, consider a named lift where each site has a fibre of size \(p\). Suppose every base switch is made by a perfect matching between its two fibres, with all \(p\) lifted transpositions splitting the same lifted return. On the \(2p\) affected sites, the first returns on the split-colour cycles see only noncrossing pairings. This follows from the same geodesic test or by successively cutting circles without merges. Their number is at most \(4^p\), since every interval-factorization count of noncrossing perfect matchings on \(2p\) slots is bounded by the Catalan number \(K_p\). Prescribing the initial lift and the base history of length \(t\) therefore leaves at most \(4^{pt}\) registrations in this construction.
+
+## What alternation gives from the identity
+
+Starting at \(X=I\), every reverse switch merges two cycles of \(X\). In fact the complementary residue for a proposed split of the identity colour starts connected: it is the given connected anchor. A reverse switch only coarsens the component partition of its complementary residue. It leaves each of the other two residue partitions identical: on both sides the replaced edges still belong to their common three-colour component, whose old and new ends are joined by a common bicoloured circuit on the respective sides. Thus one may use either \(A\) or \(B\) as split colour, and the identity colour always undergoes a cycle merge.
+
+Let \(M\) have an oriented edge per site from its \(A\)-cycle to its \(B\)-cycle. On identifying all oriented edges in each current \(X\)-cycle, including endpoints, write \(M\to Y\) for the quotient. A reverse step splitting \(A\) identifies two edge blocks of \(Y\) which share their \(A\)-end because their sites are on a common \(A^{-1}X\) return. Their \(B\)-ends are distinct, since the orbits of \((B,X)\) are the complementary residue components. The new \(X\)-cycle merges their edge blocks. This is an elementary graph fold whose opposite endpoints are distinct, and hence a homotopy equivalence. For a proof, factor the fold through a mapping cylinder for the common interval identification; sliding an endpoint back along one preimage edge and forward along its partner gives the inverse on paths up to homotopy. For split colour \(B\) exchange the ends. Every reachable \(M\to Y\) is therefore a succession of such proper folds, even for an unbounded number of alternations and repeated sites. [Graph quotient for an arbitrary cycle partition](fixed-orbit-partitions-and-native-sphere-substitution.md)
+
+If all the transpositions use disjoint sites, the entire reachable family at a fixed anchor has at most \(\exp(O(d))\) endpoints. More generally this estimate covers every sphere partner which is an involution and whose prescribed edge pairs are foldable by successively identifying edges at a common endpoint. Before gluing the moving colour, the \(2d\) tetrahedra form the cone on the triangular anchor sphere. The two boundary triangles at the black and white occurrence of site \(i\) already share the boundary edge whose ends are the \(A\)- and \(B\)-vertices of \(i\). For each folding pair \(i,j\), the boundary triangles black \(i\), white \(j\) share the indicated previously identified endpoint; so do black \(j\), white \(i\). Glue these two pairs, then continue with the next fold. These two gluings identify precisely the required \(A\)- and \(B\)-endpoints for the next steps. The remaining identity pairs share their original edges. The initial cone itself can be built from a tree of tetrahedra by closing side faces, each pair already meeting at the cone point. The whole construction is 2-LC, which in dimension three allows each two boundary triangles to meet at one vertex. The colour roles keep cells regular throughout. The exponential count of 2-LC manifolds covers regular simplicial CW complexes, including these coloured triangulations. At a fixed connected named anchor, a colour- and shore-preserving identification requires only the image of one sheet, costing at most \(d\); the propagated colour and shore roles cost at most 48. [Benedetti–Pavelka, definition and count](https://arxiv.org/pdf/2106.12136)
+
+## A repeated-site history beyond the direct cone construction
+
+Take the degree-16 affine anchor \(A(z)=\omega z,\ B(z)=\omega^2z+1\) on the module \(\mathbb Z[\omega]/4\), writing \(x+y\omega\) as \(4x+y\) for residues \(0,\ldots,3\). Right multiply the identity by the following transpositions in the given order. Their split colours are indicated.
+\[
+ (9,12)_B,\ (7,11)_A,\ (2,9)_B,\ (5,6)_B,\ (7,14)_A,\
+ (8,15)_B,\ (1,2)_A,\ (4,10)_A,\ (1,13)_A,\ (0,11)_B.
+\]
+Every step passes the genuine reverse criterion. The resulting sphere partner is
+\[
+ X=(0\ 7\ 14\ 11)(1\ 13\ 12\ 9\ 2)(4\ 10)(5\ 6)(8\ 15),
+\]
+with site 3 fixed. In the cone on this specified anchor, only four of its sixteen final moving-colour pairs can be glued using even a single identified vertex. After those four, every remaining pair has disjoint vertex sets. Indeed the three corner identifiers of black \(i\) are initially the cycles of \(A,B,C=A^{-1}B\) containing \(i\). Those of the target white \(Xi\) are the \(A,B\)-cycles of \(Xi\) and the \(C\)-cycle of \(A^{-1}Xi\). Close every pair with an equal identifier in some colour and merge its three pairs of identifiers. These tests are monotone, so exhaustion certifies the maximum obtainable from that cone regardless of order. The obstruction concerns this cone and these final gluings, without ruling out some different 2-LC construction of the same triangulation. [Endpoint, native recognition and closure checks](verify_reverse_sphere_switch_endpoint.py)
