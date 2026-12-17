@@ -83,3 +83,5 @@ For every \(n\ge2\) the entire rank-zero contribution is
  \frac{L_{n,0}}{|J|}=\frac{36\cdot9^n}{n-1}\binom{3n}{n-2}.
 \]
 A labelled tree with degrees \(d_i\) has \(\prod_i(4)_{d_i}\) face assignments, using falling factorials, and \(3^{3n+1}\) choices of phases and folds. In the Prüfer code vertex \(i\) appears \(d_i-1\) times. Since \((4)_{k+1}/k!=4\binom3k\) for each multiplicity \(k\), summing over words of length \(n-2\) gives the formula. It verifies the rank-zero entries independently and has exponential base \(243/4\) per source tetrahedron in the restricted sum.
+
+For any fixed finite target group, the moments of its homomorphism count weighted by the number of final return cycles have a [face inventory formula](finite-group-moments-on-the-inverse-conjugate-sphere-slice.md) on this entire slice. It includes the folded contributions and uses polynomially many arithmetic operations at fixed palette and group.
