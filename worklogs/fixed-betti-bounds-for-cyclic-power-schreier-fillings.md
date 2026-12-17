@@ -26,3 +26,23 @@ Root a spanning tree of \(I\) and record its plane shape. At \(U\) order child a
 The proof treats arbitrary transitive actions, including primitive ones. It bounds the two-word filled problem for all degrees. Applying it to the general sphere count would require a reduction of the other simultaneous return words with comparable size and multiplicity.
 
 The [integral check](verify_cyclic_power_schreier_fillings.py) compares (2) with the direct first-return relation matrix for all transitive named pairs through four sheets, at powers 1, 2, 3, 4 and 6, in 2,280 cases.
+
+## Several independent powers and additional return words
+
+The same estimate on \(F(A,K_1,\ldots,K_s)\) holds for fillings along
+\[
+                 A,\qquad K_s^{q_s}\cdots K_1^{q_1}A .
+\]
+For fixed \(s\) it is \(C_s^d(2d)^{O(b)}\), uniformly in the positive exponents. Applying a free-group automorphism to both words preserves the result by precomposing the actions.
+
+Put \(p_0=a,\ p_i=k_i^{q_i}\) for \(1\le i\le s\), and \(p_*=(p_s\cdots p_0)^{-1}\). The central parts \(U\) are the orbits of all \(p_i\). On each, use one white vertex per site, one coloured black vertex per cycle of each \(p_i\), and one edge from each white site to its cycle in each colour. Rotate colours around each white vertex in index order and use the \(p_i\) at the black vertices. The faces are the cycles of the product, giving
+\[
+                   2g_U=2+s|U|-\sum_{i=0}^s c_U(p_i)-c_U(p_*).
+\]
+This rooted map recovers the tuple, and has \((s+1)|U|\) edges. In the free central Schreier group the \(p_i\) and \(p_*\) cycles are the boundary words: the rotation system of a base rose with consecutive paired halfedges reads each generator once and their inverse product. Lifting gives the indicated cycle lists. Fill the \(p_0,p_*\) cycles. The remaining boundaries in local homology have the sole sum relation and a free complement of rank \(2g_U\), by the dual incidence argument above.
+
+The remaining vertices of \(I\) are the cycles \(J\) of all \(k_i\), tagged by \(i\). Edges at \(J\) correspond to its \(p_i\)-cycles and have attaching power \(q_i/\gcd(q_i,|J|)\). The joining-arrow presentation gives (2) with these data. The map sizes sum to \((s+1)d\). The rooted incidence tree records the cyclic order at each \(J\), and the total cost of all shifts is \(O(sd)\) bits, proving the bound.
+
+If additional words are filled and the final rational first Betti number is at most \(b\), let \(t\) be the total number of their first-return cycles on the actual sheets. Each relator kills at most one rational homology generator. The same estimate therefore holds with \(b+t\) in place of \(b\), allowing \(t=O(d/\log(d+1))\) extra returns at exponential cost.
+
+One can also put several independent generators in the product and fill each of them individually, in any interleaving with the power factors. Include each as its own colour in the central map and cap that boundary family alongside \(p_0,p_*\); it requires no cyclic vertex in \(I\). Provided at least one power factor remains, each central component has at least one such incident boundary, so the same single sum relation and free-rank formula apply. The exponential constant depends only on the total number of colours. The direct integral verifier additionally checks two simultaneous powers in 404 transitive named examples through degree three.
