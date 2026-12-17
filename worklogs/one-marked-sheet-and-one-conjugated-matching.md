@@ -84,3 +84,5 @@ The [verifier](verify_one_marked_symmetric_sheet.py) used the same named \(Y_1\)
 At degree 25 the verifier exhausted all 12 conjugators in the fibre of the two-tetrahedron sphere fixture. All 12 generate \(S_{25}\). Exactly one gives a sphere, eight have integral first homology \(\mathbb Z^{16}\) and three have \(\mathbb Z^{12}\). Thus the conditional weight of this one named pair is exactly \(1/12\). This finite value illustrates the meaning of the weight. The verifier separately propagated all native connector candidates on eight triangulations, including both one-orbit and two-orbit cases.
 
 On one tetrahedral shore after flag subdivision, the verifier also fills just the word \(uw\) in the amalgam stabilizer. It obtains the trivial group, \(C_5\), and \(\mathbb Z\) for the sphere, \(L(5,2)\), and \(S^1\times S^2\) respectively.
+
+The [finite-group inventory calculation](finite-group-face-inventories-for-the-one-shore-count.md) evaluates the first sphere probabilities, recovers the distribution of binary ranks from single-tetrahedron data, and estimates the finite-group labelling weights uniformly for growing target orders.
