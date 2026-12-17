@@ -33,6 +33,11 @@ def build_root_broken_prism(d, h, seed, order=None):
     if d < 3 or not d%2 or h < 1 or not h%2:
         raise ValueError('The banks require odd d ≥ 3 and odd positive h')
     rho, tau, triples = bounded_rim_data(d, h, seed, order)
+    return assemble_root_broken_prism(d, h, rho, tau, triples)
+
+
+def assemble_root_broken_prism(d, h, rho, tau, triples):
+    """Assemble the bank roots and pivots; allow several main contours."""
     previous = inverse(rho)
     k, m = d*h, len(rho)
     perimeter, physical, _, _, letters = rim_chart(tau, rho)
