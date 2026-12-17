@@ -106,3 +106,25 @@ at these chosen stages. With the initial full $P$ word and any selection of subs
 Here is the permutation computation. Set $X_0=z$, $Y_0=q$, $X_i=b_i$, $Y_i=y_i$ for $i>0$. On first return past the $a$ sites the initial permutation sends $X_j$ to $Y_{Cj}$ and $Y_j$ to $X_j$, with $C=(0,1,\ldots,m)$. The outward switches are a permutation $A$ on the $X$ sites fixing $m$, and a permutation $W$ on the $Y$ sites. The first return to $X$ is therefore $W C A$. At the outward endpoint, the star product gives $C A C^{-1}=T^{-1}$ on the positive sites and fixes zero. The path of reporting cuts gives $W=(0\ 1)T$. The seam switch on $Y_0,Y_{\tau_m}$ changes $W$ to $T$ fixing zero. On the remaining paths take $W=U$ and $C A C^{-1}=V^{-1}$, both now fixing zero. Either elementary move of $V$ induces a transposition on its inverse, so both geodesics lift to actual switches on the indicated disjoint site sets. First return past $X_0$ gives $UV^{-1}P$: when a step starts at $m$ it visits zero before continuing from $C(0)=1$, and all other steps already have the displayed successor. The triangle and singleton equations set $z,q,a_i,y_i$ to one, leaving exactly the $X_i$ for $i>0$.
 
 The total number of switches is $4+2m+2(m-1)+2m=2(3m+1)$: four seam-excursion switches, $2m$ private singleton switches, $2(m-1)$ switches on $X$, and $2m$ switches on $Y$ including the reverse seam. The star support contains $z,b_1,\ldots,b_{m-1}$, the outward reporting path contains $q,y_1,\ldots,y_m$, and the two seam excursions and private singleton excursions connect all remaining sites. Between successive $X$ sites a physical row uses at most two other names, and at most one $X_0$ per cycle needs deletion. This gives the asserted constant-factor cost. For either version, the initial layer must be included in that cost even when all other hub words are omitted.
+
+The two-clock construction also works with **two-letter reports**.
+Remove each $a_i$ from the initial cycle and omit the $m$ excursions
+that pinned $y_i$. The moving report now cuts $(z,y_i)$. With $z=1$
+these actual bigons pin all $y_i$, and their $z$ slots and their initial
+$y$ slots give exactly the previous inverse. The action now starts on
+$2m+2$ names, using $4+2(m-1)+2m=4m+2$ switches, and its switch graph
+remains connected. The computation of $W C A$ now holds on the literal
+alternating initial cycle before any names are suppressed. Each positive
+core cycle of length $k$ lifts to a cycle of length $2k$, or $2(k+1)$
+if it visits the extra $X_0$. There can also be a separate cycle with
+only $X_0$ on that bank; it need not be retained. These estimates charge
+the positive core cycles before any further algebraic rewriting.
+
+Finally, sweeping one of the two refining clocks completely and then
+the other implements two independently selected shortest hub paths
+between the identity and $T^{-1}$, after conjugating the numerical
+circle if necessary. The complementary-geodesic theorem therefore gives
+a trivial presentation on every registered $T$ at quadratic raw cost.
+The separate two-letter archive means the inverse does not require either
+arm to retain its terminal hub words.
+[Complementary-geodesic proof](two-adaptive-geodesics-certify-every-permutation.md)

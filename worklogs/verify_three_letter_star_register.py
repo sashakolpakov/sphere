@@ -82,15 +82,16 @@ def check(order, use_alternate):
     assert len({root(v) for v in base}) == 1
 
 
-def check_two_clocks(order, alternating):
+def check_two_clocks(order, alternating, use_private):
     m = len(order)
     z, q = ("z", 0), ("q", 0)
     a = [("a", i) for i in range(1, m + 1)]
     x = [z] + [("b", i) for i in range(1, m + 1)]
     y = [q] + [("y", i) for i in range(1, m + 1)]
-    p = rotate([z, *(t for i in range(1, m + 1) for t in (a[i-1], y[i], x[i])), q])
+    cells = [(a[i-1], y[i], x[i]) if use_private else (y[i], x[i]) for i in range(1, m + 1)]
+    p = rotate([z, *(t for cell in cells for t in cell), q])
     initial = p.copy()
-    steps = 2*(m + 2)  # singleton excursions
+    steps = 2*(m + 2) if use_private else 4  # singleton excursions
     reads = []
     def swap(i, j):
         nonlocal steps
@@ -102,7 +103,11 @@ def check_two_clocks(order, alternating):
         if last:
             swap(z, x[i-1])
         swap(y[last], y[i])
-        assert p[z] == a[i-1] and p[a[i-1]] == y[i] and p[y[i]] == z
+        assert p[y[i]] == z
+        if use_private:
+            assert p[z] == a[i-1] and p[a[i-1]] == y[i]
+        else:
+            assert p[z] == y[i]
         reads.append(i)
         last = i
     assert tuple(reads) == order
@@ -135,7 +140,7 @@ def check_two_clocks(order, alternating):
             swap(x[cur[i]-1], x[cur[j]-1])
         cur[i], cur[j] = cur[j], cur[i]
         check_rows()
-    assert p == initial and steps == 2*(3*m+1)
+    assert p == initial and steps == 2*(len(p)-1)
 
 
 if __name__ == "__main__":
@@ -144,6 +149,7 @@ if __name__ == "__main__":
         for suffix in permutations(range(1, m)):
             for alternate in (False, True):
                 check((0, *suffix), alternate)
-                check_two_clocks(tuple(i + 1 for i in (0, *suffix)), alternate)
-                total += 2
+                for use_private in (False, True):
+                    check_two_clocks(tuple(i + 1 for i in (0, *suffix)), alternate, use_private)
+                total += 3
     print(f"Verified {total} physical hub walks.")
