@@ -34,3 +34,21 @@ Make a central vertex and one outer vertex for each \(\sigma\)-cycle. Give site 
 Thus finite \(Q\) requires \(\pi\) to be a geodesic permutation for the fixed cyclic order and \(c(\pi)=c(\sigma)\). There are at most \(\mathrm{Cat}(n)\) choices of \(\pi\). On each \(\pi\)-orbit of length \(d\), the underlying cycle of \(B\) runs around the corresponding \(\sigma\)-orbit at most three times. Start the orbit at the least named site. Its \(\pi\)-ordered sites split into at most three consecutive runs, one for each passage around \(\sigma\). Each run lists sites in their order within this rooted \(\sigma\)-cycle. Recording cuts and a three-colour shuffle recovers it. At most \((d+1)^2 3^d\) choices suffice per orbit. Multiplying, and specifying \(q\) in \(3^n\) ways, gives an exponential bound for all finite charts with this fixed exterior. This explains why the mixed phases can give finite examples even when both \(\sigma\) and \(\sigma^2\) have positive genus relative to \(S\).
 
 The [verifier](verify_shifted_three_slot_clock.py) independently traced all physical face words through four sites and checked the binary rank of the displayed quotient on 31,266 phase-labelled permutations through five sites.
+
+## Allowing arbitrary outer registration
+
+Keep the same planar map and choose an arbitrary permutation \(r\). Pair the outside disks by \(L_i\leftrightarrow U_{\tau i}\), keeping the names of their slots, and pair the inside disks by \(X_i\leftrightarrow Y_{\sigma i}\) with phase 2. Take
+\[
+  \sigma=Sr,\qquad \tau=Sr^2.
+\]
+The physical circuit returning to \((i,0)\) uses \((ri,2)\) and the stem through \(U_{\sigma r i},L_i\), since \(\tau i=\sigma r i\). It imposes \(a_i=x_i x_{ri}\). Slot 1 gives one word \(\prod_{j\in C}x_j\) in cyclic order for each \(\sigma\)-cycle. Put \(D=\tau^{-1}S\tau\), \(\kappa=S^{-1}D\). On the outside rails the forward slot of \(L_j\) crosses to \(U_{\tau j}\), follows an edge to \(U_{S\tau j}\), and crosses back to \(L_{D j}\). Its next forward slot is at \(L_{\kappa j}\). The remaining rows are consequently
+\[
+       \prod_{j\in C} a_j a_{D j}^{-1}=1\qquad(C\text{ a }\kappa\text{-cycle}).
+\]
+These are simultaneous comparisons for any \(r\). Eliminating all outside generators shows that finite \(Q\) requires \(c(\sigma)+c(\kappa)\ge n\) by rational rank.
+
+There is an all-size two-sheeted sphere stock at maximum chord genus in the following exact subfamily. Put \(n=2m\), with \(m\) even. Label even sites \(E_i\) and odd sites \(O_i\), so \(SE_i=O_i\) and \(SO_i=E_{Ri}\) with \(R=(0,\ldots,m-1)\). Take \(\sigma\) to be any perfect matching \(\mu\) on the even sites and the identity on odd sites. Then \(r=S^{-1}\sigma\) and \(\tau=\sigma S^{-1}\sigma\). The passive words give \(x_{O_i}=1\) and \(X_{\mu i}=X_i^{-1}\) with \(X_i=x_{E_i}\). Both \(a_{E_i}\) and \(a_{O_i}\) equal \(X_i\). Direct substitution yields
+\[
+ D E_i=O_i,\quad D O_i=E_{\mu R\mu i}.
+\]
+Thus all even-site rows vanish. Put \(\nu=R^{-1}\mu R\). The other rows reduce to \(\prod_{i\in C}X_i X_{R\mu i}\) in the order of each \(\nu\mu\)-cycle. In each alternating polygon of \(\mu,\nu\), choose one of the two cycles of \(\nu\mu\). Its partner gives the inverse cyclic word. Indeed \(Y_i=X_{R i}\) satisfies \(Y_{\nu i}=Y_i^{-1}\), so the inverse of a factor \(X_iY_{\mu i}\) is \(Y_{\nu\mu i}X_{\mu i}\), exactly the reverse traversal. If the two matchings have \(t\) connected components together, there are \(m/2\) generators and \(t\) remaining relators. Finite \(Q\) therefore forces \(t=m/2\), hence \(\mu=\nu\). The only perfect matching commuting with the full cycle is its halfturn. There the remaining rows identify every \(X_i\) with \(X_{Ri}\), giving exactly \(C_2\) and a two-sheeted universal sphere cover. Every pair of its chords crosses, so their one-disk ribbon graph has genus \(\lfloor m/4\rfloor\).

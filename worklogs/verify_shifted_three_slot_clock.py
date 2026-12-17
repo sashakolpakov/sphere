@@ -40,7 +40,7 @@ def clock(sigma, phases):
     return words, first_return
 
 
-def disk_words(sigma, phases):
+def disk_words(sigma, phases, outer=None):
     degree = len(sigma)
     edge, pairing, label = {}, {}, {}
 
@@ -57,9 +57,11 @@ def disk_words(sigma, phases):
         join(edge, ('X', i, 1), ('Y', i, 1))
         join(edge, ('X', i, 2), ('Y', following, 2))
         for k in range(3):
-            join(pairing, ('L', i, k), ('U', i, k))
+            join(pairing, ('L', i, k), ('U', i if outer is None else outer[i], k))
             join(pairing, ('X', i, k), ('Y', target, (phases[i] - k) % 3))
-        label['L', i], label['U', i] = degree + 1, -degree - 1
+        outer_letter = degree + 1 if outer is None else degree + i + 1
+        label['L', i] = outer_letter
+        label['U', i if outer is None else outer[i]] = -outer_letter
         label['X', i], label['Y', target] = i + 1, -i - 1
 
     circuits = []
@@ -73,7 +75,7 @@ def disk_words(sigma, phases):
             word.append(label[site[:2]])
             site = edge[pairing[site]]
         assert site == start
-        if any(abs(letter) <= degree for letter in word):
+        if outer is not None or any(abs(letter) <= degree for letter in word):
             circuits.append(word)
         else:
             assert sum(word) == 0
@@ -99,12 +101,32 @@ def rank(rows):
     return len(pivots)
 
 
+def two_registrations(r):
+    degree = len(r)
+    sigma = [(j + 1) % degree for j in r]
+    tau = [sigma[j] for j in r]
+    inverse = {v: i for i, v in enumerate(tau)}
+    conjugate = [inverse[(j + 1) % degree] for j in tau]
+    kappa = {i: (j - 1) % degree for i, j in enumerate(conjugate)}
+    expected = [[i + 1, r[i] + 1, -(degree + i + 1)] for i in range(degree)]
+    expected.extend([i + 1 for i in orbit] for orbit in cycles(dict(enumerate(sigma))))
+    for orbit in cycles(kappa):
+        word = []
+        for i in orbit:
+            word.extend((degree + i + 1, -(degree + conjugate[i] + 1)))
+        expected.append(word)
+    literal = disk_words(sigma, [2] * degree, tau)
+    assert Counter(map(unoriented_circuit, literal)) == Counter(
+        map(unoriented_circuit, expected))
+
+
 def main():
     assert clock((1, 2, 0), (0, 1, 1))[0] == [
         [1, -4, 2, 3, -4], [1, 1, 2, -4, 3], [2], [3]]
     for degree in (3, 4, 5):
         inspected = 0
         for sigma in permutations(range(degree)):
+            two_registrations(sigma)
             sigma_cycles = cycles(dict(enumerate(sigma)))
             extra = [[i + 1 for i in orbit] for orbit in sigma_cycles] + [[degree + 1]]
             for phases in product(range(3), repeat=degree):
