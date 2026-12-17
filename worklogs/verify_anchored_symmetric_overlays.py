@@ -125,6 +125,11 @@ def main():
             assert exits[0] >= 2 * ((k - 2) // 3) and exits[1] >= 2 * (k - 2)
             hard = hard_counts((list(range(p)), u, v, x))
             assert min(max(profile.values()) for profile in hard) >= max(1, (k - 2) // 6)
+            swapped_conjugate = compose(u, compose(v, u))
+            assert swapped_conjugate == inverse(v)
+            common = orbits(v, swapped_conjugate)
+            assert len(common) == len(orbits(v, u))
+            assert len(orbits(x, v, swapped_conjugate)) == 1
             count += 1
     print(f'{count} prime templates passed the planar, long-arrow and residual multiplicity checks')
 
