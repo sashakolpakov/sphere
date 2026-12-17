@@ -179,7 +179,45 @@ def six_word_surface_quotients():
     print("Six-return block tables, largest forced binary rank:", checked, max_lower)
 
 
+def twisted_fibres():
+    rng = Random(35712)
+    checked = nonidentity = 0
+    for n in range(2, 6):
+        perms = list(permutations(range(n)))
+        unit = perms[0]
+        for _ in range(15):
+            u, v = rng.choice(perms), rng.choice(perms)
+            group = {unit}
+            pending = [unit]
+            while pending:
+                h = pending.pop()
+                for g in (u, v):
+                    hg = path(h, g)
+                    if hg not in group:
+                        group.add(hg)
+                        pending.append(hg)
+            def conjugate(h, g):
+                return path(inverse(g), h, g)
+            centralizer = [c for c in perms if conjugate(u, c) == u and conjugate(v, c) == v]
+            classes = {min(conjugate(c, k) for k in centralizer) for c in centralizer}
+            fibres = {}
+            for x in perms:
+                key = (conjugate(u, x), conjugate(v, x))
+                if key[0] in group and key[1] in group:
+                    fibres.setdefault(key, []).append(x)
+            for solutions in fibres.values():
+                x0 = solutions[0]
+                orbits = {min(conjugate(x, c) for c in centralizer) for x in solutions}
+                fixed = sum(min(conjugate(conjugate(c, x0), k) for k in centralizer) == c
+                            for c in classes)
+                assert len(orbits) == fixed
+                checked += 1
+                nonidentity += fixed < len(classes)
+    print("Normalizer cosets, with a nontrivial action on conjugacy classes:", checked, nonidentity)
+
+
 if __name__ == '__main__':
     cyclic_reduction()
     check_quotients()
     six_word_surface_quotients()
+    twisted_fibres()
