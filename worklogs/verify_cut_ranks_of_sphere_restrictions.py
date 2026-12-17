@@ -1,10 +1,11 @@
 """Check prefix ranks against independent six-return row reduction."""
 from collections import Counter
+from functools import cache
 from itertools import combinations, permutations, product
 
 from verify_clock_cycle_substitution import cycles, inverse, six_word_nullity
 from verify_refined_return_face_access import Components
-from verify_simultaneous_cube_insertions import cube_packet
+from verify_simultaneous_cube_insertions import cube_packet, material
 
 
 def orbit_labels(rows):
@@ -40,7 +41,14 @@ def restrict(rows, kept):
     return tuple(restricted)
 
 
+@cache
+def native_sphere(rows):
+    return material(rows).isSphere()
+
+
 def inspect(rows):
+    rows = tuple(tuple(row) for row in rows)
+    sphere_host = native_sphere(rows)
     n = len(rows[0])
     back = inverse(rows[0])
     chambers = orbit_labels([tuple(back[y] for y in row) for row in rows[1:]])
@@ -61,6 +69,9 @@ def inspect(rows):
             key = frozenset(kept)
             ranks[key] = six_word_nullity(partial)
             assert ranks[key] == predicted, (rows, kept, ranks[key], predicted)
+            if sphere_host:
+                assert native_sphere(partial) == (predicted == 0), (rows, kept)
+                counts["sphere tests"] += 1
             counts["restrictions"] += 1
             counts["positive"] += predicted > 0
             for p, new_sheet in enumerate(kept):
