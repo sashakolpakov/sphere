@@ -66,11 +66,11 @@ The same word is \(b_{\rho U_e}x_e^{-1}b_{\rho V_e}^{-1}\), by the two previousl
 
 For an odd colour, follow three bands in order, with lower main-disk arcs between them:
 \[
-                    b_U,quad d_U,quad b_V^{-1}.
+                    b_U,\quad d_U,\quad b_V^{-1}.
 \]
 At the main ends join \(A_U,D_U\) and \(D_V,A_V\), both adjacent. For an even colour use
 \[
-                    c_U^{-1},quad d_U^{-1},quad c_V.
+                    c_U^{-1},\quad d_U^{-1},\quad c_V.
 \]
 At the main ends join \(C_V,D_U\), which are adjacent, and join \(C_U,D_V\) across the private interval
 \[
@@ -81,6 +81,38 @@ The latter chord nests around the lower anchor arc \(D_L,Z_e\). Different privat
 At a previous lower-disk comparison joining consecutive \(C_s,A_{\rho s}\), the only case where both bands are reused is even \(s\) followed by odd \(\rho s\). At its \(C_s\) end the new path goes to the right in the lower main order; at its \(A_{\rho s}\) end it goes to the left. On the secondary disk the old comparison joins \(B_s,B_{\rho s}\) in that order. The exterior lanes there are exactly the reversals of the exterior lanes at the two main ends. Equivalently, append all new parallel copies *after* the old traversal at each positive band end, and insert their reverse at the negative end. This leaves the new secondary lanes on the available side of every old chord. Within one channel three band crossings and two ordinary disk arcs reverse the lane order between its two secondary endpoints. Thus the usual untwisted primal ribbon, with arbitrary multiplicity on each edge, is realized on the lower physical disks. The upper \(d_L^{-1}\) system and its dual disk remain available.
 
 Consequently a sufficient counting condition is a factorial substock admitting primal and dual disjoint word systems whose joint normal closure is the full surface group and whose **total primal and dual edge traversals** are \(o(dh\log h)\) in the full colour-preserving stock. A bound \(O(dh\log_d h)\) would suffice along \(d\to\infty\) if the substock retains \(\Omega(dh\log h)\) logarithmic count. The construction establishes the cost per traversal; a bound for the total lengths of these two systems is additional.
+
+## Arbitrary connected rotation systems
+
+The two simultaneous path families extend to every connected orientable one-face map \(M\), with a linear bound independent of its valences. First use any connected bipartite one-face map with cyclic opening and closing orders \(C,J\) on its edge set. Take the closing addresses in edge order, put \(\rho=C\sqcup J\sqcup 1\), and retain the private triangles \(\tau=(U_e,V_e,L_e)\). On each secondary cycle separately, alternate \(f(B)\), starting at a chosen corner. This omits at most one comparison per cycle of odd length. The telescoping product supplies the missing comparison, as before. There is no seam on cycles of even length. All primary square bigons and dummy caps are independent of these choices. The single contour follows from transitivity of \(CJ\).
+
+The two new cases for the pair \((f(B_U),f(B_V))\) are
+\[
+ (1,0):\quad b_U c_V = w_e,\qquad
+ (0,1):\quad c_U^{-1} b_V^{-1}=w_e .
+\]
+The first path joins the lower \(A_U,C_V\) across \(D_U\). The second joins the lower \(C_U,A_V\) across the private interval \(D_L,Z_e,A_L,C_L,D_V\). Each uses two bands. The sides of the lower main corners occupied by these two turns agree with those of the three-band paths above. For instance, the \(A_U\) turn goes back toward \(D_U\) and the \(C_V\) turn goes forward toward \(D_U\). Different matching edges use disjoint interiors of their private main intervals, and the lower anchor is nested inside the long turn. The reversal convention for the order of the parallel lanes still leaves their secondary endpoints outside the old short comparisons. This supplies the original primal cyclic orders, regardless of the parity agreement at matched sites. The upper dual disk stays available.
+
+For a general \(M\), subdivide each edge once. The original vertices give the opening order and the bivalent midpoints give the closing order. An original primal edge becomes a pair of traversals through its midpoint. The dual subdivision replaces one dual band by two parallel representatives whose letters are inverses under the new midpoint relation. A dual circuit can use one consistent representative for each old band, with orientations chosen accordingly. Its turns at the dual vertex preserve their cyclic order, by discarding the unused member at every adjacent pair. Thus native size is \(O(|E(M)|+L_{\rm primal}+L_{\rm dual})\) for any two independently disjoint families on these two ribbons. If their words normally generate the surface group, the native table is a sphere. The bipartite incidence structure is recovered by marking the old darts, banks and roles, erasing added slots and suppressing the named bivalent vertices. These finite marks have at most exponentially many choices in the native size. The checker tests boundary systems on variable-valence maps and a pair of primitive curves intersecting once on a subdivided one-face torus, including the full native group of its sphere table.
+
+The same size and recovery bounds hold when \(CJ\) has several cycles. There is one main ordinary disk on either bank for every main face. To check the gauge, write \([s]\) for the \(\delta\)-cycle and \(\langle s\rangle\) for the \(\rho\)-cycle of \(s\). The ordinary components containing \(A_s,D_s\) are both \([s]\); the component of \(C_s\) is \([\rho s]\), and that of \(B_s\) is \(\langle s\rangle\). Thus the four oriented registration arrows have endpoints
+\[
+ a_s:[s]\to[\rho s],\qquad b_s:\langle s\rangle\to[s],\qquad
+ c_s:[\rho s]\to\langle s\rangle,\qquad d_s:[s]\to[\tau s].
+\]
+In particular \([V_e]=[L_e]\), since \(\delta V_e=L_e\). The local \(d_{V_e}\) anchor is still a loop on the correct face, and every square bigon, prefix comparison and vertex product above is a composable arrow relation. Choose one \(b_s\) at each secondary component, including the private dummies, to attach it to its incident main object. The arrows \(x_e=d_{U_e}\) connect the main objects according to the dual graph. Complete the ordinary component tree with the \(x_e\)'s in a spanning tree of that connected graph. Gauging this actual tree is precisely the usual spanning-tree presentation of the surface group on its dual cellulation. The previous normalized relations therefore supply a surjection from this surface group to the native group. Primal turns use their respective secondary disks and the private intervals of individual edges. Upper dual turns are placed on the main disk of their actual face. As each dual incidence contributes one disjoint slot on that disk, both metric proofs carry over. This also explains why the physical disk enumeration in the checker must use all cycles of \(\delta\), rather than just one base contour.
+
+## Two boundaries of ribbon subgraphs
+
+The checker includes a nine-sheet cubic example with 27 matching edges. One primal and one dual subgraph boundary, using two lanes on every selected edge, give a closed native table of 6,016 tetrahedra with trivial fundamental group. The two masks and matching appear in `check_twenty_seven_edge_filling`.
+
+There is an exact restriction on certificates of this particular kind that normally generate the **surface presentation**. For a primal edge subset \(H\), a regular neighborhood of the complementary dual subset \(K=(E\setminus H)^*\), with all of its vertices, has the same boundary multicurve up to isotopy. This follows in the barycentric subdivision, where moving the separating arcs in every quadrilateral takes either boundary to the same separating curve. Thus both tests may be expressed as boundaries of dual chord subdiagrams, say \(K\) and \(J\), based on the same one-vertex dual.
+
+On a closed orientable genus-\(g\) surface, the dimension of the span of the shared boundary curves of complementary subsurfaces over \(\mathbb F_2\) is \(g-g_1-g_2\), where \(g_1,g_2\) are their total genera. Indeed this dimension is the cycle rank of the connected incidence graph of complementary pieces joined over their common boundary circles, by the mod-two boundary relations of the pieces. Euler characteristic gives the stated rank. Each of the two boundary systems has rank at most \(g\). If together they generate the surface group normally, their two spans must therefore both have rank \(g\). Both chord subdiagrams must be noncrossing, since each thickens to a planar one-vertex ribbon.
+
+For a planar bouquet, capping its boundary circles gives a sphere, so the normal closure of those circles contains every individual bouquet generator. Consequently the two sets of relations kill precisely the normal closure of the dual generators in \(K\cup J\). The remaining group has one generator per edge of the primal complement \(L=E\setminus(K\cup J)\), and one cyclic product relation per primal vertex, with opposite signs at the two ends of each edge. Its binary homology has the cycle rank of \(L\), by the vertex-edge incidence matrix. If \(L\) is a forest, leaf elimination kills every remaining generator. This proves that the surface certificate succeeds exactly when both dual chord sets are noncrossing and \(L\) is a forest.
+
+Contract \(L\) in the primal map. The dual operation deletes the corresponding chords while preserving the cyclic order of the remaining ends. The reduced rooted chord diagram is recorded by assigning each remaining chord to one of two noncrossing sets. This costs \(O(k)\) bits by recording the colour of each end and the two parenthesis strings. Every contracted vertex can be expanded to its plane tree with its external half-edges in the given cyclic order. Plane-tree contours and the ordered positions of the external half-edges on those contours cost another \(O(k)\) bits in total, also covering singleton trees and root flags. Thus such surface certificates only recover exponentially many underlying rooted maps. This counting statement applies to boundary curves of two spanning ribbon subgraphs. General disjoint signed circuits on the two physical banks are available in the same native table.
 
 ## A second choice that synchronizes copies
 

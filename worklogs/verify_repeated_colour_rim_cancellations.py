@@ -3,6 +3,8 @@ from collections import Counter
 from itertools import pairwise
 from random import Random
 
+from regina import engine as regina
+
 from verify_prism_registrations_from_trivalent_maps import signature
 from verify_reversing_cycle_registrations import (
     compose, cycles, group_from_words, inverse, signed_words, triangulation,
@@ -23,11 +25,28 @@ def components(perms):
     return rho, tau
 
 
-def cancellation_table(perms, runs, phase=None, common_closing=False, anchors=False, primal=None, dual=None):
-    d, h = len(perms), len(perms[0])
-    k, m, n = d*h, 3*d*h, 12*d*h
-    rho, tau = components(perms)
-    assert len(list(cycles(compose(rho,tau)))) == 1
+def cancellation_table(perms, runs, phase=None, common_closing=False, anchors=False, primal=None, dual=None,
+                       rotations=None, primal_cycles=None, dual_cycles=None):
+    if rotations is None:
+        d,h=len(perms),len(perms[0])
+        k=d*h
+        rho,tau=components(perms)
+        f_b=[((i%d)%2) if i<2*k else 0 for i in range(3*k)]
+    else:
+        assert common_closing and anchors
+        opening,closing=rotations
+        k=len(opening)
+        assert sorted(opening)==sorted(closing)==list(range(k))
+        rho=(*opening,*(k+v for v in closing),*range(2*k,3*k))
+        tau=(*range(k,3*k),*range(k))
+        f_b=[0]*(3*k)
+        for orbit in cycles(rho):
+            for i,s in enumerate(orbit):
+                f_b[s]=i%2
+    m,n=3*k,12*k
+    main_faces=list(cycles(compose(rho,tau)))
+    if rotations is None:
+        assert len(main_faces)==1
     rim, physical, _, _, _ = rim_chart(tau,rho)
     sigma = (*range(2*m,3*m), *range(m), *range(m,2*m), *(3*m+i for i in tau))
     if anchors:
@@ -46,7 +65,6 @@ def cancellation_table(perms, runs, phase=None, common_closing=False, anchors=Fa
     active_phases = list(phase) if phase else [0]*m
     assert len(active_phases)==m and all(v in (0,1) for v in active_phases)
     f_a = active_phases
-    f_b = [((i%d)%2) if i<2*k else 0 for i in range(m)]
     f_c = [1-f_a[rho[i]] for i in range(m)]
     phases = [2+3*bit for bit in (*f_a,*f_b,*f_c)]
     phases.extend([5]*k+[2]*(2*k) if common_closing else [2]*(2*k)+[5]*k)
@@ -171,9 +189,10 @@ def cancellation_table(perms, runs, phase=None, common_closing=False, anchors=Fa
             caps.extend([((q[x],ckey),(y,bkey)),((q[y],bkey),(x,ckey))])
             expected.append([2*m+s+1,m+nxt+1])
         expected.append([s+1 for s in orbit])
-    if primal is not None or dual is not None:
+    if any(z is not None for z in (primal,dual,primal_cycles,dual_cycles)):
         assert anchors and not any(f_a)
-        rows,arcs=transport_boundaries(perms,rho,tau,n,q,letters,new_band,primal or set(),dual or set())
+        rows,arcs=transport_curves(k,f_b,rho,tau,n,q,letters,new_band,primal or set(),dual or set(),
+                                  primal_cycles,dual_cycles)
         expected.extend(rows)
         caps.extend(arcs)
     size=len(a)
@@ -204,19 +223,52 @@ def cancellation_table(perms, runs, phase=None, common_closing=False, anchors=Fa
         Counter(map(signature,expected)).items()})
     assert actual==target, (actual-target,target-actual)
     pins=[[m+c[0]+1] for c in cycles(rho)]
+    if len(main_faces)>1:
+        part={s:i for i,face in enumerate(main_faces) for s in face}
+        representatives=list(range(len(main_faces)))
+        def root(v):
+            while representatives[v]!=v:
+                representatives[v]=representatives[representatives[v]]
+                v=representatives[v]
+            return v
+        joins=0
+        for e in range(k):
+            u,v=root(part[e]),root(part[tau[e]])
+            if u!=v:
+                pins.append([3*m+e+1])
+                representatives[v]=u
+                joins+=1
+        assert joins==len(main_faces)-1
     return n,old,pins,expected,(tuple(range(size)),K,E,P)
 
 
-def transport_boundaries(perms,rho,tau,n,q,letters,add_band,primal,dual):
-    """Read boundaries of two independent ribbon subgraphs on their original graph darts."""
-    d,h=len(perms),len(perms[0])
-    k=d*h
+def transport_curves(k,f_b,rho,tau,n,q,letters,add_band,primal,dual,primal_cycles,dual_cycles):
+    """Read subgraph boundaries or prescribed curves with lanes in visitation order."""
     m=3*k
     rows=[]
     arcs=[]
     def end(site,bank):
         return 3*(bank*n+site)+2
-    def boundary(vertex_orders,tail,head,words):
+    def boundary(vertex_orders,tail,head,words,curves):
+        if curves is not None:
+            used=Counter()
+            first_sign={}
+            for curve in curves:
+                word=[]
+                ends=[]
+                for x in curve:
+                    ex=abs(x)-1
+                    lane=used[ex]
+                    used[ex]+=1
+                    if first_sign.setdefault(ex,x)<0:
+                        lane=len(tail[ex])-1-lane
+                    word.extend(words[ex] if x>0 else [-a for a in reversed(words[ex])])
+                    ends.append((tail[ex][lane],head[ex][-lane-1]) if x>0 else
+                                (head[ex][-lane-1],tail[ex][lane]))
+                for (_,exit_port),(entry_port,_) in zip(ends,ends[1:]+ends[:1]):
+                    arcs.append((exit_port,entry_port))
+                rows.append(word)
+            return
         # tail and head are ordered left-to-right at their own physical disks.
         names={}
         inv={}
@@ -242,16 +294,29 @@ def transport_boundaries(perms,rho,tau,n,q,letters,add_band,primal,dual):
             assert x==start
             rows.append(word)
 
+    def widths(subset,curves):
+        if curves is None:
+            return {v:2 for v in subset}
+        assert not subset
+        counts=Counter(abs(v)-1 for curve in curves for v in curve)
+        assert all(e in range(k) for e in counts)
+        return counts
     tail,head,words={},{},{}
+    primal=widths(primal,primal_cycles)
+    dual=widths(dual,dual_cycles)
     for e in sorted(primal):
         v=tau[e]
-        if e%d%2:
+        if f_b[e] and f_b[v]:
             # b_U, d_U, b_V^-1.  All source ports below lie on the lower disk.
             path=(end(m+e,1),end(3*m+e,1),q[end(m+v,1)])
-        else:
+        elif not f_b[e] and not f_b[v]:
             # c_U^-1, d_U^-1, c_V.
             path=(q[end(2*m+e,1)],q[end(3*m+e,1)],end(2*m+v,1))
-        keys=[('primal',e,side) for side in (0,1)]
+        elif f_b[e]:
+            path=(end(m+e,1),end(2*m+v,1))
+        else:
+            path=(q[end(2*m+e,1)],q[end(m+v,1)])
+        keys=[('primal',e,side) for side in range(primal[e])]
         for x in path:
             source=x if letters[x]>0 else q[x]
             for key in (keys if source==x else reversed(keys)):
@@ -269,20 +334,20 @@ def transport_boundaries(perms,rho,tau,n,q,letters,add_band,primal,dual):
             vertex_orders.append(orbit)
         elif orbit[0]<2*k:
             vertex_orders.append([-previous[v]-1 for v in orbit])
-    boundary(vertex_orders,tail,head,words)
+    boundary(vertex_orders,tail,head,words,primal_cycles)
 
     tail,head,words={},{},{}
     for e in sorted(dual):
         source=end(3*m+2*k+e,0)
-        keys=[('dual',e,side) for side in (0,1)]
+        keys=[('dual',e,side) for side in range(dual[e])]
         for key in reversed(keys):
             add_band(key,source)
         tail[e]=[(q[source],key) for key in keys]
         head[e]=[(source,key) for key in reversed(keys)]
         words[e]=[-letters[source]]
-    contour=next(cycles(compose(rho,tau)))
-    order=[s if s<k else -(s-2*k)-1 for s in contour if s<k or s>=2*k]
-    boundary([order],tail,head,words)
+    orders=[[s if s<k else -(s-2*k)-1 for s in contour if s<k or s>=2*k]
+            for contour in cycles(compose(rho,tau))]
+    boundary(orders,tail,head,words,dual_cycles)
     return rows,arcs
 
 def test():
@@ -311,5 +376,64 @@ def test():
     print("Checked three modes on twelve orders, including independent primal and dual signed circuits.")
 
 
+def check_twenty_seven_edge_filling():
+    matching=(0,1,26,3,10,23,6,13,11,9,16,5,12,7,20,15,25,14,18,19,17,21,22,8,24,4,2)
+    perms=tuple(tuple(matching[i]//3 for i in range(t,27,3)) for t in range(3))
+    primal={i for i, bit in enumerate('011111011111111101011110101') if bit=='1'}
+    dual={i for i, bit in enumerate('000000001001000000001010001') if bit=='1'}
+    _,_,_,_,table=cancellation_table(perms,(1,1,1),common_closing=True,anchors=True,
+                                    primal=primal,dual=dual)
+    tri=triangulation(table)
+    assert tri.size()==6016 and tri.isValid() and tri.isConnected() and tri.isClosed()
+    group=regina.GroupPresentation(tri.fundamentalGroup())
+    group.simplify()
+    assert group.countGenerators()==0
+    print("27 matched edges, genus five, closed 6016-tetrahedron native table, trivial group.")
+
+
+def check_subdivided_maps():
+    rng=Random(358011)
+    for size in (4,8,12,20):
+        circle=list(range(size))
+        rng.shuffle(circle)
+        edge=[0]*size
+        for u,v in zip(circle[::2],circle[1::2]):
+            edge[u],edge[v]=v,u
+        rotation=tuple((v+1)%size for v in edge)
+        subset=lambda:{v for v in range(size) if rng.randrange(2)}
+        cancellation_table(None,None,common_closing=True,anchors=True,rotations=(rotation,edge),
+                           primal=subset(),dual=subset())
+    # A one-vertex, one-face torus. The two curves meet once on the first old edge.
+    edge=(2,3,0,1)
+    rotation=tuple((v+1)%4 for v in edge)
+    n,raw,pins,extra,table=cancellation_table(None,None,common_closing=True,anchors=True,
+                            rotations=(rotation,edge),primal_cycles=[[1,-3]],dual_cycles=[[1]])
+    assert group_from_words(n,raw+pins+extra).countGenerators()==0
+    tri=triangulation(table)
+    native=regina.GroupPresentation(tri.fundamentalGroup())
+    native.simplify()
+    assert tri.isValid() and tri.isClosed() and tri.isConnected() and native.countGenerators()==0
+    print("Verified uneven rotations and a simultaneous primal/dual torus basis on native darts.")
+
+    # Double both old torus edges. The intervening two digons give three dual vertices.
+    edge=(4,5,6,7,0,1,2,3)
+    cyclic=(0,1,2,3,5,4,7,6)
+    rotation=[0]*8
+    for x,y in zip(cyclic,cyclic[1:]+cyclic[:1]):
+        rotation[x]=y
+    assert len(list(cycles(compose(rotation,edge))))==3
+    n,raw,pins,extra,table=cancellation_table(None,None,common_closing=True,anchors=True,
+                            rotations=(rotation,edge),primal_cycles=[[1,-5]],dual_cycles=[[1,2]])
+    group=group_from_words(n,raw+pins+extra)
+    assert group.countGenerators()==0
+    tri=triangulation(table)
+    native=regina.GroupPresentation(tri.fundamentalGroup())
+    native.simplify()
+    assert tri.isValid() and tri.isClosed() and tri.isConnected() and native.countGenerators()==0
+    print("Verified a three-face torus basis whose dual word crosses two distinct main disks.")
+
+
 if __name__=="__main__":
     test()
+    check_twenty_seven_edge_filling()
+    check_subdivided_maps()
