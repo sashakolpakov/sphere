@@ -1,0 +1,49 @@
+# How much of a permutation survives equality of its signed heights
+
+Use the private triple construction with \(k\) triples on two ordered lists of slots. Write \(\sigma\) for the bijection from a Q position to its matching R position. Number the heights by the R list. Before extra fillings the Q slot at position \(i\) has height \(x_{\sigma(i)}\), and the R slot at position \(s\) has height \(x_s^{-1}\). The formulas also allow a nested layout when the two lists themselves are readable.
+
+Both lists can be read with a common orientation **at one native pole**. On the second link start at the exceptional occurrence with base flag 0 (square 0, slot 0) at each reference address and follow the slot xor 3. This reaches flag 3 of the same square and address, ordinary generator 13. Row 0 gives \(13_i=h_i\). At flag 0 the based numerical identification is the identity on addresses since the main joint loops have the same named permutations on the reference and tested fibres, including the full numerical cycle. Thus flag 3 reads the tested height at the named numerical address. Use a fixed layer for both lists. The role and block-type marks have exponential inventory at linear size. [Ordinary rows and based loops](a-hidden-full-root-with-one-height-per-clock-cycle.md) · [Private signs and heights](two-registered-arms-on-the-private-triple-sheets.md)
+
+Write \(u_s\) for the image of \(x_s\) after additional actual fillings. All endpoints lie at the opposite pole type, with coordinates
+\[
+                         P_i=u_{\sigma(i)},\qquad R_s=u_s^{-1}.
+\]
+The record consists of two ordered sets of slots and their joint equality partition. It carries no group names. The heights can have infinite order.
+
+## Exact ambiguity when inverses have been forgotten
+
+For an observed endpoint class \(v\) let \((a_v,b_v)\) be its multiplicities in \(P,R\). Write \(m_{a,b}\) for the number of classes of that profile and \(I_t\) for the number of involutions on \(t\) letters including fixed points, with \(I_0=1\). Necessarily \(m_{a,b}=m_{b,a}\). The **exact number of permutations consistent with the record and some inversion on its anonymous classes** is
+\[
+ B=\left(\prod_v a_v!\right)
+   \left(\prod_{a<b}m_{a,b}!\right)
+   \left(\prod_{a\ge1} I_{m_{a,a}}\right).                           \tag{1}
+\]
+It bounds the fibre for any actual group and any chosen filling rule.
+
+Inversion acts on the union of the two lists. It interchanges the profiles \((a,b)\) and \((b,a)\). For unequal profiles choose a bijection between their classes and use its inverse on the other side. Equal profiles admit an involution. After these choices match the \(a_v\) named P slots of each class to the R slots of its inverse, independently. Conversely an admissible permutation determines the inverse of every P class by any one of its slots. Every other class occurs on the R side, and its inverse is then determined too. Every abstract inversion pattern can be realized on a set of group elements by using independent infinite cyclic factors for two-element orbits and independent order-two factors for fixed classes.
+
+* If exactly \(r\) disjoint pairs of heights have been made equal, with otherwise independent infinite cyclic heights, then \(B=2^r r!(k-2r)!\). The pairs may vary with the input.
+* If the two heights in each pair have been made mutual inverses instead, their \(2r\) classes occur once on each shore. Formula (1) gives \(I_{2r}(k-2r)!\). Knowing that these classes have infinite order improves this to \((2r-1)!!(k-2r)!\). Thus a complete set of inverse pairs retains a factorial gain even with an unknown pairing.
+* If this inverse pairing is fixed on the R side, a coincidence gives a Q position's true partner by taking its known R mate. The ambiguity falls to \((k-2r)!\).
+
+For \(D\) distinct input permutations suppose their equality records can be retained in spheres of at most \(L\) tetrahedra with at most \(e^{O(L)}\) readings per unmarked sphere. Then \(\sum_{N\le L} S_N\ge D\,e^{-O(L)}/\max B\). One successful filling per input suffices. At \(L=O(k)\), \(D\ge k! e^{-O(k)}\), and \(r\gg k/\log k\), either pair profile suffices for an unbounded logarithmic count per tetrahedron. Indeed \(\log(k!/(k-2r)!)\ge2r\log k-O(k)\), whereas \(\log(2^r r!),\log I_{2r}\le r\log k+O(k)\). These hypotheses still require actual compatible fillings and recoverable records.
+
+## Material cost for signed pair identifications
+
+Suppose an actual filling of the native spine identifies signed heights on \(r\) disjoint pairs, leaving one independent free height per pair and one per unused index. For each pair choose a based disk diagram proving \(x_i^\epsilon x_j^{-\eta}=1\) in that spine, where \(\epsilon,\eta\in\{1,-1\}\). Represent every height by its registered arm closed with the reference edge. Charge \(L\) for the total sizes of the diagrams, including base paths, boundary occurrences, and any conversions from these native paths to the stated signed letters in both readings. In particular a relation written after a spanning forest has been contracted does not by itself supply this cost.
+
+Then a sphere on \(O(k+L)\) tetrahedra retains the full joint endpoint record. Indeed the register has one root, two arms to each of the two endpoint values belonging to a pair, and one arm to each other endpoint. A spanning tree takes one arm per endpoint. The two remaining loops per pair compare its chosen signs and their inverses. A disk with boundary \(uv^{-1}\) also supplies a disk with boundary \(u^{-1}v\) by reversing the boundary and moving the start to the break between the two words. These operations preserve size and apply at the appropriate lift by basing the second copy there. The common terminal reference edges in a comparison cancel. Use the charged native conversions and the two copies to fill all \(2r\) fundamental loops. The [register folding theorem](folding-register-fillings-in-an-oriented-spine.md) retains the root chart at additional cost \(O(k)\). Distinct values remain distinct because the folds factor through the actual universal cover. The local roles and the selected slots can be marked with \(e^{O(k+L)}\) possible readings.
+
+There is a version for a smaller inventory. In a family permuting \(p\) ordered packets, suppose the intended mate of each signed index inside its R packet is fixed. If the record identifies \(r\) distinct Q packets with their R packets by this mate rule, it has at most \((p-r)!\) possible packet orders, regardless of how the successful packets were selected. For \(p!e^{-O(p)}\) successful orders, material \(O(p)\), and \(r\log p/p\to\infty\), the preceding counting argument again gives an unbounded rate. This applies to a stock with a single permuted packet order when its signed pair relations and diagrams have been supplied.
+
+## A translated pole reads an entire equality class
+
+There is a second reading which can recover individual matched positions even when every endpoint in that class has the same height. Use the private-state arms of the [two-pole register](two-registered-arms-on-the-private-triple-sheets.md). Assume the post-filling group is the free product of its exterior factor \(H\) with the independent private order-two factors generated by the \(y_s\) (and the unused second layer). This holds if the added relations are supported in the exterior factor, as follows by the free-product presentation. The first arm for Q position \(i\), from sheet 1, ends at \(y_{\sigma(i)}\). The second arm for R position \(s\), from sheet \(g\in H\), ends at \(g u_s^{-1} y_s\). Free-product normal form makes the endpoints equal precisely for \(s=\sigma(i)\) and \(u_s=g\).
+
+Hence **one translated pole** reads the whole restriction with common height \(g\). It need not be the identity or have finite order. If \(r\) positions have that value, the restriction has at most \((k-r)!\) extensions. The root at \(g\) can be joined to the first pole through any one matched pair. To retain the graph of matches via the folding theorem it is enough to fill its \(r-1\) fundamental loops. The two-edge path from the first pole to the translated pole at a matched pair represents \(u_s\) relative to the reference edge by the native recurrence \(z_{iD}z_i=h_{iD}^{-1}\). Thus relative to one anchor pair the required exterior words are \(u_s u_{s_0}^{-1}\), at the common base sheet, up to the fixed reference paths and the bounded private recurrence cells. Bounded paths inside full link charts may be realized radially from their marked centres. A shared simply connected material diagram over the actual spine for these height comparisons suffices. The area includes the original turns and any restoration of contracted neutral bands. No proof of \(u_{s_0}=1\) is needed. [Native folding theorem](folding-register-fillings-in-an-oriented-spine.md)
+
+For example, if the exterior subspine after the fillings has finite group of order \(q\), its full universal cover provides a simply connected diagram, embeds as an exterior component in the full universal cover, and costs \(O(qT)\) for material size \(T\). All distinct translates needed for all heights are already there. Add at most \(q+1\) full link charts of size \(O(k)\), and the private recurrence cells for matched arms. With \(T=O(k)\) and \(q=o(\log k)\), this would transfer \(k!e^{-O(k)}\) successful inputs to a superexponential unmarked sphere count. An infinite exterior group can instead be used with the relative diagrams just described.
+
+[Permutation and raw-flag checker](verify_private_height_inversion_fibres.py)
+
+The checker compared (1) with direct permutation enumeration on all 4,360 joint partitions for \(1\le k\le4\), including the 1,238 admissible partitions. It also compared the based addresses and signed words at every height port for all 127 ordinary private tables at \(k=1,3,5\).
