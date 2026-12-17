@@ -50,6 +50,8 @@ For a spanning component the comparisons already force rank \(m-1\) modulo two. 
 
 The [exhaustive checker](verify_odd_central_pairing_certificate.py) used only odd-power equalities and commutators visible in the cyclically reduced input words, without deriving additional identities. It certified all 6 and all 123 successful pairings on maps with two and four edges, respectively. At six edges it certified 7,722 of the 8,032 successes among 248,520 candidates. In all three censuses it also compared the binary test and the full odd-order splitting with the integral abelianizations of the two separate presentations. These small counts do not estimate the asymptotic size of the certified set.
 
+The [Whitehead-graph bound](whitehead-graph-comparisons-in-the-symmetric-pairing-sum.md#a-limit-on-direct-algebraic-certificates) bounds this directly visible certificate by \(C^m\) across all input maps. A superexponential stock applying the centrality theorem would need other evidence for the odd central element.
+
 ### What remains detectable by two-block permutation actions
 
 For any finite group \(T\), let \(W_T=(T\times T)\rtimes C_2\) with the two factors interchanged. The exact number of homomorphisms \(P\to W_T\) whose block action is \(\epsilon\) is

@@ -47,3 +47,19 @@ For example, if the exterior subspine after the fillings has finite group of ord
 [Permutation and raw-flag checker](verify_private_height_inversion_fibres.py)
 
 The checker compared (1) with direct permutation enumeration on all 4,360 joint partitions for \(1\le k\le4\), including the 1,238 admissible partitions. It also compared the based addresses and signed words at every height port for all 127 ordinary private tables at \(k=1,3,5\).
+
+### A state edge can retain a matching with no equality of signed heights
+
+Write \(U_g,V_g\) for the two pole types on sheet \(g\), and orient the neutral reference edge \(b_g:U_g\to V_g\). Suppose one chart at \(U_1\) reads independent ordered lists of arms ending at \(V_{x_a^{-1}}\) and \(V_{x_b}\). Assume the displayed terminal sheets are pairwise distinct. For a collection of \(r\) disjoint matches on the **readable slot names**, suppose the actual filled spine has a designated native state edge of voltage \(x_a x_b\) for each matched \((a,b)\). An edge of voltage \(v\) begins at \(U_g\) and ends at \(V_{gv}\). Thus the required marked path is
+\[
+       V_{x_a^{-1}}\ \xrightarrow{\,b^{-1}\,}\
+       U_{x_a^{-1}}\ \xrightarrow{\mathrm{state}}\
+       V_{x_b}.
+\]
+The neutral companion changes pole type and has no effect on the sheet. Mark the two arms, the reference edges and the state edges by their different roles. The endpoints then read the pairs even if the state-edge type alone has many occurrences. Take the arms and neutral companions in a spanning tree. Adding the state edges gives precisely one fundamental loop per pair. The nonroot \(U\)-vertices must be different from the root and from one another, as they are for free distinct heights. The paths specified here use distinct edge occurrences; repeated underlying base edge types are allowed on different sheets.
+
+For each match charge the size of a native disk diagram for this actual based loop. Its voltage equality is \(x_a^{-1}(x_a x_b)x_b^{-1}=1\). A calculation after contracting bands incurs the cost of restoring the native arms, references and state edges. Let \(L\) be the total charged size, and assume the marked root chart and arms have size \(O(k)\). Then the [folding theorem](folding-register-fillings-in-an-oriented-spine.md) gives a sphere of size \(O(k+r+L)\) retaining the matches. One marked root and a fixed palette suffice once the chart really recovers the two ordered lists. In particular, when varying auxiliary permutations one must count distinct matchings on these lists. Two internal matchings that give the same pair of visible slot names contribute just once.
+
+For \(k=2p\) with a known bipartition into two \(p\)-slot lists, suppose \(D\) distinct bijections have such realizations and each retains at least \(r\) pairs. Any observed partial bijection has at most \((p-r)!\) extensions. At material \(O(p)\), if \(D\ge p!\exp(-O(p))\), the logarithm of the sphere count through that size is at least \(r\log p-O(p)\), since \(\log(p!/(p-r)!)\ge r\log p-O(p)\). Thus \(r\gg p/\log p\) suffices. Without a bipartition, replace \(p!\) and \((p-r)!\) by \((2p-1)!!\) and \((2p-2r-1)!!\), respectively. This is a conditional inventory bound.
+
+There is an alternative for a height \(x\) of exact finite order \(q\ge3\). Starting at its positive arm endpoint \(V_x\), repeat the neutral inverse followed by the native \(x\)-arm \(q-2\) times. It ends at \(V_{x^{q-1}}=V_{x^{-1}}\) without visiting sheet 1. For distinct retained cyclic subgroups meeting only in the identity these interiors are disjoint, provided all the other marked endpoints also avoid them. A native diagram for the resulting fundamental loop uses the relation \(x^q=1\), with the actual signed-arm and reference conversions charged. The total number of extra path edges is at most \(2\sum q\). This allows the orders to grow when the path and filling costs still fit the entropy budget.
