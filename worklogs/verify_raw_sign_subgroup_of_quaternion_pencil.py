@@ -95,3 +95,31 @@ if __name__ == '__main__':
     assert all(len({classes[raw_two[i][col]] for i in range(7)
                     if classes[i] == source and raw_two[i][col] is not None}) == 1
                for source in range(4) for col in range(4))
+
+    def unoriented(word):
+        word = free(word)
+        while word and word[0] == -word[-1]:
+            word = word[1:-1]
+        return min((w[i:] + w[:i] for w in (word, rev(word))
+                    for i in range(len(w))), default=())
+
+    u, v = (1, -2, -1, -2), (2, -1, -2, -1)
+    expected = [
+        [(-3,), (-2,)], [(-2, 1), (-5, 4, -1, 2)], [(-6,), ()],
+        [(), (-3, 1)], [(-5, 2), (-5,)], [(-5, 4), (-6, 4)],
+        [(), ()], [(-6, 4, -1, 3), (-6, 3)],
+    ]
+    for start, row in enumerate(expected):
+        for word, signature in zip((u, v), row):
+            at, projected, circuit = start, [], [start]
+            for x in word:
+                end = covers[0][at][(1, -1, 2, -2).index(x)]
+                for hub, offset in ((1, 0), (4, 3)):
+                    if at == hub and end >= 5:
+                        projected.append(end - 4 + offset)
+                    if end == hub and at >= 5:
+                        projected.append(4 - at - offset)
+                at = end
+                circuit.append(end)
+            assert at == start and unoriented(projected) == signature
+            assert bool(signature) == bool({1, 4}.intersection(circuit))
