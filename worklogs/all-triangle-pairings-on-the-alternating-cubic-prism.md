@@ -1,0 +1,24 @@
+# All triangle pairings on the alternating cubic prism
+
+Use even \(n\), the numerical cycle \(0,1,\ldots,n-1\), and its alternating edge matchings \(R=(0\;1)(2\;3)\cdots\) and \(S=(1\;2)(3\;4)\cdots(n-1\;0)\). Take a plane cubic component with vertices \(E_i,O_i\) and three edge lanes from \(O_i\) to \(E_i,E_{Ri},E_{Si}\). Read the three labels forwards at the \(E\)'s and backwards at the \(O\)'s. This is the planar prism (multiple edges at \(n=2\)); its face count is \(c(R)+c(S)+c(R^{-1}S)=n+2\). Allow every pairing of its \(2n\) triangles and every orientation-reversing gluing of their three darts. At most \(\exp(O(n))\) named pairings give spheres. There is an exact test by two genera, a graph rank and one winding integer.
+
+### Finite transport without a shore assumption
+
+A connected plane bipartite cubic component has coherent edge labels \(0,1,2\), cycling forwards on one shore and backwards on the other. The given prism lanes have this property. The [face-height construction](pure-cubic-native-sewings-at-the-minimal-cycle-count.md) supplies them in general.
+
+Assign to each oriented triangle gluing its actual bijection of edge labels in \(S_3\) and to its reverse the inverse permutation. A closed alternating edge/gluing circuit returns to its starting colour. Its colour product is even: with \(m\) gluings, of which \(d\) join the same shore, the number of changes of shore is \(m+(m-d)\), which is even. An orientation-reversing triangle gluing has odd colour permutation precisely for a same-shore pair. Thus the product is an even permutation fixing one colour, hence is the identity. Reading label permutations as a right action gives a homomorphism from the [one-component return group](suppressing-two-port-chains-in-the-sphere-face-chart-census.md). For a sphere this is trivial. All pairings join opposite shores and preserve all three colours, extending the earlier test for a preassigned bipartite matching. Write \(\pi\) for the only remaining datum, pairing \(E_i\) to \(O_{\pi i}\).
+
+### The numerical winding
+
+The three positive returns are \(\pi,R\pi,S\pi\). The ribbon maps with vertex rotation \(\pi\) and respective edge reversals \(R,S\) must be planar on every component. Write \(k_T\) for the number of \(\langle\pi,T\rangle\)-orbits and \(g_T\) for the sum of genera; \(2k_T-2g_T=c(\pi)-n/2+c(T\pi)\). The [fixed-orbit-partition formula](fixed-orbit-partitions-and-native-sphere-substitution.md) applies to support \((1,R,S)\) since both are involutions. Its source bipartite graph is the single numerical polygon with vertices the \(R\)- and \(S\)-pairs, edges its numbered stations. Identifying the oriented edges of each \(\pi\)-orbit gives the connected graph \(J\). It has one vertex per joint component of either ribbon map and one edge per \(\pi\)-cycle. Its cycle rank is \(b=c(\pi)+1-k_R-k_S\). When both tests are planar the native group is \(\pi_1(J)/\langle\!\langle W\rangle\!\rangle\), with \(W\) the image of the one numerical polygon. Hence the exact sphere test is \(g_R=g_S=0\) together with either condition below.
+
+* \(b=0\).
+* \(b=1\) and \(W\) winds once around the unique cycle in either direction.
+
+At \(b\ge2\) a single row cannot kill rational homology. Orient all quotient edges from the \(R\)-side to the \(S\)-side. The coefficient at edge \(P\), a \(\pi\)-cycle, is \(d(P)=\#\{i\in P:i\text{ even}\}-\#\{i\in P:i\text{ odd}\}\) up to global sign. On a unicyclic graph a circulation vanishes off the cycle and has constant absolute value on it. Thus one tests \(\max_P |d(P)|=1\) in the second case.
+
+### Counting the successful permutations
+
+Record the two families of rooted plane ribbon maps \((\pi,R),(\pi,S)\) one component at a time. Their total size is \(O(n)\). A vertex in a component is one \(\pi\)-cycle, appearing also in exactly one opposite component. These are the two incidences of a \(J\)-edge. Root a spanning tree of \(J\) and visit children in order of first vertex visits in the current rooted plane map. Indicate parent, child and optional nontree occurrences by finite marks. Align the two vertex rotations of each tree edge by choosing the image of a distinguished dart of its \(\pi\)-cycle. For the sole possible extra edge do the same on the two marked remaining occurrences. The alignments cost at most \(\prod_P|P|\le2^n\). Plane maps, component lengths, roots and marks have exponential inventory in the total size. The recovered lanes determine their numerical names up to a cyclic origin and direction because \(R\cup S\) is connected. This proves the exponential bound.
+
+The [verifier](verify_prism_face_chart_pairings.py) checks the independent native Schreier presentation for every \(\pi\) through \(n=6\) and the Regina sphere test through \(n=4\). It finds 2, 17, and 215 successful permutations at \(n=2,4,6\). In these sizes every rejected input has nontrivial integral homology. The result applies to the given fixed connected cubic support.
