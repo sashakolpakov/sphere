@@ -1,0 +1,29 @@
+# Every colour word occurs in the comparison count
+
+Let there be h lower data sites in g consecutive nonempty intervals of sizes n₁,…,n_g. In the two-bank action let σ send a lower site to the numerical index of its upper mate, so the auxiliary involutions are I and φ, with φ(i)=Iσ(i). Restrict σ to be increasing on each lower interval. For every upper word of these colour multiplicities there is exactly one such σ. The t-th occurrence of c is mated to the t-th site of interval c. This gives exactly the multinomial count, without any condition on the cycle structure. The factor 1/h for the [single prime orbit](odd-dihedral-orbits-and-a-single-colour-reading.md) came from imposing transitivity on the data sites under I,φ alone.
+
+## A double occurrence identifies its own transposition
+
+The [free-control construction](free-control-prefixes-with-an-upper-only-numerical-roster.md) gives a numbered upper walk and an edge from the colour vertex W_c to the marked second tip M_i of the corresponding upper packet. It gives the actual group equality W_c A_i=M_i. The independent quotient sends M_i to (1,eᵢ), with the binary coordinate taken modulo the disjoint all-ones vectors of the even data cycles. Thus each actual second tip has at most two upper occurrences. A pair can coincide only for the two indices of a two-cycle. A binary coordinate eᵢ is always nonzero. The control vertices have zero binary coordinate, and the upper first tips have nonidentity free coordinate. The control vertices are distinct. These statements apply even in the presence of two-cycles.
+
+For the based folding construction, start with the numbered upper walk with private formal copies of the upper excursions, and the control prefix path. Install one edge per lower datum from its colour vertex to the upper second tip. An edge adds one loop to the register. The comparison row and bounded data bigons certify this loop. One may use distinct formal vertices for different upper packets in this source graph even when their images in the covering group coincide. The fold respects the map to that cover. Consequently, in the final marked register no more than two of the designated upper midpoints can meet. Keep the control order and the incidence role of these added edges.
+
+At a single-occurrence midpoint read the colour of its marked incoming edge. Suppose instead that upper numerical positions j and k share a midpoint, with j distinct from k. Then the two distinct lower indices σ⁻¹j and σ⁻¹k have the same binary class. They are the two members of one transposition of σ. Their image under σ is that same set, so the transposition exchanges j and k. The colour at upper j is exactly the prescribed lower interval colour of k, and conversely at k. This reconstructs both entries even if two identical marked edges have folded together. It decides the ambiguity using the positions on the upper walk alone. Thus a marked output determines the whole colour word for every input permutation. Distinct site generators, distinct labelled tables, and inequivalent unmarked sphere actions are separate counts in this argument. [Based folding transfer](folding-register-fillings-in-an-oriented-spine.md)
+
+## The exact price of writing out the controls
+
+The selected data comparisons contain exactly 3h+4Σ c n_c positive columns, counting c from one. The g control comparisons and the remaining rows together have O(h+g²) columns. The based transfer also costs O(h+g²+Σ c n_c). In particular the construction gives a cumulative sphere-count inequality with absolute constants C₀ and C₁ as follows.
+
+$$
+ \binom{h}{n_1,\ldots,n_g}
+   \le \exp(C_1 T)\sum_{N\le T} S_N,
+ \qquad T=\left\lceil C_0\left(h+g^2+\sum_{c=1}^g c n_c\right)\right\rceil .
+$$
+
+The counted S_N are unmarked flag actions of the tetrahedral mother at degree 12N, with free finite-factor actions and edge returns normally generating the stabilizer, up to forgetting orientation. The comparison table itself need not have trivial residual group.
+
+An arbitrary change of the multiplicities cannot give an unbounded log count per written data column. In fact the sharp rate for the colour words alone in these columns, allowing all g, is log ρ, where ρ>1 satisfies ρ⁷=ρ³+1. Give letter c probability ρ^{−(3+4c)}. Summation over c≥1 gives one. For fixed h, words of column cost L each have probability ρ^{−L}, so their number is at most ρ^L. Summing over possible h costs at most a factor L+1. For sharpness truncate to 1,…,g and choose the unique ρ_g>1 making the truncated sum one, with g≥2. Set the multiplicities within O_g(1) of h times these probabilities. The multinomial logarithm divided by total written data columns tends to log ρ_g as h increases. This follows from the factorial estimate for fixed g. Then ρ_g increases to ρ. This sharp rate concerns the colour inventory and the displayed column count, prior to the sphere transfer.
+
+## A criterion allowing expensive, rarely used colours
+
+Suppose an actual replacement retains the same colour reading and achieves tetrahedron cost at most B(g)+Σ n_c w_c for fixed positive prices w_c≥1, uniformly in the inputs. These may include the price of the other data rows. Keep a uniformly exponential ambiguity in the tetrahedron count. It suffices that for arbitrarily large t one has Σ_{c≥1} exp(−t w_c)>1. For such t take a finite initial alphabet with sum Z>1 and use multiplicities approaching the probabilities exp(−t w_c)/Z. Their entropy per site is t times the mean price plus log Z. First taking h large absorbs B(g) and rounding. The logarithm of the multinomial per unit cost then exceeds t before the uniform bounded losses. Pigeonholing over N≤T costs at most log(T+1). This proves unbounded log S_N/N under the stated price hypothesis. The literal comparison prices 3+4c have a finite threshold as above.
