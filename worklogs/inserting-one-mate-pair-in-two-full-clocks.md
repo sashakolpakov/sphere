@@ -56,4 +56,24 @@ where the brackets denote an unsigned Stirling number of the first kind. Indeed,
 
 Large entropy and small final orbit lengths can coexist. Start with an antipodal seed on \(m_0\) pairs. In its first numerical half select \(2j\) distinct gaps and pair them arbitrarily. Insert one new \(M\)-pair into each pair of chosen gaps. The two affected final cycles for gaps \(i,i'\) are precisely \((i,Mi',u)\) and \((i',Mi,v)\); all other old sites remain singleton cycles. Pairings of the selected gaps give \((2j-1)!!\) distinct outputs with the old sites marked, and those binary marks cost at most \(O(m_0+j)\) bits. For \(j\) proportional to \(m_0\) the logarithm is \(j\log m_0-O(m_0)\). Every insertion here is a double merge, so the complete chain group is exactly \(C_2*F_j\). This supplies a factorial stock with explicit group and with all intermediate returns of length at most three in the active permutation.
 
-The [finite checker](verify_mate_pair_insertions.py) reconstructs both first returns directly, compares all three cases including both same-gap orders, and tests the signed letters of every retained orbit after setting the old heights to one.
+## Uniformity over a prescribed seed
+
+There is also a relative bound independent of the seed's initial defect. Fix two arbitrary old cyclic orders, on the same named sites. Extend both by adding the same new sites, considered up to simultaneous relabelling of those new sites. Let \(N\) be the final number of sites and \(\Delta\) the total number of individual mergers in any one-endpoint insertion history. The number of joint cyclic orders is at most
+
+\[
+                  C^N \max(1,4\Delta)^{2\Delta}.
+\]
+
+To see this, regard sites as edges in the two-vertex orientable ribbon graph with rotations \(P,Q^{-1}\). Its boundary components are the \(H\)-cycles. Insertions add graph edges at the two rotation gaps. Record the number of new edge ends in every old corner, including their order as successive unnamed slots. This is a weak composition on at most \(2N\) parts, with total at most \(2N\), hence has exponential inventory. A single old boundary component carries its corner slots in boundary-walk order.
+
+Start a new ribbon graph with one vertex disk for each such old boundary. Attach bands between slots according to the new edge matching, using these boundary walks as rotations. Its boundary walks are the final faces: at a slot the walk crosses the side of the new band, resumes at its other end, and follows the old walk to the next slot. An old face without any slots is an isolated disk. Write \(v,\kappa,g,f\) for the number of vertex disks, number of components, sum of genera after capping, and number of boundary walks. If \(E\) edges were inserted, the single-endpoint rule and Euler's formula give
+
+\[
+        f=v+E-2\Delta,\qquad
+        v-E+f=2\kappa-2g,\qquad
+        \Delta=(v-\kappa)+g .
+\]
+
+Take a primal spanning tree in each component and a disjoint dual spanning tree in its capped ribbon surface. Such a dual tree exists after contracting the primal tree. Deleting the edges of the dual trees merges their incident face disks to one disk per component. The number of edges kept is \(E-(f-\kappa)=v-\kappa+2g\le 2\Delta\). Mark the kept slots with one bit per slot and pair them in at most \(\max(1,4\Delta)^{2\Delta}\) ways. This constructs the kept ribbon graph. Around each of its residual face disks the remaining slots are now ordered, and the deleted edges give a noncrossing matching in that disk. Each can be recorded with a Catalan code, costing \(O(N)\) bits altogether. This proves the bound, including \(\Delta=0\). If \(Q=MPM\) is required, a full \(P\) gives at most \(N\) possibilities for \(M\) from \(P,Q\) because its centralizer has order \(N\). The argument allows a different seed for each final size and controls the number of augmentations **per seed**, even when its group was made finite by independent relations.
+
+The [finite checker](verify_mate_pair_insertions.py) reconstructs both first returns directly, compares all three cases including both same-gap orders, and tests the signed letters of every retained orbit after setting the old heights to one. Through three old pairs it also tests every assignment of the old letters into the nonabelian group \(S_3\) satisfying the old snapshot.
