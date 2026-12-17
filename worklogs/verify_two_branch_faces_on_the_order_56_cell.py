@@ -3,7 +3,6 @@
 from math import gcd
 
 from verify_cubic_seed_packet_equations import check_quaternion
-from verify_four_comparisons_for_paired_doublets import cycles
 
 TRANSPORTS = ([5, 1, 3, 6, 2, 0, 4], [0, 6, 3, 2, 1, 4, 5], [5, 6, 2, 4, 0, 3, 1])
 # Each step gives the row index (zero-based) and the generator (one-based).
@@ -79,8 +78,34 @@ def cyclic_lift(words, m):
     return lifted
 
 
+def klein_lift(words, horizontal, vertical):
+    width = horizontal * vertical
+    # Right action on the right cosets represented by A^j x^i.
+    generators = {}
+    for symbol, offset in ((13, 0), (18, -1)):
+        forward = [((j+1) % vertical)*horizontal + (-i+offset) % horizontal
+                   for j in range(vertical) for i in range(horizontal)]
+        back = [0] * width
+        for j, v in enumerate(forward):
+            back[v] = j
+        generators[symbol], generators[-symbol] = forward, back
+    lifted = []
+    for r, transport in enumerate(TRANSPORTS):
+        arrow = []
+        for i, dst in enumerate(transport):
+            positions = list(range(width))
+            for letter in words[7*r+i]:
+                positions = [generators[letter][j] for j in positions]
+            arrow.extend(dst*width + j for j in positions)
+        lifted.append(arrow)
+    assert check_quaternion(lifted) == (gcd(horizontal, 2*vertical) == gcd(vertical, 14) == 1)
+
+
 if __name__ == '__main__':
     words = edge_words()
     for width in range(1, 32):
         cyclic_lift(words, width)
-    print('19 Tietze moves, both based turns, and every cyclic width through 31 passed.')
+    for horizontal in range(1, 16, 2):
+        for vertical in range(1, 16, 2):
+            klein_lift(words, horizontal, vertical)
+    print('19 Tietze moves, both based turns, 31 cyclic widths and 64 Klein actions passed.')
