@@ -31,3 +31,22 @@ For a successful registration \(\beta\le s-k\), since each repeated-height ident
 Together with the component centralizer estimate, unbounded logarithmic count per site requires both an unbounded factorial cost per site of registering repeated component types and an unbounded value of \((s-k)\log(j+1)/j\) on the retained orders. The two remaining relator families must kill their run graph cycle space after repeated heights are identified.
 
 [Permutation, group and native sphere verifier](verify_split_runs_in_full_roots.py)
+
+## A factorial bound with coefficient one in the excess
+
+For prescribed \(\rho\) the number of pairs \(f,h\) with \(f^{-1}h=\rho\) and incidence cycle rank at most \(t\) is at most \(C^s t!\). This improves the deletion estimate to \(C^j t!\) for successful full orders with at most \(t\) extra runs, uniformly over all cycle types of \(\rho\).
+
+Use the bipartite orientable map with rotations \(f^{-1}\) and \(h\). Its face returns on the designated shore give the cycles of \(\rho\): traversing via the rotation at the white endpoint and then the black endpoint gives \(f^{-1}h\). If there are \(o\) components, \(F=c(\rho)\) faces and total genus \(g\), Euler's formula gives \(\beta=2g+F-o\).
+
+First encode an ordered list of component maps with sites unnamed and one face distinguished per component. The cost is at most \(C^s(4g-1)!!\), taking the factor as 1 at \(g=0\). Choose a primal spanning tree in each component and a dual spanning tree on edges outside it. The latter exists since a regular neighbourhood of an embedded tree is a disk and its complement is connected. Erase the dual-tree edges. Each erasure merges two different faces, leaving a one-face map in each component. There remain \(2g\) edges outside the primal trees in total. Encode the rooted plane trees, their bipartite colours and the positions of \(4g\) stubs in the rotations at their vertices. This costs \(C^s\) by plane-tree and weak-composition counts. Pairing the stubs costs at most \((4g-1)!!\). This restores the one-face maps with their rotations. The erased dual-tree edges lie as disjoint arcs in the resulting face disks. Record their end slots in boundary order and their noncrossing pairings in each disk, at cost \(C^s\). Multiple ends at one corner are allowed. Component sizes, roots and a distinguished final face per component all cost \(C^s\). Every map has such a description.
+
+For the registration of labels take the distinguished face in each component to contain its least site label. Mark its \(\rho\)-cycle in the list of named cycles using a bitmap, and order the components by their marked cycles. The marked faces are now assigned. The other \(F-o\) named cycles can be assigned in at most \((F-o)!\) ways. Assigning one starting site per face costs at most \(\prod_{Z\in\mathrm{cyc}(\rho)}|Z|\le2^s\). This labels every edge, since one oriented dart per edge is used in the face return. Finally \((4g-1)!!\le 2^{2g}(2g)!\), and \((2g)!(F-o)!\le\beta!\). Summing the possible genera and component numbers within the exponential factor proves the claim.
+
+The separate inventory of the two locally noncrossing permutations gives the simultaneous bound
+\[
+   \#\{\text{successful orders with these }k,s\}
+       \le C^j\min\left\{\prod_a m_a!,\, (s-k)!\right\},
+\]
+where \(m_a\) are the multiplicities of the connected component types of \((E^{-1},E^{-1}B)\). In particular \(s\le j\) and \(\sum_a m_a=k\), giving \(C^j\lfloor j/2\rfloor!\) for all orders on one chart. The inventory of base charts is \(C^j\), since the circle of the fixed \(C\) numbers the rooted planar chart. Every contracted sphere input on \(2j\) tetrahedra is recoverable at this same base size by discarding \(C,E\). Thus the factorial bound holds for contracted four-colour sphere classes. The transfer between arbitrary generalized triangulations and contracted coloured ones can change size by a constant factor; a leading \(j\log j\) coefficient requires its size convention.
+
+For contracted graphs the least of the three two-colour cycle counts in a three-colour residue is at most \((j+2)/3\) by its sphere Euler equality. Choose that pair for \(I,B\) and the \(k!\) side recovers the usual one-third coefficient in \(j\)-units. Stronger unconditional estimates for the full coloured homology-sphere class are already available. The gain here is the separate factorial in the number of extra runs, including when the component multiplicities are large. [Coloured bounds at the original size](../coloured-return-pairing-count.md)
