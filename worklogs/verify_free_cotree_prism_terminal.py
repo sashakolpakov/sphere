@@ -12,7 +12,7 @@ from verify_reversing_cycle_registrations import (
 from verify_twelve_site_corner_prisms import prism_edges, registration
 
 
-def check(holes,rng):
+def terminal_chart(holes,rng):
     m = 3*holes
     n = 4*m
     tree = [(3*h,3*(h+1)+1) for h in range(holes-1)]
@@ -87,6 +87,11 @@ def check(holes,rng):
     assert q[tree_end]==square_end
     pair(tree_end,square_end)
 
+    return pi, selected, r, b, q, labels, old, corner
+
+
+def ordinary_chart(b, corner):
+    n = len(b)//6
     # The three new links join previously disjoint drawn components by bridges.
     # Check the ordinary chart itself, including the changed exterior face.
     a6 = tuple(6*(j//6)+(j+1)%6 for j in range(12*n))
@@ -99,8 +104,14 @@ def check(holes,rng):
             if target not in reached:
                 reached.add(target)
                 stack.append(target)
-    assert len(reached)==12*n
-    assert sum(len(list(cycles(s))) for s in (a6,full_b,compose(inverse(a6),full_b)))==12*n+2
+    euler = sum(len(list(cycles(s))) for s in (a6,full_b,compose(inverse(a6),full_b)))-12*n
+    return len(reached)==12*n, euler
+
+
+def check(holes,rng):
+    _, _, r, b, q, labels, old, corner = terminal_chart(holes,rng)
+    n = len(r)
+    assert ordinary_chart(b,corner) == (True,2)
     extra = signed_words(corner,q,labels)
     group = group_from_words(n,[*old,*extra])
     ab = group.abelianisation()
