@@ -35,44 +35,52 @@ def side_matchings(b, m):
     return tuple(range(h)), b, tuple((i - 1) % h for i in range(h)), m
 
 
-TRIANGLES = ((0, 1, 2, 4), (0, 2, 3, 4))
+def fan_types(sides):
+    return [(0, j, j + 1, sides) for j in range(1, sides - 1)]
 
 
-def square_table(sigma, b, m):
+def polygon_table(sigma, matchings):
+    sides = len(matchings)
+    fans = fan_types(sides)
     tri = regina.Triangulation3()
     h = len(sigma)
-    cells = tri.newTetrahedra(4 * h)
+    cells = tri.newTetrahedra(2 * len(fans) * h)
 
     def tetrahedron(shore, site, half):
-        return cells[(shore * h + site) * 2 + half]
+        return cells[(shore * h + site) * len(fans) + half]
 
     def join(source, source_half, target, target_half, missing):
-        src = TRIANGLES[source_half]
-        dst = TRIANGLES[target_half]
+        src = fans[source_half]
+        dst = fans[target_half]
         slot = src.index(missing)
         gluing = [dst.index(c) if j != slot else None for j, c in enumerate(src)]
         gluing[slot] = next(k for k in range(4) if k not in gluing)
         source.join(slot, target, regina.Perm4(*gluing))
 
-    for shore, i in product(range(2), range(h)):
-        join(tetrahedron(shore, i, 0), 0, tetrahedron(shore, i, 1), 1, 1)
-    for colour, matching in enumerate(side_matchings(b, m)):
-        half = 0 if colour < 2 else 1
-        endpoints = {colour, (colour + 1) % 4, 4}
-        missing, = set(TRIANGLES[half]) - endpoints
+    for shore, i, f in product(range(2), range(h), range(len(fans) - 1)):
+        join(tetrahedron(shore, i, f), f, tetrahedron(shore, i, f + 1), f + 1, f + 1)
+    for colour, matching in enumerate(matchings):
+        endpoints = {colour, (colour + 1) % sides, sides}
+        half = next(f for f, roles in enumerate(fans) if endpoints.issubset(roles))
+        missing, = set(fans[half]) - endpoints
         for i, j in enumerate(matching):
             join(tetrahedron(0, i, half), half, tetrahedron(1, j, half), half, missing)
-    for half, i in product(range(2), range(h)):
-        join(tetrahedron(0, i, half), half, tetrahedron(1, sigma[i], half), half, 4)
+    for half, i in product(range(len(fans)), range(h)):
+        join(tetrahedron(0, i, half), half, tetrahedron(1, sigma[i], half), half, sides)
     return tri
 
 
-def decode(tri, first_square=0):
+def square_table(sigma, b, m):
+    return polygon_table(sigma, side_matchings(b, m))
+
+
+def decode_polygon(tri, sides, first_triangle=0):
     """Propagate corner names from one tetrahedron using its known role assignment.
 
     This reader expects the root's local corner order as its one marking.
     """
-    types = {0: TRIANGLES[first_square]}
+    fans = fan_types(sides)
+    types = {0: fans[first_triangle]}
     queue = [0]
     for i in queue:
         tet = tri.tetrahedron(i)
@@ -80,9 +88,14 @@ def decode(tri, first_square=0):
         for slot, missing in enumerate(src):
             j = tet.adjacentTetrahedron(slot).index()
             gluing = tet.adjacentGluing(slot)
+            shared = set(src) - {missing}
+            entering = missing
+            for fan in fans:
+                if shared.issubset(fan) and missing not in fan:
+                    entering, = set(fan) - shared
             dst = [None] * 4
             for k, role in enumerate(src):
-                dst[gluing[k]] = {1: 3, 3: 1}.get(role, role) if k == slot else role
+                dst[gluing[k]] = entering if k == slot else role
             dst = tuple(dst)
             if j in types:
                 assert types[j] == dst
@@ -93,26 +106,38 @@ def decode(tri, first_square=0):
     def across(i, role):
         return tri.tetrahedron(i).adjacentTetrahedron(types[i].index(role)).index()
 
-    def half_zero(i):
-        return i if 1 in types[i] else across(i, 3)
+    def walk_fan(i, target):
+        f = min(role for role in types[i] if 0 < role < sides) - 1
+        for j in range(f, target):
+            i = across(i, j + 1)
+        for j in range(f, target, -1):
+            i = across(i, j + 2)
+        return i
 
     def neighbour(i, colour):
-        half = i if colour < 2 else across(i, 1)
-        missing, = set(types[half]) - {colour, (colour + 1) % 4, 4}
-        return half_zero(across(half, missing))
+        shared = {colour, (colour + 1) % sides, sides}
+        f = next(j for j, fan in enumerate(fans) if shared.issubset(fan))
+        source = walk_fan(i, f)
+        missing, = set(types[source]) - shared
+        return walk_fan(across(source, missing), 0)
 
     left, right = [], []
-    i = half_zero(0)
+    i = walk_fan(0, 0)
     while not left or i != left[0]:
         left.append(i)
         j = neighbour(i, 0)
         right.append(j)
         i = neighbour(j, 2)
-    assert len(left) == tri.size() // 4
+    assert len(left) == tri.size() // (2 * len(fans))
     index = {j: k for k, j in enumerate(right)}
-    sigma = tuple(index[across(i, 4)] for i in left)
-    b, m = (tuple(index[neighbour(i, c)] for i in left) for c in (1, 3))
-    return sigma, b, m
+    sigma = tuple(index[across(i, sides)] for i in left)
+    matchings = tuple(tuple(index[neighbour(i, c)] for i in left) for c in range(sides))
+    return sigma, matchings
+
+
+def decode(tri):
+    sigma, matchings = decode_polygon(tri, 4)
+    return sigma, matchings[1], matchings[3]
 
 
 def rows_for(sigma, b, m):
