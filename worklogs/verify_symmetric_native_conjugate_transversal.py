@@ -7,12 +7,42 @@ from math import comb, factorial
 from regina import engine as regina
 
 from verify_full_wreath_native_doubling import compose, cycles, group_order, inverse
+from verify_fixed_group_six_return_counts import orbit_count
 from verify_one_marked_symmetric_sheet import table, transport
 from verify_two_block_cubic_six_words import filled_group
 
 
 def cycle_lengths(permutation):
     return Counter(map(len, cycles(permutation)))
+
+
+def has_bipartite_dual(link):
+    colours = {0: 0}
+    pending = [0]
+    for triangle in pending:
+        for edge in range(3):
+            other = link.triangle(triangle).adjacentTriangle(edge).index()
+            if other not in colours:
+                colours[other] = 1 - colours[triangle]
+                pending.append(other)
+            elif colours[other] == colours[triangle]:
+                return False
+    assert len(colours) == link.size()
+    return True
+
+
+def check_mixed_orbits(tri):
+    vertices = tri.countVertices()
+    bipartite = sum(has_bipartite_dual(a.buildLink()) for a in tri.vertices())
+    for promoted in (False, True):
+        _, v, x = table(tri, promoted)
+        b = compose(inverse(v), x)
+        w = compose(inverse(x), compose(v, x))
+        assert compose(b, b) == tuple(range(len(b)))
+        assert w == compose(b, compose(v, b))
+        assert orbit_count((v, b)) == vertices + int(promoted)
+        assert orbit_count((v, w)) == vertices + bipartite + int(promoted)
+    return vertices, bipartite
 
 
 def profile(rows):
@@ -119,5 +149,7 @@ if __name__ == "__main__":
     fixtures = [regina.Example3.threeSphere(), regina.Example3.sphere()]
     fixtures += [regina.Triangulation3.fromIsoSig(s) for s in ("dLQbcbchxcb", "dLQabccbcsw")]
     print("Conjugators checked in each fixture:", [check_coset(t) for t in fixtures])
+    mixed_fixtures = fixtures + [regina.Example3.figureEight(), regina.Example3.poincare()]
+    print("Vertices and bipartite vertex-link duals:", [check_mixed_orbits(t) for t in mixed_fixtures])
     print("Connected named native conjugates through six tetrahedra:", native_counts())
     print("Equal six character profiles at degrees 37 through 45.")
