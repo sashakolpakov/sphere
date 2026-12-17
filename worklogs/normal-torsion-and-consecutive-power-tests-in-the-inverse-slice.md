@@ -14,6 +14,14 @@ Indeed the signed quotient is the group of the compact orientable three-manifold
 
 For bounded degree \(D\), passing to the lifted triangulation preserves a hypothetical superexponential inventory. A connected triangulation on \(N\) tetrahedra has at most \(24N\) automorphisms by flag propagation. A deck group of order at most \(D\) can be specified by listing its elements, so a given lift has at most \(D(24N)^D\) possible base quotients. The native promotion and universal cover both cost only a constant factor in size.
 
+## A central involution detected by parity
+
+Suppose \(a^2=1\), every generator commutes with \(a\), and a homomorphism \(\phi:Q\to C_2\) sends \(a\) to its nonidentity element. Then \(Q\) is finite cyclic of order twice an odd number. In particular its exact degree as a sphere cover is \(|H_1(Q;\mathbb Z)|\). No bound on the number of normal generators is needed here.
+
+Indeed the compact orientable manifold group has nontrivial central torsion. The prime decomposition can be taken before capping any boundary: any infinite prime group is torsion-free, and the centre of a free product with two nontrivial factors is trivial. Consequently the only nontrivial prime factor is spherical. The splitting by the central element gives \(Q=\langle a\rangle\times\ker\phi\). The unique-involution property for its free action on the sphere forces \(\ker\phi\) to have odd order. Its two rotation projections are therefore odd-order cyclic groups, and their joint kernel is trivial on this odd-order subgroup. Thus \(\ker\phi\), and hence \(Q\), is abelian. Any finite abelian group acting freely and linearly on a sphere is cyclic: simultaneous diagonalization over the complex numbers gives a character with trivial kernel, because a nonidentity element fixing a complex vector of the real representation would fix a real vector.
+
+One sufficient signed propagation pattern, if realized on the native table, is \(x_{\sigma i}=a x_i a^{-1}\) with all cycles of \(\sigma\) odd. Iterating around a cycle makes its first letter commute with \(a\) and then identifies every letter on it. The two occurrences per letter in this family supply one independent abelian equality for each index except one per cycle. The parity-surviving square may arise at the final closure. A closed loop on an open boundary component cannot expose an already nontrivial torsion element of that partial group: the component stays in a single prime after cutting along interior spheres, and either it is a sphere or its prime has infinite, torsion-free group.
+
 ## Consecutive powers
 
 Suppose the \(a_i\) normally generate and each \(a_i^m\) is conjugate to \(a_i^{m+1}\), for a fixed positive integer \(m\). Then \(Q\) is a free product of binary icosahedral groups. With one normal generator its order is at most 120. For \(m=3\), or \(m=5\), every such \(Q\) is trivial even with arbitrarily many normal generators.
