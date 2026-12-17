@@ -38,11 +38,18 @@ def census(m):
         def visit_gluing(perms):
             tri = perms.triangulate()
             counts['manifolds'] += 1
+            abelian = tri.homology()
+            if abelian.rank() or abelian.torsionRank(2):
+                return
+            symmetries = len(tri.findAllIsomorphisms(tri))
+            roots, remainder = divmod(24 * size, symmetries)
+            assert remainder == 0
+            counts['binary_roots'] += roots
+            if not abelian.isTrivial():
+                return
+            counts['integral_roots'] += roots
             if tri.isSphere():
                 counts['spheres'] += 1
-                symmetries = len(tri.findAllIsomorphisms(tri))
-                roots, remainder = divmod(24 * size, symmetries)
-                assert remainder == 0
                 counts['roots'] += roots
 
         regina.GluingPermSearcher3.findAllPerms(
