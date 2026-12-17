@@ -55,3 +55,24 @@ Indeed the full-cycle indicator of a permutation \\(s\\) is \\(m^{-1}\\det(1-s|V
 Fix \\(\\rho=(1\\,2\\,\\cdots\\,m)\\) and \\(m=3q\\). Class symmetry gives the same fraction of the \\(m!/(3^q q!)\\) possible triple permutations. The centralizer of \\(\\rho\\) has order \\(m\\). Dividing by it gives the claimed lower bound on the simultaneous-conjugacy classes of inputs.
 
 The [verifier](verify_two_rim_triangle_returns.py) compares every literal return in 96 charts with the four raw words, checks the conditional quotient and central abelian invariants, and enumerates four of the full-rim proportions exactly.
+
+### Literal repeated words and what the square switches can read
+
+Assume both rims are full. Write \\(K_B=K\\) and \\(K_M=b_j^{-1}Kb_j\\). The value of \\(K_M\\) is independent of \\(j\\), by \\(b_{\\delta j}=p_j^{-1}K b_j\\) and \\([K,p_j]=1\\).
+
+The square with index \\(s\\) has corners \\(T_{s,1},T_{Rs,0},B_{Rs,1},B_{s,0}\\). Join \\(T_{Rs,0}\\) to \\(B_{s,0}\\) by a diagonal. The resulting signed path runs from the top end of \\(u(s)=\\sigma^{-1}s\\) to the bottom end of \\(v(s)=\\sigma Rs\\), with word \\(x_{u(s)}x_{Rs}\\). Its two end addresses are consecutive in their rim because \\(Rv(s)=u(s)\\). For \\(s=A_j,B_j,C_j,D_j\\), respectively, the four words reduce as follows.
+\\[
+ b_jc_{\\rho^{-1}j}=K_B,\\qquad
+ c_jb_{\\rho j}=K_M,\\qquad
+ a_jd_{\\tau^{-1}j}=K_M,\\qquad
+ d_{\\tau^{-1}j}a_j=K_M .
+\\]
+This gives simultaneous disjoint copies of the same centre word at all sites on either rim.
+
+There is also a full potential for the corner registration in the raw group. Give every corner of square \\(s\\) the value \\(g_s=x_{u(s)}\\), every upper end the value 1, and every lower end the value \\(K_B\\) or \\(K_M\\) on its corresponding rim. For a corner partner \\(q(x)\\), the signed transport from \\(x\\) to \\(q(x)\\) is exactly \\(g(x)^{-1}g(q(x))\\). The end-to-square and square-to-end edges give the two factors of the displayed centre words. The remaining middle edge goes from square \\(s\\) to square \\(h(s)=R^{-1}\\sigma s\\), and it requires
+\\[
+                  g_s x_s=g_{h(s)} .
+\\]
+At \\(s=A_j,B_j,C_j,D_j\\), these are the raw rows for \\(b_j a_j\\), \\(c_j b_j\\), \\(a_j c_j\\), and \\(d_{\\tau^{-1}j}d_j\\), respectively.
+
+Thus every closed word added using only chords inside individual ordinary faces telescopes to 1, for every partial matching of the corners. This includes arbitrary choices and mixtures of the two square diagonals and the two full noncrossing pairings. If one also draws edges between the two connected rim components in a planar completion, every such edge uses the same old face of either component. A connected component lies in one complementary face of the other one. If the two face values are \\(g_F,g_L\\), every new closed word is conjugate to a power of the single word \\(g_Fg_L^{-1}\\). The free abelian rank can therefore drop by at most one. For \\(m=3q\\) and fixed-point-free \\(\\tau\\), the uncapped signed rank is \\(2q+1\\) when both rims are full. This excludes finite true group in this entire zero-phase two-rim sector. The literal centre copies coexist here with a potential that accounts for all the data ports in the same chart.
