@@ -1,6 +1,6 @@
 """Check the plane edge-pair sum and the registered flag transfer."""
 from itertools import permutations, product
-from math import gcd
+from math import comb, gcd
 
 from regina import engine as regina
 
@@ -94,7 +94,65 @@ def certified_c2(group):
     return exponent_gcd == 2
 
 
-def check_transfer(j, s, d, gamma, flagged=False):
+def check_simple_rank(a, c, h, unknown_graph=False):
+    n = len(a)
+    rot = cycles(a)
+    vertex = {i: v for v, part in enumerate(rot) for i in part}
+    bundles = {}
+    loop_darts = set()
+    simple_edges = set()
+    for i in range(n):
+        u, v = vertex[i], vertex[c[i]]
+        if u == v:
+            name = (u, v, i)
+            loop_darts.add(i)
+        else:
+            name = (u, v)
+            simple_edges.add(tuple(sorted((u, v))))
+        bundles.setdefault(name, []).append(i)
+    components = {frozenset(orbit(i, (a, c))) for i in range(n)}
+    rank = len(simple_edges) + len(components) - len(rot)
+    for u, part in enumerate(rot):
+        for v in {vertex[c[i]] for i in part}:
+            source = [i for i in part if vertex[c[i]] == v]
+            target = [i for i in rot[v] if vertex[c[i]] == u]
+            image = [c[i] for i in source]
+            if not unknown_graph and u == v:
+                continue  # Loops of the fixed planar map are separately recorded.
+            expected = target if unknown_graph else target[::-1]
+            assert any(image == expected[t:] + expected[:t] for t in range(len(expected)))
+    local = {frozenset(orbit(i, (a, h))) for i in range(n)}
+    half = {i: sites for sites in bundles.values() for i in sites}
+    # Components of the half-bundle graph, expanded to their dart sets.
+    ports = set()
+    remaining = set(range(n))
+    while remaining:
+        todo = [min(remaining)]
+        reached = set(todo)
+        for i in todo:
+            for j in (*half[i], h[i]):
+                if j not in reached:
+                    reached.add(j)
+                    todo.append(j)
+        ports.add(frozenset(reached))
+        remaining -= reached
+    exchanged = stationary = 0
+    for port in ports:
+        mate = frozenset(c[i] for i in port)
+        assert mate in ports
+        if port & loop_darts:
+            assert any(port | mate <= comp for comp in local)
+        elif mate == port:
+            stationary += 1
+        else:
+            exchanged += 1
+    pairs = exchanged // 2
+    assert exchanged % 2 == 0
+    assert len(local) - 1 <= pairs <= len(local) + rank - stationary
+    return pairs - len(local) + 1, rank
+
+
+def check_transfer(j, s, d, gamma, flagged=False, homology_sphere=False):
     n = len(j)
     identity = tuple(range(n))
     b = compose(gamma, compose(d, inverse(gamma)))
@@ -118,6 +176,8 @@ def check_transfer(j, s, d, gamma, flagged=False):
     group = edge_group(a, c, h)
     small = half_group(a, c, h)
     assert certified_c2(small) == wanted
+    if homology_sphere:
+        assert small.abelianisation().isZn(2)
     if wanted:
         assert group.countGenerators() == 0
     elif not flagged:
@@ -137,47 +197,89 @@ def check_flag(tri):
             k = rows[page].index(rows[5 - page][i])
             rows = tuple(swap_outputs(row, i, k) if q == page else row for q, row in enumerate(rows))
     ident, j, s, d = rows
-    assert check_transfer(j, s, d, ident[::-1], flagged=True) == tri.isSphere()
+    assert check_transfer(j, s, d, ident[::-1], flagged=True,
+                          homology_sphere=tri.homology().isTrivial()) == tri.isSphere()
 
 
-def census(n):
+def rooted_rotation(a, root):
+    # Give the next unseen dart and its reverse the next two names.
+    names = {root: 0, root ^ 1: 1}
+    todo = [root, root ^ 1]
+    row = []
+    for i in todo:
+        nxt = a[i]
+        if nxt not in names:
+            names[nxt] = len(todo)
+            names[nxt ^ 1] = len(todo) + 1
+            todo.extend((nxt, nxt ^ 1))
+        row.append(names[nxt])
+    return tuple(row)
+
+
+def insert_an_edge(a):
+    n = len(a)
+    for i in range(n):
+        # Insert a pendant edge in the indicated corner.
+        b = list(a) + [a[i], n + 1]
+        b[i] = n
+        yield tuple(b)
+        for j in range(i, n):
+            b = list(a) + [a[i], a[j]]
+            if i == j:
+                b[i], b[n] = n, n + 1
+            else:
+                b[i], b[j] = n, n + 1
+            yield tuple(b)
+
+
+def small_plane_maps(limit):
+    shapes = {(0, 1), (1, 0)}
+    for edges in range(2, limit + 1):
+        n = 2 * edges
+        following = set()
+        for rotation in shapes:
+            for a in insert_an_edge(rotation):
+                faces = cycles(tuple(a[i ^ 1] for i in range(n)))
+                if len(cycles(a)) + len(faces) == edges + 2:
+                    following.add(min(rooted_rotation(a, i) for i in range(n)))
+        shapes = following
+        roots = sum(len({rooted_rotation(a, i) for i in range(n)}) for a in shapes)
+        assert roots == 2 * 3**edges * comb(2 * edges, edges) // ((edges + 1) * (edges + 2))
+        if edges % 2 == 0:
+            yield n, shapes
+
+
+def census(n, shapes):
     ident = tuple(range(n))
     c = tuple(i ^ 1 for i in ident)
-    seen, counts = set(), []
     hs = tuple(edge_pairings(c))
-    generators = []
-    for i in range(0, n, 2):
-        g = list(ident)
-        g[i], g[i+1] = g[i+1], g[i]
-        generators.append(tuple(g))
-        if i + 2 < n:
-            g = list(ident)
-            g[i:i+4] = (i+2, i+3, i, i+1)
-            generators.append(tuple(g))
-    for a in permutations(ident):
-        if a in seen or not connected_planar((ident, c, a)):
-            continue
-        todo = [a]
-        seen.add(a)
-        for rot in todo:
-            for g in generators:
-                other = compose(g, compose(rot, g))
-                if other not in seen:
-                    seen.add(other)
-                    todo.append(other)
+    hits_per_map = []
+    for a in shapes:
+        ai = inverse(a)
+        b = compose(a, c)
         hits = 0
         for h in hs:
-            x = compose(a, compose(h, compose(inverse(a), h)))
-            good = sphere((ident, a, compose(a, c), x))
-            group = edge_group(a, c, h)
-            assert certified_c2(half_group(a, c, h)) == good
+            x = compose(a, compose(h, compose(ai, h)))
+            good = sphere((ident, a, b, x))
+            group = half_group(a, c, h)
             if good:
-                assert group.countGenerators() == 0
+                assert certified_c2(group)
+                check_simple_rank(a, c, h)
+                check_simple_rank(b, c, h)
+                check_simple_rank(a, h, c, unknown_graph=True)
+                check_simple_rank(b, h, c, unknown_graph=True)
             else:
-                assert not group.abelianisation().isTrivial()
+                assert not group.abelianisation().isZn(2)
+            if n <= 8:
+                original = edge_group(a, c, h)
+                if good:
+                    assert original.countGenerators() == 0
+                else:
+                    assert not original.abelianisation().isTrivial()
             hits += good
-        counts.append(hits)
-    print("darts, plane maps, candidates per map, max passing", n, len(counts), len(hs), max(counts), flush=True)
+        hits_per_map.append(hits)
+    print("darts, maps, candidates per map, total passing, max passing",
+          n, len(shapes), len(hs), sum(hits_per_map), max(hits_per_map), flush=True)
 
 
 if __name__ == "__main__":
@@ -190,8 +292,9 @@ if __name__ == "__main__":
             positives += check_transfer(j, s, d, ident[::-1])
             total += 1
         print("two-map transfers", n, total, positives, flush=True)
-    for n in (4, 8):
-        census(n)
+    for n, shapes in small_plane_maps(6):
+        census(n, shapes)
     for sig in ("bkaagj", "dLQbcbchxcb", "dLQabccbcsw"):
         check_flag(regina.Triangulation3.fromIsoSig(sig))
-    print("flag transfers and orbit bounds checked on three inputs", flush=True)
+    check_flag(regina.Example3.poincare())
+    print("flag transfers and orbit bounds checked on four inputs, including the Poincaré sphere", flush=True)

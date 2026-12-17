@@ -17,7 +17,7 @@ Write \(I,U,V,W\) for the prepared rows. Use two copies, exchanging colours 0 an
  G_0=L(I\oplus W),\qquad G_1=U\oplus U,\qquad
  G_2=V\oplus V,\qquad G_3=L(W\oplus I).
 \]
-These rows give a sphere. Use a central four-chamber sphere on two black sites with matchings \(((01),I,I,(01))\). Its connected three-colour anchor is planar and its fourth matching equals the first. At its two black chambers make vertex connected sums with the chosen white chambers of the two input copies. Identifying the surviving central white chambers with the removed white sites gives the displayed matchings by the [coloured connected-sum rule](near-unit-size-transfer-to-the-fixed-prime-monodromy-group.md). In the new three-colour anchor the operation cross-splices one edge of each connected old triple. Each cut edge belongs to a two-colour circuit, so cutting it leaves its triple connected. The resulting connected anchor is a sphere link. The new degree is \(2q\).
+These rows give a sphere. Use a central four-chamber sphere on two black sites with matchings \(((01),I,I,(01))\). Its connected three-colour anchor is planar and its fourth matching equals the first. At its two black chambers make vertex connected sums with the chosen white chambers of the two input copies. Identifying the surviving central white chambers with the removed white sites gives the displayed matchings by the [coloured connected-sum rule](near-unit-size-transfer-to-the-fixed-prime-monodromy-group.md). [Ferri and Gagliardi, §2](https://msp.org/pjm/1982/100-1/pjm-v100-n1-p06-s.pdf#page=4) In the new three-colour anchor the operation cross-splices one edge of each connected old triple. Each cut edge belongs to a two-colour circuit, so cutting it leaves its triple connected. The resulting connected anchor is a sphere link. The new degree is \(2q\).
 
 Normalize by left multiplication by \(G_0^{-1}\). Now \(A=G_0^{-1}G_1\), \(B=G_0^{-1}G_2\), and \(c=(U^{-1}V)\oplus(U^{-1}V)\). The swap of copies on both original shores preserves colours 1 and 2 and exchanges 0 and 3. If the resulting white action after normalization is \(g\), then \(g=Xh,\ gA=Ah,\ gB=Bh\). Thus \(X=AhA^{-1}h\), and \(h\) pairs distinct \(c\)-edges. Directly \(X=W\oplus W^{-1}\). The map \((A,c)\) is connected and planar by the anchor calculation.
 
@@ -98,10 +98,33 @@ Record the subset of darts \(J_h=\{j:hAj=Ahj\}\). Keep all the edge-reversal arr
 
 After imposing just the singleton-cycle relations in \(P_h\), the group is precisely
 \[
-              F_p * \underbrace{C_2*\cdots*C_2}_{f\ {m factors}} .
+              F_p * \underbrace{C_2*\cdots*C_2}_{f\ {
+m factors}} .
 \]
 Indeed the singleton at \(i=Aj\) says to equate the signed edge names at the two ends of that marked rotation arrow. The full list duplicates these equalities under the mate substitution; retaining one singleton per shared pair imposes the same equivalences. The remaining edge names are constant within each component. Names of mate components are inverse. An exchanged pair leaves one free generator, while a fixed component leaves one generator subject to its square. No other relations have been used.
 
 At a fixed plane map, all pairings with at most \(p_0\) exchanged pairs of components number at most \(e^{O(m)}p_0!\), even before imposing the other rows. Encode the subset \(J_h\) by a bitmap and select the components to be exchanged. On \(2p\) selected components there are at most \((2p-1)!!\le2^p p!\) pairings. After this choice the image of one dart per component determines the map there, by propagation of directed arrows, their inverses and \(c\). The product of target component sizes is exponential in the total number of darts. This proves the bound. Thus any stock providing a superexponential lower bound must reach \(p\log m/m\) unbounded. Arbitrarily many order-two factors from fixed components are already covered by this exponential count when \(p=O(m/\log m)\). In the bounded universal sector the remaining relations are quadrilateral words on these factors.
 
-The checker exhausted the 4 oriented connected map types at four darts and the 57 types at eight darts. The largest numbers of successful named pairings were respectively 2 of 2 and 6 of 12. It checked opposite-cycle words, four occurrences per generator and the order-two certificate against native sphere recognition. It also compared all 328 small two-map transfers (198 successes) in both directions and checked the bounded-orbit transfer on three original flag triangulations, including a nonsphere.
+## Complete small-map census
+
+Each row counts one representative per oriented plane-map isomorphism class. The edge pairings on that representative have named darts. The last column maximizes over maps of that size.
+
+| Edges on the map | Map types | Pairings per map | Successful pairings in total | Maximum on one map |
+|---:|---:|---:|---:|---:|
+| 2 | 4 | 2 | 6 | 2 |
+| 4 | 57 | 12 | 123 | 6 |
+| 6 | 2,071 | 120 | 8,032 | 22 |
+
+To enumerate the shapes, either attach a pendant edge or insert both darts of a new edge in existing corners and retain planar rotations. Deleting a nonbridge edge or a pendant tree edge gives the inverse step. Canonical dart traversal from every possible root removes duplicates. The independently known rooted counts are 9, 378 and 24,057 at these sizes. The [rooted map formula](connected-plane-map-edge-registrations.md) also agrees at the intervening odd sizes. For every one of the 248,520 six-edge tests, the checker compared the half-size group with direct native sphere recognition. At these sizes every positive group simplified to a one-generator presentation with exponent gcd two, and each negative had abelianization different from the group of order two. In addition it checked opposite-cycle words and four occurrences per generator, compared all 328 small two-map transfers (198 successes) in both directions, and checked the bounded-orbit transfer on four original flag triangulations, including the Poincaré homology sphere.
+
+The fixed-map injection transfers the [rooted path and dual-path stock](fixed-tree-dual-tree-square-spheres.md) into the edge pairings at every size: in particular the maximum of \(H(A,c)\) over maps with \(2m\) edges has \(m\)-th root of lower limit exceeding 3.37. In the opposite direction put \(r\) equal to the largest size of a forest edge-disjoint from a spanning tree of the plane map. The [acyclic rewiring distance](distance-to-an-acyclic-incidence-rewiring.md) of a successful commutator is determined by the planar marginal \((c,hA^{-1}h)\), which is isomorphic to the given map with reversed rotations. The distance formula and transposition neighbourhood bound therefore give \(H(A,c)\le e^{O(m)}r!(3r)!\), absorbing the centralizer of the fixed anchor. A superexponential stock needs both this second forest and the surviving free factors from the singleton rows to exceed order \(m/\log m\) along the relevant subsequence.
+
+For the entire sum at a fixed map one has \(H(A,c)\le C^m(r+1)!\), where \(r\) is the smaller simple-graph cycle rank of the map and its dual after deleting loops and merging parallel edges. The same factorial estimate holds on a subset defined by the analogous rank using the unknown pairing as the edge reversal. [Simple-rank bounds](the-simple-graph-rank-in-the-plane-edge-pairing-sphere-sum.md)
+
+## What the finite-target test remembers on doubled manifolds
+
+On the rooted two-map transfer of a closed manifold with fundamental group \(\Pi\), the half-size group is \(P_h\cong C_2*\Pi\). More generally the extra hypothesis needed here is planarity of the component of \((I,s,d)\) at the distinguished dart. Take the representative edges and representative \(K\)-cycles on the first half. The first-half permutation is \(K=d^{-1}s\). The endpoint label at dart \(i\) is the positive generator for \(e(si)\) except at \(i_0=s^{-1}t\), where the transposition \(T\) makes it the inverse of the generator for \(e(t)\). Thus exactly one occurrence in one old relator is inverted.
+
+Before this change the unbased edge presentation is \(\mathbb Z*\Pi\), with free factor generated by \(x_{e(t)}\). The exceptional old word follows from the others. In the original dart letters the polygons for \(W(s),W(d^{-1}s)\) make the marginal of \(I,s,d\). A face boundary on a sphere lies in the normal closure of the other face words: remove a small disk from its interior and use the complementary disk. Under the edge-potential substitution the \(W(s)\) words telescope, leaving the required redundancy in unbased edge letters. Since the old word is already implied, changing its indicated occurrence to its inverse imposes precisely \(x_{e(t)}^2=1\) by cancellation. This proves the free product formula.
+
+The five-tetrahedron Poincaré homology sphere, for example, gives a map on 120 darts. Its half-size group has abelianization \(C_2\) and is infinite by the free product calculation.
