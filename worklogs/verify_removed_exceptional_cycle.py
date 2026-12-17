@@ -105,12 +105,30 @@ def check_factorization(c,components):
     return True
 
 
+def promote(c):
+    pairs=[(x,y) for x,y in enumerate(c) if x<y and c[y]==x]
+    result=list(c)
+    for x,y in pairs:
+        f=len(result)
+        result[y]=f
+        result.extend((x,f+2,f+3,f+1))
+    return tuple(result)
+
+
 def check(c,stats):
     result=deletion_test(c)
     records=list(completions(c))
     assert bool(result)==bool(records),(c,result,records)
     stats['cut tables']+=1
     if result:
+        ternary=promote(c)
+        assert all(ternary[ternary[ternary[x]]]==x for x in range(len(ternary)))
+        assert deletion_test(ternary)==result
+        ports=tuple(x for x in range(len(c)) if c[x]==x)
+        for m in (1,3):
+            old=constellations(c,tuple(x^m for x in range(len(c))),ports)
+            new=constellations(ternary,tuple(x^m for x in range(len(ternary))),ports)
+            assert old==new
         stats['extendible']+=1
         stats['compatible root orders']+=len(records)
         if check_factorization(c,result):
