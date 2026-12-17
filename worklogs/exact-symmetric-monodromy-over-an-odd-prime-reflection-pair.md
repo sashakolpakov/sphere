@@ -21,3 +21,18 @@ At 13 the only nonaffine alternative missing \(A_{13}\) is \(\mathrm{PGL}_3(3)\)
 Every remaining completion therefore contains \(A_p\). For odd \(m\), \(a\) is odd. For even \(m\), only \(x\) can be odd and all three discarded connectors are even. With \(2t+1\) fixed points, \(x\) has \(m-t\) transpositions. The signed difference \(\sum_t(-1)^t B_{m,t}\) in the [fixed-point inventory](counting-the-whole-involution-slice-over-two-reflections.md) equals \(\operatorname{Cat}_m=M/p\), proving the table.
 
 The [GAP enumeration](verify_reflection_monodromy_gap.py) obtains symmetric counts 4, 32, 459 and 792 at 5, 7, 11 and 13 sites. At nine sites it finds 48 symmetric, 60 alternating and 18 smaller images. The prime-degree theorem classifies this retained pair. The [universal pair](the-inverse-conjugate-slice-contains-every-sphere.md) has a different relative cycle structure.
+
+## The entire sum with arbitrary third permutation
+
+Let \(C_j=\operatorname{Cat}_j\). There are exactly \(C_p\) sphere connectors among all \(p!\) permutations \(x\). The exact monodromy counts are
+\[
+\begin{array}{c|ccc}
+ & S_p & A_p & D_{2p}\\ \hline
+ m\text{ odd} & C_p-p-2&0&p+2\\
+ m\text{ even}&(C_p-C_m)/2&(C_p+C_m)/2-p-2&p+2 .
+\end{array}
+\]
+
+Changing reference colour to \(a\) gives matchings \(1,\delta,a,y\), where \(y=ax\) now ranges over all permutations. The reflection \(a\) is noncrossing because its chords are nested in the cyclic order of \(\delta\). The [two-page criterion](two-planar-permutation-maps-and-the-remaining-sphere-relators.md) therefore gives a sphere exactly when \(y\) is noncrossing on \(\delta\). This gives the total \(C_p\). The preceding classification applies to every such \(y\), so any completed group missing \(A_p\) is affine. Write an affine page as \(y(i)=u i+v\). For \(u=1\), both \(y\) and \(y^{-1}\delta\) are translations. Their cycle counts sum to \(p+1\) precisely for \(y=1,\delta\). For \(u\ne1\), each map has one fixed point and \((p-1)/\mathrm{ord}(u)\) further cycles. The sum is \(p+1\) exactly for \(u=-1\). This gives the \(p\) reflections in addition to the two translations. Each completed group is \(D_{2p}\).
+
+For odd \(m\) the retained \(a\) is odd. For even \(m\) all affine exceptions are even, and the symmetric count equals the number of odd noncrossing permutations \(y\). The signed Catalan difference is \((-1)^m C_m\) by the root-block series in the [monodromy estimate](typical-monodromy-of-a-noncrossing-sphere-connector.md). Thus the unrestricted symmetric contributions at 5, 7, 11 and 13 sheets are 20, 420, 58,773 and 371,384.
