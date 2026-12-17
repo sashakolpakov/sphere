@@ -115,6 +115,10 @@ def two_registrations(r):
         for i in orbit:
             word.extend((degree + i + 1, -(degree + conjugate[i] + 1)))
         expected.append(word)
+    weights = [v - i for i, v in enumerate(sigma)]
+    weights += [2 + r[r[i]] - i for i in range(degree)]
+    for word in expected:
+        assert sum((1 if a > 0 else -1) * weights[abs(a) - 1] for a in word) % degree == 0
     literal = disk_words(sigma, [2] * degree, tau)
     assert Counter(map(unoriented_circuit, literal)) == Counter(
         map(unoriented_circuit, expected))

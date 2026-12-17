@@ -52,3 +52,18 @@ There is an all-size two-sheeted sphere stock at maximum chord genus in the foll
  D E_i=O_i,\quad D O_i=E_{\mu R\mu i}.
 \]
 Thus all even-site rows vanish. Put \(\nu=R^{-1}\mu R\). The other rows reduce to \(\prod_{i\in C}X_i X_{R\mu i}\) in the order of each \(\nu\mu\)-cycle. In each alternating polygon of \(\mu,\nu\), choose one of the two cycles of \(\nu\mu\). Its partner gives the inverse cyclic word. Indeed \(Y_i=X_{R i}\) satisfies \(Y_{\nu i}=Y_i^{-1}\), so the inverse of a factor \(X_iY_{\mu i}\) is \(Y_{\nu\mu i}X_{\mu i}\), exactly the reverse traversal. If the two matchings have \(t\) connected components together, there are \(m/2\) generators and \(t\) remaining relators. Finite \(Q\) therefore forces \(t=m/2\), hence \(\mu=\nu\). The only perfect matching commuting with the full cycle is its halfturn. There the remaining rows identify every \(X_i\) with \(X_{Ri}\), giving exactly \(C_2\) and a two-sheeted universal sphere cover. Every pair of its chords crosses, so their one-disk ribbon graph has genus \(\lfloor m/4\rfloor\).
+
+## A cyclic character for every simultaneous comparison
+
+In the arbitrary-outer sector just derived, numerical labels lie in \(\mathbb Z/n\) with \(Si=i+1\). There is always a homomorphism
+\[
+  \chi:Q\longrightarrow\mathbb Z/n,\qquad
+  \chi(x_i)=\sigma i-i,\qquad \chi(a_i)=2+r^2i-i.
+\]
+The comparison equation holds since \(\sigma i=1+ri\) and the two differences add. Every passive word telescopes. Finally \(r^2D=Sr^2\), so \(\chi(a_j)-\chi(a_{Dj})=Dj-j-1=\kappa j-j\) modulo \(n\). Each of the remaining rows telescopes as well. The image has exact order
+\[
+               d=n/\gcd\bigl(n,\{\sigma i-i:0\le i<n\}\bigr).
+\]
+Thus the only perfect group in this entire sector occurs at \(\sigma=1\), where all passive words are units and \(Q=1\).
+
+This character also bounds all universal sphere covers obtained from the sector, including those of unbounded degree. For fixed \(n,d\), the permutation \(\sigma\) preserves every congruence class modulo \(n/d\), so the number of named inputs is at most \((d!)^{n/d}\le d^n\). There are no further choices of \(r,\tau\) after \(\sigma\) is specified. A finite group of order \(q\) in this sector has \(q\ge d\). Its universal cover of the native table on \(24n\) tetrahedra has \(N=24nq\) tetrahedra. Hence for each admissible \(n,d,q\) the log inventory is at most \(n\log d\le N/24\). The possible size parameters cost a polynomial factor in \(N\). In particular even allowing arbitrarily large finite native groups cannot give an unbounded exponential base by this conversion.
