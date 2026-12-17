@@ -95,4 +95,17 @@ When \(k=q\), the remaining test takes place on just one \(N\)-orbit of size \(m
  N_z/\langle\!\langle w^m,\quad sxs^{-1}x^{-1},\quad
            (Ts)x(Ts)^{-1}x^{-1}\quad (x\in\mathcal B)\rangle\!\rangle_{N_z},
 \]
-where \(\mathcal B\) is any Schreier basis of the index-\(m\) subgroup \(N_z\le F(u,v)\), with \(m+1\) members. The single \(m\)-cycle \(w\) on this orbit is a commutator, so its sign forces \(m\) odd. The block reduction is an exact normal-generation test. Its passing inventory at an unbounded exponential rate has yet to be determined.
+where \(\mathcal B\) is any Schreier basis of the index-\(m\) subgroup \(N_z\le F(u,v)\), with \(m+1\) members. The single \(m\)-cycle \(w\) on this orbit is a commutator, so its sign forces \(m\) odd.
+
+## The exact Fibonacci quotient on the blocks
+
+For arbitrary \(k\), the native group also surjects onto the cyclic group of order \(F_q\), where \(F_0=0,F_1=1\) and \(F_{i+2}=F_{i+1}+F_i\). In particular a sphere requires \(q=1\) or \(2\).
+
+To see the surjection, let \(J\) stabilize the \(N\)-orbit of \(z\). Transitivity of \(P\) gives \(J=\Gamma_z(P\cap J)\). Thus \(\Gamma_z\to J/\langle\!\langle P\cap J\rangle\!\rangle_J\) is onto and kills \(P_z\). Compute this quotient directly on the \(q\) blocks. Here \(w\) acts trivially, the rotation \(t\) is a full \(q\)-cycle, and each block is a singleton for the induced action of \(N\). Apply the single-cycle presentation above with \(m=1\). The relation \(w=1\) first gives \(N_{\rm ab}=\mathbb Z^2\). Its remaining relations are the coinvariants under one dihedral reflection and under \((ab)^q\). Inner translations in \(N\) act trivially on this lattice. Conjugating the dihedral subgroup in \(D_\infty\) makes the reflection either \(a\) or \(b\) and leaves the rotation subgroup unchanged.
+
+On column vectors in the basis \(([u],[v])\), \(a-I\) has image \(\mathbb Z[u]\) and \(b-I\) has image \(\mathbb Z[v]\). The action of \(ab\) is
+\[
+           -\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+           (ab)^q=(-1)^q\begin{pmatrix}F_{2q+1}&F_{2q}\\ F_{2q}&F_{2q-1}\end{pmatrix}.
+\]
+The surviving cyclic generator therefore has order \(\gcd(F_{2q},F_{2q-1}-(-1)^q)\) in the first reflection case and \(\gcd(F_{2q},F_{2q+1}-(-1)^q)\) in the second. Write \(L_0=2,L_1=1\) for the Lucas sequence with the same recurrence. The doubling identities give \(F_{2q}=F_q L_q\) and \(F_{2q\pm1}-(-1)^q=F_q L_{q\pm1}\), for instance by multiplying powers of the Fibonacci matrix. Consecutive Lucas terms have gcd one, by the Euclidean algorithm. Both orders are \(F_q\). The number of passing actions in the remaining one- and two-block sectors has yet to be determined.
