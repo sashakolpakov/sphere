@@ -1,19 +1,30 @@
 """Check shortened occurrence rotations, matching marks, and work-row lengths."""
 
+from itertools import permutations
 from random import Random
 
 from verify_alternating_guard_returns import check_rotation, cycles, guard, rotation, variable
 from verify_phase_inflated_height_clocks import matchings
 
 
-def test(mate, seed):
+def test(mate, seed, paired_insertions=False):
     rng = Random(seed)
     m = len(mate)
-    n = 4 * m
+    width = 2 if paired_insertions else 4
+    n = width * m
+
+    # Rotate the two-phase chart so the persistent E_0 receives the final root pin.
+    def name(i, phase):
+        return ((width * i + phase - int(paired_insertions)) % n) + 1
+
+    def address(j):
+        return ((j - 1 + int(paired_insertions)) % n) // width
+
     names = list(range(1, n + 1))
-    zero, marked, even, work = [set(names[u::4]) for u in range(4)]
+    zero = {name(i, 0) for i in mate}
+    marked = {name(i, 1) for i in mate}
     c = rotation([names])
-    e = {j: 1 + 4 * mate[(j - 1) // 4] + (j - 1) % 4 for j in names}
+    e = {name(i, u): name(mate[i], u) for i in mate for u in range(width)}
     a = {c[j]: e[j] for j in names}
     a_bank = [0]
     for j in next(cycles(a)):
@@ -46,27 +57,49 @@ def test(mate, seed):
         records.append(('bigon', [('x', j), ('d', j)], set(), 0))
     stages = dict.fromkeys(names, 'H2')
 
-    def snapshot(active, kind, keep_all=True):
+    def snapshot(active, kind, keep_all=True, shortest=False):
         for j in names:
             if j in active:
                 assert stages[j] != 'T'
                 stages[j] = 'H3'
             elif stages[j] == 'H3':
                 stages[j] = 'T'
+        candidates = []
         for o in cycles(physical(stages)):
             size = sum(role == 'a' and j in active for role, j in o)
             if size and (keep_all or rng.randrange(3) > 0):
-                records.append((kind, o, active, size))
+                candidates.append((kind, o, active, size))
+        if shortest:
+            assert len(candidates) == 2
+            candidates = [min(candidates, key=lambda item: item[3])]
+        records.extend(candidates)
 
-    snapshot(zero | even, 'prefix')
-    snapshot(zero | marked, 'owner')
-    pending = sorted(work - {n})
-    rng.shuffle(pending)
-    open_sites = zero | marked
-    for j in pending:
-        open_sites = {i for i in open_sites if rng.randrange(3)}
-        open_sites.add(j)
-        snapshot(open_sites, 'work', keep_all=False)
+    if paired_insertions:
+        order = list(range(m // 2))
+        rng.shuffle(order)
+        assert all(mate[i] >= m // 2 for i in order)
+        snapshot(zero, 'prefix')
+        snapshot(zero | marked, 'owner')
+        grown = {n}
+        witnesses = []
+        for i in order:
+            grown.add(name(i, 1))
+            witnesses.append(grown.copy())
+            grown.add(name(i + 1, 0))
+        for chosen in reversed(witnesses):
+            snapshot(chosen, 'work', shortest=True)
+    else:
+        even = {name(i, 2) for i in mate}
+        work = {name(i, 3) for i in mate}
+        snapshot(zero | even, 'prefix')
+        snapshot(zero | marked, 'owner')
+        pending = sorted(work - {n})
+        rng.shuffle(pending)
+        open_sites = zero | marked
+        for j in pending:
+            open_sites = {i for i in open_sites if rng.randrange(3)}
+            open_sites.add(j)
+            snapshot(open_sites, 'work', keep_all=False)
     snapshot({n}, 'work')
     stages = dict.fromkeys(names, 'T')
     stages[n] = 'H3'
@@ -147,11 +180,11 @@ def test(mate, seed):
         if kind == 'work':
             assert len(row) <= 2 * size + 2
         if kind == 'owner':
-            ys = frozenset((j - 1) // 4 for role, j in row if role == 'y' and j in marked)
+            ys = frozenset(address(j) for role, j in row if role == 'y' and j in marked)
             if ys:
                 decoded.add(ys)
         if kind == 'start' and any(role == 'y' for role, j in row):
-            ys = [(j - 1) // 4 for role, j in row if role == 'y' and j in marked]
+            ys = [address(j) for role, j in row if role == 'y' and j in marked]
             assert ys == list(range(ys[0], m)) + list(range(ys[0]))
     assert decoded == {frozenset((i, mate[i])) for i in mate}
     check_rotation(output)
@@ -164,4 +197,13 @@ if __name__ == '__main__':
             for seed in range(3):
                 test(mate, seed)
                 cases += 1
-    print(f"Verified the native rotations and work-word lengths on {cases} schedules.")
+    triangular = 0
+    for h in range(1, 5):
+        for perm in permutations(range(h)):
+            mate = {i: h + j for i, j in enumerate(perm)}
+            mate.update({j: i for i, j in list(mate.items())})
+            for seed in range(2):
+                test(mate, seed, paired_insertions=True)
+                triangular += 1
+    print(f"Verified actual rotations, matching marks, and lengths on {cases} general "
+          f"and {triangular} triangular schedules.")
