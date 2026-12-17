@@ -21,15 +21,28 @@ def planar_pair(left, right):
 def check_fibres(n):
     fibres = defaultdict(set)
     multiplicities = Counter()
+    forest_cases = 0
     for rows in product(permutations(range(n)), repeat=3):
         if len(set(orbit_labels(rows))) != 1 or not all(planar_pair(*pair) for pair in combinations(rows, 2)):
             continue
         key = tuple(frozenset(map(frozenset, cycles(row))) for row in rows)
-        fibres[key].add((material(rows).isSphere(), six_word_nullity(rows)))
+        is_sphere = material(rows).isSphere()
+        fibres[key].add((is_sphere, six_word_nullity(rows)))
+        a, b, c = rows
+        source_rank = n - len(key[0]) - len(key[1]) + len(set(orbit_labels((a, b))))
+        target_rank = len(key[2]) + 1 - sum(
+            len(set(orbit_labels((row, c)))) for row in (a, b))
+        if not source_rank:
+            assert is_sphere == (target_rank == 0)
+            forest_cases += 1
+        if is_sphere:
+            back = inverse(a)
+            different = [tuple(back[y] for y in row) for row in (b, c)]
+            assert source_rank - target_rank == len(set(orbit_labels(different))) - 1
         multiplicities[key] += 1
     assert all(len(results) == 1 for results in fibres.values())
-    print("degree, planar triples, partition triples, largest rotation fibre:",
-          n, sum(multiplicities.values()), len(fibres), max(multiplicities.values()), flush=True)
+    print("degree, planar triples, partition triples, largest rotation fibre, forest cases:",
+          n, sum(multiplicities.values()), len(fibres), max(multiplicities.values()), forest_cases, flush=True)
 
 
 def prime_at_least(m):
