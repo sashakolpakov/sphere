@@ -144,6 +144,35 @@ def affine(m):
         assert lengths == [1] + [3]*((m*m-1)//3)
 
 
+def chain(k):
+    n = 3*k - 1
+    a, c = list(range(n)), list(range(n))
+    for i in range(k):
+        slots = [3*i, 3*i+1]
+        for row, z in ((a, ([3*i-1] if i else []) + slots),
+                       (c, slots + ([3*i+2] if i < k-1 else []))):
+            for pos, v in enumerate(z):
+                row[v] = z[(pos+1) % len(z)]
+    a, c = tuple(a), tuple(c)
+    b = compose(a, c)
+    rows = (tuple(range(n)), a, b)
+    assert connected(a, b) and boundary_euler(rows) == 2
+    for k in range(3):
+        for flip in (False, True):
+            other = [rows[(k+1) % 3], rows[(k+2) % 3]]
+            if flip:
+                other.reverse()
+            transition = relative(rows[k], other[0])
+            circle = relative(other[0], other[1])
+            parts = cycles(circle)
+            address = {v: s for s,z in enumerate(parts) for v in z}
+            edges = [(s, address[transition[v]]) for v,s in address.items()
+                     if address[transition[v]] != s]
+            assert len(edges) == 2*(len(parts)-1) and len(set(edges)) == len(edges)
+            assert set(edges) == {(t, s) for s,t in edges}
+            assert all(sum(1 for s,t in edges if s == j) <= 2 for j in range(len(parts)))
+
+
 if __name__ == "__main__":
     for n in range(1, 6):
         ident = tuple(range(n))
@@ -160,3 +189,6 @@ if __name__ == "__main__":
     for m in (2, 4, 5, 7, 10, 20):
         affine(m)
     print("Affine profiles verified through d=400.")
+    for k in range(2, 60):
+        chain(k)
+    print("All six bidirected path references verified through d=176.")

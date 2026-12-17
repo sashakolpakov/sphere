@@ -49,6 +49,20 @@ There are explicit sharp profiles even under full-symmetric promotion. For \(m\)
 \]
 The product \(BA\) translates by 1, and its conjugate by \(A\) translates by \(\omega\). These translations give transitivity. Each of \(A,B,A^{-1}B\) has order three and exactly one fixed site, since \(1-\omega\) has norm three and is invertible modulo \(m\). The three cycle counts sum to \(d+2\); the anchor is planar. Every geodesic packet here has size \(5^{(d-1)/3}\). The arborescence packet has size \(7^{(d-1)/3}\) when rooted at the singleton and differs from this by a bounded factor for another root. The [symmetric-pair promotion](symmetric-generating-retained-pairs-with-sublinear-overhead.md) can use the prime five with no repairs on the old \(A\)-cycles. At most seven insertions suffice including its parity correction. Each insertion extends one cycle by one or adds a singleton in each profile, so \(H=O(1)\) at the promoted \(S_{d+O(1)}\) pair as well.
 
+## Sharpness after optimizing the ranking
+
+One sequence attains the rate \(7^{d/3+O(1)}\) for the maximum of **all** individual products (1), with every possible order, reference and direction available. Use \(d=3k-1\) sites \(a_i,b_i\) for \(0\le i<k\) and \(c_i\) for \(0\le i<k-1\). Set
+\[
+ A_i=(c_{i-1},a_i,b_i),\qquad C_i=(a_i,b_i,c_i),\qquad B=AC ,
+\]
+omitting \(c_{-1},c_{k-1}\). These cycles make \(\langle A,C\rangle\) transitive. The \(B\)-cycles are \((a_i,c_{i-1},b_{i-1})\) for \(1\le i<k\) together with the singletons \(a_0,b_{k-1}\). Thus \(k+k+(k+1)=d+2\), and the anchor is planar.
+
+On the \(C\)-cycles the transitions of \(A\) make one arrow in each direction across every edge of a path, with all other arrows loops. Across the edge from \(C_{i-1}\) to \(C_i\) these arrows are \(c_{i-1}\to a_i\) and \(b_i\to c_{i-1}\). On the \(B\)-cycles, number the beginning singleton 0, the displayed triples \(1,\ldots,k-1\), and the ending singleton \(k\). The \(C\)-arrows \(a_i\to b_i\) go one place forward, and the returns from \(c_i\) or the terminal \(b_{k-1}\) to \(a_i\) go back. On the \(A\)-cycles the \(B^{-1}\)-arrows from \(c_{i-1}\) to \(a_i\) stay put, and \(a_i\to b_{i-1}\to c_{i-1}\) goes one step back and then forward. These are the three normalized references, up to inversion of a cycle row. Swapping the two other retained colours replaces the transition row \(A\) by \(B=AC\) on the cycles of \(C^{-1}\), the same multiset of intercycle arrows.
+
+Hence every order has \(\sum_Z k_Z=c(C)-1\) in the corresponding normalized reference, and \(0\le k_Z\le2\). All but at most two lengths are three. By concavity of \(\log(5+2x)\), the product over the length-three cycles is at most \(7^{k+O(1)}\), and the other factors are bounded. The arborescence lower bound attains this rate. The maximum over orders bounds each packet separately; overlapping or combining packets with different orders is a different count.
+
+For symmetric generation, promote this chain anchor using prime five in the preceding marker construction. At each of the boundedly many single-site insertions, each difference cycle either gains the new site in one cycle or gains one singleton. On the old sheets the extensions preserve the original named cycles under deletion. Each comparison changes only a bounded number of transition arrows, apart from adding the new sheet. Thus in every reference all but \(O(1)\) of the old oppositely directed neighbour pairs still contribute exactly one descending arrow in every ranking. The old transition degrees are bounded, and only \(O(1)\) exceptional cycles change sizes. The concavity bound and the lower rate continue to hold at the symmetric-generating pair.
+
 ## Exact overlap before the switches
 
 For a metric interval write \([U,V]\) for all permutations on a geodesic between its endpoints. The three sides \([I,A],[I,B],[A,B]\) have respective sizes given by the three products of Catalan numbers. The intersection of the first two has size
