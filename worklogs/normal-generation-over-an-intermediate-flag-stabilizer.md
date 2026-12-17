@@ -20,6 +20,8 @@ Moreover \(R(R(K))=R(K)\). Each peripheral cyclic intersection generating \(R(K)
 
 Let \(T\) be the image of \(K\) acting on its \(k\) cosets modulo \(H\), and \(J\) the normal closure in \(T\) of the induced block returns. The preimage of \(J\) equals \(R(K)\), because the kernel of the coset action lies in \(H\le R(K)\). Its \(J\)-orbits have size \(s\), and \(T/J\) acts regularly on the \(q\) orbits. If this relative action is primitive, either \(Q(K)=1\), or \(H=R(K)\) is normal and the relative action is regular cyclic of prime degree. Indeed primitivity precludes a strict intermediate subgroup. In the normal case every subgroup of \(K/H\) would also yield an intermediate subgroup.
 
+The general finite-index image estimate and the return subgroup as a sphere refinement also appear in the earlier [block descent](fixed-manifold-quotients-through-every-block-of-the-flag-action.md#what-passes-to-refinements-of-a-three-layer-table) and [primitive-action recovery](recovering-primitive-permutation-actions-from-their-sphere-subgroups.md) arguments. The count below uses the degree left above this refinement.
+
 ## Counting the remaining choices
 
 For a specified rooted block action with stabilizer \(K\), the number of rooted sphere stabilizers \(H\) of relative index \(k\) is at most
