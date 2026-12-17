@@ -1,6 +1,6 @@
 # Two private peripheral subgroups per reciprocal packet
 
-Let (p) be any fixed-point-free involution on (n) packet indices. There is a linear-size native table retaining the two numerical packet rosters and carrying the group
+Let \(p\) be any fixed-point-free involution on \(n\) packet indices. There is a linear-size native table retaining the two numerical packet rosters and carrying the group
 
 \[
   \mathop{*}_{\{r,s\},\ s=p(r)}
@@ -8,7 +8,7 @@ Let (p) be any fixed-point-free involution on (n) packet indices. There is a lin
        (F(O_r,O_s)\times\langle T\rangle)\right).
 \]
 
-The letters (a,T) are private to each pair. For every packet (k), a fourth-link torus of 16 original bands carries the full subgroup \(\langle O_k,T\rangle\) up to conjugation. Consequently any bounded integer exponents \(m_k\) can be prescribed independently in the relations \(O_k=T^{m_k}\) at linear total cost. The remaining genus-\(n\) boundary and free pair letters matter for closing the construction.
+The letters \(a,T\) are private to each pair. For every packet \(k\), a fourth-link torus of 16 original bands carries the full subgroup \(\langle O_k,T\rangle\) up to conjugation. Consequently any bounded integer exponents \(m_k\) can be prescribed independently in the relations \(O_k=T^{m_k}\) at linear total cost. The remaining genus-\(n\) boundary and free pair letters matter for closing the construction.
 
 ## Native table and its two numbered lists
 
