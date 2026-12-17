@@ -30,3 +30,22 @@ On each three-site dummy orbit with a \(P\)-fixed site, the last relation gives 
 Eliminating \(z_c\) gives \(z_a^2=1\) and leaves \(z_b\) free. All substitutions are reversible, and different triples have disjoint generators. The homomorphism sending all \(z_a\) to the odd class and all \(z_b\) to the even class of \(C_2\) has free kernel of rank \(3k-1\). Its covering graph has two vertices, one bridge per \(z_a\), and one loop per \(z_b\) at each vertex. Here “bridge” means an edge between the two vertices.
 
 [Native group and fixed-chart checker](verify_signed_torsion_in_the_ternary_wheel.py)
+
+## Arbitrary signs with the same two superscripts
+
+Keep the three-point dummy orbits. At any set of indices, use the quadrilateral rotation above in place of the two separate transpositions. Call these indices positive. The group calculation works for any sign set and any product of disjoint triples on the ordinary indices. For a triple with \(s\) positive indices its factor is
+
+| \(s\) | Group | First Betti number |
+| --- | --- | --- |
+| 0 | \(F_2\) | 2 |
+| 1 | \(C_2*\mathbb Z\) | 1 |
+| 2 | \(C_2*C_2\) | 0 |
+| 3 | \(Q_8\) | 0 |
+
+Indeed a negative index gives \(abc=1\), read up to cyclic shift. With that relation in force, each positive index states that its own letter is an involution. For three positive indices the relations are \(a=bc,\ b=ca,\ c=ab\). Substituting \(c=ab\) says that conjugation by either of \(a,b\) inverts the other, and gives \(a^2=b^2\). This common square is central and equals its own inverse. Collecting words in the order \(a^i b^j\), with \(0\le i<4,\ 0\le j<2\), bounds the order by eight. Sending \(a,b,c\) to the quaternion units \(i,j,k\) realizes all eight elements.
+
+There is an inventory bound within this restricted sector. Suppose the number of ordinary indices is \(m\), the planar chart \((W,V)\) is connected, and the letters \(A^0,A^1,B^0,B^1,S\) carry their five role colours. The chart determines the correspondence between \(A\)- and \(B\)-indices from \(V(A_i^0)=B_i^0\). In every positive quadrilateral it reads the entire directed arrow \(i\mapsto\pi i\) from \(W(A_i^1)=B_{\pi i}^0\). Two such arrows determine their whole triple. Marking the number of positive indices in each incident triple takes at most \(4^m\) markings. For every triple with one positive index, choose the third site in at most \(m\) ways. Among the sites remaining for triples with zero positives, take the first unused site in a fixed chart order and choose its next two sites in at most \(m^2\) ways. The planar chart itself, including a root and bounded role colours, has \(\exp(O(m))\) possibilities by plane map enumeration. Consequently the number of full tables of first Betti number \(d\) here is at most
+\[
+                          \exp(O(m))m^d.
+\]
+Any restoring port rotation used as extra data costs at most exponentially, since its common plane completion on one of the two marked port charts is a rooted plane map of linear size. This bound applies to this two-superscript sector with unshifted ordinary rotations. In particular, turning a second site positive can remove the free homology of a triple, but the same switch fixes its previously undetermined third site.
