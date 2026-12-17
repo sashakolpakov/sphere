@@ -122,13 +122,85 @@ def test(n, width, k, rng):
     chart(P,c)
 
 
+def noncrossing_sides(sides):
+    if not sides:
+        yield ()
+        return
+    left = sides[0]
+    for j in range(1,len(sides),2):
+        for inside in noncrossing_sides(sides[1:j]):
+            for outside in noncrossing_sides(sides[j+1:]):
+                yield ((left,sides[j]), *inside, *outside)
+
+
+def klein_spheres(m):
+    q = 4*m+1
+    n = 2*q
+    j, h, k = reflect(n,0), reflect(n,-1), shift(n,q)
+    exceptional = {i for i in range(n) if k[h[i]] == i}
+    center = {i % n for i in range(-(q//2),q//2+1)}
+    active = set(range(n))-center
+    kappa = tuple(j[i] if i in center else i for i in range(n))
+    cap = product(k,kappa,k)
+    assert cap == tuple(j[i] if i in active else i for i in range(n))
+    origin, = active & exceptional
+    path = [origin]
+    while cap[path[-1]] != path[-1]:
+        a = cap[path[-1]]
+        assert h[a] in active
+        path.extend((a,h[a]))
+    assert set(path) == active and len(path) == q
+    pairs = list(zip(path[1::2],path[2::2]))
+    count = 0
+    for matching in noncrossing_sides(list(range(2*m))):
+        pi = list(range(n))
+        z = [0]*n
+        for label,(left,right) in enumerate(matching,1):
+            for a,b in zip(pairs[left],reversed(pairs[right])):
+                for src,dst in ((a,b),(k[a],k[h[b]])):
+                    pi[src],pi[dst] = dst,src
+                    z[src],z[dst] = label,-label
+        assert compose(pi,h) == compose(h,pi)
+        f = product(shift(n,-1),kappa,k,kappa,pi,k,pi)
+        assert {i for i in range(n) if f[i]!=i} == exceptional
+        assert all(z[k[i]] == z[i] and z[pi[i]] == -z[i] for i in range(n))
+        rows = []
+        for cycle in cycles_of(compose(pi,cap)):
+            word = [z[i] for i in cycle if z[i]]
+            rows.append(word)
+
+        def reduce_row(row):
+            reduced = []
+            for letter in row:
+                if reduced and reduced[-1] == -letter:
+                    reduced.pop()
+                else:
+                    reduced.append(letter)
+            while len(reduced)>1 and reduced[0] == -reduced[-1]:
+                reduced = reduced[1:-1]
+            return reduced
+
+        killed = set()
+        while len(killed)<m:
+            remaining = [reduce_row([x for x in row if abs(x) not in killed])
+                         for row in rows]
+            new = {abs(row[0]) for row in remaining if len(row)==1}
+            assert new-killed
+            killed.update(new)
+        count += 1
+    return count
+
+
 def main():
     rng = Random(4104926)
     for n in range(1,22):
         for width in (2,4):
             for _ in range(6):
                 test(n,width,rng.randrange(n),rng)
-    print("252 native tables and their signed two- and four-layer reductions agree.")
+    catalans = [klein_spheres(m) for m in range(1,7)]
+    assert catalans == [1,2,5,14,42,132]
+    print("252 native signed layer reductions agree; all 196 Catalan "
+          "registrations through six pairs eliminated every generator.")
 
 
 if __name__ == "__main__":
