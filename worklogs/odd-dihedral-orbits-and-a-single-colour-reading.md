@@ -1,0 +1,31 @@
+# Reading an odd dihedral orbit from the colours of its mates
+
+The flag mother is Γ = A₄ ∗_{C₃} S₃. An admissible transitive action on 12N flags gives a sphere when the based first returns of b⁻¹t normally generate its flag stabilizer. The two involutions below act on sites of an auxiliary comparison table. Its permutation count can be proved before transferring any comparison to a sphere flag action. [Flag dictionary](mother-group-permutation-coordinates.md) · [Prefix comparison table](the-numerical-prefix-sweep-of-a-triple-register.md)
+
+## Which cycles the binary quotient detects
+
+Number h lower sites and h upper sites. Write I for the fixed bank exchange and φ for the matching, with φ(i) = Iπ⁻¹(i) for lower i. Put J = Iφ, composing right to left. It acts by π⁻¹ downstairs and by IπI upstairs. At the H,T,H,B stage of the [heavy schedule](exchanged-odd-markers-and-native-height-involutions.md), the four successive arc words starting at a phase-zero site i are
+
+$$ A_i B_i D_{φi} C_{φJi}. $$
+
+The next packet starts at J²i. Indeed phase zero and phase one take consecutive numerical arcs. The phase-two switch exits at phase three of φi, and the next switch gives the phase-two arc of φIφi. The return to phase zero is at IφIφi. Its J²-orbits on both banks exhaust the C occurrences.
+
+Use one vector eᵢ for each lower i. Set Aᵢ=Dᵢ=eᵢ, Bᵢ=Cᵢ=eᵢ+$e_{π^{-1}i}$. Give A,D the same values at Ii as at i, and B,C the same values at φi as at i. These are the arc values in the [signed-control chart](independent-units-on-both-sides-of-the-numerical-prefix.md) over a group of exponent two. The sum of one four-arc packet is $e_{π^{-1}i}$+$e_{π^{-2}i}$ for a lower i and $e_{πj}$+$e_{π^2j}$ for i=Ij. If a cycle of π has odd length, J² runs through the entire cycle and each basis vector cancels. For an even cycle O, the two parity orbits in each bank both require just the sum of the eᵢ on O to be zero. Take the binary vector space modulo these disjoint even-cycle sums. The other stages, the retired packets, the active paired excursions and the two signed pins have the same local identities as in the triple proof. This holds independently of the orbit lengths. Each recorded daughter gives the actual group equality $A_i B_i=A_{φi}$. In the binary quotient its two sides both take the value $e_{π^{-1}i}$. For cycles of length two that quotient merges the two associated basis vectors. If π has no two-cycle the images of all the eᵢ are distinct. A nonzero sum of the imposed rows cannot have weight two since their supports are disjoint and each has size at least four. Thus every permutation without a two-cycle has all its matches detected by the unshortened prefix construction. Its literal quadratic size estimate carries over.
+
+## A single orbit suffices for an arbitrarily large rate per site
+
+Take h an odd prime and put σ=π⁻¹. Restrict σ to be increasing on each of g fixed consecutive lower intervals of balanced positive lengths n₁,…,n_g, with g ≥ 2. Require σ to be an h-cycle. On the two banks I,φ now give a single regular dihedral action of order 2h. Indeed I and φ are involutions and J has order h. Every reduced word is Jˢ or IJˢ. The latter exchanges banks, while the former fixes a lower site only for s=0 modulo h. Distinctions between inputs use the numerical successor in addition to this action.
+
+The exact number of inputs is
+
+$$ \frac1h\binom{h}{n_1,\ldots,n_g}. $$
+
+Given a cyclic word of this content, list its h rotations in lexicographic order. They are distinct because h is prime and the word uses at least two letters. Moving the first letter to the end induces an h-cycle σ, increasing on each interval of rotations with a common first letter. Conversely read the interval colours around the σ-cycle. The resulting word is primitive since h is prime and it contains different colours. As long as the first colours agree, σ preserves their order. Comparison at the first unequal colour therefore puts the rotations in the original sorted order. An aperiodic word has h distinct representatives, proving the formula. This is the one-cycle case of the Gessel–Reutenauer necklace correspondence. [Gessel, Restivo and Reutenauer](https://people.brandeis.edu/~gessel/homepage/papers/necklace.pdf)
+
+One needs only the lower interval colour of the mate at each upper position Ij. It gives the colour of σ⁻¹(j). Scan j in numerical order. The t-th occurrence of colour c supplies the t-th lower position in its prescribed interval, since σ is increasing there. This recovers every entry of σ. Unnamed interval classes cost at most an additional factor g! if no colour dictionary is retained.
+
+In this convention the colour is the letter *preceding* the upper rotation in the necklace. Recording its next letter has a different inventory. Within each first-letter interval the next letters occur in nondecreasing order. Their entire list is then determined by the g² transition multiplicities. The number of lists of total length h is at most the number of weak compositions of h into g² parts. This orientation matters when using consecutive runs of equal colours to shorten comparisons.
+
+Balanced multiplicities maximize the multinomial coefficient. Summing over all multiplicities gives gʰ and there are at most $(h+1)^{g-1}$ choices. Thus the log count lies between h log g − (g−1)log(h+1) − log h and h log g. In particular, for every fixed g it is h log g − O_g(log h). An arbitrary setup cost B(g) can be absorbed by taking h large at fixed g. A transfer into sphere actions with cost at most B(g)+h d(g), where d(g)=o(log g), and with exp(O(N)) decoding ambiguity uniform in g, would give unbounded log S_N/N. For the fixed-size conclusion, take a common cutoff T=B(g)+h d(g). Divide the count by exp(O(T)) for the markings and by at most T+1 choices of N≤T. Take h sufficiently large before increasing g. The cost in this implication concerns the 12N-flag action.
+
+The [verifier](verify_odd_dihedral_colour_reading.py) compares the fourth-stage literal rows against the J² formula, checks native return rows in the stated binary quotient for mixed odd and even orbits, and tests the colour inverse and fixed-content counts against independently generated cycles.
