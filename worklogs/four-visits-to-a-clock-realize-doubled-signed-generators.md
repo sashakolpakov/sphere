@@ -24,3 +24,5 @@ For the remaining full selector follow private strands between consecutive visit
 | $+,-,+,-$ | $1,2,3,0$ |
 
 For example with all signs positive, entrance 0 passes through sheets $a,a,j,0$ in those successive visits. Starting at entrance 1 passes through $b,b,j,0$ and exits at 0 after wrapping around. Rotation by two visits gives the other entries. With alternating signs, entrance 0 visits $a,a,j,b, b,0$ and exits at 1, and entrance 1 visits $j,0$ and exits at 2. Any internal circle starts and ends every complete $A$ traversal on private sheets and has zero total exponent. A path between clock ports receives one positive letter if it enters at $A$ and exits at $B$, and one negative letter in reverse, by counting its clock entrances and exits among all $A$-visits. This proves the presentation.
+
+[Independent private switch times on several clocks](prescribing-four-visit-returns-on-several-clock-circles.md) realize both alternating exits in every chronological order. The resulting inverse test starts from the proposed relator words and computes the clock permutation.
