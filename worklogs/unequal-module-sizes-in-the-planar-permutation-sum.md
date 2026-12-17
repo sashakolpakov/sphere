@@ -41,3 +41,11 @@ More precisely, let \(p_k\) be the fraction of wheel records transferred, \(D_k\
                     {D_k(2r_k-1)!!}\right)=\omega(k).
 \]
 If genus varies below \(r_k\), passing to the most populous genus costs at most \(r_k+1\). For \(r_k=n+\alpha k+O(1)\) and \(-\log p_k+\log D_k\le\beta k\log k+O(k)\), any \(\alpha+\beta<1\) suffices. The logarithmic threshold applies also when the leading coefficients cancel. An exhaustive check of all \(9!\) permutations on one three-leaf partition finds 4,608 accepted for its two possible directed rims, giving 5,806,080 records over all 1,260 such partitions.
+
+## Exact count at each central permutation
+
+Mark a starting leaf on the directed rim, so the leaves are numbered by traversal. Each central site pairs one incoming spoke with one outgoing spoke. These pairs give a permutation \(\lambda\) of the numbered leaves. For every fixed \(\lambda\) there are exactly \(n!\,2^k\) rooted records. With the partition and rooted rim fixed, assign hub sites to outgoing spokes in \(k!\) ways. The incoming assignment is then forced; the leaf assignments still have \(4^k\) choices. Multiply by the partition count and the \(k!\) rooted rim orders. Forgetting the starting leaf costs at most \(k\).
+
+Even a single fixed hub order suffices if at least \(n!e^{-O(n)}\) of its records transfer at linear cost and exponential inverse ambiguity to genus at most \(n-\epsilon k\), for any fixed \(\epsilon>0\), with the stated boundary condition. At genus \(n+O(1)\), retaining \(e^{\omega(k)}\) hub orders suffices with the same per-order population.
+
+If the directed graph has a planar rotation in which incoming/outgoing slot pairs form a noncrossing matching at every vertex, then all size profiles together have at most \(C^n n!\) records. Encode the rooted planar map with directed edges and its local pairings, at most \(\prod_a\operatorname{Cat}_{k_a}\le4^n\) at fixed map. Assign the numerical names to the resulting \(n\) pairs once. Each edge goes from its source slot to its target slot, recovering \(\sigma\). This also applies when the two germs of each slot are consecutive after contracting a common tree. In the wheel exactly one high-degree vertex is sensitive to that distinction.
