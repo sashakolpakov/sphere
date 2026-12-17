@@ -1,10 +1,11 @@
 """Check the displacement bound directly on the conjugate of the fixed permutation."""
 
-from itertools import product
+from itertools import permutations, product
 from math import comb
 
 from verify_clock_square_pairings import FIVE_SIGMA, cycles, five_block_lift
 from verify_ternary_square_triangle_test import compose, inverse
+from verify_tree_shore_positive_cycles import native_table
 
 
 def catalan(n):
@@ -53,9 +54,50 @@ def test(h, k, left, right):
     return energy
 
 
+def natural_pair(d):
+    clock = tuple((s - 1) % d for s in range(d))
+    adjacent = list(range(d))
+    adjacent[-2], adjacent[-1] = adjacent[-1], adjacent[-2]
+    return clock, tuple(adjacent)
+
+
+def check_natural_census(d):
+    clock, adjacent = natural_pair(d)
+    count = 0
+    for x in permutations(range(d)):
+        # The native constructor emits (clock, adjacent, identity, x).
+        tri = native_table(clock, compose(inverse(x), adjacent), x)
+        expected = len(cycles(x)) + len(cycles(compose(inverse(x), clock))) == d + 1
+        assert tri.isSphere() == expected
+        count += expected
+    assert count == catalan(d)
+    return count
+
+
+def check_natural_length(d, k, left, right):
+    t = d // 2
+    clock, _ = natural_pair(d)
+    partner = list(range(d))
+    for i in range(k):
+        put_cycle(partner, [2 * i, t + k - 1 - i])
+    fill_interval(partner, 2 * k, t, left)
+    fill_interval(partner, t + k, d - k - 1, right)
+    partner = tuple(partner)
+    conjugate = compose(inverse(partner), compose(clock, partner))
+    assert len(cycles(partner)) + len(cycles(compose(inverse(partner), clock))) == d + 1
+    energy = min(sum(min((j - i - z) % d, (i + z - j) % d)
+                     for i, j in enumerate(conjugate)) for z in range(d))
+    assert 4 * energy >= k * d
+    return energy
+
+
 if __name__ == "__main__":
+    for d in range(3, 7):
+        print(f"d={d}: exact natural-table sphere stock {check_natural_census(d)}")
     for h, k in [(48, 2), (97, 4), (240, 10), (384, 15)]:
         energies = [test(h, k, a, b) for a, b in product(("identity", "reflection", "cycle"), repeat=2)]
+        for a, b in product(("identity", "reflection", "cycle"), repeat=2):
+            check_natural_length(h, k, a, b)
         stock = catalan(h // 2 - 2 * k) * catalan(h - h // 2 - 4 * k)
         print(f"h={h}, k={k}: minimum sampled displacement {min(energies)}, "
               f"exact interval stock has {stock.bit_length()} binary digits")
