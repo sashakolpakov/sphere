@@ -57,16 +57,16 @@ def comparison_word(u, v):
 def local_repairs(a, s, starts):
     donors = set()
     repairs = []
+    station_at = {start: j for j, start in enumerate(starts)}
     for cycle in orbits(s):
         for j in cycle[:-1]:
             m, n = starts[j], a[starts[j]]
             first = j - j % 3
-            f = next(f for f in range(first - 6, first)
-                     if s[f] == f and f not in donors and
-                     (m + n - 2 * starts[f]) % 4 == 0)
+            f = station_at[m - 5]
+            assert first - 6 <= f < first and s[f] == f and f not in donors
             donors.add(f)
             u, v = m - starts[f], n - starts[f]
-            assert 1 <= u <= 9 and abs(v) < len(a)
+            assert u == 5 and (u + v) % 4 == 0 and abs(v) < len(a)
             pair = [m + 1, -starts[f] - 1]
             assert pair in return_words(a, comparison_word(u, v))
             repairs.append(pair)
