@@ -78,3 +78,5 @@ These polynomials require only character-table entries. For each ordinary irredu
 \]
 
 The left expression is the scalar of the central group-algebra element on the irreducible representation by taking its trace. The coefficient of (y) in its square is the normalized regular trace after multiplication by (y^{-1}), giving the right expression. For checks beyond the rooted ordinary maps, direct enumeration of (x) gives weighted values (12,108,180,210) for retained cycle types ((2,3),(2,5),(2,2,3),(1,2,4)), respectively.
+
+For one selected edge, the [divisor recursion on canonical blocks](the-full-symmetric-sphere-sum-with-one-marked-transposition.md) computes the full symmetric sum at every odd composite degree as well. The fraction lost to imprimitive images decays exponentially in the degree.
