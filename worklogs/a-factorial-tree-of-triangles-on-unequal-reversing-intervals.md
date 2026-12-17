@@ -62,6 +62,26 @@ Their distance is (\delta(F^{-1}G)=d(M^{-1},z M z^{-1})), with transposition dis
 \[
       c(F)-1=\delta(v)=d(u,M^{-1})+d(u,z M z^{-1}).
 \]
-The reverse triangle inequality in this display's comparison with the preceding bound forces equality throughout. Thus (u) is on a shortest path between the two named permutations (M^{-1}) and (z M z^{-1}). At fixed (t,M) its inventory is at most (\operatorname{Cat}(k)), by the noncrossing permutations on the cycles of their difference. This holds independently of the native group test.
+The triangle inequality and the preceding bound force equality throughout. Thus (u) is on a shortest path between the two named permutations (M^{-1}) and (z M z^{-1}). At fixed (t,M) its inventory is at most (\operatorname{Cat}(k)), by the noncrossing permutations on the cycles of their difference. This holds independently of the native group test.
 
 [Direct check on the original intervals, including the rational ranks and all permutation identities](verify_shared_triangles_on_the_reversing_intervals.py)
+
+## Any reassignment of odd lengths on the same factorial stock
+
+Keep the same station permutation (s) and numerical (c), and allow all odd lengths independently on its cycles. In every full planar case the native rational rank is at least (g-1), including choices for which the third visible bank becomes nontrivial.
+
+First, for arbitrary station permutations in the unequal-interval construction, let (o) count the orbits of (P,cPc^{-1}), and let (g_v) be the sum of the genera of their permutation maps, choosing orientations so that the face permutation is (v) up to inversion and cyclic change. On a full planar page one has
+\[
+             b_1(N;\mathbb Q)\ge o-c(s)=\delta(s)-\delta(P)-\tfrac12\delta(v)+g_v .
+\]
+Indeed contract all primitive (s)-cycles, leaving a graph of free rank (1+\delta(s)). Each (v)-row projects to the signed sum of the (c)-edges traversed by its return. In each orbit of (P,cPc^{-1}) the sum of these rows vanishes: its backwards (c)-edges run from the inverse images of its sites by (c), and the forward (c)-edges run from the same set permuted by (P^{-1}). Thus all (v)-rows together have rank at most (c(v)-o). There are only (c(w)) remaining rows and (c(w)+c(v)=d+1) on (d) stations. The second expression follows by Euler's formula, (2(d-o)+2g_v=2\delta(P)+\delta(v)).
+
+Write (h_r) for the number of three-cycles active in (P) at residue (r), meaning that their lengths give a nonidentity power, and set (h=h_0+h_1+h_2). Hence (\delta(s)=6g,\ \delta(P)=2h). The fixed equation (w^3=1) forces (\delta(v)=4g), giving (b_1\ge4g-2h+g_v).
+
+For the indicated orientation of (A), the (p)-triple at (i) has support (T_i=\{1-2i,2\pi(i),-2\pi(i)\}). Consider just the incidences of the triples (T_i) on the left and (T_j+1) on the right, one edge per shared site. The negative odd site in (T_i) gives an edge to the right vertex (j=\pi(i)). Its negative even site gives a second edge at (j=\pi(i)+1) when this is at most (g). As (\pi^2=1), these two edge lists make the alternating path with consecutive right names (1,2,\ldots,g). The sole additional edge comes from (2g+1=-2g\pmod k), between the left and right vertices both indexed by (\pi(g)). This description allows parallel edges at small widths. The graph thus has cycle rank one, and deleting arbitrary triples on either side cannot increase it. Including the remaining singleton sites as rotation cycles only adds leaves and isolated single-edge components.
+
+In (v_0) the active supports are precisely a subcollection of the left triples from bank 0 and shifted right triples from bank 2. For two permutations (b,d) the deficit (\delta(b)+\delta(d)-\delta(bd)) equals twice the difference between the number of faces and components of their map, plus twice its genus. This is at most twice the cycle rank of its incidence graph by Euler's formula. Hence (\delta(v_0)\ge2h_0+2h_2-2), for any signs of the active triangle rotations. A nonidentity product at either internal seam on a tetra costs exactly two: (p,q) belong to different order-three subgroups of (A_4) and every nonidentity element of its four-point action has defect two. Such a product is nonidentity whenever at least one of its two banks is active. If (B) counts simultaneous activations across the internal seams 01 and 12, the total gives
+\[
+             4g=\delta(v)\ge4h-2B-2\ge\tfrac83h-2.
+\]
+The last inequality follows tetra by tetra since three active banks give two simultaneous activations, two active banks give at most one, and one gives zero. Substitution yields (b_1\ge g-\tfrac32), hence at least (g-1) integrally.

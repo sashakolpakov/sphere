@@ -1,6 +1,6 @@
 """Check the actual reversing intervals and two simultaneous comparisons on their stations."""
 from fractions import Fraction
-from itertools import permutations
+from itertools import permutations, product
 from random import Random
 
 from verify_doubled_station_quaternion_registers import comp, defect
@@ -111,6 +111,32 @@ def live_comparison(s, t, l1):
         assert d1+d2 == gap
 
 
+def check_lengths(pi, powers):
+    g = len(pi)
+    k = 4*g+1
+    z = tuple((j+1) % k for j in range(k))
+    p_banks = [list(range(k)) for _ in range(3)]
+    for i, mate in enumerate(pi):
+        a, b = 2*i+1, 2*(mate+1)
+        for r in range(3):
+            # p=RA has cycle (-a,-b,b); q=Rp^-1R has (a,-b,b).
+            support = ((a if r == 1 else -a) % k, (-b) % k, b)
+            power = powers[3*i+r]
+            for h, name in enumerate(support):
+                p_banks[r][name] = support[(h+power) % 3]
+    p0, p1, p2 = p_banks
+    v0 = comp(z, inverse(p2), inverse(z), inverse(p0))
+    v1 = comp(inverse(p0), inverse(p1))
+    v2 = comp(inverse(p1), inverse(p2))
+    counts = [sum(x != 0 for x in powers[r::3]) for r in range(3)]
+    total = sum(counts)
+    both = sum(bool(powers[3*i+1] and powers[3*i+r]) for i in range(g) for r in (0, 2))
+    assert defect(v0) >= 2*(counts[0]+counts[2])-2
+    assert defect(v1)+defect(v2) == 2*(counts[0]+2*counts[1]+counts[2]-both)
+    if sum(map(defect, (v0, v1, v2))) == 4*g:
+        assert 4*g-2*total >= g-1
+
+
 if __name__ == '__main__':
     for g in range(1, 7):
         for pi in permutations(range(g)):
@@ -136,4 +162,15 @@ if __name__ == '__main__':
                     lengths[j] = value
                     j = t[j]
             live_comparison(s, t, lengths)
-    print('All permutation, interval and geodesic identities passed.')
+    for pi in ((0,), (1, 0)):
+        for powers in product(range(3), repeat=3*len(pi)):
+            check_lengths(pi, powers)
+    for g in (5, 8, 15):
+        for _ in range(64):
+            names = rng.sample(range(g), g)
+            pi = list(range(g))
+            for i in range(0, g-1, 2):
+                left, right = names[i:i+2]
+                pi[left], pi[right] = right, left
+            check_lengths(pi, rng.choices(range(3), k=3*g))
+    print('All permutation, interval, length-palette and geodesic identities passed.')
