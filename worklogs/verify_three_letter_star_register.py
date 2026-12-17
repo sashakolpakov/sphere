@@ -82,14 +82,25 @@ def check(order, use_alternate):
     assert len({root(v) for v in base}) == 1
 
 
-def check_two_clocks(order, alternating, use_private):
+def check_two_clocks(order, alternating, use_private, numerical=None):
     m = len(order)
     z, q = ("z", 0), ("q", 0)
     a = [("a", i) for i in range(1, m + 1)]
     x = [z] + [("b", i) for i in range(1, m + 1)]
     y = [q] + [("y", i) for i in range(1, m + 1)]
-    cells = [(a[i-1], y[i], x[i]) if use_private else (y[i], x[i]) for i in range(1, m + 1)]
-    p = rotate([z, *(t for cell in cells for t in cell), q])
+    numerical = numerical or tuple(range(2, m+1)) + (1,)
+    c = dict(enumerate(numerical, start=1))
+    cut = next(i for i in c if c[i] == order[0])
+    c[cut], c[0] = 0, order[0]
+    cinv = {j:i for i,j in c.items()}
+    p = {}
+    for i in range(m+1):
+        j = c[i]
+        if use_private and j:
+            p[x[i]], p[a[j-1]] = a[j-1], y[j]
+        else:
+            p[x[i]] = y[j]
+        p[y[i]] = x[i]
     initial = p.copy()
     steps = 2*(m + 2) if use_private else 4  # singleton excursions
     reads = []
@@ -101,7 +112,7 @@ def check_two_clocks(order, alternating, use_private):
     last = 0
     for i in order:
         if last:
-            swap(z, x[i-1])
+            swap(z, x[cinv[i]])
         swap(y[last], y[i])
         assert p[y[i]] == z
         if use_private:
@@ -122,7 +133,7 @@ def check_two_clocks(order, alternating, use_private):
             j = p[x[i]]
             while j not in x[1:]:
                 j = p[j]
-            assert j == x[u[vinv[i % m + 1]]]
+            assert j == x[u[vinv[numerical[i-1]]]]
     check_rows()
     events = [(side, i) for i in h for side in (0, 1)]
     if not alternating:
@@ -137,7 +148,7 @@ def check_two_clocks(order, alternating, use_private):
         else:
             # Inverting a right swap interchanges the two current image
             # names as sources. Conjugation by C moves each to its predecessor.
-            swap(x[cur[i]-1], x[cur[j]-1])
+            swap(x[cinv[cur[i]]], x[cinv[cur[j]]])
         cur[i], cur[j] = cur[j], cur[i]
         check_rows()
     assert p == initial and steps == 2*(len(p)-1)
@@ -152,4 +163,9 @@ if __name__ == "__main__":
                 for use_private in (False, True):
                     check_two_clocks(tuple(i + 1 for i in (0, *suffix)), alternate, use_private)
                 total += 3
+    for m in range(2,7):
+        for numerical in permutations(range(1,m+1)):
+            for order in (tuple(range(1,m+1)), tuple(reversed(range(1,m+1)))):
+                check_two_clocks(order, True, False, numerical)
+                total += 1
     print(f"Verified {total} physical hub walks.")

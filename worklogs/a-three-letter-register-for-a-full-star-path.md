@@ -174,3 +174,27 @@ $X$ words does not give literal alignment on the alternating physical
 array. The example proves triviality for all the registered
 permutations at the raw cost. It gives no linear-size estimate for
 the registered arrays after erasure.
+
+## An arbitrary numerical permutation
+
+In the two-letter construction the numerical $P$ can be any permutation
+of the $m$ positive names. The marked $T$ is still full. Adjoin a site
+$0$ and define $C$ by replacing the arrow $P^{-1}(1)\to1$ with
+$P^{-1}(1)\to0\to1$. Put the initial arrows $X_s\to Y_{Cs}$
+and $Y_s\to X_s$ as before, taking all initial cycles. At the two base
+excursions the predecessors of $X_0$ and $Y_0$ are $Y_0$ and
+$X_{C^{-1}(0)}$, respectively. On the outward star path the fresh
+source whose target is $Y_i$ is $X_{C^{-1}i}$. The $X$ star excludes
+$C^{-1}(0)$, and the two seam excursions connect this last site to the
+rest. The same calculation gives $W C A$ and after the seam gives
+$U V^{-1}P$ on first return to the positive names. Every arrow and
+every switch here is defined even when the chosen base arrow was a
+singleton.
+
+The inverse uses the reporters to enumerate the $Y$ slots in $T$ order.
+In the marked initial rows, each $X_s$ immediately follows $Y_s$ and
+immediately precedes $Y_{Cs}$. The two seam labels can be marked at
+constant cost. Thus the initial rows read $P$ on the registered
+positive names regardless of their number of cycles. Equivalently the
+input is a pair $(T,P)$ up to simultaneous conjugacy and at most a
+choice of $T$ origin.
