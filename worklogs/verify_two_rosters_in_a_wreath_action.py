@@ -5,7 +5,7 @@ from itertools import permutations
 from math import factorial
 
 
-def records(s):
+def records(s, width):
     degree = 4*s
     adjacent = tuple(i ^ 1 for i in range(degree))
     result = Counter()
@@ -19,7 +19,7 @@ def records(s):
             continue
         positive = [None] * degree
         negative = [None] * degree
-        sheets = 2*(s+1)
+        sheets = width*(s+1)
         block = 0
         for c in range(degree):
             if positive[c] is not None:
@@ -29,12 +29,14 @@ def records(s):
             a = adjacent[d]
             assert target[b] == a
             base = tuple(range(sheets))
-            v, flip = list(base), list(base)
-            for phase in (0, 1):
-                far = 2*block+phase
+            v, h, k = list(base), list(base), list(base)
+            for phase in range(width):
+                far = width*block+phase
                 v[phase], v[far] = far, phase
-            flip[2*block], flip[2*block+1] = 2*block+1, 2*block
-            words = {c: (v,), b: (v, flip), d: (flip, v), a: (flip, v, flip)}
+            lo = width*block
+            h[lo], h[lo+1] = lo+1, lo
+            k[lo], k[lo+width-1] = lo+width-1, lo
+            words = {c: (v,), b: (v, h), d: (k, v), a: (k, v, h)}
             raw = {}
             for label, word in words.items():
                 perm = list(base)
@@ -56,10 +58,10 @@ def records(s):
 
 
 if __name__ == "__main__":
-    for s in (1, 2):
-        observed = records(s)
+    for s, width in ((1, 2), (2, 2), (1, 3), (2, 3)):
+        observed = records(s, width)
         shores = factorial(2*s) // factorial(s)
         assert len(observed) == shores**2 * 2**s * factorial(s)
         assert set(observed.values()) == {2**s}
-        print(s, "squares:", sum(observed.values()), "inputs,", len(observed),
+        print(s, "squares, block width", width, sum(observed.values()), "inputs,", len(observed),
               "records,", 2**s, "inputs per record")
