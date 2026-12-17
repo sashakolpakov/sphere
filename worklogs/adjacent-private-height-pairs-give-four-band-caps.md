@@ -24,10 +24,16 @@ Traverse \(e_{u_i}\) positively. The outer arc reaches the outer foot of \(e_{v_
 \]
 Its cyclic rotation gives the stated attaching word. The construction uses the old side unchanged, including its protected state arms.
 
+## Simultaneous units on the even heights
+
+All the extra equations \(x_{u_i}=1\) can be imposed together with the four-band circuits. Take a second parallel lane of \(e_{u_i}\). At \(B_{u_i}\) choose the side of the first lane that opens into the main punctured disk after cutting off the narrow \(B_{u_i},B_{v_i}\) strip. This fixes the side on which the second lane arrives at \(S_{u_i}\). Both sides at this latter foot are accessible in the two-hole patch: the arc \(S_{u_i},S_{v_i}\) joins *different* holes, and cutting a connected planar two-hole patch along this arc leaves it connected. The target \(B_{u_i}\) lies in packet \(A_{u_i+1}=A_{v_i}\). The truncated patch across packets \(A_{u_i},A_{v_i}\) therefore contains both new endpoints. Join them on its main side, avoiding the four-band arcs. The patches for different pairs have disjoint interiors. The new closure uses a bounded number of sectors, has zero voltage in \(F\), and gives exactly the even unit.
+
 ## Residual group and the readout condition
 
 The change from the \(x_{u_i},x_{v_i}\) to the \(x_{v_i},\delta_i\) is a free basis change. In the height factor the cap relations remove one \(\delta\) per two-cycle, leaving free rank \(2p+1-p/2\). The original independent involution factors survive. In particular,
 \(\delta_i=\delta_j^{-1}\) for distinct indices holds exactly when \(j=\alpha(i)\). This algebraic test distinguishes the input matchings as labelled height presentations.
+
+With the simultaneous even units, the additional relations on the active odd heights become \(x_{v_i}=x_{v_{\alpha(i)}}^{-1}\). They leave one free generator per two-cycle, together with the unused last height and the old independent involutions. This also gives the exact converse to the odd-height inverse test.
 
 To count unmarked spheres one needs a linear-size simply connected register which makes this two-step test readable at the named addresses. On the original one-pole signed roster the \(Q_j\) slots expose \(x_j\), while \(R_{\sigma(j)}\) exposes \(x_j^{-1}\). The first negative factors in \(\delta_i\) and \(\delta_{\alpha(i)}^{-1}\) thus start in the same numerical \(R\)-pair. The algebraic inverse test alone does not identify their indices in a single such roster. The statement above supplies the native four-band relations independently of this registration requirement.
 
