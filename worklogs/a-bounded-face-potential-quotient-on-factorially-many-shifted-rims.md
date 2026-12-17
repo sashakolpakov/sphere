@@ -45,3 +45,23 @@ On the active addresses let \\(C=(0,\\ldots,k-1)\\), \\(D=(k,\\ldots,2k-1)\\) an
 Exactly \\(2(k-2)!\\) distinct \\(k\\)-cycles \\(W\\) give \\(CW\\) of type \\((k-1,1)\\). Indeed there are \\(k!/(k-1)\\) permutations of that type, and the proportion for which multiplication by \\(C^{-1}\\) is a full cycle is \\(2/k\\), by the full-cycle indicator integral in the two-rim calculation. Its factor for the odd cycle of length \\(k-1\\) is \\((1-t)^{k-1}+t^{k-1}\\). For each of these \\(W\\), there are \\(k\\) rotations of \\(\\pi\\) inducing it. These keep the two first-half orbits fixed and rotate their partners through the second half. Some rotation places 0 and \\(k\\) in different cycles of \\(CD\\mu\\), which the transposition then joins. Marking the start of the long rim handles its at most \\(2k\\) rotations, and each dummy is determined by its triple. This gives factorially many simultaneous-conjugacy classes up to polynomial loss.
 
 The proposition controls a quotient with repeatable ordinary face ports. Establishing enough noncrossing corner returns on this stock to force a finite native group of bounded order is a further condition.
+
+### A simultaneous family of genuine centre comparisons
+
+The closing-half words \\(b_s c_{s-1}\\) are all a common \\(K_B\\) for \\(k+1\\le s<2k\\). Indeed the two original three-letter returns at the unshifted closing \\(s\\) give \\(a_s c_s=c_{s-1}\\) and \\(b_s a_s=b_{\\rho s}\\). The equality of these consecutive centre words already holds in the actual first return group.
+
+Write the four cyclic square corners as \\(t=T_{s,1},r=T_{Rs,0},r'=B_{Rs,1},t'=B_{s,0}\\). Use the horizontal pairing \\((t,r),(r',t')\\) at every opening \\(A_i\\). Use the opposite diagonal \\((r,t')\\) at every closing \\(A_j,B_j\\). For each opening \\(u>0\\), put \\(j=\\tau u\\), and draw an upper chord \\(A_u\\) to \\(C_j\\) and a lower chord \\(A_{\\rho j}\\) to \\(C_{u-1}\\). The perimeter contains the interval
+\\[
+ A_{\\rho j},C_j,D_u,A_u,C_{u-1}.
+\\]
+These intervals have disjoint interiors as \\(u\\) varies. The two chords and the diagonal in \\(B_j\\) give a path from upper \\(A_u\\) to lower \\(C_{u-1}\\) with word \\(c_j b_{\\rho j}\\). The closing slot's unchanged raw rows give \\(c_j b_{\\rho j}=d_u a_j\\).
+
+For each \\(3\\le i\\le k-2\\), the horizontal opening squares and this path connect upper \\(B_i\\) to lower \\(B_{i-3}\\) through the word
+\\[
+       b_i a_{i-1}^{-1}c_{j_{i-1}}b_{\\rho j_{i-1}}a_{i-2}^{-1}c_{i-3}.
+\\]
+Put \\(s=2k-1-i\\). The closing \\(A_s\\) diagonal connects upper \\(B_s\\) to lower \\(B_{s-1}\\) with word \\(K_B\\). On the upper long \\(B\\)-rim pair \\(i\\) to \\(s\\), and on the lower one pair \\(i-3\\) to \\(s-1\\). Both reflections give nested disjoint chords. The complete corner register thus imposes all \\(k-4\\) displayed words equal to \\(K_B\\) simultaneously, with no restriction on the partner bijection beyond the stated full-rim assumption.
+
+A distinct open channel uses the opposite diagonals in \\(D_i,C_i\\), still available for each opening. It runs from upper \\(D_{l_i}\\) through \\(B_{D_i,0},T_{A_i,0},B_{C_i,0},T_{D_{l_i},0}\\) to lower \\(D_i\\), carrying \\(d_{l_i}a_i d_{l_i}\\). Though the first and last addresses depend on the triple, the upper port lies two perimeter steps after \\(A_{i+1}\\) and the lower port one step before \\(A_i\\). This gives another controlled shift of the opening addresses. A simultaneous closing law on these remaining channels has not been established.
+
+The [full checker](verify_shifted_rim_centre_comparisons.py) verifies the cyclic corner words and planar chord stacks in 28 actual full-rim charts, checks the facial quotient in five degrees, and exhausts the degree-four and degree-six partner orders for the rim count.
