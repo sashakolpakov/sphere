@@ -44,3 +44,12 @@ Write \(r\) for one opening root, \(c\) for its matched closing root, and \(c^-\
 \end{split}
 \]
 Their words are respectively \(y_r\) and \(z_r^{-1}a_r^{-1}\). Their internal turns lie in the root sectors. Checking the cyclic positions amounts to the following test on each visited disk: on at least one of the two intervals between the turn endpoints there is no port, rung end or internal path endpoint. This can be read on the rail by using that \(r,c\) have no intervening block before their first nonroot sites; on a secondary disk the two deleted root pivots furnish the unused sectors. In particular the small interval can be cut off while preserving the full hub and all its labelled slots. The two seals use different bands and their turns have disjoint or nested endpoints. The verifier checks these interval statements on the actual cut disks and applies the full simultaneous cut. Reversible elimination kills \(y_r\), expresses \(a_r=z_r^{-1}\), and leaves a single free root generator per bank. These local operations require \(8h\) band traversals.
+
+## Boundary genus when one free letter survives
+
+Before the root seals, the boundary homology surjects onto the entire first homology of the core. The graph cycles are represented in the upper copy. For the three free letters at an opening root \(r\), the first seal represents \(y_r\); the following additional boundary curves represent \(z_r\) and \(a_r\) respectively. Joint disjointness is unnecessary for computing this image:
+\[
+ (T^-_{C_{c^-},2}, T^+_{B_c,1}, B^+_{D_c,0}),\qquad
+ (T^-_{A_r,2}, B^-_{A_{\rho r},0}, B^+_{B_r,0}).
+\]
+The cyclic endpoint and sign checks are direct from the three displayed darts. By half-lives/half-dies, total boundary genus therefore equals the native free rank before sealing. Each later compression whose attaching curve kills an independent rational homology direction lowers that total genus by exactly one: the curve has nonzero boundary homology, so it is nonseparating on its own boundary component. In particular a sequence of independent compressions ending in the infinite cyclic group has one torus boundary after capping all spheres. The [rank-one sphere transfer](fixed-closed-manifold-groups-in-the-six-return-count.md#a-second-group-that-suffices-for-the-sphere-question-alone) then applies.
