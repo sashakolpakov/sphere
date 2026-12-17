@@ -128,3 +128,49 @@ a trivial presentation on every registered $T$ at quadratic raw cost.
 The separate two-letter archive means the inverse does not require either
 arm to retain its terminal hub words.
 [Complementary-geodesic proof](two-adaptive-geodesics-certify-every-permutation.md)
+
+## A factorial signed matching test on the abstract heights
+
+This example distinguishes the size of a reduced height presentation
+from the size of its physical lift. Use $2d$ positive positions with
+$T=(A_1,B_1,A_2,B_2,\ldots,A_d,B_d)$ in the hidden order, and put
+$M=\prod_i(A_i\ B_i)$. Write $C:i\mapsto i+1$ cyclically. For any
+$\pi\in S_d$, take
+\[
+             P(A_i)=B_{\pi i},\qquad P(B_{\pi i})=A_{Ci}.
+\]
+This is simply a relabelling of the fixed numerical cycle in the
+construction. The two marked cycles $P,T$ recover $\pi$ up to the
+choice of a common origin and which shore starts.
+
+First refine $U$ from $T$ to $M$ with $V=T$. Since $MT^{-1}$ fixes
+the $B$ sites and shifts $A_i$ to $A_{C^{-1}i}$, the effective
+permutation $M T^{-1}P$ consists of the private bigons
+$(A_i,B_{\pi i})$. Then bring $V$ down to $M$. Split the pairs of
+$M$ one after another in any order. At index $i$ first split in $U$
+and then in $V$. The effective state between these two switches is
+$(A_i\ B_i)P$, and between pulses it is $P$.
+
+The two daughter words at pulse $i$ result from cutting the numerical
+circle immediately before $A_i$ and $B_i$. The arc from $A_i$ until
+just before $B_i$ consists of complete private pairs followed by the
+single letter $A_{\pi^{-1}i}$. The opposite arc consists of
+$B_i$ and complete private pairs. The complete-pair assertion remains
+true if $\pi i=i$. The private bigons and the first daughter at every
+pulse give the trivial abstract group. Every individual private pair
+is separated at only one pulse. Thus in the **abstract** occurrence
+array its template can erase its complete copies from both directions,
+if none of those copies is required as a positional register. This
+last qualification matters: without the numerical layer, a list of
+private bigons and singletons need not remember their matching at all.
+
+The chronological two-letter archive does retain the two orders, but
+the physical lifts of the effective letters in a pulse are generally
+longer than one letter. Apart from the seam, the occurrence of $X_s$
+is immediately preceded by $Y_{U^{-1}s}$. Splitting the pair $i$ thus
+changes the marker on both $X_{A_i}$ and $X_{B_i}$. The actual frozen
+template is a four-letter word, and equality of the two abstract
+$X$ words does not give literal alignment on the alternating physical
+array. The example proves triviality for all the registered
+permutations at the raw cost. It gives no linear-size estimate for
+the registered arrays after erasure.
