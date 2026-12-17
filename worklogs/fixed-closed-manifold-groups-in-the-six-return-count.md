@@ -81,3 +81,20 @@ A useful integer version of this condition comes from a bipartite graph. Its ver
                         C_\Pi^p\,\max(0,j-1)! .
 \]
 The formula includes disconnected individual link maps, any three generators of the natural symmetric group, and any closed orientable manifold group. It is exponential through \(j=O(p/\log(p+1))\). A uniform estimate on the conditional fibre when all six incidence graphs have larger rank would finish the count. The graph argument concerns a projection with two entire maps known. It does not charge a factorial merely for naming the vertices of either map.
+
+### Every input can be encoded where all six pairwise estimates are factorial
+
+For fixed \(\Pi\), the magnitude of each pairwise estimate itself satisfies the two-sided identity
+\[
+                  \log\frac{|C(t)|}{|U|\,|V|}=(j-1)\log p+O_\Pi(p).
+\]
+Indeed \(|C(t)|\ge c!/2^p\): ordering the multiset of cycle lengths yields a composition of \(p\), with at most \(2^p\) possible orders. The automorphism group of a \(u\)-component map with named colours and shores has size at most \(e^p u!\), because on each connected component the image of one black sheet determines a colour-preserving automorphism. Combine these inequalities with the bounds in the preceding paragraph and \(0\le m\log p-\log(m!)\le p\) for \(0\le m\le p\), from \(p^m/m!\le e^p\). In fact the number of double cosets before checking the other two links or the filled group is at least \(|C(t)|/(|U||V|)\), since no orbit of alignments uses more than \(|U||V|\) elements.
+
+For the ordinary flag subdivision of any closed connected orientable \(n\)-tetrahedron input with \(v\) vertices, the six ranks \(j\), in order \(01,02,03,12,13,23\), are
+\[
+    n+1,\quad 4n-v+1,\quad 3n-v+1,\quad
+                        3n-v+1,\quad 4n-v+1,\quad n+1.
+\]
+The components of the four missing-colour links number \(v,n+v,2n,n\) by simplex rank. The six common circuit counts are \(4n,6n,6n,4n,6n,2n+2v\), respectively. Subtract the counts of the two containing link maps and add one. An elementary melon on colour \(s\) creates a new common circuit for pair \(ij\) exactly when \(s\notin\{i,j\}\). Exactly one of the two containing maps then acquires one extra component, namely the one missing colour \(s\). The rank is consequently unchanged by every insertion in the prime encoding. A dual spanning tree gives \(v\le n+3\) by adjoining one parameter tetrahedron at a time, so for \(n\ge3\) the minimum of these six ranks is exactly \(n+1\). [Flag circuit counts](surface-routing-cost-for-the-full-mother-action.md) · [Prime insertions](prime-block-symmetric-monodromy-for-all-spheres.md)
+
+Since \(p=\Theta(n)\), each of these six genuine pairs of link maps admits at least \(\exp(n\log p-O_\Pi(p))\) inequivalent raw alignments. This applies even when the input is a sphere and even when all four map types were extracted from that particular sphere. Thus testing two link maps at a time has a factorial ambiguity on a subclass into which every input embeds at linear cost. What is left for an exponential upper bound is the *joint* orbit intersection constrained by the return group; the six pairwise upper estimates do not bound it exponentially on this subclass.

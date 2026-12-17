@@ -4,10 +4,6 @@ from itertools import combinations
 from math import factorial
 from random import Random
 
-from verify_full_wreath_native_doubling import cycles, group_order, inverse, triangulation
-from verify_two_block_cubic_six_words import filled_group
-
-
 def orbit_count(moves):
     sites = set(range(len(moves[0])))
     count = 0
@@ -25,6 +21,9 @@ def orbit_count(moves):
 
 
 def check(triple):
+    from verify_full_wreath_native_doubling import cycles, inverse, triangulation
+    from verify_two_block_cubic_six_words import filled_group
+
     n = len(triple[0])
     colours = (*triple, tuple(range(n)))
     back = [inverse(p) for p in colours]
@@ -48,6 +47,8 @@ def check(triple):
 
 
 def main():
+    from verify_full_wreath_native_doubling import group_order
+
     rng = Random(57349)
     for n in (3, 5, 7):
         toric = checked = 0

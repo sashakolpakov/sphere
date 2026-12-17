@@ -59,6 +59,36 @@ def verify(n):
     print(n, fibres, full)
 
 
+def check_prime_ranks():
+    from verify_prime_block_symmetric_monodromy import (
+        cycle_type, insert_melon, simplex_chambers, two_colour_return,
+    )
+
+    matchings = simplex_chambers()
+    n, v = 5, 5
+    expected = (n+1, 4*n-v+1, 3*n-v+1, 3*n-v+1, 4*n-v+1, n+1)
+
+    def ranks():
+        from verify_fixed_group_six_return_counts import orbit_count
+        from itertools import combinations
+        colours = set(range(4))
+        missing = []
+        for s in range(4):
+            i, j, k = sorted(colours-{s})
+            missing.append(orbit_count((two_colour_return(matchings, i, j),
+                                        two_colour_return(matchings, i, k))))
+        return tuple(1 + sum(cycle_type(two_colour_return(matchings, i, j)).values())
+                     - sum(missing[s] for s in colours-{i,j})
+                     for i, j in combinations(range(4), 2))
+
+    assert ranks() == expected
+    for colour in [0,1,1] + [3]*9:
+        insert_melon(matchings, colour, 0)
+        assert ranks() == expected
+    print('All six incidence ranks preserved through 12 insertions:', expected)
+
+
 if __name__ == '__main__':
+    check_prime_ranks()
     for degree in (3, 4, 5):
         verify(degree)
