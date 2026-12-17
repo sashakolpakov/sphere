@@ -79,3 +79,19 @@ if __name__ == '__main__':
     assert len(covers[0]) == 8 and all(None not in row for row in covers[0])
     print('single chart:', fold((t, d, e)))
     print('three raw charts:', covers[0])
+
+    cubic = [(3, 1, 2, 3), (0, 3, 4, 5), (4, 5, 3, 0),
+             (1, 0, 0, 2), (5, 2, 5, 1), (2, 4, 1, 4)]
+    single = fold((t, d, e))
+    assert all(x is None or x == y for old, new in zip(single, cubic)
+               for x, y in zip(old, new))
+    for col in (0, 2):
+        assert all(cubic[cubic[cubic[i][col]][col]][col] == i for i in range(6))
+    raw_two = fold((t, d, e, signed_t, signed_d, signed_e))
+    assert raw_two == [(1, 2, 3, None), (4, 0, 5, 6), (0, 4, 6, 5),
+                       (6, 5, 4, 0), (2, 1, None, 3), (3, None, 2, 1),
+                       (None, 3, 1, 2)]
+    classes = (0, 1, 1, 2, 0, 3, 3)
+    assert all(len({classes[raw_two[i][col]] for i in range(7)
+                    if classes[i] == source and raw_two[i][col] is not None}) == 1
+               for source in range(4) for col in range(4))

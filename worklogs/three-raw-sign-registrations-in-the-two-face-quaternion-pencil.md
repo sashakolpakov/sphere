@@ -52,3 +52,35 @@ Fix the packet names by the cycle \(T\) and a marked origin. In the sign choices
 In each signed triple, the factorization \(d(d^{-1}T)=T\) has factors cyclically conjugate to the corresponding signed \(u,v\). For \(e(e^{-1}T^{-1})=T^{-1}\) they are cyclically conjugate to signed \(u^{-1},v^{-1}\). Inverting either input generator only changes each of the two original cycle types by conjugation or inversion. Consequently each factorization has defect sum \(n-1\), with \(\delta(w)=n-c(w)\), for all three triples.
 
 Here is a uniform count at a fixed named baseline \(P\) with \(k\) cycles. If \(AB=P\) and \(\delta(A)+\delta(B)=n-1\), the orientable bipartite map of \((A,B)\) has \(o\) components, \(k\) faces, and total genus \(g\) satisfying \(2g+2(k-o)=k-1\). Its unlabelled maps of total size \(n\) can be recorded in \(C^n(4g-1)!!\) ways, including choices of component sizes. A tree and dual tree per component reduce the remaining edges to a pairing of \(4g\) ends, with exponential cost for all the plane forests and dart marks. The named face assignments cost at most \(k!\) and their cyclic origins at most the product of their lengths, which is exponential in \(n\). This determines the two factors on the original packet names. Hence the number of possible first factors is at most \(C^n(1+k)^{Ck}\). Apply this count to the six signed factorizations, then the \(n^2\) extension bound for the common registered kernel action. [Tree and dual-tree count](an-exponential-bound-near-involutive-full-cycle-barbell-readings.md#encoding-the-defects) · [Related sparse-square packet bound](three-packet-transports-over-the-quaternion-barbell.md#erasing-a-sparse-set-of-long-transport-cycles)
+
+## A single registration for cubic transports
+
+When \(a^3=b^3=1\), the one-subgroup image \(H=\langle T,d,e\rangle\) has index six in \(C_3*C_3\). In the partial graph returned by the one-triple fold, the \(a\)-paths are \(3,1,0\) and \((5,2,4)\), the \(b\)-paths are \((0,2,3)\) and \((5,1,4)\). Complete each of these paths to a triangle. The missing edge spells the inverse of the two-edge path between the same vertices once the cubic laws are imposed, so no subgroup element is added by this completion. All transitions are now defined. The two permutations of the six cosets, in this certificate's path convention, are
+\[
+                         (0\ 3\ 1)(2\ 4\ 5),\qquad (0\ 2\ 3)(1\ 4\ 5).
+\]
+They satisfy both cubic laws and preserve the coset action of the three original words, proving exact index six.
+
+For any subgroup \(H\) of finite index \(r\) in a two-generator mother group, a given action of \(H\) on \(n\) packets with \(o\) orbits has at most \(n^{2ro}\) extensions. For a mother generator \(x\), use \(H_x=H\cap x^{-1}Hx\). It has index at most \(r\) in \(H\), and hence at most \(ro\) packet orbits. Knowing the \(x\)-image of one representative per orbit specifies \(x\), because conjugation by \(x\) on \(H_x\) is a prescribed map into \(H\).
+
+This remains effective for \(s_3=|\operatorname{supp}(a^3)|+|\operatorname{supp}(b^3)|\). First register the original full \(T\) and its two Catalan factors. Replace all generator cycles with length other than one or three by fixed points. This changes the values of the three fixed-length words at \(O(s_3)\) packets, using at most \(C^n(1+s_3)^{C(s_3+1)}\) choices for the three corrected permutations. The corrected \(T\) has at most \(1+O(s_3)\) cycles. Apply the index-six extension count to the corrected action and then restore the omitted cycles on their specified supports. The entire inventory is bounded by \(C^n(1+s_3)^{C(s_3+1)}\), since \(n^j\le e^n j^j\) for \(1\le j\le n\). Thus even sparse defects in both cubic laws permit only exponential growth when \(s_3=O(n/\log n)\).
+
+## An order-four generator with a second transport of varying order
+
+Let \(k_4(b)\) be the number of cycles of \(b\) with length divisible by four, counting each cycle once regardless of its length. Put \(s=|\operatorname{supp}(a^4)|+k_4(b)\). The full planar pencil has inventory at most \(C^n(1+s)^{C(s+1)}\), with an absolute \(C\).
+
+Use the raw triples of signs \(++,-+\). Their folded joint graph has the following seven rows, again in column order \(a,a^{-1},b,b^{-1}\). A dash is a missing germ.
+
+| vertex | \(a\) | \(a^{-1}\) | \(b\) | \(b^{-1}\) |
+|---:|---:|---:|---:|---:|
+|0|1|2|3|–|
+|1|4|0|5|6|
+|2|0|4|6|5|
+|3|6|5|4|0|
+|4|2|1|–|3|
+|5|3|–|2|1|
+|6|–|3|1|2|
+
+The image of this subgroup has index at most four in \(\langle a,b\mid b^L=1\rangle\) for every \(L\) indivisible by four. Indeed the \(b\)-cycle \((1,5,2,6)\) has return length dividing \(\gcd(4,L)\) in the coset action. Consequently \(1=2\) and \(5=6\), and their \(a\)-transitions give \(0=4\). All four remaining classes have outgoing edges of all four labels. This proof applies for arbitrarily large \(L\).
+
+On the original named sheets the two signed baselines are \(T\) and \(a^4T\). As above the four factors can be recorded in \(C^n(1+s)^{C(s+1)}\) ways. From each cycle of \(b\) counted by \(k_4(b)\) remove one point and fix it separately, shortening the remaining cycle to odd length. The new \(b'\) differs from \(b\) on at most \(2k_4(b)\) sites, and its order \(L\) is indivisible by four. Specify the changed values of the six word actions, at \(O(k_4(b))\) sites in each, and the order \(L\). The latter can be recorded by the cycle-length partition of \(n\) at exponential cost. The corrected original \(T\) still has at most \(1+O(k_4(b))\) cycles. The index-four extension count recovers \((a,b')\), and the sparse correction recovers \(b\), giving the asserted bound. In particular \(a^4=1\) is compatible with this exponential estimate even when \(b\) has unbounded order and \(O(n/\log n)\) long cycles divisible by four.
