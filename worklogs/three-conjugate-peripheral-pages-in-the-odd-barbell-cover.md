@@ -42,3 +42,18 @@ This inequality holds also when the midpoint is already within \(M\) of an endpo
 In particular set \(R=2[2(M+8)+2]+M\). Since the first pair of axes intersects, \(h=pq^{-1}\) with \(p\) on the \(w_0\)-axis, \(q\) on the \(D\)-axis, and both lengths at most \(R\). For instance take the point of their translated intersection nearest to \(1\): its distance is at most the maximum of the distances to the two axes, hence at most \(M+|h|\), and translating back costs at most another \(|h|\). Enumerating these axis segments and freely reducing the three resulting words gives 24 normalized solutions. In 12 of them all four images read closed loops at the base of the \(L_+\) barbell, and in the other 12 they read closed loops at the \(L_-\) base. The certificate tests the actual subgroup memberships. [Exhaustive free-word and immersion check](verify_three_sheet_barbell_peripheral_words.py)
 
 One may additionally allow elementary pages \(w_j=1\) or \(w_j=v_j\). Their \(y\)-exponent is zero, whereas it is \(\pm1\) for the genuine peripheral pages. All three \(w_j\) have the same \(y\)-exponent, that of \(t\). Therefore only an entirely elementary triple can occur alongside this additional option. A unit \(w_j\) fixes one clock to \(t\); the cyclic recurrences then express all clocks as powers of \(t\), including the seam conjugation by \(t\). If all \(w_j=v_j\), the three seam equations give \(v_0=v_1=v_2\).
+
+## The second page gives an isomorphic triangulation
+
+The equality of Euler sums has an exact native refinement. On an arbitrary input, simultaneously replacing both target permutations by their inverses produces an isomorphic unmarked native triangulation. In abstract word notation, this involution sends \((x,z_+)\) to \((x^{-1},z_-^{-1})\). Thus the second planar page above gives a sphere whenever the first does. This also holds at the level of the whole table when the components have links other than spheres.
+
+To verify the isomorphism use the [six directed base roles](catalan-imprimitive-sphere-lifts-of-the-proper-six-edge-barbell.md#the-actual-three-faces), numbered from zero. The four native permutations are \((1,\mathrm{mate},P,B)\), mapping positive roles to negative ones. At role \(e\) put \(u_e=(x,1,y,x,y,1)_e\). The directed edge voltage \(v(c,e)\) is the empty word on colours \(0,1,2\), and on colour 3 is \(u_e u_{B(e)}^{-1}\). Write \(\iota:x\mapsto x^{-1}, y\mapsto y^{-1}\). Apply the following base relabellings:
+\[
+ \phi=(0\ 1)(2\ 3)\quad\text{on colours},\qquad
+ J_+=(1\ 5),\qquad J_-=(0\ 3)(2\ 4)\quad\text{on the two shores}.
+\]
+For every old directed colour-\(c\) edge \(e\to f\), its image is the colour-\(\phi(c)\) edge \(J_+(e)\to J_-(f)\), and the free words satisfy
+\[
+                   v(\phi(c),J_+(e))\,u_f=u_e\,\iota(v(c,e)).
+\]
+This is a table of 24 identities. For a right action, send a sheet \(s\) at either original role \(e\) of the inverted lift to the sheet \(s u_e^{-1}\) at its image role in the original lift. The displayed identity says that all face pairings commute with this bijection after applying the one global vertex-colour permutation. [Free-word certificate for every role and colour](verify_barbell_sign_reversal.py)
