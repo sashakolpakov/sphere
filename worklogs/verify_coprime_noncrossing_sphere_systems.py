@@ -9,9 +9,24 @@ from verify_prime_power_noncrossing_sphere_sum import narayana, preserves, refin
 def partitions(n, lower=1):
     if not n:
         yield ()
-    for first in range(lower, n+1):
-        for tail in partitions(n-first, first):
-            yield (first,*tail)
+        return
+    prefix = []
+    frames = [(n, lower)]
+    while frames:
+        remaining, first = frames[-1]
+        if first >= remaining:
+            if first == remaining:
+                yield (*prefix, first)
+            frames.pop()
+            if prefix:
+                prefix.pop()
+        elif 2*first > remaining:
+            # Only the single-part completion is still nondecreasing.
+            frames[-1] = (remaining, remaining)
+        else:
+            frames[-1] = (remaining, first+1)
+            prefix.append(first)
+            frames.append((remaining-first, first))
 
 
 def passports(n):
