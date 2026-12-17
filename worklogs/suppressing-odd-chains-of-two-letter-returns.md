@@ -52,3 +52,28 @@ test. The substitution alone therefore does not give a sublogarithmic
 amortized cost for the arbitrary matching.
 [Five-site schedule](an-anchored-five-site-schedule-and-its-insertion-cost.md)
 · [Aligned-copy criterion](projecting-chord-relations-along-a-spanning-tree-of-pins.md#erasing-an-aligned-copy-of-an-arbitrary-relator)
+
+## Identifying the endpoints of an even chain
+
+For a chain of $2j$ bigons under the same distinctness and degree
+hypotheses, assume at least one endpoint also occurs in another retained
+word. Delete the chain and identify its two endpoints as one generator
+in the remaining words. There is a prescribed rotation for this generator.
+Cut each old endpoint's slot circle at its occurrence in the chain,
+discard that slot, and concatenate the two residual linear orders. An
+empty residual order is allowed.
+
+The two paths now run between the two black endpoints and between the two
+white endpoints, respectively. Contract each path, including all its
+edges. The rotation of the merged black vertex is the stated
+concatenation. On the white side the deleted slot at each endpoint is
+the predecessor of the discarded black slot in its word. It is exactly
+the slot transported to the white side by $f^{-1}$. Contraction therefore
+makes the matching concatenation of the two white rotations. More
+explicitly, reversing both endpoint rotations reverses each of the two
+residual lists, and their concatenation is the reverse of the first
+concatenation up to cyclic rotation. Thus the shorter word table gives
+the contracted plane map with the specified slot identifications, and
+its group is the original group since the two endpoint letters are
+equal. A pair of marked occurrences formerly on different endpoint
+variables can now be recognized as copies of the same variable.
