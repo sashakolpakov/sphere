@@ -1,6 +1,7 @@
 """Check the Schreier relators and their finite quotients with GAP."""
 import shutil
 import subprocess
+from math import gcd
 
 from verify_three_cycle_two_registers import compose, inverse
 
@@ -161,11 +162,50 @@ Check := function(d,rs,extra,h)
 end;;
 """
 
+
+def rank_two_check(a):
+    """Use a b^4-tree in the registered subgroup and a b-tree in F(a,b)."""
+    degree = len(a)
+    ai = inverse(a)
+    b = [(p + 1) % degree for p in range(degree)]
+    bi = inverse(b)
+    v = compose(b, compose(ai, compose(bi, ai)))
+    period = gcd(*(len(orbit) for orbit in orbits(v)))
+    wrap = degree + 1
+    relations = [[wrap] * 4]
+    for p in range(degree):
+        access = 4 * (p * pow(4, -1, degree) % degree)
+        path = [wrap] * (access // degree)
+        if p == degree - 1:
+            path.append(wrap)
+        j = ai[b[p]]
+        path.append(-j - 1)
+        if j == degree - 1:
+            path.append(wrap)
+        path.append(b[j] + 1)
+        dest = a[b[j]]
+        exit_length = 4 * (dest * pow(4, -1, degree) % degree)
+        path.extend([-wrap] * (exit_length // degree))
+        relations.append(list(reversed(path)))
+    relations.extend(return_words(a, [2, -1, -2, -1]))
+    return f"""
+    f:=FreeGroup({degree+1});; x:=GeneratorsOfGroup(f);;
+    rs:=List({relations}, w->Product(w,j->x[AbsInt(j)]^SignInt(j),One(f)));;
+    g:=Image(IsomorphismSimplifiedFpGroup(f/rs));;
+    target:=DirectProduct(QuaternionGroup(8),CyclicGroup({period}));;
+    if Size(g)<>{8*period} or IdGroup(g)<>IdGroup(target) then
+        Error("rank-two register quotient");
+    fi;
+    Print("rank-two register: degree {degree}, gcd {period}, order ",Size(g),"\\n");
+    """
+
 if __name__ == "__main__":
     gap = shutil.which("gap")
     if not gap:
         raise SystemExit("GAP is required for the presentation checks.")
     script = GAP_CHECK
+    for action in [[0, 1, 3, 4, 2], [1, 2, 0], [2, 3, 4, 0, 1]]:
+        script += rank_two_check(action)
     for k, triples in [(3, []), (5, [(0, 4, 2)]), (7, [(1, 6, 3), (0, 2, 4)])]:
         degree, rels, repairs = build(k, triples)
         script += f"Check({degree},{rels},{repairs},{len(triples)});\n"
