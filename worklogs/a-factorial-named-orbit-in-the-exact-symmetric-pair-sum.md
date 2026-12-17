@@ -32,3 +32,19 @@ For every fixed (Y=(u,v)) and (d\ge3), the full symmetric *sphere* sum satisfies
 \]
 
 Indeed fix one retained difference (w), switch reference colour to one of its ends, and retain just (w) and the variable difference (z) to the new colour. For (w=u,v,uv^{-1}) these choices can respectively be made ((w,z)=(u,x),(v,x),(uv^{-1},xv^{-1})). Each successful triple has a planar three-colour restriction at these two permutations, component by component. The unlabelled planar-pair list has (e^{O(d)}) entries, also allowing disconnected maps. With the first coordinate named as the given (w), any one list entry has at most (|C(w)|) choices for its named second coordinate. Each determines (x). The centralizer (C(Y)) acts freely on full symmetric triples, giving the bound. In particular the weighted sum is exponential whenever this centralizer index is exponential. This includes (c(w)=O(d/\log d)) for any one of the three differences, by (|C(w)|=\prod_l l^{m_l}m_l!\le e^{O(d)}c(w)!). In the displayed matching family (C(u)/C(Y)) has index \(\binom m h\), in the sense that ([C(u):C(Y)]=\binom m h\); hence the whole weighted sum there is exponential despite the factorial named intersection.
+
+## The complete mass on prime degrees with one selected edge
+
+Take any odd prime (d=2m+1\ge5) and (h=1). For this section (m) may be even. The entire weighted sum, including all conjugators, is
+
+\[
+                  f_1(Y)=m\,\frac{2\,3^m(2m)!}{m!(m+2)!}.
+\]
+
+More generally let a retained (v) agree with (u) on selected cycles of (u) and be the identity on the others. Adding (v) leaves the orbit partition of (u,x) unchanged. On every selected cycle the single-step first returns of (uv^{-1}) identify each (v)-edge with the corresponding (u)-edge, with the sheet endpoints respected. On each unselected cycle the singleton (v)-returns dispose of all (v)-edges. The remaining (u,x,ux^{-1}) returns alone present the three-colour surface on its orbits. Consequently transitive tables with planar ((u,x)) have trivial six-return group. In the converse direction triviality gives a sphere and in particular a planar ((u,x)) vertex link. This proves equivalence of spherehood with connected planarity without asserting that an extra return preserves the group of an arbitrary positive-genus surface.
+
+At prime degree transitivity gives primitivity. The conjugates of the distinguished transposition (v) form a nonempty invariant graph on the sheets. Its components are blocks, so it is connected, and transpositions on its edges generate (S_d). Thus every connected planar pair in the present count already meets the full symmetric condition. The same holds at (h=m-1) by using (uv^{-1}) as the distinguished transposition.
+
+Read (u) as the edge involution on darts and (x) as vertex rotation. The face count is (c(xu)=c(ux^{-1})). The one (u)-fixed dart gives a leg. Delete it from its cyclic vertex order, marking the resulting corner. Its (x)-cycle had another dart by connectedness. Insert the leg in that corner for the inverse. This is the standard rooted orientable planar map on (m) edges, with the dart immediately preceding the marked corner as root. A root has trivial automorphism group, and the distinguished (v) records one of its (m) edges. Tutte's rooted map enumeration therefore gives the displayed formula, with loops and multiple edges included. Without the full symmetric restriction, for any odd degree and any nonempty proper selection of (h) pairs the same inverse gives exactly (\binom mh) times Tutte's number of rooted maps. [Tutte, *A Census of Planar Maps*](https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/census-of-planar-maps/D50259FBBE9A2BF677D85B1A5A85B16E)
+
+Direct enumeration over all named (x) at (d=5,7) gives respectively 72 and 2,592 connected planar completions. Dividing by the simultaneous centralizers gives 18 and 162, as in the formula.
