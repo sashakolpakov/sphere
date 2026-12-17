@@ -1,0 +1,34 @@
+# A factorial named orbit in the exact symmetric sphere sum
+
+Let (d=2m+1) with odd (m\ge3). There is a fixed planar retained pair (Y=(u,v)) with all four colours distinct for which at least (2^m m!) **named simultaneous conjugates** admit a full symmetric sphere completion. A subfamily of completions in these conjugator fibres contributes exactly (\binom m h) to the weighted sum, for any chosen (1\le h<m). Consequently a uniform exponential bound on the unweighted intersection already fails. The example also gives an exponential lower bound for the weighted sum when (h=\lfloor m/2\rfloor). [Exact conjugator-coset formula](a-two-colour-return-on-the-blocks-of-the-universal-mother.md)
+
+On the sheets (0,\ldots,2m), let (u=(1\,2)(3\,4)\cdots(2m-1\,2m)). Choose (h) of these transpositions and let (v) be their product. The retained three-colour components lie on singletons and pairs and are planar. The remaining relabelling group has order
+
+\[
+       |C(Y)|=2^m h!(m-h)! .
+\]
+
+Let (x) run through the full cycles which, from 0, visit consecutively both elements of each (u)-pair in an arbitrary order of pairs and with either orientation inside each. There are (2^m m!) such cycles. For (x=(0\,1\,\ldots\,2m)) the product of (u) and (x^2ux^{-2}) is a three-cycle on (0,1,2). Its translates by (x) give the consecutive three-cycles, which generate (A_d). Since (m) is odd, (u) is odd. Conjugating by (C(u)) proves the same full (S_d) conclusion for every cycle in the packet.
+
+In the actual stabilizer first choose the spanning path in the (x)-cycle, then fill its last edge by the first return (x^d). All (x)-edges now have weight one. At a fixed point of (u) its loop is killed by its one-step return. At a (u)-transposition ((i,j)) with (j=xi), the length-two (u)-return identifies the two directed edges as inverses. The (xu^{-1})-return at (j) has length one in this colour difference, because (xu^{-1}j=xi=j); its two-step word kills the (u)-edge. These returns dispose of every (u)-edge, and the identical argument for the selected subset disposes of every (v)-edge. Therefore the six-return group is trivial. The [sphere criterion for the actual group](fixed-closed-manifold-groups-in-the-six-return-count.md) applies, including the manifold links.
+
+For these cycles (u'=x^{-1}ux) runs once through exactly the matchings for which (u,u') form a single alternating path on the sheets. In the standard order the path is (0,1,\ldots,2m), starting with the (u')-edge and next taking the (u)-edge. Conversely read the unique alternating path from the fixed point of (u). Closing its order into a cycle gives the required (x), and its consecutive pairs after the initial point are precisely the (u)-pairs. In particular distinct packet elements have distinct first conjugates, so their simultaneous conjugates of (Y) are distinct. In each fibre the one displayed conjugator contributes (1/|C(Y)|). This proves the claimed exact packet contribution. For (h=1) the witnessed fraction of the entire orbit of (Y) is
+
+\[
+     \frac{2^m m!\,|C(Y)|}{(2m+1)!}
+       =\frac{4^m}{m(2m+1)\binom{2m}{m}}
+       =\Theta(m^{-3/2}).
+\]
+
+Even one unlabelled successful triple in this packet contributes (2^m h!(m-h)!) distinct named conjugated pairs, by relabelling it through (C(Y)). The common centralizer of its (u,u') fixes the starting endpoint of the alternating path and hence every sheet. The number of named conjugates contributed by a single class can never exceed (\min(|C(Y)|,d!/|C(Y)|)\le\sqrt{d!}). For (h=1) the single-class construction reaches this ceiling within a factor (O(d^{5/4})).
+
+## A uniform bound for the weighted sum over a planar retained pair
+
+For every fixed (Y=(u,v)) and (d\ge3), the full symmetric *sphere* sum satisfies
+
+\[
+ f_1(Y)\le e^{O(d)}
+     \frac{\min\{|C(u)|,|C(v)|,|C(uv^{-1})|\}}{|C(Y)|}.
+\]
+
+Indeed fix one retained difference (w), switch reference colour to one of its ends, and retain just (w) and the variable difference (z) to the new colour. For (w=u,v,uv^{-1}) these choices can respectively be made ((w,z)=(u,x),(v,x),(uv^{-1},xv^{-1})). Each successful triple has a planar three-colour restriction at these two permutations, component by component. The unlabelled planar-pair list has (e^{O(d)}) entries, also allowing disconnected maps. With the first coordinate named as the given (w), any one list entry has at most (|C(w)|) choices for its named second coordinate. Each determines (x). The centralizer (C(Y)) acts freely on full symmetric triples, giving the bound. In particular the weighted sum is exponential whenever this centralizer index is exponential. This includes (c(w)=O(d/\log d)) for any one of the three differences, by (|C(w)|=\prod_l l^{m_l}m_l!\le e^{O(d)}c(w)!). In the displayed matching family (C(u)/C(Y)) has index \(\binom m h\), in the sense that ([C(u):C(Y)]=\binom m h\); hence the whole weighted sum there is exponential despite the factorial named intersection.
