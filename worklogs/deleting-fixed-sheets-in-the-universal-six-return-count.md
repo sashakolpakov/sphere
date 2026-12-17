@@ -69,3 +69,5 @@ At a single stage impose the additional relations that contract every component 
             r+\sum_D b_1(Q_D)\le b_1(Q)+2\sum_D g_D .
 \]
 Fully erased components require just a genus-bounded map record. Summing over the at most five stages gives \(\sum r\le11B\). The tree records and terminal marginals now use the genus-bounded map estimate: for ordered maps of total size \(s\) and total genus \(g\) the inventory is \(C^s(1+g)^{O(g)}\). One can record a spanning tree and its cotree, the pairing of the \(4g\) exceptional ends, and noncrossing edges in the remaining disks. [Map inventory in the six-return model](fixed-closed-manifold-groups-in-the-six-return-count.md) The product of the untree incidence factorials is at most \((11B)!\). This proves the group-only bound, including for all finite residual groups together at \(B=0\).
+
+The same boundary-matrix verifier also checks the last rank inequality and monotonicity of all four link genera on 2,714 additional nonplanar marginal examples, 1,788 with proper nonempty support.
