@@ -1,0 +1,45 @@
+# Sheet-selective fillings of the square roots of a cyclic shift
+
+Take the signed permutation wheel with \(n\) blocks of width one. In its dual reading write \(p=\tau^{-1}\) and \(r:i\mapsto i+1\). Paths are written in traversal order. The \(p\)-step from \(i\) has weight \(L_{pi}\), after inverting all the original basis names, and an \(r\)-step has weight one. The \(r\)-step consists of one \(y\)-crossing followed by one inverse \(x\)-crossing. [Physical two-vertex boundary and dual transports](the-signed-two-vertex-boundary-of-the-permutation-wheel.md)
+
+There is a separating base curve for which every root \(p^2=r^d\) gives a collection of ordinary torus ends. Each end may be filled independently. Write \(m=\gcd(n,d)\), \(\ell=n/m\). The permutation \(p\) induces an involution \(b\) on the \(m\) cycles of \(r^d\), in the cyclic order from \(r\). **If \(b\) has no fixed point, a sphere filling by this construction exists exactly when these block pairs are noncrossing. All \(\ell^{m/2}\) phase choices on every such pairing have sphere extensions of size \(O(n)\) retaining the wheel.** For general \(b\), noncrossing and at most one fixed block are necessary. This bounds the sphere inventory within this separator and its arbitrary torus fillings exponentially in \(n\).
+
+## The base curve and its lifts
+
+The hexagon description is the degree-\(n\) map to the model torus branched at its two hub vertices, both with full cyclic monodromy. In its punctured version the dual loops across \(X,Z\) meet once: their ends alternate in the model hexagon. Their small neighbourhood is a one-holed torus. With the basepoint at their meeting, their projected words are \(A=p\) and \(B=1\). The two puncture meridians in the complementary disk project to \(r,r^{-1}\): around a model vertex the three dual crossings include the unit \(Z\) crossing, and the other two may be read in the order \(y x^{-1}\). The boundary of the complementary disk projects to the identity.
+
+Here are explicit changes of the one-holed torus. Nielsen twists \(B\mapsto BA\) and then \(A\mapsto BA\) give projected values \(B=p,A=p^2\), fixing the complementary disk. Cut along the new \(A\). The resulting four-holed sphere can be drawn as the disk with three inner boundary meridians \(C,D,E\), where \(E=BA^{-1}B^{-1}\) is the transported second copy of the cut. Choose the two puncture names so \(D=r^{-1}\). Apply the full twist of the adjacent boundaries \(D,E\). Two positive Hurwitz moves \((D,E)\mapsto(DED^{-1},D)\) send the transported meridian \(E\) to \(DED^{-1}\). The access path to it becomes \(DB\); choose the boundary framing for this representative. Reclose the cut. The resulting actual punctured-torus basis projects to
+\[
+                         u=p^2,\qquad v=r^{-1}p .
+\]
+Its separating boundary is \([u,v]=p^2r^{-1}p^{-2}r\). It has \(n\) closed degree-one lifts exactly when \(p^2\) commutes with \(r\), equivalently \(p^2=r^d\). Take all these curves and attach 2-handles. On the disk side both branch points have full index. Its preimage is connected, has Euler characteristic \(2-n\) and \(n\) boundary circles, and caps to a sphere. On the other side the monodromies \(U,V\) of \(u,v\) commute. Capping gives one unbranched torus per joint orbit.
+
+For other punctured-torus bases with commuting images, one can test **all independent binary slope choices**. On an orbit of size \(a\) the period lattice in \(\mathbb Z^2\) has index \(a\). Its Hermite basis and the sum of the two basis vectors have length at most \(3a\); these are primitive representatives of the three nonzero binary classes. Let \(B_O\) be their span in the first homology of the group after the separating caps. The homology dimension is at least the number of torus ends by orientability and the boundary homology pairing. If it equals that number, one slope per end kills it exactly when \(\dim \sum_{O\in I}B_O\ge |I|\) for every subset of orbits. This is the linear independent-transversal criterion. For sufficiency, if a nonempty proper subset is tight, choose a transversal there by induction and apply the same condition in the quotient to the others. If none is tight, choose any nonzero vector from one orbit and quotient by it; every remaining proper subset had a unit of slack. The three primitive slopes realize all the chosen binary vectors, at total traffic linear in the degree for a fixed base basis.
+
+## The exact equations and the block pairing
+
+The weight of \(u\) at \(i\) is \(L_{pi}L_{p^2i}\). The separating rows equate these weights at consecutive \(r\)-sites. The full group after these caps therefore has relations
+\[
+                          L_j L_{pj}=z\qquad(j\bmod n).
+\]
+In particular \(L_{p^2j}=z^{-1}L_jz\). Each even \(p\)-cycle supplies one rational abelian generator in addition to the common \(z\); each odd cycle expresses its letter as \(z/2\) over the rationals. Write \(e\) for the number of even cycles.
+
+A root commutes with its square. On the \(r^d\)-blocks it exchanges a pair, producing a \(2\ell\)-cycle with an arbitrary phase, or fixes a single block. A fixed block requires odd \(\ell\) and carries the unique internal square root of its rotation. Consequently \(e\) counts block pairs. Since \(U=r^d\) is transitive within each block, the number of torus ends equals \(c(b\bar r^{-1})\), where \(\bar r\) is the long cycle on blocks and \(c\) counts permutation cycles. Starting from that long cycle, each of the \(e\) transpositions can increase the cycle count by at most one. Equality occurs exactly for noncrossing chords: a crossing joins sides split by an earlier cut, while recursively deleting a chord and its two intervals verifies equality for a noncrossing family.
+
+A torus filling supplies one relation. The rational first Betti number \(e+1\) therefore forces equality in this count. If there are \(f>0\) fixed blocks, binary abelianization gives \(z=0\) and dimension \(e+f\), forcing \(f\le1\). Noncrossing partial matchings have exponential inventory in \(m\), and the \(\ell^e\) phase choices contribute at most \(\exp(O(n))\). There are at most \(n\) shifts to consider.
+
+## A linear filling of all phases on a perfect noncrossing matching
+
+Suppose every block is paired and the matching is noncrossing. The exact group above reduces to
+\[
+       \big\langle z,a_1,\ldots,a_e\ \big|\ [a_j,z^\ell]=1\ (1\le j\le e)\big\rangle .
+\]
+Indeed choose \(a_j\) at one site of one block in each pair. Its \(U\)-translates give \(z^{-t}a_jz^t\), and their \(p\)-images give \(z^{-t}a_j^{-1}z^{t+1}\). Closing a \(2\ell\)-cycle gives just the displayed commutation.
+
+Form the graph whose vertices are the cycles of \(b\bar r^{-1}\), with one edge per matched pair incident to the cycles of its two blocks. It is connected since \(b\) and \(b\bar r^{-1}\) generate a group containing \(\bar r\). Its \(e\) edges and \(e+1\) vertices make it a tree. Root it anywhere.
+
+For each nonroot cycle \(C\), choose a site on its torus. Put \(t=|C|\) and choose \(0\le h<\ell\) so \(v^t\) ends at \(u^h\) of that site. In the torus take the slope \(v^tu^{-h}\). In its period lattice the two vectors \((\ell,0),(-h,t)\) are a basis: a return must use a multiple of \(t\) steps in the second coordinate and the pure vertical period is \(\ell\). Thus the chosen vector is primitive. Its embedded slope may be drawn as a straight line in the square-tiled torus, avoiding the old capped puncture centres. It has \(O(t+\ell)\) steps across tiles. The torus components have total \(O(n)\) such steps because \(\sum t=m\) and there are \(e+1\) components. The base marking has constant complexity. Its lifts and one disk per compression have linear cost. If a wheel disk has a finer old triangulation, use the disk collar with the two disks and their boundary strips coned from one interior point.
+
+The \(v^t\) part visits each block of \(C\) once and contributes the letter at the arriving site. Its word contains one occurrence of the signed edge generator for each incident tree edge, among powers of \(z\). The remaining \(u^{-h}\) contributes \(z^{-h}\). Eliminate the nonroot vertices from the leaves inward. When a vertex is handled, the generators toward its children are already powers of \(z\). Its equation therefore expresses the parent edge as a power of \(z\), and the old commutation for that edge becomes an identity. After the final leaf operation the group is precisely \(\langle z\rangle\) with just the root torus remaining. Cap all sphere boundaries and apply the linear completion of a one-torus exterior with infinite cyclic group. This gives \(S^3\) in \(O(n)\) tetrahedra. For \(\ell=1\) the root slope \(u\) already kills \(z\) explicitly. [Linear sphere completion from the exterior alone](../sphere-normal-generation-constructions.md#sphere-surgery-preserving-a-disjoint-marked-graph)
+
+The checker constructs the literal square roots, traces every horizontal return to its starting phase, and eliminates the signed remaining letters on all 682 planar inputs among 2,461 cases. [Square-root filling checker](verify_sheet_selective_square_root_fillings.py)
