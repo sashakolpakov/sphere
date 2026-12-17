@@ -89,3 +89,5 @@ For any fixed finite target group, the moments of its homomorphism count weighte
 A sufficient lower-bound construction now accepts [prescribed normal-generating walks on abstract graphs](normal-generating-walks-on-the-core-of-a-face-pairing.md). At most three inserted tetrahedra per edge realize any requested partial matching with fewer than three through strands. The calculation also gives [all sphere-producing self-pair phases on the looped cycle](all-loop-phases-on-the-maximal-rank-sphere-ring.md).
 
 The [fixed-rank count](fixed-rank-asymptotics-of-the-symmetric-conjugator-sum.md) gives the order of the full sphere contribution at each fixed graph rank, the proportion passing the group test there, and an exact two-parameter lower subfamily before any limiting operation.
+
+The [uniform crossing-phase ring](a-catalan-count-for-all-finite-positive-triangle-matchings.md) has an exact Catalan-restricted finite-group count. Its proof also bounds [all cyclic-power two-word fillings of the free mother group](fixed-betti-bounds-for-cyclic-power-schreier-fillings.md) at any fixed first Betti number.
