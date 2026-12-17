@@ -48,3 +48,33 @@ At prime degree transitivity gives primitivity. The conjugates of the distinguis
 Read (u) as the edge involution on darts and (x) as vertex rotation. The face count is (c(xu)=c(ux^{-1})). The one (u)-fixed dart gives a leg. Delete it from its cyclic vertex order, marking the resulting corner. Its (x)-cycle had another dart by connectedness. Insert the leg in that corner for the inverse. This is the standard rooted orientable planar map on (m) edges, with the dart immediately preceding the marked corner as root. A root has trivial automorphism group, and the distinguished (v) records one of its (m) edges. Tutte's rooted map enumeration therefore gives the displayed formula, with loops and multiple edges included. Without the full symmetric restriction, for any odd degree and any nonempty proper selection of (h) pairs the same inverse gives exactly (\binom mh) times Tutte's number of rooted maps. [Tutte, *A Census of Planar Maps*](https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/census-of-planar-maps/D50259FBBE9A2BF677D85B1A5A85B16E)
 
 Direct enumeration over all named (x) at (d=5,7) gives respectively 72 and 2,592 connected planar completions. Dividing by the simultaneous centralizers gives 18 and 162, as in the formula.
+
+## Computing the prime sum for any selected transposition
+
+Let (d) be prime, let (u\in S_d) have any cycle type with at least one 2-cycle, and let (v) be exactly one such cycle. The preceding planarity and primitivity arguments apply without requiring the other cycles to be transpositions. The following finite formula reads the whole weighted sphere sum from the cycle type of (u).
+
+For a permutation (y\in S_t), use coefficient extraction in the group algebra to define
+
+\[
+ A_y(z)=[y]\left(\sum_{s\in S_t}z^{c(s)}s\right)^2 .
+\]
+
+Let (J) be the set of cycles of (u). For (I\subset J), let (u_I) be the permutation on just the sheets of those cycles. Then
+
+\[
+ f_1(u,v)=\frac{1}{|C(u,v)|}[z^{d+2-c(u)}]
+ \sum_{\mathcal B\text{ partition of }J}
+     (-1)^{|\mathcal B|-1}(|\mathcal B|-1)!
+     \prod_{I\in\mathcal B} A_{u_I}(z).
+\]
+
+Indeed the two-factor coefficient weights (x) by (z^{c(x)+c(ux^{-1})}). Requiring (x) to preserve each union of sheets in a partition of (J) makes the choices on the parts independent. Möbius inversion on the set of partitions retains precisely the transitive pairs. On those pairs the displayed degree is exactly the Euler condition for genus zero. The final division again uses the free action on full symmetric triples. If (m_l) counts the (l)-cycles of (u), the denominator is (\prod_l l^{m_l}m_l!/m_2), since the full centralizer acts transitively on the choices of the distinguished 2-cycle.
+
+These polynomials require only character-table entries. For each ordinary irreducible character (\chi\) of (S_t) of degree (d_\chi), put
+
+\[
+ a_\chi(z)=\frac1{d_\chi}\sum_{K\ \text{conjugacy class}} |K|\chi(K)z^{c(K)}.
+ \qquad A_y(z)=\frac1{t!}\sum_\chi d_\chi\chi(y^{-1})a_\chi(z)^2.
+\]
+
+The left expression is the scalar of the central group-algebra element on the irreducible representation by taking its trace. The coefficient of (y) in its square is the normalized regular trace after multiplication by (y^{-1}), giving the right expression. For checks beyond the rooted ordinary maps, direct enumeration of (x) gives weighted values (12,108,180,210) for retained cycle types ((2,3),(2,5),(2,2,3),(1,2,4)), respectively.
