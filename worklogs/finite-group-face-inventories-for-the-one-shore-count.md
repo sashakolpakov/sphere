@@ -91,3 +91,23 @@ Write \(R_{2m}\) for the number of bipartite sphere triangulations rooted at an 
 The [unpurged census](count_one_shore_return_probabilities.py) enumerates all closed orientable gluings of the connected bipartite facet pairings. Independent direct matching enumeration gives 162 connected, 26 with enough polygons, and 9 with full binary rank at two tetrahedra. At four tetrahedra these three counts are 892,296, 21,192 and 2,772. The six-tetrahedron manifold census has 8,007 rooted binary homology spheres and 79 rooted integral homology spheres, all 79 sphere roots. At eight tetrahedra the sphere census exhausted 26 bipartite facet pairings and all 7,128 connected orientable closed manifold triangulations admitted by them. The [inventory verifier](verify_face_inventory_moments.py) compares the connected formula with explicit matchings for four choices of palette and binary group through four tetrahedra. It also verifies a nonabelian \(S_3\) mean of \(118/27\) at two tetrahedra.
 
 For unrestricted spheres the exponential upper bound is equivalent to \(P_m\le m^{-2m}e^{O(m)}\). A subsequence with \((\log P_m+2m\log m)/m\) unbounded above would give the superexponential lower bound. Both directions follow from the flag transfer and the labelled mass formula. The finite-group estimate controls a specific weight inside this comparison.
+
+## A positive coefficient sufficient for the general upper bound
+
+At each tetrahedral edge allow one unselected colour and \(t\) selected colours. Use \(G=\mathbb F_2^j\) of size \(q=2^j\), and require the group element to vanish on every unselected edge. Run the same four-face inventory and connected-component extraction as above. Divide by \(W_m\), the total number of registrations. The resulting values are those of a polynomial
+\[
+ \mathcal I_m(t,q)=\mathbb E\!\left[
+    \mathbf1_{\rm connected}\sum_{J\subseteq\{1,\ldots,c\}}
+       t^{|J|}q^{|J|-\operatorname{rank}_2 M_J}\right],
+\]
+where \(M_J\) consists of the selected polygon columns. Indeed an ordinary colour selects entire polygons independently, and the permitted group vectors belong to the kernel on the selected columns. Both variable degrees are at most \(6m\), since every polygon occupies at least two flags. Integer palettes and powers of two therefore determine this polynomial exactly.
+
+Set \(d=2m+1\). The one coefficient \(B=[t^d q^0]\mathcal I_m\) counts independent sets of \(d\) polygons in expectation. Only binary incidence ranks enter this coefficient. More precisely, if \(U_m\) is the probability of a connected table with zero binary first Betti number of the native group, then
+\[
+               P_m\le U_m\le B\le \binom{6m}{d}U_m .
+\]
+Full rank gives at least one basis; rank deficiency gives none. Thus a bound \(B\le m^{-2m}e^{O(m)}\) is equivalent to the exponential bound for the binary homology sphere class and suffices for the unrestricted sphere upper bound. This positive-coefficient estimate can allow every perfect group in the [large-witness family](sharp-permutation-witness-degrees-for-brieskorn-return-groups.md).
+
+There is also an exact interpretation of the multiplicity. For any connected full-rank table, the binary kernel of the face-by-polygon matrix is the space of edge labellings with zero sum around the triangles. Its dimension is \(c-d=v-1\). It contains all vertex coboundaries, a space of dimension \(v-1\), so they are equal. A chosen set \(J\) of \(d\) columns is independent exactly when the complementary primal edges support a connected spanning graph: any disconnection gives a nonzero vertex cut supported in \(J\). The complement has \(v-1\) edges and is therefore a spanning tree, with loops and parallel edges allowed in the original graph. Thus \(B\) weights each accepted table by its number of primal spanning trees. One-vertex inputs have weight exactly one. The verifier checks the selected-edge polynomial against explicit subsets as well as computing the basis totals.
+
+Direct column enumeration gives 40 and 16,704 bases over all named connected matchings for two and four tetrahedra. Independently the primal matrix-tree census gives the same totals and 18,510,336 at six tetrahedra. Divide by the corresponding all-matching counts in the table to obtain the coefficients in probability normalization.

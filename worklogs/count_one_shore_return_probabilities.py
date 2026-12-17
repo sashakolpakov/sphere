@@ -26,6 +26,24 @@ def bipartite(pairing):
     return True
 
 
+def primal_tree_count(tri):
+    vertices = tri.countVertices()
+    if vertices == 1:
+        return 1
+    laplacian = [[0] * (vertices-1) for _ in range(vertices-1)]
+    for edge in tri.edges():
+        a, b = (edge.vertex(i).index() for i in range(2))
+        if a == b:
+            continue
+        for i in (a, b):
+            if i < vertices-1:
+                laplacian[i][i] += 1
+        if max(a, b) < vertices-1:
+            laplacian[a][b] -= 1
+            laplacian[b][a] -= 1
+    return regina.MatrixInt(laplacian).det().pythonValue()
+
+
 def census(m):
     size = 2 * m
     counts = Counter()
@@ -45,6 +63,7 @@ def census(m):
             roots, remainder = divmod(24 * size, symmetries)
             assert remainder == 0
             counts['binary_roots'] += roots
+            counts['binary_roots_with_tree'] += roots * primal_tree_count(tri)
             if not abelian.isTrivial():
                 return
             counts['integral_roots'] += roots

@@ -34,7 +34,7 @@ def face_type(colours):
     return min(colours, colours[1:] + colours[:1], colours[2:] + colours[:2])
 
 
-def local_inventory(palette, group):
+def local_inventory(palette, group, subset=False):
     """Enumerate polygon colours and flat corner potentials on one tetrahedron.
 
     Group elements are permutations. Vertex 0 has the identity potential.
@@ -48,6 +48,8 @@ def local_inventory(palette, group):
         # Transport from b to a is p_b^{-1} p_a.
         transports = [tuple(inv[b][x] for x in potentials[a]) for a, b, _, _ in FLAGS]
         for colours in product(range(palette), repeat=6):
+            if subset and any(colours[e] == 0 and t != unit for e, t in zip(edge_ids, transports)):
+                continue
             readings = tuple((colours[e], t) for e, t in zip(edge_ids, transports))
             inventory = tuple(sorted(face_type(readings[i:i+3]) for i in range(0, 12, 3)))
             states[inventory] += 1
@@ -142,21 +144,29 @@ def polygon_columns(u, w):
     return columns
 
 
+def binary_rank(columns):
+    basis = {}
+    for col in columns:
+        while col:
+            pivot = col.bit_length()
+            if pivot not in basis:
+                basis[pivot] = col
+                break
+            col ^= basis[pivot]
+    return len(basis)
+
+
 def binary_histogram(m):
     u = [12*t + j for t in range(m) for j in LOCAL_MATCH]
     hist = Counter()
+    bases = 0
     for w in matchings(m):
         columns = polygon_columns(u, w)
-        basis = {}
-        for col in columns:
-            while col:
-                pivot = col.bit_length()
-                if pivot not in basis:
-                    basis[pivot] = col
-                    break
-                col ^= basis[pivot]
-        hist[len(columns), len(basis)] += 1
-    return hist
+        rank = binary_rank(columns)
+        hist[len(columns), rank] += 1
+        if rank == 2*m+1:
+            bases += sum(binary_rank(choice) == rank for choice in combinations(columns, rank))
+    return hist, bases
 
 
 def local_connections(group):
@@ -186,7 +196,8 @@ def main(two):
     binary = [(0, 1), (1, 0)]
     symmetric = list(permutations(range(3)))
     for m in range(1, 3 if two else 2):
-        hist = binary_histogram(m)
+        hist, bases = binary_histogram(m)
+        print('m and total binary column bases at the required rank:', m, bases)
         enough = sum(n for (c, _), n in hist.items() if c >= 2*m+1)
         full = sum(n for (_, h), n in hist.items() if h == 2*m+1)
         print('m, connected, enough polygons, full binary rank:', m, sum(hist.values()), enough, full)
@@ -196,6 +207,16 @@ def main(two):
         for palette, group in ((1, trivial), (2, trivial), (1, binary), (2, binary)):
             weighted = sum(n * palette**c * len(group)**(c-h) for (c, h), n in hist.items())
             assert connected_face_sum(local_inventory(palette, group), m) == denominator * weighted
+
+    # Verify the polynomial for arbitrary subsets of polygons.
+    for colours, group in ((1, binary), (2, binary)):
+        total = 0
+        for w in matchings(1):
+            columns = polygon_columns(LOCAL_MATCH, w)
+            for k in range(len(columns)+1):
+                total += sum(colours**k * len(group)**(k-binary_rank(part))
+                             for part in combinations(columns, k))
+        assert raw_face_sum(local_inventory(colours+1, group, subset=True), 1) == 12*total
 
     binary_states = local_inventory(1, binary)
     for m in range(1, 7):
