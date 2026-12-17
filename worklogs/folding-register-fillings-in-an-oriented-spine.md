@@ -67,3 +67,14 @@ retains its marked graph and uses the folded diagrams as the spine of a
 new manifold. The size bound requires disks in a genuine thickenable
 native spine. Abstract changes of group generators alone do not bound
 that disk cost.
+
+Disks can also be shared. Attach a single simply connected diagram at
+a chosen register basepoint and let it certify any number of based
+register loops, provided each has the same freely reduced label as some
+closed walk in the diagram at that basepoint. The deterministic folding
+argument kills all those loops at once. Only the cells of the shared
+diagram count toward the tetrahedron bound. More generally a diagram
+can be glued along a common tree in the register and the diagram, so
+that its based proofs can start at any vertex of that tree. It contributes
+no new generators before folding. The maps on the common tree must
+agree in the native spine.
