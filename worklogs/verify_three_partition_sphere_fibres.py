@@ -51,10 +51,11 @@ def prime_at_least(m):
     return m
 
 
-def joined(core, copies):
-    prime = prime_at_least(12 * copies + 2)
+def joined_library(library):
+    old_size = sum(len(table[0]) for table in library)
+    prime = prime_at_least(old_size + 2)
     marker = ((1, 0), (0, 1), (0, 1))
-    pieces = [core] * copies + [marker] + [((0,),) * 3] * (prime - 12 * copies - 2)
+    pieces = list(library) + [marker] + [((0,),) * 3] * (prime - old_size - 2)
     rows = [[], [], []]
     outgoing = []
     for piece in pieces:
@@ -76,7 +77,7 @@ if __name__ == "__main__":
         sub = restrict(core, tuple(i for i in range(12) if i != j))
         assert len(set(orbit_labels(sub))) == 1 and six_word_nullity(sub) == 1
     for copies in (1, 2, 3, 5):
-        rows = joined(core, copies)
+        rows = joined_library([core] * copies)
         a, b, c = rows
         assert len(set(orbit_labels((a, b)))) == 1
         assert sum(a[a[a[i]]] != i for i in range(len(a))) == 2
