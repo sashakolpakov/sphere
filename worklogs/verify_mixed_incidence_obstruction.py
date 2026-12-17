@@ -56,7 +56,10 @@ def check(x):
         for j in range(n) if split[j] != split[n+j]
     )
     assert all(k >= 2 for k in contacts.values())
-    doubled_everywhere = sum(k >= 2 for k in overlaps.values()) == n
+    unmatched = n - sum(k >= 2 for k in overlaps.values())
+    skew = sum(max(count-multiplicity[b,a], 0) for (a,b), count in multiplicity.items())
+    assert skew <= unmatched
+    doubled_everywhere = unmatched == 0
     if doubled_everywhere or max(Counter(split[:n]).values()) <= 2:
         assert all(multiplicity[a,b] == multiplicity[b,a] for a, b in multiplicity)
         sheet_component = [split[i//3] for i in range(size)]
