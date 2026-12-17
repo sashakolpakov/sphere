@@ -6,7 +6,8 @@ from itertools import product
 from regina import engine as regina
 
 from census_spheres_from_six_site_face_charts import all_maps
-from verify_clock_cycle_substitution import cycles
+from verify_clock_cycle_substitution import cycles, six_word_nullity
+from verify_face_chart_matching_counter import match_rows
 from verify_matching_conjugates_on_six_site_faces import matchings
 
 
@@ -72,12 +73,45 @@ def totals(m, coeffs):
     return int(answer)
 
 
+def check_small_cactus():
+    # The 12-dart component is the central station; both six-dart ones must be dumbbells.
+    rooted = Fraction()
+    named = successful = 0
+    for u, s, aut, count in all_maps(8):
+        if count != 3:
+            continue
+        remaining = set(range(len(u)))
+        components = []
+        while remaining:
+            part = [remaining.pop()]
+            for i in part:
+                for j in (u[i], s[i]):
+                    if j in remaining:
+                        remaining.remove(j)
+                        part.append(j)
+            components.append(part)
+        small = [c for c in components if len(c) == 6]
+        big, = [set(c) for c in components if len(c) == 12]
+        if not all(any(s[i] in (u[i], u[u[i]]) for i in c) for c in small):
+            continue
+        for v in match_rows(u):
+            if any(v[i] in big for i in big):
+                continue
+            named += 1
+            if six_word_nullity((s, u, v)) == 0:
+                successful += 1
+                rooted += Fraction(24, aut)
+    assert (named, successful, rooted) == (11664, 3888, 5184)
+    return rooted
+
+
 if __name__ == '__main__':
     coeffs = coefficients()
     assert coeffs[0, 0] == Fraction(109, 4)
     assert coeffs[1, 0] + coeffs[0, 1] == 161
     assert coeffs[1, 1] == 216
     print(dict(coeffs))
+    print("All-D cactus from unreduced N=2 census:", check_small_cactus())
     for N in range(1, 9):
         e = 2*N
         count = totals(e-2, coeffs)
