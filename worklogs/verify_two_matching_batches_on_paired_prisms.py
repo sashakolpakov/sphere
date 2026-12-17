@@ -4,7 +4,7 @@ from collections import defaultdict
 from itertools import product
 
 from cut_registered_corner_ribbon import cut_normal_ribbon
-from verify_adaptive_ribbon_cap_voltages import sew, verify_flat
+from verify_adaptive_ribbon_cap_voltages import verify_flat
 from verify_doubled_order_pair_cancellations import doubled_order
 from verify_primitive_ribbon_fillings import freely_reduce, inverse_word
 from verify_reversing_cycle_registrations import compose, cycles, inverse
@@ -29,16 +29,34 @@ def replace(words, substitutions):
 def cap_batch(rotation, opposite, words, curves):
     """Keep each old dart and record (curve, turn, side, inner) on the new ports."""
     signs = [1 if x < y else -1 for x, y in enumerate(opposite)]
-    cut_normal_ribbon(rotation, opposite, signs, curves)
-    history = list(range(len(rotation)))
+    cut, across, _, sources = cut_normal_ribbon(rotation, opposite, signs, curves)
+    first, last = {}, {}
+    for x, original in enumerate(sources):
+        first.setdefault(original, x)
+        last[original] = x
+    faces, partners = list(cut), list(across)
+    expanded = [words[x] for x in sources]
+    history = list(sources)
     for number, curve in enumerate(curves):
-        present = {old: x for x, old in enumerate(history) if isinstance(old, int)}
-        visits = [present[x] for x in curve]
-        rotation, opposite, words, source = sew(rotation, opposite, words, visits)
-        history = ([history[x] for x in source] +
-                   [(number, turn, side, inner) for turn in range(len(curve))
-                    for side in range(2) for inner in range(2)])
-    return rotation, opposite, words, history
+        rings = ([], [])
+        prefix = ()
+        for turn, dart in enumerate(curve):
+            prefix = reduce_word((*prefix, *words[dart]))
+            arrival, departure = opposite[dart], curve[(turn+1) % len(curve)]
+            for side, (source, target) in enumerate(((arrival, departure), (departure, arrival))):
+                a, b = first[source], last[target]
+                assert faces[a] == b
+                outer = len(faces)
+                faces[a] = outer
+                faces.extend((b, 0))
+                partners.extend((outer+1, outer))
+                expanded.extend((inverse_word(prefix), prefix))
+                rings[side].append(outer+1)
+                history.extend(((number, turn, side, 0), (number, turn, side, 1)))
+        for ring, direction in zip(rings, (-1, 1)):
+            for i, dart in enumerate(ring):
+                faces[dart] = ring[(i+direction) % len(ring)]
+    return tuple(faces), tuple(partners), tuple(expanded), history
 
 
 def merge_tree(rotation, opposite, words, history):
