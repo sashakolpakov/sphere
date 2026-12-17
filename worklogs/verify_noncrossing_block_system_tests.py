@@ -52,6 +52,9 @@ def check(q):
                 preserved += invariant
             predicted = sum((-1)**j * comb(len(sample), j) * count(n-3*j)
                             for j in range(len(sample)+1))
+            if not reflected:
+                b = q // d
+                assert preserved == catalan(d) * comb((d+1)*b, b) // (q+1)
             assert avoided == predicted
             print(q, d, reflected, preserved, avoided)
     signed = sum((-1)**(q-cycle_count(y)) for y in pages)
