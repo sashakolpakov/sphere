@@ -1,0 +1,38 @@
+# A four-guard handoff confines all earlier seam letters to one numerical interval
+
+Take even \(m\) and a permutation \(I\) of the \(m\) addresses fixing the even addresses pointwise. In the [separate-circle construction](factorially-many-orders-on-distinct-free-height-sheets.md) use \(P(i)=i+1\), \(R=I^{-1}P^{-1}I\) and \(\phi=P\). The \((m/2)!\) choices give distinct \(R\), since two solutions of the same conjugation equation differ by a left power of \(P\) and both fix zero. The following change makes **every untouched circle have empty projected transit**. Every new ordinary comparison contains its prescribed local letters and at most one descending interval of previously processed seam letters. The resulting positive presentation has the two original numerical lists of matching free heights. The interval statement is about letters remaining after the algebraic projection below.
+
+Replace the old special guard at each \(0_i\) by four guards called \(a,b,c,d\) in this note. Their names are addresses, to be distinguished from the two physical ports \(A_s,C_s\) at each address \(s\). Write the order of the entire seam on its two numerical rails as
+\[
+       A:(0,b,a,d,c),\qquad C:(b,c,d,0,a).
+\]
+Keep the three other ordinary guards \(h_p\) after positive site \(p\) in the local \(C\)-order. On \(A\), \(h_1,h_3\) immediately precede their positives and \(h_2\) immediately follows positive 3. All ports in each displayed seam carry its address \(i\).
+
+Insert one fixed, single-name station \(q\) on the \(A\)-rail immediately after \(A_{c,0}\), with no other port. Form the spanning path of numerical \(A\)-excursions by omitting the edge into \(q\). Within each seam replace the excursion pinning \(A_c\) by the excursion pinning \(C_c\). Its predecessor at the compulsory stage is \(C_b\). The removed edge joins \(d\) to \(c\) along \(A\), and the new edge joins \(b\) to \(c\), across the same cut within the path. The resulting graph is still a tree. Each guard's two switches connect its two names, and each positive site's eight switches connect its five names. Thus the whole list is transitive at total switch length twice the number of names minus two. The only unpinned \(A\) letters are \(D_i=A_{c,i}\) and \(q\). Projection below discards the proven \(A\)-pins, \(C_c\), the \(y\)'s after their usual zero/small-pair comparisons, and complete adjacent \(x,d\) pairs.
+
+Retain the uniform zero-only heavy comparison before opening the guards. With zero at \(H_3\), all other phases at \(T\), turn on \(b\). A local enclosed cycle gives \(C_d C_0\) after the projection. Turn on \(a,d\), move zero to \(T\), and take \(C_0 C_a\). The usual short \(T\)-cycles through positive phase one and the \(L_1\) singleton and paired \(y\) rows still kill all \(y\)'s when the actual \(A\)-pins are imposed. Now open \(c\), keeping the enclosed cycle \(D_i C_d\). At uniform \(L_1\) leave all four guards on until their own circle is processed. An incoming \(A\) path goes through \(A_0,A_b,C_c\) and leaves the seam on \(A\). All three are pinned. The extra address \(q\) follows the untouched seam of circle zero alone, and circle zero is processed first. Thus every later untouched circle contributes nothing to a projected ordinary \(A\)-interval.
+
+At the beginning of circle \(i\)'s turn, move 0 to \(L_2\), close \(c\), move 0 to \(L_3\), and close \(b\). Keep guards \(a,d\) on. The seam now sends an incoming \(A\) path to \(C\) with empty projection. Its incoming \(C\) path goes to \(A\) with word \(C_b C_d D_i\), followed immediately by \(q\) for circle zero. Leave this switch in place as the same circle's three positives and their ordinary guards exchange control in \(C\)-order. Then keep the closing return from the last ordinary guard to the seam and turn off all remaining guards there.
+
+The only intermediate neighbouring comparison whose \(A\)-arc could be interrupted by the standing seam is the one from \(2_i\) to \(h_{1,i}\). Each guard-to-its-positive comparison uses directly adjacent \(A\) sites, as does the \(3_i,h_{2,i}\) comparison. The possible interruption of the long arc is equivalent to \(I^{-1}i\in[P^{-1}i,i)_R\). Applying \(I\), this asks whether \(i\) belongs to the descending numerical arc \([I(i-1),I(i))\). For even \(i\) it is the excluded endpoint. For odd \(i\) that arc starts at \(i-1\) and can reach \(i\) only after every other numerical position. Thus every prescribed neighbouring cycle is present. With all older \(D_j\) removed the actual projected rows are
+\[
+    C_{p_i}x_{p_i},\quad C_{h_{p,i}}d_{p_i}
+       \quad (p=1,2,3),\qquad C_{b,i} C_{d,i}D_i .
+\]
+For \(i=0\) append \(q\) to the terminal comparison. In particular the original three-column row \((C_{3_i},x_{3_i},A_{h_{2,i}})\) survives literally. Before removing the older seam letters, every extra letter in one of these rows belongs to a single directed \(A\)-interval. Every completed circle passes straight on \(A\) and contributes only its \(D_j\) at the zero seam, with \(D_0q\) treated as a block. These seams occur along \(A\) in order \(P^{-1}\). Hence the extra letters are exactly one contiguous interval of the descending cyclic list \(D_{i-1},\ldots,D_0\), with no repetitions. The interval can wrap at the chosen origin.
+
+On circle zero the terminal comparison gives \(C_b=q^{-1}\), since the local row \(D_0 C_d\) is already known. The three positive/guard pairs in its full \(C\)-word cancel by the ordinary rows. The remaining word \(C_b C_d C_0 C_a\) and the two early seam rows give
+\[
+       D_0=C_0=C_b=q^{-1},\qquad C_d=C_a=q .
+\]
+Now every completed passage on zero contains \(D_0q=1\). Inductively, at each subsequent circle one can delete all old seam intervals in the group. The terminal row gives \(C_b=1\), the full \(C_i\)-word gives \(C_a=1\), and the early rows give \(C_0=C_d=D_i=1\).
+
+Write \(H_0=q^{-1}\), \(H_i=1\) otherwise. The uniform heavy rows therefore give
+\[
+        x_{3,Pi}=x_{1,i}H_iH_{Pi}^{-1}.
+\]
+Indeed their successive factors are the post-zero guard \(H_i^{-1}\), \(x_{1,i}^{-1}\), \(x_{3,Pi}\), and the guard prefix up to and including zero on circle \(Pi\), of value \(H_{Pi}\). The compulsory \(A\) word returns to 1 across each complete \(d,x\) pair and across \(D_0q\). The main \(C\) word contributes \(H_iH_{Pi}^{-1}\) per packet; the other \(C\) word contributes \(x_{2,i}H_iH_{P^{-1}i}^{-1}x_{2,P^{-1}i}^{-1}\) in decreasing numerical order. Both telescope. These substitutions account for the original heavy and compulsory words as well as the new comparisons. Conversely \(q,x_{0,i},x_{1,i},x_{2,i}\) may be assigned independent free generators with these values. No selected zero-seam \(L_2\) row contains a lone \(x_{0,i}\) or \(d_{0,i}\). The actual group is \(F_{3m+1}\).
+
+Start the numerical \(C\) word at circle 1 before its first seam guard. Its tip after \(C_{1_i}\) reads \(H_i^{-1}x_{1,i}^{-1}\). The numerical \(A\) tip reads \(x_{1,i}^{-1}\). Thus all but site zero directly match; the unmatched position on each of the two full lists locates that last site by exclusion. This proves the claimed factorial inventory for the based register.
+
+The [checker](verify_four_guard_circle_handoffs.py) traverses the original five-letter permutation at each physical station. It checks the entire odd subinventory through eight addresses, additional samples through 24 addresses, both reference lists, every local return, the descending prefix intervals, and the literal three-column data reads. Writing one prefix-product generator for each endpoint compresses the interval spellings in an abstract presentation to \(O(m)\) symbols. This does not certify an \(O(m)\) six-word array or a spherical completion.
