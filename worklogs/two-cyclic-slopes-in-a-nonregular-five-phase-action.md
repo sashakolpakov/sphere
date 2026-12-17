@@ -50,7 +50,13 @@ Here \(Yf=y d y^{-1}\) has the same cycle count as \(d\). Consequently \(2t-2g-c
 \]
 For example the number of \(y\)-cycles of length prime to three must exceed the number with length divisible by three by exactly one.
 
-## Counting the remaining actions
+## Exact finite criterion
+
+Write \(v\) for the number of \(y\)-cycles with length prime to three, and \(u\) for the number divisible by three. Every one of the former binding circles attaches only through the third power of its generator. Sending that generator to its own order-three generator and every surface group, graph letter and other binding circle to one gives a surjection onto the free product of \(v\) copies of \(C_3\). The identities above give \(v=u+1\) in the finite case, and this free product forces \(v=1,u=0\). Conversely if \(y\) has just one cycle and \(3\nmid m\), its cube is transitive, the one surface has one boundary component and Euler characteristic one, and it is a disk. Attaching that disk with degree three gives precisely \(C_3\).
+
+Thus on the passing planar comparisons the group is finite exactly when \(y\) is a full cycle with \(3\nmid m\). There are at most \(m\operatorname{Cat}(m)\) such tables. Normalize the full \(Y\)-cycle, which determines \(y\) as its unique cube root. The rotations \(f,(Yf)^{-1}\) give a plane bipartite tree with face cycle determined by \(Y\). Its choice of \(f\) is a noncrossing permutation in this contour order up to reversing the order. Recover \(C,b\) and all other permutations algebraically, then name the original \(C\)-cycle in at most \(m\) ways.
+
+## Counting more general power attachments
 
 The two rotations \(f,(Yf)^{-1}\) on each orbit form a connected oriented planar bipartite map, with one edge per sheet. Rooted planar maps admit an exponential encoding by edge count. A direct code takes a rooted plane spanning tree, records the attachment slots for both ends of every remaining edge on the contour of its neighbourhood, and records their noncrossing pairing in the complementary disk. The slots with multiplicities form a weak composition of linear size.
 

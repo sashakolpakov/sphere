@@ -38,6 +38,13 @@ def check(size):
         graph_rank = cycles(cube) - t - cycles(y) + 1
         assert twice_genus >= 0 and twice_genus % 2 == 0 and graph_rank >= 0
         assert native.abelianisation().rank() >= twice_genus + graph_rank
+        y_orbits = orbit_sets([y])
+        if len(y_orbits) == 1 and size % 3:
+            assert native.countGenerators() == native.countRelations() == 1
+            assert abs(native.relation(0).term(0).exponent) == 3
+        else:
+            free_product_summands = sum(len(orbit) % 3 != 0 for orbit in y_orbits)
+            assert twice_genus + graph_rank > 0 or free_product_summands >= 2
     return planar
 
 
