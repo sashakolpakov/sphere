@@ -58,3 +58,23 @@ For each prescribed \(m,h,\tau\) and vector of shifts (taken modulo \(m\)), all 
 This bound is uniform per phase pattern. Counting all \(\tau\) as well adds up to \(h!\) choices, and counting all shift vectors modulo \(m\) adds at most \(m^h\). In particular these factors are absorbed by \(\exp(O(mh))\) whenever \(m\ge \log(h+1)\).
 
 [Literal square-row and phase verifier](verify_imprimitive_phase_schreier_group.py)
+
+## Arbitrary comparison actions
+
+Let \(F\) be free on \(a_1,\ldots,a_{h-1}\), with \(a_0=1\). In \(F\) put
+\[
+             u_r=a_s^{-1}a_ka_r,\qquad K=\langle u_r:r\text{ a phase}\rangle.
+\]
+For an extension of prescribed comparison permutations \(w_r\) to block permutations \(a_r\mapsto\pi_r\), the restriction of the resulting action to \(K\) is exactly the given comparison action. There are no numerical-power or commutativity assumptions here. The same bijection of native letters yields
+\[
+             g_{\pi_r j,k}g_{j,r}=g_{w_r j,s}.
+\]
+Realize \(F\) as a rose, add an edge for each word \(u_r\) and a two-cell identifying the new edge with its old word path, and lift the resulting presentation to the block action. The equations above set all the new edge letters equal to one before any tree letters are set to one.
+
+On a transitive \(F\)-component, let \(H\) be its based stabilizer and let \(c\) be the number of \(K\)-orbits. Take a forest of the added edges containing a tree on each \(K\)-orbit. Complete it to a spanning tree of the full graph with \(c-1\) old edges. In the usual tree change of generators the remaining paths along new edges give the based fundamental groups of the new-edge graphs. Their images in \(H\) are the intersections of \(H\) with the corresponding conjugates of \(K\), one per \(K\)-orbit. The missing \(c-1\) tree normalizations give a free factor \(F_{c-1}\). Explicitly, in the unreduced presentation use one vertex-height generator for each nonbase tree vertex; the new forest identifications leave a single common height per \(K\)-orbit, with base height one. Every other new-edge relator is conjugate, by that height, to its based return and so kills just the return. For \(c=1\) this gives the exact formula
+\[
+                 \text{material group}=H/\langle\!\langle H\cap K\rangle\!\rangle_H.
+\]
+In particular a finite material group requires \(K\) to be transitive on each transitive \(F\)-component. If \(K\) has rank less than \(h-1\) and the component has size \(m\), even a transitive \(K\)-action leaves rational rank at least \(m(h-1-\operatorname{rank}K)\), by the two Schreier rank formulas.
+
+When the prescribed effective \(K\)-action on the blocks is regular, set \(C=\ker(K\to\operatorname{Sym}(m))\). Then \(H\cap K=C\) and \(F=HK\). All its \(F\)-conjugates are therefore \(H\)-conjugates, and each filled group is an index-\(m\) subgroup of the *same* group \(F/\langle\!\langle C\rangle\!\rangle_F\). The exponential finite-inventory argument for the full clock applies verbatim to this possibly nonabelian regular action. Once the conjugacy class of the block action is known, its origin on the numerical clock costs at most \(m\) if that clock belongs to the regular comparison group. More generally the diagram may have an independently marked numerical block order: if the comparison permutations are fixed as named permutations, identification with this named transitive action costs at most its centralizer, of order at most \(m\). There are only Catalan-many noncrossing comparison permutations on the numerically named \(mh\) sites. Thus even varying their shapes contributes at most another exponential factor. A nonregular comparison action is necessary for a gain from this transitive extension mechanism.
