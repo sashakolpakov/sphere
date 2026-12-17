@@ -17,7 +17,7 @@ def owner(parts):
     return {x: i for i, cc in enumerate(parts) for x in cc}
 
 
-def prepare(even, odd):
+def prepare(even, odd, *, return_material=False):
     g = len(even)
     sigma = tuple(2 * (even[i // 2] if i % 2 == 0 else odd[i // 2]) + i % 2 for i in range(2*g))
     c, _, _, _ = split(sigma)
@@ -83,6 +83,9 @@ def prepare(even, odd):
     count = lambda p: len(orbit_sets([p]))
     assert count(rot)-count(bands)+count(compose(rot,bands)) == 2
     assert count(compose(rot,bands)) == 28*g+1
+
+    if return_material:
+        return c, weights, lengths, corner, rows
 
     # Each segment is oriented from the original B-pole towards the A-pole.
     # The cut fibre has two caps with distinct edge endpoints.
