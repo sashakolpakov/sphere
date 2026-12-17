@@ -1,6 +1,6 @@
 # Make the retained pair generate the natural symmetric group
 
-Fix any named connected planar three-colour anchor \(I,A,B\) on \(j\) sites, and let the fourth matching \(P\) range over all of \(S_j\). There are \(N=j+O(\sqrt j)\), depending only on \(j\), a named planar pair \(A',B'\) generating **all of \(S_N\)**, and a set \(M\) of \(N-j\) sites with the following property. Extend \(P\) by the identity on \(M\), obtaining \(P'\). The native filled group of \(I,A',B',P'\) is isomorphic to that of \(I,A,B,P\), for every \(P\). The map
+Fix any named connected planar three-colour anchor \(I,A,B\) on \(j\) sites, and let the fourth matching \(P\) range over all of \(S_j\). There are \(N=j+O((j\log(j+1))^{1/3})\), depending only on \(j\), a named planar pair \(A',B'\) generating **all of \(S_N\)**, and a set \(M\) of \(N-j\) sites with the following property. Extend \(P\) by the identity on \(M\), obtaining \(P'\). The native filled group of \(I,A',B',P'\) is isomorphic to that of \(I,A,B,P\), for every \(P\). The map
 \[
           P\longmapsto (P'^{-1}A'P',\,P'^{-1}B'P')
 \]
@@ -14,11 +14,15 @@ In the positive cycle presentation the identity comparison imposes \(x_t=1\). Th
 
 ## Force a three-cycle with connected conjugate supports
 
-Choose an odd prime \(p\ge3\) comparable to \(\sqrt{j+1}\), fixed at this size. One may take the least prime at least \(\max(3,\lceil\sqrt{j+1}\rceil)\). Subdivide one \(A\)-arrow on each old \(A\)-cycle of length divisible by \(p\). This uses at most \(\lfloor j/p\rfloor\) sites, and now none of those lengths is divisible by \(p\). [Bertrand's bound](https://math.stanford.edu/~ksound/Math155W10/Bertrand.pdf)
+Let \(b_p\) count the old \(A\)-cycles of length divisible by the odd prime \(p\). Then \(\sum_p p b_p\le j\), since the sum of the distinct odd prime divisors of an integer is at most that integer. Define \(q\) to be the least integer for which
+\[
+          W(q)=\sum_{3\le p\le q,\ p\ {\rm prime}}p(q-p+1)>j.
+\]
+Some odd prime has \(p+b_p\le q\), since the reverse inequalities would force \(\sum p b_p\ge W(q)\). Choose such a prime and subdivide one \(A\)-arrow on each of its \(b_p\) bad cycles. This makes all old cycle lengths coprime to \(p\). The prime number theorem gives \(W(q)=\Theta(q^3/\log q)\), using only primes between \(q/4\) and \(q/2\) for the lower estimate. Thus \(q=O((j\log(j+1))^{1/3})\). This common budget is sharp for the isolated odd-prime marker and one repair per bad cycle. At any \(j\ge W(q-1)\), take \(q-p\) cycles of each odd prime length \(p<q\), then pad with fixed points. Every odd prime costs at least \(q\) on that spectrum. [Prime number theorem](https://dlmf.nist.gov/27.2#E3)
 
 Subdivide one \(B\)-arrow to create \(u\). On its initially fixed \(A\)-arrow insert \(p-1\) sites to build a cycle \(\gamma=(u,v_1,\ldots,v_{p-1})\) of \(A'\). The \(v_i\) are fixed by \(B'\), and \(B'u\) lies outside this cycle. If the current \(A\)-permutation is even, make another \(B\)-insertion followed by one \(A\)-insertion at that fresh site to adjoin a separate transposition. Pad to
 \[
-                    N=j+\lfloor j/p\rfloor+p+2
+                    N=j+q+2
 \]
 using \(B\)-insertions. For the optional branch and padding use arrows out of an original site, so the \(v_i\) remain fixed. The final \(A'\) is odd.
 
@@ -32,10 +36,12 @@ For each old named anchor the new one is fixed before examining \(P\). The only 
 
 Contracted spheres have connected plane anchors with exponential inventory. Consequently exponential boundedness of the unrestricted sphere count is equivalent to a uniform exponential bound on the *number* of successful simultaneous conjugates for plane pairs already generating the whole natural symmetric group. One direction follows by extending each old candidate as above and using the [contracted-anchor reduction](one-colour-sphere-switch-action.md). Conversely, at degree \(N\) an unmarked sphere accounts for at most 48 partners at one such fixed pair. Its propagated four-colouring and shore recover the named table up to its simultaneous centralizer, which here is trivial.
 
-Forgetting where the \(N-j\) additional sites lie costs at most \(\binom{N}{N-j}=\exp(O(\sqrt j\log(j+1)))\) readings for a colour- and shore-fixed table. Shortcut the two comparisons through those sites and restrict the partner. Thus the size change and this marking entropy are both sublinear at the logarithmic scale \(j\). Markings are unnecessary for the fixed-pair injection itself. The promoted pair may depend on the original anchor.
+Forgetting where the \(N-j\) additional sites lie costs at most \(\binom{N}{N-j}=\exp(O(j^{1/3}\log^{4/3}(j+1)))\) readings for a colour- and shore-fixed table. Shortcut the two comparisons through those sites and restrict the partner. Thus the size change and this marking entropy are both sublinear at the logarithmic scale \(j\). Markings are unnecessary for the fixed-pair injection itself. The promoted pair may depend on the original anchor.
 
 [Permutation and direct sphere checks](verify_symmetric_generating_retained_pair.py) · [Exact full-root counts at one prescribed symmetric pair](full-roots-in-the-natural-symmetric-conjugate-sum.md)
 
 The three-cycle word is \([A'^{\,l},B']\), with four syllables and an unrestricted exponent \(l\). On the distinguished slice its conjugate has the two known sites \(u,v_1\) and third site \(P'^{-1}(B'u)\). One can choose the original \(B\)-arrow to specify that old site and perform later padding away from \(u\). Thus sharing two sites of this explicit 3-cycle between the retained and conjugated pair is compatible with every original sphere input.
 
-The verifier checked shortened words, distinct conjugates and native Regina recognition for all 8,215 partners over all connected named plane anchors through \(j=4\). It compared each promoted group order with \(N!\) using Schreier–Sims. Among the 8,064 degree-four inputs, 4,842 gave spheres on both sides. It also checked examples with multiple old cycles divisible by the marker prime through \(j=96\).
+The verifier checked shortened words, distinct conjugates and native Regina recognition for all 8,215 partners over all connected named plane anchors through \(j=4\). It compared each promoted group order with \(N!\) using Schreier–Sims. Among the 8,064 degree-four inputs, 4,842 gave spheres on both sides. It also checked sharp prime-marker spectra through \(j=251\).
+
+The earlier [opposite-pair construction](a-rigid-pair-and-one-free-permutation-for-the-sphere-count.md) reads a symmetric-generating pair in \((R,TV,I,T)\), where two matchings vary with \(T\). Here the two generators are literal retained matchings in \((I,A',B',P')\), as in the simultaneous-conjugate sum, and only \(P'\) varies. When one retained comparison already has all cycle lengths coprime to a fixed odd prime \(p\), the same proof uses just \(p+2\) added sites, including parity and padding.

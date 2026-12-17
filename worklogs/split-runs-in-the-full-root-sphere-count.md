@@ -50,3 +50,15 @@ The separate inventory of the two locally noncrossing permutations gives the sim
 where \(m_a\) are the multiplicities of the connected component types of \((E^{-1},E^{-1}B)\). In particular \(s\le j\) and \(\sum_a m_a=k\), giving \(C^j\lfloor j/2\rfloor!\) for all orders on one chart. The inventory of base charts is \(C^j\), since the circle of the fixed \(C\) numbers the rooted planar chart. Every contracted sphere input on \(2j\) tetrahedra is recoverable at this same base size by discarding \(C,E\). Thus the factorial bound holds for contracted four-colour sphere classes. The transfer between arbitrary generalized triangulations and contracted coloured ones can change size by a constant factor; a leading \(j\log j\) coefficient requires its size convention.
 
 For contracted graphs the least of the three two-colour cycle counts in a three-colour residue is at most \((j+2)/3\) by its sphere Euler equality. Choose that pair for \(I,B\) and the \(k!\) side recovers the usual one-third coefficient in \(j\)-units. Stronger unconditional estimates for the full coloured homology-sphere class are already available. The gain here is the separate factorial in the number of extra runs, including when the component multiplicities are large. [Coloured bounds at the original size](../coloured-return-pairing-count.md)
+
+## A transposition-distance certificate independent of the runs
+
+For a contracted four-colour sphere table \(I,A,B,P\), set
+\[
+ \Delta=\frac12\min_{D\ \mathrm{full}}\left(
+ \operatorname{dist}(A,D)+\operatorname{dist}(B,D)+
+ \operatorname{dist}(P,D)-(j-1)\right)
+\]
+in transposition distance. The inventory with \(\Delta\le t\) is at most \(C^j(2t)!\) over all three matchings up to simultaneous renaming. Thus a uniform \(\Delta=O(j/\log(j+1))\) would give the unrestricted exponential upper bound.
+
+Each three-colour residue is a connected sphere, so its three bicoloured cycle counts sum to \(j+2\). The four equations imply equality of opposite pair counts and hence \(c(A)+c(B)+c(P)=j+2\). For fixed full \(D\), let \(2g_D(X)=j+1-c(X)-c(X^{-1}D)\). This is nonnegative and even. Since \(\operatorname{dist}(X,D)=j-1-|X|+2g_D(X)\) and \(|A|+|B|+|P|=2j-2\), the minimized half-excess is the minimum of \(g_D(A)+g_D(B)+g_D(P)\). Number the sites in a witnessing \(D\)-order. For each \(X\), the rotations \(X,X^{-1}D\) have the prescribed full product, one face and incidence cycle rank \(2g_D(X)\). The preceding factorial estimate bounds their named inventory by \(C^j(2g_D(X))!\). Multiply the three estimates, use the factorial of the sum, and absorb the choices of genus triples into \(C^j\). The interpolation in the companion proof always allows the first two deficits to vanish. Here the order may distribute the defect across all three permutations.

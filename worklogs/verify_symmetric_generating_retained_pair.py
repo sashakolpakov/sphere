@@ -1,5 +1,6 @@
 """Check the symmetric-generating anchor extension at the native triangle table."""
 
+from functools import cache
 from itertools import permutations, product
 from math import factorial, isqrt, lcm
 from sympy.combinatorics import Permutation, PermutationGroup
@@ -17,17 +18,34 @@ def insert(active, other, source):
     return site
 
 
-def prime_for(j):
-    p = max(3, isqrt(j) + 1)
-    while any(p % d == 0 for d in range(2, isqrt(p) + 1)):
-        p += 1
+@cache
+def marker_budget(j):
+    primes = []
+    weight = prime_sum = 0
+    q = 2
+    while weight <= j:
+        q += 1
+        if q % 2 and all(q % p for p in primes if p <= isqrt(q)):
+            primes.append(q)
+            prime_sum += q
+        weight += prime_sum
+    return q, tuple(primes)
+
+
+def choose_prime(a):
+    budget, primes = marker_budget(len(a))
+    lengths = [len(part) for part in cycles(a)]
+    def cost(p):
+        return p + sum(length % p == 0 for length in lengths)
+    p = min(primes, key=cost)
+    assert cost(p) <= budget
     return p
 
 
 def extend(a, b):
     j = len(a)
-    p = prime_for(j)
-    end = j + j // p + p + 2
+    p = choose_prime(a)
+    end = j + marker_budget(j)[0] + 2
     a, b = list(a), list(b)
     for part in cycles(tuple(a)):
         if len(part) % p == 0:
@@ -62,7 +80,7 @@ def check(a, b, partners, order=True):
     ident = tuple(range(j))
     ext_ident = tuple(range(n))
     assert connected(aa, bb) and boundary_euler((ext_ident, aa, bb)) == 2
-    p = prime_for(j)
+    p = choose_prime(a)
     other = lcm(*(len(c) for c in cycles(aa) if site not in c))
     gamma = power(aa, other * pow(other, -1, p))
     conjugate = compose(bb, compose(gamma, inverse(bb)))
@@ -101,9 +119,18 @@ if __name__ == "__main__":
             trials += count
             spheres += hits
         print(f"j={j}: {anchors} anchors, {trials} conjugates, {spheres} spheres", flush=True)
-    for j in (15, 25, 96):
-        p = prime_for(j)
-        a = tuple(i - i % p + (i + 1) % p if i < j - j % p else i for i in range(j))
+    # The extremal spectrum has q-p old cycles of each odd prime length p<q.
+    # Its least marker cost is q, so the selected prime really requires repairs.
+    for q in (4, 6, 9, 16):
+        primes = [p for p in range(3, q) if all(p % d for d in range(2, isqrt(p)+1))]
+        a = []
+        for p in primes:
+            for _ in range(q - p):
+                start = len(a)
+                a.extend(start + (i + 1) % p for i in range(p))
+        a = tuple(a)
+        j = len(a)
         b = tuple((i + 1) % j for i in range(j))
+        assert marker_budget(j)[0] == q
         check(a, b, [tuple(range(j)), inverse(b)], order=j <= 25)
-        print(f"j={j}: modified {j // p} old cycles of length {p}", flush=True)
+        print(f"j={j}: sharp prime-marker budget {q}", flush=True)
