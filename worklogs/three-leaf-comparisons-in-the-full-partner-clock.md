@@ -44,3 +44,5 @@ The cycles of \(f\) are triples of adjacent positions. Those of \(g\) are triple
 on the packet variables. Indeed \(U=p f^{-1}(pd) f\) acts on roles 0, 1, 2 by \(J_a J_{b+1},\ J_2P,\ PJ_1\), respectively, where \(J_c i=c-i\). The first role contributes empty factors, the second inverse single letters, the third positive single letters. Inverting the second family's words reverses their cycle order.
 
 The two reflection phases can differ by any prescribed shift, even one growing with the count of packets. At fixed phases \(P\) must preserve each \(\langle J_1,J_2\rangle\)-orbit. For its class notation \([i]\), use \(x_i=Z_{[Pi]}^{-1}Z_{[i]}\); all three families telescope. Thus the freedom to match equal-length rotation orbits between components does not yield sphere registrations in this template.
+
+The [finite checker](verify_three_leaf_full_clock.py) compared all four literal role returns to these permutations, both noncrossing orders, the native binary nullity, and the component quotient on 5,463 inputs (exhaustive through four leaf names). It found 1,787 with zero binary homology; the group calculation above is independent of the homology check.
