@@ -216,8 +216,33 @@ def twisted_fibres():
     print("Normalizer cosets, with a nontrivial action on conjugacy classes:", checked, nonidentity)
 
 
+def primitive_spheres():
+    from verify_full_wreath_native_doubling import triangulation
+    from verify_two_block_cubic_six_words import filled_group
+
+    checked = 0
+    for n in range(3, 9):
+        unit = tuple(range(n))
+        x = unit[1:] + unit[:1]
+        u = (1, 0) + unit[2:]
+        for i, j in combinations(range(n), 2):
+            v = list(unit)
+            v[i], v[j] = v[j], v[i]
+            if tuple(v) == u:
+                continue
+            images = dict(x=x, y=u, z=tuple(v))
+            group = filled_group(images, ("x", "y", "z", "xY", "xZ", "yZ"))
+            group.simplify()
+            assert group.countGenerators() == 0
+            t = triangulation((x, u, tuple(v), unit))
+            assert t.isValid() and t.isClosed() and t.isSphere()
+            checked += 1
+    print("Primitive transposition examples with native sphere recognition:", checked)
+
+
 if __name__ == '__main__':
     cyclic_reduction()
     check_quotients()
     six_word_surface_quotients()
     twisted_fibres()
+    primitive_spheres()
