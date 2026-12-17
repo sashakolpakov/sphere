@@ -120,9 +120,12 @@ def check(order):
         assert cyclic_eq(row_at(('x',j)), [('x',j),('d',j)])
         change(variable(j,'H2'))
     change(variable(1,'H3'))
+    early_y = 0
     for j in range(1, n):
         change(variable(j+1,'H3'))
-        heavy, _ = short_row(row_at(('c',j+1)), 'xd', False)
+        daughter = row_at(('c',j+1))
+        early_y += sum(role == 'y' and i < j for role,i in daughter)
+        heavy, _ = short_row(daughter, 'xd', False)
         assert cyclic_eq(heavy, [('c',-j),('c',j+1)])
         change(variable(j,'T'))
     change(guard(0,True))
@@ -133,6 +136,10 @@ def check(order):
     x_orders = lambda p: [[j for role,j in row if role == 'x'] for row in cycles(p)]
     assert any(cyclic_eq(seq,list(order)) for seq in x_orders(b))
     assert cyclic_eq(x_orders(t)[0], list(range(1,n+1)))
+    def y_orders(p):
+        return [[j for role,j in row if role == 'y'] for row in cycles(p)]
+    assert any(cyclic_eq(seq,list(range(1,n+1))) for seq in y_orders(b))
+    assert cyclic_eq(y_orders(t)[0],list(order))
 
     for j in range(1, n+1):
         change(variable(j,'L1'))
@@ -162,7 +169,7 @@ def check(order):
         while p != j+1:
             insertion_sum += p < j
             p = previous[p]
-    assert insertion_sum == total_paid
+    assert insertion_sum == total_paid == early_y
     return total_paid
 
 
