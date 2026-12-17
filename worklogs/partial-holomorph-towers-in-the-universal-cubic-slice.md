@@ -28,6 +28,8 @@ An equivariant map on a connected fibre is determined by the image of one of its
 \]
 In particular \(b\asymp\log k\) gives \(\log U_k(b)=O(k\log\log k)\), and \(b\to\infty\) with \(\log b=o(\log k)\) gives \(o(k\log k)\). For the one-sheet top the mass is exactly \((6k)!/((3k)!12^k k!)\), recovering the direct local chart inventory. For a torsion-free top every local group in the formula is trivial and the mass is \((b!)^{a/6}\), agreeing with the free stabilizer of rank \(1+a/6\). [Top action count and direct local inventory](one-return-over-two-fixed-klein-and-tetrahedral-charts.md)
 
+As a check with singular local groups, take the three-sheet top with \(u=1\), \(x=(012)\), \(v=(01)\), and \(b=4\). The three edge stabilizers have order two; the vertex stabilizers have orders two, four and four. The mass is \(8^3/(8\cdot4^2)=4\). Enumerating the 120 one-cube matchings and, for each, the three \(A_4\)-equivariant maps to this named top gives exactly 48 commuting maps. Dividing by the 12 relabellings of the one-cube chart independently gives four. [One-cube matching generator](verify_klein_tetrahedral_amalgam.py)
+
 ## Partial towers of regular or holomorph type
 
 Suppose the bottom layers of a tower have successive fibre sizes \(b_1,\ldots,b_l\ge2\). Put \(B=\prod b_j\). At each such step assume the stabilizer of one parent on its children normalizes a regular permutation group. The global deck group and the remaining top are arbitrary. The number of marked classes admitting any such tower of this product is at most
