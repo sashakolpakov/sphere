@@ -63,3 +63,23 @@ The [exact enumeration by graph rank](count_inverse_slice_face_pairs.py) gives t
 | **Total** | **258,552** | **92,172** |
 
 Dividing by \(|J|=12\) gives an exact restricted sum of **7,681**. At the first size the same graph presentation independently reproduces the 162 positive direct recognition results, with identical counts at each rank.
+
+At the third size the [enumeration by face-pairing orbits](count_inverse_slice_support_orbits.py) exhausts the slice. The face symmetries form \(A_4^n\rtimes S_n\) and lift to relabellings of the unpromoted regular flag components. Count phases on one representative and multiply by its actual orbit size. The final division still uses the marked centralizer \(|J|\). This calculation reproduces the first two inventories and checks all three connected totals against the recursion for \(D_n\).
+
+| Free rank | Connected named connectors at \(n=3\) | Sphere connectors |
+|---:|---:|---:|
+| 0 | 34,012,224 | 34,012,224 |
+| 1 | 181,398,528 | 55,465,344 |
+| 2 | 281,545,632 | 27,638,496 |
+| 3 | 124,711,488 | 5,090,688 |
+| 4 | 6,928,416 | 355,104 |
+| **Total** | **628,596,288** | **122,561,856** |
+
+Here \(|J|=288\), so the third restricted sum is **425,562**.
+
+For every \(n\ge2\) the entire rank-zero contribution is
+\[
+ L_{n,0}=3^{3n+1}(n-2)!\,4^n\binom{3n}{n-2},\qquad
+ \frac{L_{n,0}}{|J|}=\frac{36\cdot9^n}{n-1}\binom{3n}{n-2}.
+\]
+A labelled tree with degrees \(d_i\) has \(\prod_i(4)_{d_i}\) face assignments, using falling factorials, and \(3^{3n+1}\) choices of phases and folds. In the Prüfer code vertex \(i\) appears \(d_i-1\) times. Since \((4)_{k+1}/k!=4\binom3k\) for each multiplicity \(k\), summing over words of length \(n-2\) gives the formula. It verifies the rank-zero entries independently and has exponential base \(243/4\) per source tetrahedron in the restricted sum.
