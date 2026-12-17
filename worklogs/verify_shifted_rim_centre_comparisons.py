@@ -157,6 +157,7 @@ def verify(order, group_check):
         assert all(homology.invariantFactor(i) == 3 for i in range(homology.countInvariantFactors()))
         if k % 3:
             assert group.countGenerators() <= 1
+    return rho, tau, r, b, p, q, lab, faces, c
 
 
 if __name__ == '__main__':
