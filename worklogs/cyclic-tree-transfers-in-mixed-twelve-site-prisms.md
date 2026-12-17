@@ -49,3 +49,25 @@ at the parent, while recovering the eliminated child element as \(D=P_k^{-1}\).
 At an unused halfedge \(j\), both \(a_j,a_{\pi j}\) are pinned. Its two old relations are equivalent to \(d_jd_{\tau j}=1,\ b_{\pi j}=c_j^{-1}P_j\). They leave \(c_j\) free. At the initial leaf the two unused indices give \(P_i=D^{-1}\) and \(d_i=d_{\tau i}=D\). The remaining old row gives \(a_i=D^2\). At an internal triple with order \((i,k',l)\), the unused \(l\) gives \(P_i=d_l=d_i^{-1}\). The incoming relation gives \(d_{k'}=d_i^{\alpha+1}\). The outgoing old row then makes \(a_i=d_id_{k'}=d_i^{\alpha+2}\). The initial exponent two thus increases by two at every internal triple. At the root its two unused indices give \(d_k=d_{\tau k}=P_k^{-1}\), so the last incoming relation is exactly \(P_k^{2h}=1\). All substitutions were reversible eliminations; the one remaining cyclic relation and the free halfedge letters are the full group.
 
 The [verifier](verify_mixed_prism_tree_repairs.py) constructs the actual permutations, the original and corner signed words, the exterior Euler check and the abelian invariants. Twenty-one instances through fourteen triples give free rank \(h+2\) and torsion \(2h\). In nineteen of them Regina's direct simplification also returns the single pure power relation in the claimed rank.
+
+## Both orientations of every remaining pair
+
+Pair the two unused indices of each terminal triple to each other, and freely match the \(h-2\) internal unused indices. This still gives \((h-3)!!\) choices for \(h\ge4\), with at most exponential ambiguity on a marked path. Switch \(B_l\) horizontally at every unused index \(l\), retaining its first \(U\)-order. At every triple use the order \((i,k,l)\) above; at a terminal use the missing tree role as one of its unused indices, so that \(l\) is still unused. Compare the through path at \(C_l\) with the spare through path \(A_i\) by a cap at each end face.
+
+Indeed both square switches on the \(C_l\) path are horizontal: they are at \(B_{\pi l}\) and \(B_l\). Its endpoints have index \(C_l\) on both banks and its word is
+\[
+             c_l b_l^{-1}a_l=c_l P_{\pi l}^{-1}c_{\pi l}.
+\]
+The \(A_i\) path stays vertical. At an internal triple it reads \(a_i c_i b_{\pi i}=d_i^{\alpha-1}=d_k=P_l\), using the transfer with child exponent \(\alpha\). At the initial leaf this gives \(d_i=P_l\). At the root, \(i\) is unused, so \(a_i c_i b_{\pi i}=P_i=d_l=d_k=P_l\). Consequently the new caps impose, in full nonabelian form,
+\[
+                   P_l^{-1}c_l\,P_{\pi l}^{-1}c_{\pi l}=1 .
+\]
+Each internal pair can give this law in both directions, which are the same cyclic word. Each terminal pair gives it once. No other circuits are added: all \(A_i,C_l\) through endpoints were previously free, and the switches have affected only the chosen \(C\)-channels.
+
+The comparison is one additional petal loop at each top hole after suppressing the unused ends. The already used two-port attachments of each doubled edge are consecutive and the \(B_k,C_k\) comparison is consecutive, so every such petal is planar (one can embed the two attached branches on opposite sides). In each bottom disk it coexists with the consecutive \(B_k,C_k\) chord. A short computation of the exterior Euler formula is included in the verifier as an independent check.
+
+With \(v_l=P_l^{-1}c_l\), the new law reads \(v_l v_{\pi l}=1\). Thus the **entire** group is now
+\[
+                           F_{(h+2)/2} * C_{2h}.
+\]
+Every undirected free edge contributes just one generator, while the path of \(h\) components still contributes the single cyclic factor. The verifier checks another 21 full registrations, including the two terminal comparisons with their correct cyclic signs. These caps alone cannot kill an individual undirected edge by changing the end-face arcs if its only new occurrences lie in the already imposed inverse products.
