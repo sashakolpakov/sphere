@@ -29,6 +29,50 @@ def raw_count(k):
     return count
 
 
+def determinant(matrix):
+    """Fraction-free elimination, including the determinant sign of row swaps."""
+    a = [row.copy() for row in matrix]
+    sign, previous = 1, 1
+    for i in range(len(a)-1):
+        pivot = next((j for j in range(i, len(a)) if a[j][i]), None)
+        if pivot is None:
+            return 0
+        if pivot != i:
+            a[i], a[pivot] = a[pivot], a[i]
+            sign = -sign
+        for j in range(i+1, len(a)):
+            for k in range(i+1, len(a)):
+                a[j][k] = (a[j][k]*a[i][i] - a[j][i]*a[i][k]) // previous
+        previous = a[i][i]
+    return sign*a[-1][-1]
+
+
+def check_cuts():
+    n = len(SECOND)
+    x = list(range(1, n)) + [0]
+    passing = []
+    for cut in range(n):
+        y = [(SECOND[(i+cut) % n]-cut) % n for i in range(n)]
+        t = compose(inverse(x), y)
+        z = compose(inverse(t), compose(y, t))
+        a = y.index(0)
+        moved_order = [i for i in range(n) if i != a] + [a]
+        zz = compose(inverse(moved_order), compose(z, moved_order))
+        if len(cycles(zz)) + len(cycles(compose(zz, x))) != n+1:
+            continue
+        incidence = [[0]*n for _ in range(n)]
+        for i in range(n):
+            incidence[i][i] += 1
+            incidence[i][t[i]] += 1
+            incidence[i][z[i]] -= 1
+        delta = determinant(incidence)
+        incidence[t.index(a)][a] -= 1
+        assert delta == -3 and determinant(incidence) == 0
+        passing.append(cut)
+    assert passing == [2, 3, 6, 7, 9, 10]
+    print("independent seam positions passing the local plane test", passing)
+
+
 def fixture(use_regina):
     n = len(SWITCH)
     s = list(SWITCH)
@@ -62,3 +106,4 @@ if __name__ == '__main__':
         assert count == factorial(2*k)//factorial(k)
         print(f'degree {4*k}, {count} initial switches', flush=True)
     fixture(args.regina)
+    check_cuts()

@@ -34,3 +34,21 @@ On the second reading the fixed rows give \(g=j=c=1\). The others give \(a=b'\),
 The three planar residues in the auxiliary table give the compact orientable truncated manifold. Finite first homology forces spherical boundary by half-lives/half-dies. Capping by balls yields the closed triangulated manifold with the same fundamental group. Thus the first output is a 144-tetrahedron sphere and the second has a simply connected three-sheet universal cover, giving a 432-tetrahedron sphere. If a family of such \(C_3\) outputs is counted, an unmarked lifted triangulation on \(N\) tetrahedra has only \(O(N)\) possible quotient readings by a cyclic deck group of order three. Its automorphism is determined by the image of one ordered tetrahedron, and a single generator determines the deck group. [Native truncation and group criterion](proper-normally-generating-folds-and-the-small-barbell.md#transferring-the-local-gluings-to-an-auxiliary-face-table)
 
 The [literal verifier](verify_free_klein_barbell_switches.py) checks the Klein actions, common restriction and both native tables. Regina 7.4 independently gives the two displayed groups and recognizes the first sphere. The factorial count here precedes the \(Y\)-conjugator and group tests; the displayed finite-group completion certifies one of those readings.
+
+## Joining independent copies does not pool their three-torsion
+
+Take \(m\ge2\) intervals, each carrying either of the two displayed readings at an arbitrary cyclic cut in its twelve positions. Keep their \(Y\)-permutations independent and concatenate their numerical cycles into a single \(X\). If the resulting restricted permutation is reverse noncrossing and \(h\) of the intervals use the second reading, the abelianization of the native group is infinite or has order divisible by \(3^h\).
+
+To compute the exact seam change, let \(X_0\) be the disjoint union of the old successors, \(T_0=X_0^{-1}Y\) and \(Z_0=T_0^{-1}YT_0\). In interval \(r\) write \(a_r=Y^{-1}(\mathrm{first}_r)\). Let \(S\) cycle the old last positions backwards through the intervals and fix all other positions. Then \(T=ST_0\), and \(R=T_0^{-1}ST_0\) sends each \(a_r\) to \(a_{r-1}\). Thus \(Z=R^{-1}Z_0R\). Renaming \(g_i=h_{R^{-1}i}\) in the native rows gives precisely
+\[
+                        g_{Z_0 i}=g_i g_{RT_0 i}.
+\]
+In each old presentation only one middle occurrence changes, from \(g_{a_r}\) to \(g_{a_{r-1}}\).
+
+The cycles of \(Z_0\) in interval \(r\) are transported with their point \(a_r\) moved to \(a_{r+1}\) in the next interval. Restrict the full numerical circle to the other eleven sites of interval \(r\) and that displaced point. Reverse noncrossing on the full circle implies reverse noncrossing for the original twelve-site permutation in the order obtained by moving \(a_r\) to the end. For the second reading the [checker](verify_free_klein_barbell_switches.py) finds exactly the admissible cut offsets \(2,3,6,7,9,10\) for this necessary test, rotating the original lists left by the offset.
+
+Write \(\Delta_r\) for the determinant of the old integral relation matrix, with row \(i\) equal to \(e_i+e_{T_0i}-e_{Z_0i}\), and let \(c_r\) be the signed cofactor in row \(T_0^{-1}a_r\), column \(a_r\). The old matrices are invertible over the rationals. The determinant of the joined one is
+\[
+                   \prod_r(\Delta_r-c_r)+(-1)^{m-1}\prod_r c_r .
+\]
+Indeed each of the selected rows replaces its one indicated entry of weight one by an entry in the preceding block. Applying the matrix determinant lemma to the block-diagonal old matrix leaves an \(m\)-by-\(m\) determinant with just its diagonal and one cyclic shift. Their two permutation terms give the formula. At all six admissible offsets for the second reading, direct integer elimination gives \(\Delta_r=c_r=-3\). This proves the divisibility assertion and rules out a bounded-degree completion by this single numerical splice when the number of these three-torsion packets grows.
