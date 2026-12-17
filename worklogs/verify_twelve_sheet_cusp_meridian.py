@@ -26,7 +26,7 @@ def inverse_permutation(p):
     return [p.index(i) for i in range(len(p))]
 
 
-def event_table(m, ledger):
+def event_table(m, ledger, interleave=None):
     """Assemble all public cusp visits and the private switches prescribing their exits."""
     h = 12 * m
     n = 1 + 6 * h
@@ -74,6 +74,8 @@ def event_table(m, ledger):
             for i in ids[::-1]:
                 visit("V", i)
             g(2, (key, 2))
+    if interleave is not None:
+        slots = interleave(slots, ledger)
     order = defaultdict(list)
     for tag, i, j in slots:
         if tag == "visit":
