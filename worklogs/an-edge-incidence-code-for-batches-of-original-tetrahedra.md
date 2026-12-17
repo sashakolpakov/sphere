@@ -1,0 +1,30 @@
+# An edge-incidence code for batches of original tetrahedra
+
+Consider an honest simplicial three-sphere with \(N\) tetrahedra. Suppose its tetrahedra can be inserted in packets, with each nonempty prefix accepted by the [original-tetrahedron flag test](deleting-whole-tetrahedra-from-the-barycentric-flag-action.md). For every fixed \(q\), the spheres admitting packets of size at most \(q\) have an exponential count in \(N\). There is also a finer cost bound for large packets whose attaching incidences have small connected components.
+
+## Contacts at one successful addition
+
+Use the original dual complex, with one vertex per inserted tetrahedron, one edge per shared triangle, and a polygon for every complete old edge fan. Call a common triangular face between the previous prefix and the new packet a contact. Partition the packet into pieces by face adjacency **inside** the packet. Except at the first step, each piece has at least one contact since the new prefix is connected.
+
+Construct an undirected graph \(W\) with the contacts as vertices. For an original edge \(e\) whose fan becomes complete at this step, its incident tetrahedra are arranged in their cyclic fan order. For every maximal nonempty proper interval of previously inserted tetrahedra in that fan, join the contacts on its two ends. If all incident tetrahedra are new there is no such interval.
+
+Every piece touches only one component of \(W\). To prove this, take a free group on a separate letter for each component of \(W\). Assign that letter to each old-to-new directed contact in the component, and assign the identity to every internal old or internal new dual edge. The oriented return around a mixed complete fan has cancelling consecutive letters at the two ends of each old interval, also using cyclic cancellation if the starting corner lies in an old interval. Every complete old or entirely new fan has identity voltage. If two contacts in a piece had different letters, one could enter the piece through the first, leave through the second and close in the connected old prefix. This is a loop with nontrivial voltage, contrary to acceptance. In fact the same argument uses only the first binary homology, by taking a separate coordinate per component.
+
+## A chronological-order-free inverse
+
+Choose a spanning tree of the face-dual graph inside every piece. Give each piece except the first one chosen seed contact into the previous prefix. The union of these trees and seeds is a single rooted tree on the \(N\) tetrahedra. Record the rooted tree with its local face gluings and mark which tree edges are seeds. This has \(O(N)\) binary cost since degree is at most four and tetrahedra admit finitely many local numberings. Deleting the seed edges recovers each piece's tree; the seed toward the root is its contact to the old prefix.
+
+For each primal edge \(e\) mark, at every contact used by its completing packet, the edge slot in the two face occurrences, including which occurrence is on the old side. There are only three edge slots per triangular face. Each \(e\) is charged at one step. Moreover a face between two tetrahedra is a contact at just one time: the later of their two insertion times. Hence **all** the marked slots at such an old face participate in that same contact graph. The flags are data on individual original tetrahedra and do not require global edge names.
+
+Internal nontree pairings can be specified by the partner tetrahedron's ordinal in its piece's tree, its local face and its vertex bijection. For every other nontree face pairing, put its instruction at its *new* face. The partner's address is its ordinal in a deterministic traversal of the component of \(W\) containing the piece's seed. Store its vertex bijection as before. Deterministically order the incident marked slots of each face by the local vertex numbering of its old tetrahedron. This makes a rooted breadth-first order on the component.
+
+To perform one step of this traversal, start at the current old face and a marked primal edge slot. Walk around that edge into the old tetrahedron, across successively paired incident faces, until reaching the next marked contact slot on its old side. That is precisely the other end of its old interval. If an intermediate required face pairing is unknown, postpone the traversal. A marked stop is detected **before** requiring its own face pairing, whether or not it has already been glued. No competing contact marks occur inside the interval, since the edge is charged only once. Thus every completed traversal from any partially decoded subtable gives the same component and same ordinals as in the final sphere. A different unpaired intermediate face cannot masquerade as a stop.
+
+Start with the recorded tree and all internal pairings. Perform every external instruction whose whole component traversal now succeeds, repeating until no new pairs appear. All active instructions produce forced correct pairings. For termination use the actual chronological order as an existence proof only: the seed of each piece is already known, and at its original step every necessary old-sector interior face has been paired in the earlier prefix. All its target ordinals can thus be reached. Induction proves that the fixed point reconstructs the whole table without encoding a schedule.
+
+If \(B(f)\) is the new piece of an ordinary internal nontree instruction and \(W(f)\) is the contact component of an external nontree instruction, the binary cost is at most a constant times
+\[
+ N+\sum_{f\ {\rm internal}}\log(1+|B(f)|)
+   +\sum_{f\ {\rm external}}\log(1+|W(f)|).
+\]
+Local instructions and their kinds use a fixed alphabet; self-delimiting integer codes suffice for the ordinals. A packet of \(q\) tetrahedra has at most \(4q\) contacts. Bounded packet size therefore gives the stated exponential estimate, including disconnected packets. Bounded sizes of the indicated individual components, or merely linear total logarithmic cost in the displayed formula, suffice as well. The existence of a uniformly bounded-cost successful filtration for unrestricted spheres requires another argument.
