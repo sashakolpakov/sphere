@@ -58,3 +58,5 @@ For a target degree \(a\), add the entries of the following table having that de
 | \(A_4,B_4,D_4,F_4,H_4\) | 60, 192, 96, 576, 7200 | 12, 24, 4, 12, 24 |
 
 Indeed a rank-\(r\) diagram \(D\) has \(r!\,\left\{\begin{smallmatrix}4\\r\end{smallmatrix}\right\}/|\operatorname{Aut}D|\) slot assignments, where the braces count partitions of four slots into \(r\) nonempty parts. Diagram automorphisms act freely on surjective assignments. For two dihedral components of unequal order there are six assignments per unordered pair; for equal orders the component exchange halves that count.
+
+Using lcms instead yields an estimate that includes nonregular actions. Whenever the lcm diagram is finite, the sphere stock through \(L\) black sheets has order \(\Theta(L^2)\). The passing subgroups and their conjugacy multiplicities in the family giving the quadratic term are explicit. [Nonregular count](counting-nonregular-sphere-actions-with-finite-coxeter-lcms.md)
