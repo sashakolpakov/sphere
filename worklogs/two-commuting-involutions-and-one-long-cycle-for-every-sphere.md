@@ -107,3 +107,15 @@ The \(r\) remaining relations can remove at most \(r\) dimensions in either rati
 The [independent checker](verify_two_unknown_square_sites.py) calculates the two-bank component involution and, separately, the signed equality graph. It exhausts all 8,944 simultaneous planar tables on two fixed squares and 21,040 nonempty proper closed choices of known letters there. The free and order-two factor counts agree throughout.
 
 In the restricted cycle passport at the top of this note the distinguished cycle is necessarily long. Let \(e\) be its length and \(u_2\) the number of other cycles of length two. The presentation has \(c(C)-1\) generators and \(q\) relations, so spherehood requires \(c(C)-1\le q\). The flag count gives \(4q=e+3(c(C)-1)-u_2\), hence \(e\ge q+u_2\). This supplies a single registerable cycle containing at least a quarter of the sites. Its total length does not bound how many squares contain three unregistered sites.
+
+## Exact small counts modulo the square centralizer
+
+| Squares \(q\) | Planar permutation classes with \(c(C)\le q+1\) and the stated cycle lengths | Sphere permutation classes \(D_q\) | Distinct unmarked sphere triangulations in this stock |
+|---:|---:|---:|---:|
+| 1 | 4 | 3 | 2 |
+| 2 | 53 | 36 | 15 |
+| 3 | 4,458 | 2,533 | 642 |
+
+The [enumerator](enumerate_fixed_square_passports.cpp) names the root flag of the distinguished cycle zero. At the first encounter with each new four-site block, a block permutation and a Klein four translation give it the next block name and local position zero. It enumerates all such rooted cycle strings, completes the remaining sites with disjoint two- and three-cycles, checks both plane equations and connectedness, and takes the least representative over the whole centralizer. This also removes duplicates from multiple possible roots and distinguished cycles. Imposing the generator-rank bound beforehand discards no spheres.
+
+The [census](count_fixed_square_sphere_tables.py) computes the square group and constructs the actual native tetrahedron table for every remaining class. Regina recognition agrees with every group decision, and the last column deduplicates the unmodified input isomorphism signatures. An independent loop over all site permutations agrees at one and two squares. There are 963,776 *labelled* passing permutations on three fixed squares. On canonical representatives, picking the first adjacent equal pair in square order gives one-seed propagation on 2,413 of their 2,533 classes and two-seed propagation on the other 120. These are exhaustive finite counts for this passport, not an estimate on seed size at larger orders. To reproduce all three rows, compile the C++ source in C++17 mode with optimization and pass its executable to the Python census with `--generator`.
