@@ -116,6 +116,45 @@ def check(d, layers):
     return admissible, exact, aligned
 
 
+def check_square_family(m):
+    from verify_simultaneous_cube_insertions import material
+
+    d = 4*m
+    u, v, x, y, carry = [list(range(d)) for _ in range(5)]
+    for i in range(m):
+        a, b, c, d0 = range(4*i, 4*i+4)
+        u[b], u[d0] = d0, b
+        u[c] = carry[c] = 4*((i+1) % m)+2
+        v[c], v[d0] = d0, c
+        x[a], x[b], x[c], x[d0] = b, a, d0, c
+        y[a], y[b], y[c], y[d0] = d0, c, b, a
+    u, v, x, y, carry = map(tuple, (u, v, x, y, carry))
+    p = compose(x, inv(u))
+    q = compose(compose(v, y), carry)
+    assert length(p) == length(q) == d-1
+    assert planar(v, p) and planar(u, q)
+    known = set.union(*(set(part) for part in components(u, v) if len(part) > 1))
+    assert len(known) == 3*m
+    coordinates = list(cycles(q)[0])
+    qpos = {site: k for k, site in enumerate(coordinates)}
+    for site in set(range(d)) - known:
+        visited = x[site]
+        assert visited in known
+        visited = y[coordinates[qpos[visited]]]
+        assert visited in known
+        visited = x[visited]
+        assert visited in known
+        assert qpos[y[coordinates[qpos[visited]]]] == qpos[site]
+    shift = tuple((i+d) % (3*d) for i in range(3*d))
+    rows = (shift, p+tuple(d+i for i in u)+tuple(2*d+i for i in x),
+            v+tuple(d+i for i in q)+tuple(2*d+i for i in y))
+    assert six_word_nullity(rows) == 0
+    assert material(rows).isSphere()
+
+
 if __name__ == '__main__':
     for d, layers in ((3, 3), (3, 4), (4, 2)):
         print(d, layers, check(d, layers))
+    for packets in range(1, 9):
+        check_square_family(packets)
+    print("Square families checked through eight packets")
