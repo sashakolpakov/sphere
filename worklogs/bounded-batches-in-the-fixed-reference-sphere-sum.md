@@ -49,3 +49,19 @@ For fixed histories, sample the independent tower heights of the cyclic lists. T
 For each fixed \(K\), an exponential count of the connected sphere tables having no connected sphere first-return restriction obtained by deleting between one and \(K\) sheets (allow the one-sheet terminal) would imply the general exponential bound. Repeatedly choose such a restriction when available and reverse the resulting chain. Conversely every such terminal is a sphere table. The theorem does not give an inventory estimate for these terminals or an absolute bound independent of \(K\).
 
 The [finite verifier](verify_refined_return_face_access.py) traces the old gaps by traversing the final two-row maps, selects a largest gap on each occupied old face, and constructs the access graph including wholly fresh row cycles. Among all labelled tables through four sheets and all connected proper initial restrictions, all 19,703 zero-binary-Betti cases satisfied the access condition. It also rules out 10,056 positive-rank cases, and passes the eleven-sheet cube packet with its eight-sheet restriction.
+
+## Changing the reference with an explicit cost
+
+The same argument permits the reference to change at every batch. For a colour \(r\) let
+\[
+  P_r(T)=\sum_{V\ {\rm component\ after\ omitting}\ r}\log(1+|V|),
+\]
+where size counts black sheets. If step \(i\) uses reference \(r_i\), put
+\[
+ D=\sum_i\max\{0,P_{r_i}(T_{i+1})-P_{r_i}(T_i)\}.
+\]
+Under the other hypotheses above the number of endpoints admitting such a history with \(D\le L\) is at most \(\exp(O_K(n+L))\).
+
+In the component estimate, the three terms used at a step sum to \(\sum_rP_r-P_{r_i}\). Therefore the three old-minus-new differences telescope after adding a total error at most \(D\). Similarly use the intrinsic six mixed-colour length potentials. The three comparisons involving the current reference just have old cycles elongated or new cycles added. Their total upward change is \(O_K(1)\); they cannot invalidate the bound on the charged mixed gaps. For the artificial within-batch updates keep this reference until all updates finish, irrespective of the partial four-colour topology. The same endpoint component charge controls these updates by telescoping the three included pair maps through that batch. Work with the physical four-colour graph and its six cyclic lists, so selecting the new reference only selects one of four local traversal rules. The finite role choices and the initial encoding bounds are unchanged.
+
+There is a concrete limit on using this cost by itself. [Alternating genuine sphere moves](alternating-a-mixed-insertion-with-a-change-of-reference.md) can split two comparably large residue pieces and subsequently merge them, at successive sizes growing linearly. The proper split has a positive term of order \(\log s\) in the omitted component potential at lobe size \(s\). Thus \(O(n)\) moves may have \(D=\Omega(n\log n)\). These examples still have a local construction. A general upper bound by this criterion would require the existence of a sufficiently cheap history per table, or another count of tables without such a history.
