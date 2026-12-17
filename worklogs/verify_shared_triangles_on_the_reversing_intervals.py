@@ -111,16 +111,19 @@ def live_comparison(s, t, l1):
         assert d1+d2 == gap
 
 
-def check_lengths(pi, powers):
+def check_lengths(pi, powers, signs=None):
     g = len(pi)
     k = 4*g+1
     z = tuple((j+1) % k for j in range(k))
+    if signs is None:
+        signs = [-1]*g
     p_banks = [list(range(k)) for _ in range(3)]
     for i, mate in enumerate(pi):
         a, b = 2*i+1, 2*(mate+1)
         for r in range(3):
-            # p=RA has cycle (-a,-b,b); q=Rp^-1R has (a,-b,b).
-            support = ((a if r == 1 else -a) % k, (-b) % k, b)
+            # Orientation exchanges which odd site belongs to the p- and q-triples.
+            odd = signs[i]*a
+            support = ((-odd if r == 1 else odd) % k, (-b) % k, b)
             power = powers[3*i+r]
             for h, name in enumerate(support):
                 p_banks[r][name] = support[(h+power) % 3]
@@ -131,10 +134,15 @@ def check_lengths(pi, powers):
     counts = [sum(x != 0 for x in powers[r::3]) for r in range(3)]
     total = sum(counts)
     both = sum(bool(powers[3*i+1] and powers[3*i+r]) for i in range(g) for r in (0, 2))
-    assert defect(v0) >= 2*(counts[0]+counts[2])-2
+    assert defect(v0) >= counts[0]+counts[2]-2
+    if all(sign == -1 for sign in signs):
+        assert defect(v0) >= 2*(counts[0]+counts[2])-2
     assert defect(v1)+defect(v2) == 2*(counts[0]+2*counts[1]+counts[2]-both)
     if sum(map(defect, (v0, v1, v2))) == 4*g:
-        assert 4*g-2*total >= g-1
+        inactive = sum(not powers[3*i] and not powers[3*i+2] for i in range(g))
+        assert 9*max(4*g-2*total, inactive) >= 2*g-8
+        if all(sign == -1 for sign in signs):
+            assert 4*g-2*total >= g-1
 
 
 if __name__ == '__main__':
@@ -164,7 +172,8 @@ if __name__ == '__main__':
             live_comparison(s, t, lengths)
     for pi in ((0,), (1, 0)):
         for powers in product(range(3), repeat=3*len(pi)):
-            check_lengths(pi, powers)
+            for signs in product((-1, 1), repeat=len(pi)):
+                check_lengths(pi, powers, signs)
     for g in (5, 8, 15):
         for _ in range(64):
             names = rng.sample(range(g), g)
@@ -172,5 +181,5 @@ if __name__ == '__main__':
             for i in range(0, g-1, 2):
                 left, right = names[i:i+2]
                 pi[left], pi[right] = right, left
-            check_lengths(pi, rng.choices(range(3), k=3*g))
+            check_lengths(pi, rng.choices(range(3), k=3*g), rng.choices((-1, 1), k=g))
     print('All permutation, interval, length-palette and geodesic identities passed.')

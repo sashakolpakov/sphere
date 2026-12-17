@@ -85,3 +85,22 @@ In (v_0) the active supports are precisely a subcollection of the left triples f
              4g=\delta(v)\ge4h-2B-2\ge\tfrac83h-2.
 \]
 The last inequality follows tetra by tetra since three active banks give two simultaneous activations, two active banks give at most one, and one gives zero. Substitution yields (b_1\ge g-\tfrac32), hence at least (g-1) integrally.
+
+## Orienting every triangle independently
+
+Keep the same supports and permit either orientation of (A) on each four-set, as well as arbitrary valid odd lengths. The support of (p=RA) is now (T_i=\{\epsilon_i(2i-1),2\pi(i),-2\pi(i)\}), with independent signs. The original full-register construction still works at its original lengths since its tree used supports only. The bound below also applies to an arbitrary permutation \(\pi\) whenever its page passes, since the signed-support estimate does not use \(\pi^2=1\). At any lengths passing the full planar tests, write (b=b_1(N;\mathbb Q)). Then
+\[
+                                 9b\ge2g-8 .
+\]
+In fact finiteness is already impossible for (g\ge5).
+
+In the external incidence graph between active (T_i) and active (T_j+1), direct each edge from the triple whose unshifted site is the odd site, toward the triple using an even site. A shared site uses exactly one odd site, except for the numerical wrap (2g+1=-2g\bmod k), which can give at most one extra edge. Thus away from the wrap every vertex has outdegree at most one. Each component of such a graph has at most one independent circuit. Each circuit uses at least one left and one right vertex, even for two parallel edges. The cycle rank including the wrap is consequently at most ((h_0+h_2)/2+1).
+
+Let (t_{01},t_{12}) count the four-sets on which the two indicated banks have opposite activation status, and (t=t_{01}+t_{12}). The two internal defects sum to (h_0+2h_1+h_2+t) since each touched four-set contributes two. The external estimate using its incidence cycle rank gives (\delta(v_0)\ge h_0+h_2-2). Therefore
+\[
+                     4g=\delta(v)\ge 2h+t-2,
+                     \qquad b\ge4g-2h .
+\]
+There is a second restriction from the same dihedral amalgam used above. All (w\)-returns still vanish in the amalgam. The internal (v)-cycles, though now allowed to use both (p) and (q), stay in single tetrahedral groups. Kill all vertex stabilizers, initially obtaining the graph with one independent generator at each four-set. For an external (v)-cycle, its (z)-steps stay at the one dihedral vertex. A powered (p)-step enters the tetrahedral vertex along the spoke of the old (R)-orbit and leaves along the spoke of the new (R)-orbit. If both external banks are inactive at a four-set, every such excursion there uses the same spoke on entry and exit. Its graph generator is absent from every relator. Thus (b\ge i), where (i) is the number of four-sets inactive on both external banks.
+
+On each externally active four-set the number of unused banks is at most twice its contribution to (t). This gives (h\ge3(g-i)-2t). Combining with (t\le4g-2h+2) gives (3h\le5g+3i+4). Now (3b\ge12g-6h\ge2g-6i-8), and (i\le b) proves the bound. If (b=0), the bound directly gives (g\le4).
