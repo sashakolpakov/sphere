@@ -111,6 +111,16 @@ def test(mate, k):
                         if u % 2:
                             dest = mate[dest]
                     assert face[name(i, u)] == name(dest, u)
+    owner_support = {name(i, u) for i in range(m) for u in (0, 1)}
+    owner_state = raw({j: 'H3' if j in owner_support else
+                          ('T' if (j - 1) % k % 2 == 0 else 'H2') for j in names})
+    decoded = set()
+    for row in cycles(owner_state):
+        owners = {((j - 1) // k) for role, j in row if role == 'y' and j in fixed_phase}
+        if owners:
+            assert len(owners) == 2
+            decoded.add(frozenset(owners))
+    assert decoded == {frozenset((i, mate[i])) for i in range(m)}
     rng = Random(tuple(mate).__repr__() + str(k))
     for _ in range(20):
         selected = {j for j in names if rng.randrange(2)}
