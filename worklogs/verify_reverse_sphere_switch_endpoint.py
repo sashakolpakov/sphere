@@ -73,6 +73,56 @@ def closure(a, b, x):
     return sorted(remaining)
 
 
+def verify_interpolants(a, b, x):
+    import sympy
+    d = len(x)
+    blocks = cycles(x)
+    # Domain basis e_i-e_root in each coarse part, and its two projections.
+    basis = [(v,z[0]) for z in blocks for v in z[1:]]
+    vs = sympy.zeros(d, len(basis))
+    for col,(v,u) in enumerate(basis):
+        vs[v,col],vs[u,col] = 1,-1
+    sides = []
+    for row in (a,b):
+        by_site = labels(row)
+        mat = sympy.zeros(len(cycles(row)), d)
+        for i in range(d):
+            mat[by_site[i],i] = 1
+        sides.append(mat*vs)
+    f = sides[0].col_join(sides[1])
+    proj = sides[0].col_join(sympy.zeros(*sides[1].shape))
+    t = (f.T*f).inv()*f.T*proj
+    assert f*t == proj and t*t == t
+    image = vs*t
+    zero = (0,)*d
+    columns = {i: tuple(image[:,j]) for j,(i,_) in enumerate(basis)}
+    columns.update((z[0], zero) for z in blocks)
+    choices = []
+    for z in blocks:
+        size = len(z)
+        circle = tuple((i+1) % size for i in range(size))
+        choices.append([q for q in permutations(range(size))
+                        if len(cycles(q))+len(cycles(relative(q,circle))) == size+1])
+    good = total = 0
+    for selected in product(*choices):
+        theta = list(range(d))
+        for z,q in zip(blocks, selected):
+            for i,v in enumerate(z):
+                theta[v] = z[q[i]]
+        theta = tuple(theta)
+        fine = cycles(theta)
+        # e_i-e_j generates V_Q for i,j in the same fine part.
+        invariant = all(sum(columns[i][v]-columns[z[0]][v] for v in part) == 0
+                        for z in fine for i in z[1:] for part in fine)
+        rank = (len(fine) - len(set(orbit_names(a,theta).values()))
+                - len(set(orbit_names(b,theta).values())) + 1)
+        assert invariant == (rank == len(cycles(relative(a,b))) - 1)
+        assert native_table(a,relative(theta,b),theta).isSphere() == invariant
+        good += int(invariant)
+        total += 1
+    print(f"Affine interpolants={total} spheres={good}")
+
+
 def affine_witness():
     m = 4
     def index(x,y):
@@ -83,16 +133,22 @@ def affine_witness():
     rows = (x,a,b)
     trace = [(2,9,12), (1,7,11), (2,2,9), (2,5,6), (1,7,14),
              (2,8,15), (1,1,2), (1,4,10), (1,1,13), (2,0,11)]
+    prefix = [x]
     for split,i,j in trace:
         y = list(x)
         y[i],y[j] = y[j],y[i]
         assert tuple(y) in moves(rows,x,split)
         x = tuple(y)
+        prefix.append(x)
     assert x == (7,13,1,3,10,6,5,14,15,2,4,0,9,12,11,8)
     assert native_table(a,relative(x,b),x).isSphere()
     residual = closure(a,b,x)
     assert len(residual) == 12
     print(f"Affine cone closure leaves sites {residual}")
+    opposite = (x,a,b)
+    for j in range(len(trace),0,-1):
+        assert prefix[j-1] in moves(opposite, prefix[j], 3-trace[j-1][0])
+    verify_interpolants(a,b,x)
 
 
 if __name__ == "__main__":
