@@ -28,14 +28,14 @@ def ribbon_surface(order):
 
 
 def interval_product(triangles):
-    import regina
+    from regina.engine import Perm4, Triangulation3
 
     nv = 1+max(x for tri in triangles for x in tri)
     tetrahedra = []
     for triangle in triangles:
         a,b,c = sorted(triangle)
         tetrahedra.extend(((a,b,c,c+nv), (a,b,b+nv,c+nv), (a,a+nv,b+nv,c+nv)))
-    triangulation = regina.Triangulation3()
+    triangulation = Triangulation3()
     tets = [triangulation.newTetrahedron() for _ in tetrahedra]
     faces = defaultdict(list)
     for t, vertices in enumerate(tetrahedra):
@@ -48,7 +48,7 @@ def interval_product(triangles):
             continue
         (t,k),(u,l) = incident
         mapping = [l if j==k else tetrahedra[u].index(x) for j,x in enumerate(tetrahedra[t])]
-        tets[t].join(k,tets[u],regina.Perm4(*mapping))
+        tets[t].join(k,tets[u],Perm4(*mapping))
     return triangulation
 
 
