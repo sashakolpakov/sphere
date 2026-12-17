@@ -3,8 +3,16 @@
 from collections import Counter
 from random import Random
 
+from regina import engine as regina
 from verify_localized_hexagon_clock import cycles, material_links, residual_words
-from verify_twelve_sheet_cusp_meridian import event_table, free_rank, mul, neg, normals
+from verify_twelve_sheet_cusp_meridian import (
+    chart,
+    event_table,
+    free_rank,
+    mul,
+    neg,
+    normals,
+)
 
 RUNS = (
     ("P", 1),
@@ -69,6 +77,48 @@ def expected(permutation):
     return rows
 
 
+def port_gradients(permutation):
+    """Each active segment gets its own height, with C0_i equal to P0_pi(i)."""
+    p_triples = ((10, 6, 5), (8, 11, 2), (0, 4, 7), (3, 1, 9))
+    p_class = {i: j for j, triple in enumerate(p_triples) for i in triple}
+    preimage = {p: i for i, p in enumerate(permutation)}
+    gradients = []
+    for module in range(len(permutation)):
+        for site in range(12):
+            c = 1 + 7 * module + site // 3
+            p = 1 + 7 * module + 3 + p_class[site]
+            if p_class[site] == 0:
+                p = 1 + 7 * preimage[module]
+            gradients.append((-c, p) if c != p else ())
+    return gradients
+
+
+def check_gradients(permutation, rows):
+    gradients = port_gradients(permutation)
+    for row in rows:
+        value = ()
+        for letter in row:
+            word = gradients[abs(letter) - 1]
+            value = mul(value, word if letter > 0 else neg(word))
+        assert not value
+    neighbours = {v: set() for v in range(1, 1 + 7 * len(permutation))}
+    for step in gradients:
+        if step:
+            a, b = -step[0], step[1]
+            neighbours[a].add(b)
+            neighbours[b].add(a)
+    components = []
+    unseen = set(neighbours)
+    while unseen:
+        frontier = [unseen.pop()]
+        for a in frontier:
+            for z in neighbours[a].intersection(unseen):
+                unseen.remove(z)
+                frontier.append(z)
+        components.append(len(frontier))
+    assert sorted(components) == sorted(7 * len(c) for c in cycles(permutation))
+
+
 def check(permutation, seed, check_fibres):
     m = len(permutation)
     rng = Random(seed)
@@ -80,6 +130,7 @@ def check(permutation, seed, check_fibres):
             ledger.extend((side, cusp, q) for q in order)
     size, switches = event_table(m, ledger, lambda s, l: register(s, l, permutation))
     rows = residual_words(12 * m, size, switches)
+    check_gradients(permutation, rows)
     recorded = Counter(cyclic(w) for w in rows)
     assert recorded == Counter(cyclic(w) for w in expected(permutation))
     orbits = cycles(permutation)
@@ -107,6 +158,44 @@ def check(permutation, seed, check_fibres):
     )
 
 
+def split_sphere_check(m):
+    permutation = list(range(1, m)) + [0]
+    ledger = [(side, cusp, j) for side in (0, 1) for cusp in range(4) for j in range(m)]
+    size, switches = event_table(m, ledger, lambda s, l: register(s, l, permutation))
+    clock_ids = []
+    clocks = 0
+    for side, cusp, _ in ledger:
+        if (side, cusp) == (1, 0):
+            continue
+        clock_ids.extend([clocks] * (36 if (side, cusp) == (0, 0) else 18))
+        clocks += 1
+    assert clocks == 7 * m
+    clock_slots = iter(clock_ids)
+    split = []
+    for bank, a, b in switches:
+        if a == 0:
+            j = next(clock_slots)
+            if j:
+                a = size + j - 1
+        split.append((bank, a, b))
+    assert next(clock_slots, None) is None
+    adjacency, _, _ = chart(m, size + clocks - 1, split, [() for _ in range(12 * m)])
+    triangulation = regina.Triangulation3()
+    tets = triangulation.newTetrahedra(len(adjacency))
+    for v, neighbours in enumerate(adjacency):
+        for c, z in enumerate(neighbours):
+            if v < z:
+                tets[v].join(c, tets[z], regina.Perm4())
+    assert (
+        triangulation.isClosed()
+        and triangulation.isValid()
+        and triangulation.isConnected()
+    )
+    triangulation.simplify()
+    assert triangulation.isSphere()
+    print(f"separate clocks on a {m}-cycle give a native sphere")
+
+
 if __name__ == "__main__":
     for m in (1, 2, 4, 6):
         check(list(range(1, m)) + [0], 37, True)
@@ -116,3 +205,5 @@ if __name__ == "__main__":
         p = list(range(13))
         Random(seed).shuffle(p)
         check(p, seed + 5, False)
+    for m in (1, 2, 3):
+        split_sphere_check(m)
