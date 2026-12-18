@@ -16,7 +16,12 @@ returns of the nine words normally generate \(H\). Then
 \[
                L_d\ \le\ 96\cdot24(96d) S_{96d}.
 \]
-The number 96 and the nine words are independent of the input degree.
+In the other direction,
+\[
+                         S_N\le L_{12N}.
+\]
+Thus an exponential upper bound for these same nine words would bound
+the entire sphere count. The number 96 and the nine words are independent of the input degree.
 In particular a family with unbounded \(d^{-1}\log L_d\) suffices.
 
 ## Obtain the nine words by quotienting the actual stabilizer
@@ -63,6 +68,31 @@ loses a further factor at most twelve. Finally the [unrestricted native
 inverse](a-universal-two-word-return-test-in-the-one-tetrahedron-sphere.md)
 costs at most \(24(96d)\) per unmarked sphere. This gives the inequality
 without any restriction on permutation orders.
+
+## Embedding every sphere action into this count
+
+Set the third generator \(a_3\) equal to the identity permutation.
+Its comparison with \(a_0\) supplies a singleton return on every
+sheet and kills the entire kernel of the quotient imposing \(a_3=1\).
+The four remaining rows \(0,1,2,4\) have all six comparisons.
+Every surviving comparison involving row 3 is already present on
+these four rows. Consequently every successful four-colour action
+embeds injectively on simultaneous conjugacy classes, at the same
+degree. The location of the repeated identity row matters since its
+comparison with row zero must actually be present.
+
+For completeness the rank-coloured flag table of an \(N\)-tetrahedron
+sphere has \(24N\) chambers. Choose an orientation and divide them
+into the two shores of \(12N\) flags each. Use one matching to identify
+the shores. The remaining three matchings are three permutations and
+the first returns of the six comparisons normally generate the
+stabilizer, by the [six-word flag dictionary](fixed-closed-manifold-groups-in-the-six-return-count.md).
+Conversely the four named matchings recover the original tetrahedra
+as the orbits under the first three rank exchanges and recover
+their given face identifications from the last rank exchange. Thus
+different unmarked spheres yield distinct four-row classes after
+choosing either orientation on each sphere. This proves the reverse
+inequality and uses no condition on the three permutation orders.
 
 ## Why killing one more independent square cannot leave seven comparisons
 
