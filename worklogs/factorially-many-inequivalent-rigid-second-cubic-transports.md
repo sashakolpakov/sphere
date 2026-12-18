@@ -54,3 +54,17 @@ Keep any $D$ cycling the three banks in order and allow every $P$ fixing $I$ poi
 In the rigid case every component is a path. Then the pair $P,H$ and the three bank masks determine the entire $D$, even if none of its individual arrows were supplied. First $H|_K=(D|_J)^{-1}$ since $D^{-2}K=I$ and $P$ fixes $I$. The equation $H D^2 j=D Pj$ determines $D(Dj)$ at a terminal $Dj$ because $D|_J$ is known. Along a partial arrow $Dj\to Pj$, the same equation recovers $D(Dj)$ from $D(Pj)$. Working backwards recovers $D|_K$. Finally $H D^2 a=D Pa$ for $a\in K$ gives $D(Da)$ because $Pa\in J\cup K$. These are all arrows out of $I$.
 
 Thus this broader family has at most $3^{3k}$ rigid solutions on any fixed named $P,H$, including the cost of all possible bank masks. The factorial gain proved above is in inequivalent joint actions with varying pure pair.
+
+## A factorial stock at prescribed sublinear genus
+
+Take $k\ge2$, set $q=1$, and fix $p$ as the numerical successor. Here $t$ can be an arbitrary permutation on the $k$ indices. The earlier requirement that $t$ be full was only a convenient way to guarantee transitivity. Indeed $\langle P,D\rangle$ already contains every $K$ site in one orbit: along the comparison path $Dj\to Pj$, its endpoints are in the same orbit. The $D$ bijections then reach both other banks. The orbit-potential proof gives transitivity of $\langle P,H\rangle$ again.
+
+For $2\le j\le k$, let $t$ be any $j$-cycle supported on one fixed set of $j$ indices. The relative group is trivial and the genus of the connected pure $(s,B)$ rotation is exactly
+$$
+                 k-c(t)=j-1 .
+$$
+This follows by substituting $q=1$, $h=t^{-1}$ in the three cycle counts, including the two-cycle decrease at the target switch.
+
+There are at least $(j-1)!/[13(k+1)]$ nonisomorphic actions at these parameters. Before the switch $P_0$ has a full $2k$-cycle on $J\cup K$, since $P_0^2$ acts as $p$ on $J$. The switch leaves a $(2k-1)$-cycle and fixes $c$ as well as $I$. Given abstract $P,D$, choose $c$ among these $k+1$ fixed sites. The rest give $I$, and $D$ then gives $J,K$. The unique $J$ target of a $J$ row identifies $b$, so the switch can be reversed. The full $p$-clock and this origin identify all $k$ indices, recovering $t$. At most thirteen choices of the coarse chart were needed to read $P,D$. This proves the count without an exponential loss.
+
+In particular $j=\lceil k\log^*k/\log k\rceil$ gives $\log(\#\text{actions})\ge(1-o(1))k\log^*k$ while the pure rotation genus is $o(k)$. The data causing the entire genus are confined to one permutation of $j$ specified sites. This remains a count of relative actions.
