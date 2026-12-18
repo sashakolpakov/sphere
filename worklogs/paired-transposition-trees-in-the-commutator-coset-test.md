@@ -34,3 +34,36 @@ Cap only those alternating cyclic components. The resulting connected compact su
                  r-(2r-2)+\sum_{ab}\beta_1(K_{ab}).
 \]
 Adding a dangling edge and its leaf did not alter this number. At a passing pair the sum is \(r-1\), hence the Euler characteristic is one. The surface is a disk, even though the preliminary construction allowed twists. In particular the union of the two spanning paths is planar. Its coloured unlabelled plane map determines the unordered event labels and both path orders, up to reversing either order. Bounded edge marks and a root have exponential inventory in \(r\), proving the bound. In particular replacing the star by a second path cannot give a growing rate in the connected-four-cycle construction.
+
+## Mixed ends and low-rank repairs
+
+One can reverse the four-cycle separately at every event. For a **passing** action that freedom disappears for any pair of connected bank graphs. Map \(F(P,Q)\to\mathbb Z/4\) by the exponent of \(P\). Every lifted \(P\)-return has exponent four, and the \(Q,[P,Q]\) classes have exponent zero. Thus the entire filled normal subgroup lies in the kernel. A passing point stabilizer must lie in that kernel; the transitive coset action has a canonical quotient onto four cyclic classes, up to shifting the base class. The two existing banks are its reductions modulo two: since \(P\) switches banks and \(Q\) preserves them, their map uses the same exponent character. On each bank the four-class labelling induces a bipartition of its endpoint graph, since \(P^2\) changes the class by two at every matched event. On connected banks the bipartition is unique up to exchange. In particular every passing quartet uses the cyclically oriented four-slot scheme for some single choice of signs on each bank.
+
+There is a stronger integer obstruction when just the first bank \(T\) is connected and bipartite. Use its directed ends \(D\) with mate \(J\), and let \(\delta:D\to\{0,1\}\) give the vertex sign. Name the second-bank ends by the image of the first-bank ends under \(P\). Then
+\[
+ P(T,d)=(U,d),\qquad P(U,d)=(T,Jd).
+\]
+Let \(p,q\) be the two vertex rotations on \(D\) acting by \(Q\) on \(T,U\) respectively. Thus \(\delta(pd)=\delta(d)\) and \(\delta(Jd)=1-\delta(d)\). In the graph of the subdivided banks, give every first-bank spoke weight zero and the oriented spoke from a second-bank vertex to the event of its dart \(d\) weight \(\delta(d)\). Use event vertices as the starting and ending points of steps, so \(P\)-steps at one event have zero length in this graph. On a second-bank step of the commutator the weight is \(\delta(q^{-1}d)-\delta(d)\) and the successor is \(p q^{-1}d\), of sign \(\delta(q^{-1}d)\). On the first bank the weight is \(\delta(qJp^{-1}d)-\delta(Jp^{-1}d)\) and the successor is \(JqJp^{-1}d\). In either case the weights telescope on every return. If one \(q\)-orbit has both signs, pass between two opposite-sign spokes along this vertex and return between the two event vertices inside \(T\). This loop has weight one up to sign. Thus the quotient maps onto \(\mathbb Z\).
+
+Suppose now \(T\) is a tree of size \(r\). The second bank may be arbitrary. Among all such actions whose remaining first Betti number is at most \(b\), the inventory up to simultaneous relabelling is
+\[
+                        \exp(O(r))\,(r+1)^{O(b)}.
+\]
+The constants are absolute. In particular an added family of only \(o(r/\log r)\) independent relators can retain at most exponential inventory.
+
+To prove this, fix a rooted plane first tree and name its darts. Put
+\[
+ \alpha=q^{-1}p,\qquad \beta=q^{-1}JpJ,\qquad
+ \alpha^{-1}\beta=p^{-1}JpJ.
+\]
+The two displayed commutator successors give \(c([P,Q])=c(\alpha)+c(\beta)\). The last permutation has precisely two cycles, one full cycle on each sign: identifying the two sign sets by \(J\), it restricts to the products of the inverse rotation at one sign and the rotation at the other. Each is a single contour because the incidence graph of those rotations is \(T\), which is a tree.
+
+In the mixed case \(q\) fails to preserve the two sign sets, so \(\langle\alpha,\beta\rangle\) is transitive. The bipartite rotation map of \(\alpha^{-1},\beta\) has two faces with the prescribed permutation \(\alpha^{-1}\beta\). If its genus is \(g\), then \(c(\alpha)+c(\beta)=2r-2g\). The native square surface of \(P,Q\) has genus \(G=1+(4r-c([P,Q]))/2=r+g+1\). On this surface the \(P\)-return classes span at most \(r\) dimensions. The \(Q\)-returns form a disjoint curve system and span an isotropic subspace of dimension at most \(G\). The filled first homology thus has rank at least \(G-r=g+1\). [Commutator square presentation and intersection pairing](recovering-heegaard-diagrams-from-two-vertex-spheres.md#a-permutation-test-for-the-complete-positive-diagrams)
+
+For completeness, a connected rooted two-face map with \(2r\) edges and genus \(g\) can be recorded by a plane spanning tree, the positions of all remaining darts in its corners, and the pairing of those darts. There are exactly \(2g+1\) remaining edges by Euler characteristic. The tree, root and positions cost \(\exp(O(r))\); the pairing costs \((4g+1)!!\). Restoring a prescribed two-cycle face permutation of equal lengths costs at most \(2r^2\) choices, by its centralizer. The resulting \(\alpha\) specifies \(q\). Summing over \(g\le b-1\) and the rooted plane trees proves the mixed estimate.
+
+In the aligned case write \(s,t\) for the two rotations of \(T\) on the edge labels and \(u,v\) for the restrictions of \(q\), identifying each sign with those same labels. The Cayley distance of \(s,t\) for all transpositions is \(r-1\). For \(z=u,v\) put
+\[
+  D_z=d(s,z)+d(z,t)-(r-1).
+\]
+Then the four commutator cycle counts give \(G=r+(D_u+D_v)/2\). The same isotropic bound gives \(D_u+D_v\le 2b\). For each \(z\), the permutations \((z^{-1}s)^{-1},z^{-1}t\) form a connected one-face rotation map of genus \(D_z/2\), with prescribed full face permutation \(s^{-1}t\). Its spanning-tree code has \(D_z\) remaining edges and at most \(r\) choices to name the face. This proves the stated estimate after summing over the two defects. At rank zero both intermediate permutations lie on the transposition geodesic from \(s\) to \(t\).
