@@ -16,6 +16,22 @@ Indeed the original row permutation on block indices is \(i\mapsto f(i)+1\) modu
 
 The weights at \(+i,-j\) are respectively \(Y_i,Y_{g^{-1}j}^{-1}\). Each two-step word is \(Y_iY_{u^{-1}Ki}^{-1}\). Shifting the cyclic starting point by one factor gives the asserted rows. In particular, when \(g\) permutes equal-length numerical intervals with zero shift, every interior index \(i\) of such an interval satisfies \(K i=i\). Already the endpoint returns force \(Y_{i-1}=Y_i\) throughout each interval. An arbitrary permutation of \(b\) such intervals leaves \(b!\) recoverable inputs with only \(b\) transitions between distinct first-half names to address, spaced by the interval length.
 
+## The factorial budget for arbitrary square roots
+
+This estimate does not assume that the square has interval or noncrossing cycles. For \(t=(1\,\cdots\,h)\), set
+\[
+        2\delta=h+1-c(g^2)-c(tg^2),\qquad e=\#\{\text{even cycles of }g\}.
+\]
+Before the commutator rows the group in the reflected construction is free of rank \(\rho=2\delta+e\). For fixed \((\delta,e)\), the number of registrations is at most
+\[
+                             C^h (2\delta)!\,e! .
+\]
+In particular at most \(C_1^h r!\) inputs at size \(h\) have \(\rho\le r\). Thus even counting all square shapes gives only exponentially many inputs at \(r=O(h/\log(h+1))\). A larger stock must use the commutator rows or another word system to reduce an initially larger rank.
+
+Indeed the pair \(((g^2)^{-1},g^2t)\) has full product \(t\), and defines a one-face rotation map of genus \(\delta\). Mark a spanning tree. Its plane order, the locations in its corners of the remaining \(4\delta\) loose ends, its root and the vertex colours have at most exponentially many descriptions in \(h\). The other \(2\delta\) edges are specified by at most \((4\delta-1)!!\le 2^{2\delta}(2\delta)!\) pairings. The fixed full face determines all sheet numbers once an origin has been chosen. This gives the inventory of possible squares. [Full-cycle rotation-map encoding](five-block-imprimitive-lifts-of-the-four-positive-cycle-systems.md#how-far-apart-the-fixed-pages-must-be)
+
+On a fixed square select the \(2e\) constituent cycles that are paired by the root. There are at most \(2^h\) selections and \((2e-1)!!\le 2^e e!\) pairings. For two matched cycles of common length \(a\), the image of one chosen point has \(a\) possible phases. Commutation with the square determines its action on the first cycle, and the square equation determines its action on the other. All phase factors together are at most \(2^h\). Each unpaired cycle must have odd length and has exactly one root on its own support. Multiplication proves the estimate, with \((-1)!!=1\) in the empty cases. Sum over the at most \((h+1)^2\) parameter pairs and use \((2\delta)!\,e!\le \rho!\) to get the rank bound.
+
 ## Exact count on the paired square roots
 
 Let \(h=2s\ell\), with \(\ell\ge2\). Take \(g^2\) to be the product of reverse numerical cycles on \(2s\) consecutive intervals of length \(\ell\). Pair all these intervals, and on each pair choose any of the \(\ell\) interleavings into one even \(g\)-cycle. Exactly
