@@ -19,3 +19,21 @@ More generally, prescribe a chain \(1=k_0\mid k_1\mid\cdots\mid k_s=m\) with all
                          \prod_{i=1}^s(e_i!)^{2k_{i-1}}.
 \]
 In particular for fixed \(D\) the union of all towers with successive ratios at most \(D\) has exponential inventory. Indeed \(\log(e_i!)\le e_i\log D\), and \(\sum_i k_i\le 2m\). The number of possible ratio sequences is at most \(D^{1+\log_2 m}\). This supplies an explicit restriction on a lower-bound construction by iterated substitution. Unbounded entropy per sheet in this stock requires unbounded block steps or a last primitive action of unbounded degree. Both the inheritance of success and the counts refer to the two-generator rail stock. The prescribed three layers remain in its realization in the three-involution mother group.
+
+## The contribution of natural alternating and symmetric factors
+
+Pass to the \(m\) triple indices with named matchings \((1,A,B,C)\) and full product \(T=CBA\). Number these indices in \(T\)-order. This describes every path input, with at most \(3m\) original numerical readings for any unrooted index table. Consider *all* such triples, prior to the six-return test. For each maximal chain of invariant congruences \(1=b_0\mid b_1\mid\cdots\mid b_s=m\), let \(e_i=b_i/b_{i-1}\) and let \(L_i\le S_{e_i}\) be the group induced on the \(e_i\) subblocks of one old block by its set stabilizer. Define the following quantity for the chosen chain:
+\[
+             W=\sum_{\{i:\ L_i\supseteq A_{e_i}\}} b_i\log e_i .
+\]
+The number of named tables admitting a maximal chain with \(W\le w\) is at most
+\[
+                              \exp(O(m)+2w).
+\]
+Here the implied constant is absolute. In particular every chain with bounded degrees at its natural alternating or symmetric steps belongs to an exponentially bounded class, even if the other primitive degrees are arbitrarily large.
+
+To see the absence of any fibre naming factor, suppose the parent has size \(b\) and its child size \(be\). Use the numerical names \(j+bk\), where \(0\le j<b\) and \(0\le k<e\). On both parent and child \(T\) is the unit shift. Once \(B,C\) are known, \(A=B^{-1}C^{-1}T\) is forced. For \(X=B,C\) the child sends \(j+bk\) to \(j'+b u_{X,j}(k)\), where \(j'\) is the image of \(j\) under the parent. Each of the \(2b\) permutations \(u_{X,j}\) belongs to the *same* subgroup \(L\) on the root fibre: its word is \(T^{-j'}XT^j\). Also \(T^b\) is the numerical \(e\)-cycle there. Maximality of the chain makes \(L\) primitive, since an intermediate block of the fibre stabilizer and its translates would refine this chain.
+
+If \(L\) misses \(A_e\), the classification of primitive groups containing a full cycle places it in a prime affine group, a natural projective semilinear group, or one of three exceptional actions. There are polynomially many ambient models at fixed \(e\). Their orders are at most \(\exp(O(\log^2(e+1)))\): in the projective case \(e=(q^a-1)/(q-1)\), \(a=O(\log e)\), and \(q^{a^2}\log_2 q\) bounds the order. Each specified ambient \(J\) has at most \(e\) conjugates containing the numerical cycle \(c_e\). Indeed the exact number is \(|C_{S_e}(c_e)|\,|J\cap c_e^{S_e}|/|N_{S_e}(J)|\le e\). The \(2b\) entries therefore cost \(O((b+1)\log^2(e+1))=O(be)\) in the logarithm. This use of the classification relies on the classification of finite simple groups. [Jones, Theorem 1.2(1)](https://arxiv.org/pdf/1209.5169)
+
+At an alternating or symmetric step simply allow all \((e!)^{2b}\) entries, at logarithmic cost at most \(2be\log e\). For a given index chain one can sum over choices of which levels are alternating, at cost at most \(2^s\), retaining only choices of weight at most \(w\). Summing the other costs uses \(\sum_i b_i\le2m\). Finally there are at most \(m^{1+\log_2 m}\) index chains. The clock specifies their actual congruences, so this union proves the estimate. The [prime symmetric extension](prime-symmetric-index-tables-with-long-returns-in-every-reference.md) shows that the single remaining step \(L=S_h\) at prime degree, with the full normal-generation condition, already retains the entire sphere count up to degree rescaling and polynomial multiplicity.
