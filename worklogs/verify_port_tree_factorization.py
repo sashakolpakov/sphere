@@ -30,11 +30,17 @@ def install(source, names, factors):
     for face in cycles(then(r, e)):
         active = [d for d in face if d in tree]
         rotation.update(zip(active, active[1:] + active[:1]))
+    stations = [stem[0] for stem, _, _ in names]
+    assert len(factors) == len(stations)-1
+    return install_contour_units(source, rotation, stations, factors)
+
+
+def install_contour_units(source, rotation, stations, factors):
+    j = then(source[1], source[2])
     cut = add_boundaries(source, rotation)
     e, r, t, labels = cut
     offset = len(source[0])
     out = {d: offset + 2*i for i, d in enumerate(sorted(rotation))}
-    stations = [stem[0] for stem, _, _ in names]
     station_at = {d: i for i, d in enumerate(stations)}
     tour, visited, d = [], set(), stations[0]
     while d not in visited:
@@ -43,7 +49,7 @@ def install(source, names, factors):
             tour.append(station_at[d])
         d = j[rotation[d]]
     k = len(stations)
-    assert len(visited) == len(tree) and tour == list(range(k))
+    assert len(visited) == len(rotation) and tour == list(range(k))
 
     # Store the native interval at an active station as (alpha0, alpha1, beta0, beta1).
     inventories = []
@@ -67,7 +73,7 @@ def install(source, names, factors):
                 t[a], t[b] = b, a
                 labels[a], labels[b] = last_label, -last_label
         inventories.append(intervals)
-    assert len(factors) == k-1 and permutation == [(i-1) % k for i in range(k)]
+    assert permutation == [(i-1) % k for i in range(k)]
     for i, d in enumerate(stations):
         tail = out[d] + 1
         for _, a1, _, b1 in tracks[i]:
