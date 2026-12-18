@@ -9,6 +9,8 @@ $$
                      S_{1728d}\ge D_d/2304,\qquad D_{36N}\ge S_N.
 $$
 
+The [direct four-matching realization](four-tetrahedra-per-square-schreier-site.md) sharpens the first inequality to $S_{4d}\ge D_d/96$.
+
 ## Deriving the relative action
 
 In the [four-letter quotient of the quaternion kernel](three-independent-offsets-with-eight-fixed-permutation-models.md) take two grades of $d$ letters each. Write $Z=XR$ and multiply permutations on the left. The letter $t$ interchanges grades identically. The other letters preserve grade, acting by

@@ -15,7 +15,7 @@ Use incidence matrices $D_R,D_S$ with rows indexed by the common site set and co
 
 1. The integer abelianization matrix of the filled stabilizer is $D_S^{\mathsf T}D_R$. Its determinant is the signed count of the subsets of sites that are rooted spanning forests in both graphs. Every nonzero summand is $+1$ or $-1$.
 2. If there is exactly one such subset, the **full** filled stabilizer is trivial. It suffices that one choice of the two splitting trees gives uniqueness.
-3. Consequently, if $L_d$ simultaneous-conjugacy classes on $d$ sites satisfy this test, $S_{1728d}\ge L_d/2304$. The forest choices are certificates and are not counted as distinct actions.
+3. Consequently, if $L_d$ simultaneous-conjugacy classes on $d$ sites satisfy this test, $S_{4d}\ge L_d/96$ by the [direct four-matching realization](four-tetrahedra-per-square-schreier-site.md). The forest choices are certificates and are not counted as distinct actions. When both named charts are connected, the direct realization also puts this unique-forest subfamily under the earlier exponential common-tree bound.
 
 ## Return words before abelianization
 
