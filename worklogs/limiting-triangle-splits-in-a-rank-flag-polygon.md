@@ -39,3 +39,18 @@ Summing the estimates over the \(2N\) theta graphs and \(N\) tetrahedral graphs 
 There are now \(x'=16N+s\), \(y'=12N\). Applying the planarity budget gives \(1\le y'-x'+a'_0\le V-s/2\). Each split can reduce the ordinary component count by at most two, and no permanent \(L\)-fixed point is introduced, proving the bound on \(u\).
 
 The [checker](verify_rank_flag_triangle_split_budget.py) traces the literal permutations and compares their component counts with the local piece bound, including individual face sides and simultaneous batches.
+
+## Dual incidences and two-tetrahedron vertex padding
+
+Let \(f_1,f_2\) count the physical faces selected on one side and on both sides, respectively. Let \(j_t\) count the selected facets of parameter tetrahedron \(t\), and define \(D\) to be the subgraph of the dual multigraph with one edge per doubly selected face. There is a sharper necessary inequality:
+\[
+ b'_0\le V-s/2-f_1-\operatorname{rank}(D)
+                -\tfrac12\#\{t:j_t\text{ odd}\}.
+\]
+For on the face side at most \(f_2\) pieces are added, and on the tetrahedron side the bound is \(\sum_t\lfloor j_t/2\rfloor\). The seam graph has rank at least that of the selected incidences of the original face--tetrahedron graph: projecting its pieces to the parent face or tetrahedron only identifies vertices. The latter rank is \(f_1+f_2+\operatorname{rank}(D)\), since a single incidence adds a leaf and each double incidence subdivides one edge of \(D\). Substitute these estimates and \(s=f_1+2f_2\) in the component budget.
+
+For \(N>2\), write \(z\) for the number of faces whose two occurrences belong to the same tetrahedron. The dual graph has valence four; two distinct tetrahedra cannot share all four facets since the input is connected. Thus every connected component of \(D\) with \(w\ge2\) vertices contains at most \(3(w-1)\) nonloop edges: for \(w=2\) there are at most three and for \(w\ge3\) use \(2w\le 3(w-1)\). Consequently \(\operatorname{rank}(D)\ge(f_2-z)/3\). This gives
+\[
+        2s\le3(V-1)+z, \qquad u\ge N-2V+3-z .
+\]
+Inserting a proper three-dipole pillow at a facet adds two tetrahedra and one vertex and creates no new dual loop. Therefore it cannot reduce the latter lower bound before flagging.
