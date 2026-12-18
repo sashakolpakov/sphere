@@ -1,6 +1,6 @@
 """Check the mother action and first-return presentations after detaching two darts."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from math import gcd
 
 from verify_factorial_three_corner_registrations import compose, inverse, verify_caps
@@ -157,6 +157,22 @@ def check(registration):
     rows2 = [cyclic_reduce(labels2[d] for d in orbit) for orbit in cycles(then(t2, e2))]
     images2, rest2 = eliminate_short_rows(n + 1, rows2)
     assert not rest2 and len(set(map(abs, images2))) == k + 1
+
+    owner_of_name = {n + 1: 0}
+    for i, packed_position in enumerate(registration):
+        for role in range(24):
+            owner_of_name[site(role, i, registration) + 1] = i
+        for cap in range(4):
+            owner_of_name[24*k + 4*packed_position + cap + 1] = i
+    owner = [owner_of_name[abs(name)] for name in labels2]
+    sizes = Counter(owner)
+    assert len(sizes) == k and set(sizes.values()) == {182}
+    assert all(owner[d] == owner[r2[d]] == owner[t2[d]] for d in range(len(owner)))
+    crossing = {d for d in range(len(owner)) if owner[d] != owner[e2[d]]}
+    traversals = [orbit for orbit in cycles(then(t2, e2)) if not crossing.isdisjoint(orbit)]
+    assert len(traversals) == (2 if crossing else 0)
+    if traversals:
+        assert {t2[d] for d in traversals[0]} == set(traversals[1])
 
 
 if __name__ == "__main__":
