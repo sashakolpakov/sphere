@@ -1,5 +1,7 @@
 # Triangular positive returns with arbitrary permutation transports
 
+**Counting update.** The [marked-edge decoding bound](recovering-positive-letter-mates-from-marked-return-edges.md) gives at most $m C^{md}$ passing registrations up to simultaneous conjugacy on each fixed triangular base below. The word criterion is exact. A superexponential construction using it would require changing the triangular hypothesis.
+
 The [positive commutator criterion](an-exact-commutator-test-for-positive-returns-in-the-nielsen-mother.md) separates the normal-generation and counting problems for a class of imprimitive actions. The normal-generation test below allows arbitrary permutations on all edges simultaneously. A fixed finite word test would suffice for a factorial lower bound.
 
 Choose a connected directed multigraph with totally ordered vertices, one loop per vertex and all other edges directed to smaller vertices. Number its $m$ edges. Let $t$ rotate the edges at each common tail, and $v$ rotate the edges at each common head. The orders at each vertex are arbitrary. Write $q$ for the number of vertices. Assume the base satisfies
