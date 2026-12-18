@@ -32,3 +32,27 @@ Black marginal planarity gives \(c(R)+c(s^{-1}R)=|I|+1\). To see this, remove th
 For the inventory, root and write the \(s\)-order, then specify \(R,\alpha\) on it by their two noncrossing partitions in at most \(4^{2|I|}\) ways. The restricted white maps, their component sets, and their marked edge names are now known. In each such component the smallest numbered hub slot is a common root. As \(k=w\), restore exactly one connected rooted white map per component with a bit on every edge recording whether it belongs to \(I\). Reading the retained rooted connected map identifies all marked slots uniquely: the rotations generate a transitive action, so a rooted isomorphism is unique. Full rooted planar maps with \(m\) edges have \(\exp(O(m))\) possible codes. For example cut along a spanning tree, encode its rooted plane shape and the positions of the other half-edges in its corners, then encode their noncrossing matching. The single-vertex case needs only the last two entries. The sum of component sizes is \(n\); their ordered compositions and bit strings cost \(\exp(O(n))\). The restored rotations recover \(C\) and \(A\), hence \(U=A^{-1}C\). The rooted hub recovers \(S\); choosing a starting point of the full numerical tree contour costs at most \(n\). This proves the claimed bound.
 
 [Direct mod-two comparisons with the four-system presentation](verify_one_sided_schreier_hub_compression.py)
+
+## A bound in the number of moving black cycles
+
+Let \(a\ge1\) count the nonsingleton cycles of \(S\), set \(I=\operatorname{supp}(S)\), and write \(s=S|_I\), \(d=|I|\). Keep \(R,\alpha,k,w\) as above. The number of successful registrations on all rooted physical trees with \(n\) sites and this cycle count is at most
+\[
+                          \exp(O(n))\,n^{O(a)}. \tag{2}
+\]
+In particular \(a=O(n/\log n)\) still gives an exponential inventory. The case \(S=1\) is included in the one-hub theorem.
+
+Every physical white vertex meets \(I\), since a vertex incident only to singleton black vertices would constitute a separate component. After deleting the black leaves from \(C\)-cycles avoiding \(I\), the connected folded graph has \(b=o(R,s)\le a\) black vertices and \(w\) white vertices. The only black transitions outside \(I\) are steps around a \(C\)-cycle. The telescoping and planar integration on \(I\) still apply. If \(Q\) is the three-positive-system factor in (1) and \(d_2\) denotes binary abelian rank, then
+\[
+                         d_2(G)+b+w-1=d_2(Q)+k. \tag{3}
+\]
+Indeed start with every surviving block label independent. Gauge a spanning tree of the folded graph: the ungauged presentation is \(G*F_{b+w-1}\), since its rows are closed walks. Explicitly write an oriented edge label as its black vertex path value times the gauged edge times the inverse white vertex path value. These values along the tree give an invertible generator change with one fixed vertex value; on every closed walk they cancel up to conjugacy. Alternatively, choose one block reference in each \(\langle R,\alpha\rangle\)-orbit as in (1), obtaining \(Q*F_k\). This proves (3) and \(0\le k-w\le b-1\) at success.
+
+The black planar maps restricted to \(I\) have rotations \(R^{-1},H\) with \(H=Rs^{-1}\). They are obtained by removing isolated components from blocks off \(I\) and deleting the other off-\(I\) sites, which have singleton \(S\)-cycles. Equivalently they are the hub-containing marginal maps with the fixed \(S\) leaves contracted away before passing to the block/face incidence. Their total number of faces is \(a\). Retain a spanning tree in each component. For each complementary edge, split it off as a singleton at its \(H\)-vertex by one transposition. The chosen tree keeps its component connected. There are \(a-b\) such edges by Euler's equality. Merge \(H\)-vertices of successive components using another \(b-1\) transpositions. This gives one tree with rotations \(R^{-1},H'\), so \(s'=H'^{-1}R\) is full, differs from \(s\) by at most \(a-1\) transpositions, and \(R\) is noncrossing on \(s'\).
+
+Each transposition from \(s\) to \(s'\) splits or merges two cycles in the third positive system. Its binary row rank changes by at most one since the merged row is the sum of the two split rows. At success (3) bounds the binary rank of the modified quotient by \(a+b-2\). The complementary first-three-systems theorem, with \(s'\) replacing \(s\) in the one-hub calculation, gives
+\[
+                 (d+1-c(\alpha)-c(s'^{-1}\alpha))/2\le a+b-2.
+\]
+On the rooted \(s'\)-circle record \(R\) as a noncrossing partition, and \(s\) by at most \(a-1\) swaps. To specify \(\alpha\), its bipartite map with rotations \((\alpha^{-1},s'^{-1}\alpha)\) has one face and at most \(2(a+b-2)\) edges outside a spanning tree. Encode a rooted spanning tree, the ordered positions of the extra half-edges in its corners, and their pairing. This costs \(\exp(O(d))d^{O(a)}\). Its contour determines the physical edge names up to one origin.
+
+Finally the \(k\) known components of the restricted white map lie in \(w\) full maps. Specify their partition using \(k-w\) merges, costing at most \(d^{2(k-w)}\). Root each full map at its least marked slot and record its rooted plane map with the retained edge subset. To identify the other restricted components, choose one dart in that full map for the least label of each such component, at cost \(n^{k-w}\) in total. The connected restricted rotations then determine all other names. This proves (2).
