@@ -25,3 +25,24 @@ If that rank is zero, the multigraph is a forest. Multiply \(hp\) on the right s
                \mathbb Z^m/\langle\text{rows of }V\rangle.
 \]
 Thus a successful registration requires that the rows generate the full integral lattice. In particular at least \(m+1\) cycles of \(C\) must meet the paired stock if \(m>0\), since the sum of their vectors vanishes. For longer cycles, separate visits to the same cycle can enter different rows, so the forest argument for singletons does not carry over.
+
+## The exact number of exceptional transpositions needed for a forest
+
+For fixed \(h\) and \(p\), let \(\rho=m-c(hp)+o\) be the free rank detected above. It is also the smallest number of transpositions that can be specified separately so that every remaining transposition splits a cycle of the modified permutation. More precisely, partition \(p=p_0p_1\) into disjoint submatchings. The minimum of \(|p_0|\) over decompositions for which \(p_1\) is noncrossing within the individual cycles of \(hp_0\) equals \(\rho\). Here \(|p_0|\) counts pairs.
+
+Choose a spanning forest of the multigraph of the cycles of \(hp\). Use its edges for \(p_1\) and its cotree edges for \(p_0\). Undoing \(p_1\) merges one cycle at each step and leaves \(hp_0\). In reverse the forest therefore splits cycles throughout. Conversely, if \(p_1\) splits cycles of \(hp_0\) throughout, undoing it merges a cycle at each step. Its edges in the multigraph of \(hp\) are a forest: any cycle would force its last used edge to have both ends in the same merged component. At least \(\rho\) edges must be left outside.
+
+Writing \(t=|U|\), the number of named matchings with detected rank at most \(s\) is consequently at most
+\[
+ \sum_{j=0}^{\min(s,\lfloor t/2\rfloor)}
+       \binom{t}{2j}(2j-1)!!\,3^{\,t-2j}
+ \ \le\ \exp(O(t))\,t^s
+ \qquad(t\ge1).
+\]
+Record the \(j\) exceptional pairs. The modified permutation \(hp_0\) is then known, so a ternary code on the other sites records the remaining noncrossing pairs. In particular even allowing \(s=O(t/\log t)\) independent abelian relations to be supplied afterwards only admits exponentially many matchings on this fixed template. On the period-17 family a matching with \(m\) pairs has \(\rho=m\). Specifying its pairs separately attains the minimum.
+
+For a full \(h\), this upper estimate has the correct leading term uniformly in every even \(s\le t/2\). Choose \(2s\) active sites, fix all the others, and choose a perfect matching on the active sites whose product with their induced clock is full. For \(s>0\) the [full-cycle matching formula](factorially-many-common-involutions-preserving-full-return-clocks.md) gives
+\[
+                  \binom{t}{2s}\frac{(2s-1)!!}{s+1}
+\]
+choices. The case \(s=0\) gives the identity. Their detected free rank is exactly \(s\). Since \((2s-1)!!\ge s!\ge(s/e)^s\) and \(s\log(t/s)=O(t)\), the logarithm of the number of matchings of exact detected rank \(s\) is \(s\log t+O(t)\). In the period-17 construction the same matchings also pass both native clock tests. Set \(t=2k\) and \(s\) equal to an even integer asymptotic to \(k\log^* k/\log k\). After the at-most-\(17k\) simultaneous-conjugacy loss, their logarithmic count is \((1+o(1))k\log^* k\). Every one maps onto \(\mathbb Z^s\). Thus the iterated-logarithm gain in this family comes with a measured number of independent surviving Schreier classes.
