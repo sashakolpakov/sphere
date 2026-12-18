@@ -11,20 +11,24 @@ from verify_phase_port_cyclic_repair import cyclic_reduce
 
 
 def attach_walks(source, walks, orders):
+    return attach_tagged_walks(source, [[(d, tag) for d in row] for tag, row in walks], orders)
+
+
+def attach_tagged_walks(source, walks, orders):
     e, r, t, labels = source
     j = then(r, t)
     positions = {d: (v, h) for v, face in enumerate(cycles(then(r, e))) for h, d in enumerate(face)}
     new_e, new_r, new_t, new_labels = [old[:] for old in source]
     slots, turns = defaultdict(list), defaultdict(list)
-    for tag, row in walks:
-        for previous, following in zip(row[-1:]+row[:-1], row):
+    for row in walks:
+        for (previous, prev_tag), (following, tag) in zip(row[-1:]+row[:-1], row):
             left, right = j[previous], following
             v, x = positions[left]
             w, y = positions[right]
             assert v == w
-            turns[v].append(sorted(((x,orders[left].index(tag)), (y,orders[right].index(tag)))))
+            turns[v].append(sorted(((x,orders[left].index(prev_tag)), (y,orders[right].index(tag)))))
         start = len(new_e)
-        for d in row:
+        for d, tag in row:
             n = len(new_e)
             for h, corner in enumerate((d,j[d])):
                 slots[corner].append((orders[corner].index(tag),n+h))
