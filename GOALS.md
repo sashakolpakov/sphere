@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**18 December 2026.** One connected pair of prefixes $Y,Z$ on $8r$ sites has at least $2^r$ passing solutions of $D^2=YDZ$ of cycle type $8^r$. A seven-block lift gives a further lower-bound criterion with one unknown $H$ in $HwH^{-1}hH^2=PHk$. The exact residual group uses five signed occurrences per index. [Independent solutions](worklogs/independent-solutions-of-one-connected-twisted-square.md) · [Seven-block elimination](worklogs/seven-block-lifts-of-the-twisted-square.md)
+
 **18 December 2026.** In the flag mother's free colour kernel, two fixed permutations on three blocks of $n$ letters suffice for the full growth question. At $n=4r+5$ the block-preserving construction gives $(4r)!$ nonconjugate candidate subgroups with exact image $S_n^3\rtimes S_3$. If the moving generator instead cycles the blocks and has order three, every passing permutation comes from a twisted square $D^2=YDZ$ with $Y,Z$ prefixes of one numerical cycle. The remaining group is exactly $\langle x_i\mid x_i x_{Di}=x_{Zi}\rangle$. Each passing solution counts at native size $6n$ with at most $144n$ readings. [Proof and checks](worklogs/a-twisted-square-in-the-three-block-mother-action.md)
 
 **18 December 2026.** At the original flag degree $12N$, $\log S_N\le\log H_N\le\frac{287}{1615}N\log N+O(N\log\log N)$ for unmarked spheres and rational homology spheres. Choosing the tree around independent first returns allows $36N/323-O(N/\log N)$ generator mates to be recorded within small connected supports before the one-fifth elimination. [Conflict graph and counting proof](worklogs/choosing-the-flag-tree-around-independent-return-supports.md)
