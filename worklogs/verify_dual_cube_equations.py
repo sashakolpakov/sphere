@@ -83,7 +83,7 @@ def check(b, u, s, outer=None):
         assert len(echelon(full + second[1])) == n + len(echelon(small + rows)) == 3 * n
 
 
-def charts(p, d):
+def chart_data(p, d):
     q = chain(inv(d), p)
     h = chain(inv(d), q, d)
     n = len(p)
@@ -98,7 +98,11 @@ def charts(p, d):
         for i in range(n):
             j = p[i] if t == 1 else h[i] if t == 2 else i
             s[t * n + i], s[v * n + j] = v * n + j, t * n + i
-    check(b, u, s)
+    return b, u, s
+
+
+def charts(p, d):
+    check(*chart_data(p, d))
 
 
 if __name__ == "__main__":

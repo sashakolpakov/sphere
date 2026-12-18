@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**18 December 2026.** Before the auxiliary equations the old $W$ labels satisfying the labelled reflection, cube and fixed-point equations form a free group of rank $2n$ on the two input arrow lists. After adding the auxiliary constraints the resulting group embeds in a quotient of the full group by the nonsingular systems theorem. The resulting rank test over $\mathbb Z$ is independent of that theorem. [Nonabelian elimination and free-word verification](worklogs/the-free-input-group-inside-the-cubic-quotient.md)
+
 **18 December 2026.** In the thirteen-site substitution, adding private auxiliary permutations to each active triple in its own $Z$-cycles leaves at least $\lceil(n+2)/4\rceil$ independent mod-three characters for $n$ charts. Any pass with these cycles must mix at least $\lceil(n+2)/8\rceil$ triples. A second bound counts how many target classes the coefficient must identify. [Proof](worklogs/necessary-mixing-of-the-triples-in-a-cubic-extension.md) · [A factorial action passing both clocks with redundant group relations](worklogs/two-full-clocks-for-arbitrarily-many-cubic-registrations.md)
 
 **18 December 2026.** For rigid type $(1,1,1)$ triples with $s$ fixing the $U$ singletons, the first full relation forces the labels on $C^3$ to vanish over $\mathbb F_3$. This is the dual of the relative label calculation. The full mod-three obstruction now uses just one vector on the copy sites, including for the factorial stock with auxiliary triples. [Exact criterion and row-space checks](worklogs/the-dual-cube-equations-for-the-first-transport.md)
