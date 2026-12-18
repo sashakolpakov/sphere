@@ -12,13 +12,12 @@ For unmarked three-spheres, and for rational homology spheres, take $b=0$. The e
 
 ## Following the columns from one cubic-regular stage
 
-Use the [cubic-row algorithm](recovering-seven-ninths-of-the-cubic-flag-rows.md). It operates over any field. An order-$n$ nonsingular minor has row degrees at most three. A free degree-two step merges its two columns, and a free degree-one step removes a column. If all rows have degree three and some column has degree at least four, its maximum-degree round has one of three outcomes.
+Use the [cubic-row algorithm](recovering-seven-ninths-of-the-cubic-flag-rows.md). It operates over any field. An order-$n$ nonsingular minor has row degrees at most three. A free degree-two step merges its two columns, and a free degree-one step removes a column. If all rows have degree three and some column has degree at least four, its maximum-degree round uses one of the following two operations.
 
 * A cofactor seed and at least five removed rows. First remove the chosen row and column, then prioritize all surviving rows formerly incident to the column until they are gone.
 * A free inverse block removing at least two rows.
-* Further free degree-one or degree-two steps after the priority set is exhausted.
 
-The last item is an optional continuation of a round. To track the support of merged columns we stop counting a cluster as soon as the first extra free row pays its single outstanding deficit.
+Further free degree-one or degree-two steps can follow either operation once the priority set is exhausted. To track the support of merged columns we stop counting a cluster as soon as the first extra free row pays its single outstanding deficit.
 
 Suppose every row and column has degree three. Freeze the bipartite incidence graph at this moment as $G_0$. Histories in this paragraph refer to columns of this particular matrix. An untouched column has one such ancestor. A merge takes the union of input ancestors. Row labels persist until deletion. A nonzero entry at any later row and column comes from an edge in $G_0$ between that row and some ancestor of the column. Deleting a row at a cofactor seed can reduce the degree of an untouched column, wherever that row lies in $G_0$.
 
@@ -39,3 +38,5 @@ With threshold $K=\lceil\log(3+g)\rceil$ the additional costs are $O(g/K)$ excep
 $$[b+c_r(g-b)]\log g+O(g\log\log(3+g)+4^r g).$$
 
 Take $r=\max(2,\lfloor\tfrac14\log_2\log(3+g)\rfloor)$. Then $4^r=O(\sqrt{\log(3+g)})$ and $c_r=1/5+O(1/\log\log(3+g))$. This gives the uniform estimate at the beginning. For fixed $r$ the terminal program cost is linear.
+
+The [finite-field verifier](verify_seven_ninths_cubic_rows.py) also checks the cutoff-dependent seed inequality and reverse witness recovery for $r=3,5,8$ on cyclic three-term matrices, including a degree-67 example that takes a distant seed at every tested cutoff.

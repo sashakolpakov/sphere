@@ -23,7 +23,7 @@ def inverse(matrix, p):
     return [row[n:] for row in augmented]
 
 
-def check(matrix, p, stats):
+def check(matrix, p, stats, rounds=2):
     if inverse(matrix, p) is None:
         return
     n = len(matrix)
@@ -56,11 +56,13 @@ def check(matrix, p, stats):
             if degree == 3:
                 distant = []
                 for col, neighbors in enumerate(around):
-                    nearby_columns = set.union(*(support[h] for h in neighbors))
-                    distance_three = set.union(*(around[k] for k in nearby_columns))
-                    distant.extend((col, h) for h, z in enumerate(inv[col]) if z and h not in distance_three)
+                    nearby_rows = set(neighbors)
+                    for _ in range(rounds - 1):
+                        nearby_columns = set.union(*(support[h] for h in nearby_rows))
+                        nearby_rows = set.union(*(around[k] for k in nearby_columns))
+                    distant.extend((col, h) for h, z in enumerate(inv[col]) if z and h not in nearby_rows)
                 if not distant:
-                    assert max(sum(bool(v) for v in row) for row in inv) <= 15
+                    assert max(sum(bool(v) for v in row) for row in inv) <= 4**rounds - 1
                     selected = list(range(len(a)))
                     basis = list(range(len(a)))
                     stats['terminal local inverse'] += 1
@@ -109,7 +111,7 @@ def check(matrix, p, stats):
             columns.pop(j)
         for i in sorted(selected, reverse=True):
             rows.pop(i)
-    assert 9 * len(seeds) <= 2 * n
+    assert (5 * rounds - 1) * len(seeds) <= rounds * n
     known = set(seeds)
     for batch in reversed(batches):
         for i, w in batch:
@@ -159,6 +161,16 @@ def main():
     assert all(stats[key] for key in ('terminal local inverse', 'distant seed', 'maximum-degree seed',
                                       'local block 2', 'local block 3', 'local block 4'))
     print(dict(sorted(stats.items())))
+    for rounds in (3, 5, 8):
+        cutoff_stats = Counter()
+        # A cyclic band with a dense inverse separates seed and deleted column.
+        for n in (23, 31, 35, 67):
+            for offsets in ((0, 1, 2), (0, 1, 4), (0, 3, 7)):
+                a = [[int((j - i) % n in offsets) for j in range(n)] for i in range(n)]
+                check(a, 2, cutoff_stats, rounds)
+        assert cutoff_stats['distant seed'] > 0
+        assert cutoff_stats['maximum-degree seed'] > 0
+        print(f'r={rounds}', dict(sorted(cutoff_stats.items())))
 
 
 if __name__ == '__main__':
