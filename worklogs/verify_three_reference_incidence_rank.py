@@ -79,7 +79,7 @@ def check():
             sum(n - len(cycles(compose(row, d))) for row in rows) - (n - 1)
             for d in permutations(range(n))
         )
-        assert 2 * minimum >= m
+        assert minimum == m
         print(f'{m} quartets, minimum reference excess {minimum}.')
 
 
