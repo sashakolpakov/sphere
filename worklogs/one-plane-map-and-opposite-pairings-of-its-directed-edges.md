@@ -36,3 +36,18 @@ If each P-pair contains at least one loop of D then every edge in the connected 
 For a fixed connected old map the number of these passing matchings is at most Cᵈ. Indeed the new map is connected since its components are the vertices of H. Record its rooted unlabelled plane map with named shores, and mark one representative i per P-pair which was a loop in the old graph. At each γ-vertex record the old incoming slots for these selected loops. Their match to the marked outgoing slots is noncrossing in the doubled cyclic order at this vertex: remove its little open vertex disk from the sphere and the loop cores are disjoint arcs in the complementary disk. The masks and these local noncrossing pairings have exponential inventory in the total number of sites. They recover U⁻¹i for every chosen representative on the new map's own site names. Since PU is known from that map, Pi=(PU)(U⁻¹i) is recovered on all representatives and hence on all sites. Now U=P(PU) is recovered as well. Connectedness of the old chart leaves at most d ways to reinstate the old numeric labels. This argument includes separating loops and parallel arcs with their original occurrences.
 
 The [permutation regression](verify_opposite_plane_pairings.py) builds the full three-packet tables in both the loop test and the universal embedding.
+
+## A fixed product of 3-cycles for the retained rotation
+
+The same test retains the full problem if every γ-vertex has three positions. This uses one uniform substitution for any old diagram. Replace each site i by three sites oᵢ,lᵢ,eᵢ. Let Γ be the product of the disjoint 3-cycles (oᵢ lᵢ eᵢ). Put
+
+    X⁻¹(oᵢ)=o_{U⁻¹i},    X⁻¹(lᵢ)=lᵢ,       X⁻¹(eᵢ)=e_{γi},
+    P⁺(oᵢ)=o_{Pi},      P⁺(lᵢ)=eᵢ,        P⁺(eᵢ)=lᵢ.
+
+The components of (Γ,X⁻¹) correspond to those of (γ,U⁻¹): Γ connects the three copies at each i, and X⁻¹ supplies U⁻¹ and γ. The face return ΓX⁻¹ sends oᵢ through lⱼ,eⱼ to o_{γj}, where j=U⁻¹i. The three cycle counts in the Euler formula are therefore d, c(U)+d+c(γ), and c(γU⁻¹). Subtracting the new site count 3d gives the original Euler characteristic. This applies within each component.
+
+After the head swap, X⁻¹P⁺ restricts on old sites to U⁻¹P, and its l,e cycles alternate the two banks around the γ-cycles. Components again correspond to the original ones. Now ΓX⁻¹P⁺ sends oᵢ through lⱼ to o_{γj} with j=U⁻¹Pi, and fixes each eᵢ. The cycle counts are d, c(U⁻¹P)+c(γ), and c(γU⁻¹P)+d. This preserves the new Euler test as well.
+
+In the expanded directed source the vertices are now the old individual site names. Each lᵢ is a directed loop at i, and eᵢ is an arc from i to γi. Pairing these two arcs in reverse identifies i with γi in the target and creates a loop killed by the image of lᵢ. Killing these filler loops for every i leaves exactly H. All old arcs oᵢ run between the old γ-vertices as prescribed. In the source the removed arcs connect all the sites in each old γ-cycle and have trivial target images after the filler loops are killed. Consequently every remaining projected source walk lies in the old image and every old source walk can be read using these connectors. The filled group agrees with the original one.
+
+The enlarged X and Γ depend only on the old chart. Each original P is recovered from the o-bank, and the native three-packet table has 18d tetrahedra. Thus the unrestricted growth question already occurs for oppositely paired arcs of a connected plane graph with exactly three incoming and three outgoing arcs at each vertex in alternating order. One permutation in both planar tests is the fixed product of disjoint triples shown above.

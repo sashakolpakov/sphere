@@ -23,6 +23,15 @@ def universal(alpha, beta, sigma):
     return gamma, u, p
 
 
+def cubic(gamma, u, p):
+    d = len(u)
+    sites = tuple(range(d))
+    triple = tuple(d + i for i in sites) + tuple(2*d + i for i in sites) + sites
+    x = tuple(u) + tuple(d + i for i in sites) + tuple(2*d + i for i in inverse(gamma))
+    paired = tuple(p) + tuple(2*d + i for i in sites) + tuple(d + i for i in sites)
+    return triple, x, paired
+
+
 def compare(old):
     alpha, beta, sigma = old
     gamma, u, p = universal(*old)
@@ -34,8 +43,14 @@ def compare(old):
     old_table = native_table(*old)
     new_table = native_table(a, b, w)
     assert new_table.isSphere() == old_table.isSphere()
+    g3, u3, p3 = cubic(gamma, u, p)
+    assert planar(g3, inverse(u3))
+    assert planar(g3, compose(inverse(u3), p3)) == expected_plane
+    assert all(len(c) == 3 for c in cycles(g3))
+    cubic_table = native_table(*packet_chart(g3, u3, p3))
+    assert cubic_table.isSphere() == old_table.isSphere()
     if expected_plane:
-        assert new_table.homology() == old_table.homology()
+        assert new_table.homology() == cubic_table.homology() == old_table.homology()
 
 
 def loop_test():
