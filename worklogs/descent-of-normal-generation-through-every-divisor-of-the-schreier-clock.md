@@ -79,3 +79,13 @@ Consequently, for each sufficiently large record in such a sequence there is a *
 Indeed choose one divisor contributing at least \(H_m/(2m)\) of the outputs with all three properties, and one of its at most \(H_a\) parents. The loss in logarithmic rate is at most \((\log(2m))/m+\rho_m/e=o(1)\). The parent may vary with \(m\). The clock edges apart from the coarse seam form a Schreier tree. Its remaining clock edge gives the basis element \(T^a\), and its other \(2a\) basis elements are the transported \(B,C\) arrows. Equivalently these are homomorphisms of the free block stabilizer of index \(a\) in \(F(T,B,C)\), with the image of \(T^a\) the prescribed \(e\)-cycle, and with the six first-return families tested on the induced action. A superexponential lower bound for the whole stock is equivalent to unbounded \(\log F/(ae)\) among these single-parent natural fibres. The implication from such a fibre to the unmarked sphere count follows directly from \(H_m/(48m)\le S_{2m}\). The concentration estimate is conditional on unbounded growth and does not supply any such fibre.
 
 [Fixed-origin inverse, congruence and binary rank checks](verify_block_descent_on_the_schreier_clock.py)
+
+### Fixing all the local cycle types
+
+In the preceding single parent the same logarithmic rate \(\rho_m-o(1)\) survives after prescribing all of the following data: the choice between \(A_e\) and \(S_e\), the cycle types of all \(2a\) transported \(B,C\) arrows, and the cycle type of the first return on the fibre over **every cycle of every reduced word** of length at most
+\[
+                      \ell=\left\lfloor\frac{\log e}{4\log5}\right\rfloor
+\]
+in the three letters \(T,B,C\) and their inverses. Here the coarse word and the cycle on the named parent are retained individually. This includes each of the six native return words for sufficiently large \(e\), since \(A=B^{-1}C^{-1}T\) is a fixed word.
+
+There are \(O(5^\ell)\) such words, with at most \(a\) coarse cycles each. Each cycle contributes a partition of \(e\), independent of where on that cycle one begins its first return. The number of partitions \(p(e)\) satisfies \(\log p(e)=O(\sqrt e)\): evaluating its generating product at \(\exp(-v)\) gives the bound \(ev+\sum_{r\ge1}[r(\exp(vr)-1)]^{-1}\le ev+\pi^2/(6v)\), and one may take \(v=1/\sqrt e\). Thus specifying all the listed data costs \(O(a(1+5^\ell)\sqrt e)\) in the logarithm, or \(O(e^{-1/4})\) per sheet. Pigeonholing the successful lifts gives the assertion. The argument counts lifts already satisfying normal generation.
