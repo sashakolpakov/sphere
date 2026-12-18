@@ -1,6 +1,7 @@
 """Trace the cube-root interval fixture and the reflected plane-tree registration."""
 
 from random import Random
+from itertools import permutations
 
 from verify_wheel_registration_counts import compose, cycles, inverse, rank
 
@@ -142,6 +143,34 @@ def check_singleton_clock(rng, n):
     return all_divisible
 
 
+def check_domino_squares():
+    reverse_cases = forward_cases = 0
+    for n in range(1, 9):
+        columns = tuple(range(n))
+        forward = columns[1:] + columns[:1]
+        for a in permutations(columns):
+            if compose(a, compose(a, a)) != columns:
+                continue
+            ca = len(cycles(a))
+            for e in (forward, inverse(forward)):
+                x = compose(e, a)
+                square = compose(x, x)
+                blocks = cycles(x)
+                even = sum(len(block) % 2 == 0 for block in blocks)
+                if even > ca:
+                    continue
+                if e == inverse(forward):
+                    complement = compose(inverse(e), square)
+                    if len(cycles(square)) + len(cycles(complement)) == n+1:
+                        assert len(blocks) + ca + len(cycles(compose(a, x))) == n+2
+                        reverse_cases += 1
+                elif square == columns:
+                    assert len(blocks) + ca + 1 == n+2
+                    forward_cases += 1
+    assert reverse_cases and forward_cases
+    return reverse_cases + forward_cases
+
+
 def main():
     rng = Random(77199)
     for k in range(1, 65):
@@ -152,8 +181,10 @@ def main():
                 check_columns(rng, groups, offsets)
     divisible = sum(check_singleton_clock(rng, n) for n in range(2, 11) for _ in range(100))
     assert 0 < divisible < 900
+    domino = check_domino_squares()
     print('Checked 64 trees, 216 macro transports and 900 singleton-clock templates, '
-          f'including {divisible} with full private-cycle potential cancellation.')
+          f'including {divisible} with full private-cycle potential cancellation; '
+          f'checked both planar domino-square identities in {domino} eligible cases.')
 
 
 if __name__ == '__main__':
