@@ -4,7 +4,8 @@ from itertools import permutations, product
 
 from verify_fixed_paired_prefix_transfer import fixed_prefixes, from_cycles
 from verify_fixed_quartet_factorization import interleave, native_passes, quartet_parts
-from verify_tree_shore_positive_cycles import compose, inverse
+from verify_permutation_cycle_splits import planar
+from verify_tree_shore_positive_cycles import compose, cycles, inverse
 
 
 def t_split(parts):
@@ -58,9 +59,72 @@ def deinterleave(parts, q):
     return rows
 
 
+def eligible_atoms(n):
+    r, t = fixed_prefixes(n)
+    count = 0
+    for q in permutations(range(4*n)):
+        if len(quartet_parts(q)) != 1:
+            continue
+        u = compose(q, t)
+        if len(quartet_parts(u)) != 1:
+            continue
+        owner = {i: j for j, orbit in enumerate(cycles(u)) for i in orbit}
+        if not all(any(owner[4*i+3] == owner[4*i+k] for k in range(3)) for i in range(n)):
+            continue
+        if planar(r, q) and planar(t, q) and native_passes(q):
+            count += 1
+    return count
+
+
+def write_one(q):
+    n = len(q)//4
+    _, t = fixed_prefixes(n)
+    g = compose(t, q)
+    y = inverse(q)[4*n-1]
+    face = next(c for c in cycles(g) if y in c)
+    counts = []
+    for x in face:
+        out = list(q) + list(range(4*n, 4*n+4))
+        out[x], out[4*n] = out[4*n], out[x]
+        assert native_passes(tuple(out)) == native_passes(q)
+        longer = compose(fixed_prefixes(n+1)[1], out)
+        counts.append(len(next(c for c in cycles(longer) if 4*n+3 in c)))
+    assert sorted(counts) == list(range(2, len(face)+2))
+
+
+def check_many_ports(atoms):
+    n = 5
+    _, small_t = fixed_prefixes(1)
+    rows, ports = [], []
+    for q in atoms:
+        through_cut = next(b for b in cycles(compose(small_t, q)) if small_t[3] in b)
+        choices = [i for i in range(3) if small_t[i] in through_cut]
+        if choices:
+            rows.append(q)
+            ports.append(4*(len(rows)-1)+choices[0])
+        if len(rows) == n:
+            break
+    assert len(rows) == n
+    locals_row = interleave(tuple((i,) for i in range(n)), rows)
+    gamma = tuple(range(1, n)) + (0,)
+    count = 0
+    for sigma in permutations(range(n)):
+        switch = list(range(4*n))
+        for i, j in enumerate(sigma):
+            switch[ports[i]] = ports[j]
+        should_pass = len(cycles(sigma)) + len(cycles(compose(gamma, sigma))) == n+1
+        assert native_passes(compose(switch, locals_row)) == should_pass
+        count += should_pass
+    assert count == 42
+
+
 def main():
     atoms = [q for q in permutations(range(4)) if native_passes(q)]
     assert len(atoms) == 17
+    check_many_ports(atoms)
+    assert (eligible_atoms(1), eligible_atoms(2)) == (12, 634)
+    for q in permutations(range(4)):
+        write_one(q)
     parts = ((0,), (1,))
     pairs = set()
     for a, b in product(atoms, repeat=2):
