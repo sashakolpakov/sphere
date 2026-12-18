@@ -47,3 +47,25 @@ one from t=0,1 and one from t=2,3. The repeated slot equations have the same pro
 The input is a single arbitrary F, and the nine-comparison action degree is 24k. The original sphere transfer has a further constant multiplier. Hence it suffices to prove an unbounded log-count per k among F for which these explicit words normally generate the free group. The interval collapse alone does not establish that growth.
 
 The [verification script](verify_dihedral_strip_returns.py) independently builds the three-by-three cover and reads the nine comparison cycles on its full sheets. The abelianizations modulo 2, 3 and 5 agree with the four projected rules on the tested permutations and offsets.
+
+## Killing one parity before choosing its partner
+
+Take k=2m with m odd and write u(i)=i+1 on Z/m. Fix an integer b with gcd(b+1,m)=1. For an arbitrary P in S_m put A=R_b P, B=R_b. Define the block permutation in the preceding section by
+
+    F(2i) = 2A(i),    F(2i+1) = 2B(i)+1,    D = 4(b+1).
+
+All generators at odd slots vanish. The full residual presentation has one generator Xᵢ per even slot. Its positive cyclic products are taken over the cycles of three permutations
+
+    P,    u² P,    R_b P.
+
+There is just one further difference family, using the displayed two-step rule with (p,q)=(R₀,P⁻¹ R₋₂ P). Thus the input retains every choice of P. The nine-comparison degree is 48m.
+
+To see this, write d=D/2 and denote even and odd generators by Xᵢ and Yᵢ respectively. In the first reflection comparison, on odd slots the two maps are R₋₁ and B⁻¹ R_(d−1) B. They coincide because d=2(b+1). The singleton two-steps give Yᵢ=Y_(R₋₁ i). Meanwhile the positive B cycles give Y_(R_b i)=Yᵢ⁻¹ and kill the variable at the fixed point of R_b. The product of the two reflections translates by b+1 up to sign and is a full cycle. Every Y vanishes.
+
+On the even slots the same reflection comparison uses R₀ and A⁻¹ R_d A=P⁻¹ R₋₂ P. The original positive row on the even slots uses A. For the translation comparison the even two-step induces u B⁻¹ u⁻¹ A=R_(b+2)A, with only the positive even letter surviving. On odd slots the two-step is A⁻¹ B, and the surviving letters are the inverses of the X at successive indices of this map. Invert the full word to obtain positive X in the cycles of B⁻¹ A. These give u²P and P, respectively. The last reflection comparison switches parity with each half step. Its even two-step is R₋₁ B⁻¹ R_(d−1) A=R_b A=P. The odd words are inverse cycles of the even words. This gives exactly the three positive families and one difference family above.
+
+There is a verified passing stock before the two supplemental families are used. Let c count all cycles including fixed points. Whenever
+
+    c(P) + c(u²P) = m+1,
+
+the positive P and u²P words alone kill every X. Build a bipartite graph with one vertex per cycle in either family and one edge i between the cycles containing i. It is connected since (u²P)P⁻¹ is a full cycle on odd m. The displayed count says it is a tree. At a leaf the cycle product kills its single surviving letter. Remove it and iterate. In the circular order given by u² the permutations satisfying the count are the usual noncrossing permutations with reversed cyclic orientations on their blocks. Indeed the two cycle permutations specify a connected orientable one-face bipartite map; the displayed equality is the tree condition. Conversely the corners of a rooted plane bipartite tree read its two permutations and its ordered one-face tour, with the root edge fixing the cyclic labelling. Thus exactly the m-th Catalan number of labelled choices pass this way. A faster stock would require using the two remaining families, or finite residual groups with controlled order.

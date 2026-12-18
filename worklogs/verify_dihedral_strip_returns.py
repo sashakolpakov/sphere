@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from itertools import combinations
+from math import gcd
 from random import Random
 
 
@@ -116,6 +117,23 @@ def reduced_dimensions(block_map, offset):
     return tuple(k - sparse_rank(relators, p) for p in (2, 3, 5))
 
 
+def parity_dimensions(p, axis):
+    m = len(p)
+    backwards = inverse(p)
+    relators = []
+    for permutation in (p, [(j + 2) % m for j in p], [(axis - j) % m for j in p]):
+        for cycle in cycles(permutation):
+            relators.append({i: 1 for i in cycle})
+    other = [backwards[(-2 - j) % m] for j in p]
+    for cycle in cycles([(-j) % m for j in other]):
+        word = defaultdict(int)
+        for i in cycle:
+            word[i] += 1
+            word[other[i]] -= 1
+        relators.append(word)
+    return tuple(m - sparse_rank(relators, prime) for prime in (2, 3, 5))
+
+
 if __name__ == "__main__":
     rng = Random(1234)
     for k in (1, 2, 3, 4, 5, 7, 8, 11):
@@ -128,3 +146,16 @@ if __name__ == "__main__":
                 block_map, offset
             ), (block_map, offset)
     print("Original and reduced ranks agree in 32 cases over the primes 2, 3, 5.")
+    for m in (1, 3, 5, 7, 9, 15, 25):
+        for axis in range(m):
+            if gcd(axis + 1, m) != 1:
+                continue
+            p = list(range(m))
+            rng.shuffle(p)
+            block_map = []
+            for i in range(m):
+                block_map.extend((2 * ((axis - p[i]) % m), 2 * ((axis - i) % m) + 1))
+            assert reduced_dimensions(block_map, 4 * (axis + 1)) == parity_dimensions(
+                p, axis
+            ), (m, axis, p)
+    print("The three positive partitions and one difference family agree at every tested axis.")
