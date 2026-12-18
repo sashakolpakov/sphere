@@ -3,6 +3,7 @@ from itertools import permutations
 from random import Random
 
 from verify_complementary_positive_systems import below
+from verify_tree_shore_positive_cycles import cycles
 
 
 def rows(source, target):
@@ -28,10 +29,25 @@ def arcs(source, target, exchange):
     return result
 
 
-def run(seed, rng):
+def retained_set(target, perm):
+    retained = set()
+    for part in target:
+        x = part[0]
+        while x not in retained:
+            retained.add(x)
+            x = perm[x]
+    return retained
+
+
+def run(seed, rng, dormant=False):
     k = len(seed)
-    source = [[seed.index(a)] for a in range(k)]
-    target = [[a] for a in range(k)]
+    width = [1]*k
+    if dormant:
+        for orbit in cycles(seed):
+            for i in orbit:
+                width[i] = 1 + max(orbit) % 3
+    target = [list(range(sum(width[:a]), sum(width[:a+1]))) for a in range(k)]
+    source = [target[seed.index(a)].copy() for a in range(k)]
     moves = remote = added = 0
     while True:
         z, perm = rows(source, target)
@@ -41,14 +57,21 @@ def run(seed, rng):
         for a in range(k):
             p = at.get(z[target[a][-1]])
             b = at[z[source[a][-1]]]
-            if p is not None and b != p and n + len(source[b]) <= 5*k:
+            if p is not None and b != p and n + len(source[b]) <= 5*sum(width):
                 options.append((a, b, p))
         if not options:
             return moves, remote, added
         a, b, p = rng.choice(options)
         old = arcs(source, target, perm)
+        kept = retained_set(target, perm)
+        short_source = [[i for i in s if i in kept] for s in source]
+        short_target = [[i for i in s if i in kept] for s in target]
         v = source[a][-1]
         new = list(range(n, n + len(source[b])))
+        short_new = [new[i] for i, x in enumerate(source[b]) if x in kept]
+        short_source[a].extend(short_source[b])
+        short_source[b] = short_new
+        short_target[a].extend(short_new)
         for y in new:
             x, w = z[v], perm[v]
             perm[x], perm[y] = y, perm[x]
@@ -58,6 +81,10 @@ def run(seed, rng):
         source[b] = new
         target[a].extend(new)
         assert (z, perm) == rows(source, target)
+        new_kept = retained_set(target, perm)
+        assert new_kept == kept.union(short_new)
+        assert short_source == [[i for i in s if i in new_kept] for s in source]
+        assert short_target == [[i for i in s if i in new_kept] for s in target]
         expected = [(r, [v for x in word for v in ([a, b] if x == b else [x])])
                     for r, word in old]
         assert arcs(source, target, perm) == expected
@@ -79,8 +106,11 @@ def verify():
                 remote += far
                 added += new
     assert remote and added > moves
+    dormant = sum(run((2, 1, 0, 4, 3), rng, dormant=True)[0] for _ in range(30))
+    assert dormant
     print(f"{seeds} noncrossing seeds, {moves} common-cut moves, "
-          f"{remote} with different cut and winner labels, {added} one-site edits.")
+          f"{remote} with different cut and winner labels, {added} one-site edits. "
+          f"Also checked compression through {dormant} moves from padded seeds.")
 
 
 if __name__ == "__main__":
