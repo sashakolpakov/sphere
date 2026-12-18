@@ -245,3 +245,27 @@ can kill at least \(k-1\) independent generators in abelianization
 using the same \(2k\) sheets. This particular family supplies one
 prescribed \(p\) per degree; its contribution here is the rank
 calculation.
+
+The same \(u,v\) admit at least \(2^{\lfloor k/4\rfloor}\) distinct
+numbered \(p'\)'s on which the fourth family kills linear rank.
+Cut the clock between two neighbouring ends so that the \(k\) parallel
+chords of the original reflection \(p\) are nested. Choose
+\(\lfloor k/4\rfloor\) disjoint pairs of consecutive nested chords.
+Independently replace \((a,d),(b,c)\), with \(a,b,c,d\) in that
+linear order, by \((a,b),(c,d)\). The new chords join consecutive
+sites on the respective sides and preserve noncrossing. Each switch
+changes the map from the even sites to the odd sites by one transposition.
+Hence the numbers of cycles of \(p'u^{-1}\) and \(p'v^{-1}\) on the
+even shore each increase by at most the number \(t\) of switches.
+
+More explicitly, after eliminating the odd letters by the \(p'\)
+relations, each even-shore cycle of \(p'u^{-1}\) gives one row.
+The odd-shore cycle on its \(p'\)-partners reads the negatives of
+those same letters in abelianization, because the product of two
+involutions is inverted by either one. The same holds for \(v\).
+Each set of even rows sums to the all-ones vector. Thus together
+their rank is at most \(2(1+t)-1\), leaving first Betti number
+at least \(k-1-2t\ge k-1-2\lfloor k/4\rfloor\). In every case
+the fourth family still gives triviality by the same tree test.
+The joint data include the full clock, so forgetting its origin
+costs at most \(2k\).
