@@ -6,7 +6,7 @@ When the bulk permutations agree after translation by $b$, each pair of correspo
 $$
   \langle A_1,\ldots,A_{b-2}\mid W(p), W(\lambda_+^{-1}p), W(\lambda_-^{-1}p)\rangle ,
 $$
-with four additional free guard letters. The parameters $\lambda_+,\lambda_-$ are independently geodesic from the identity to the reverse numerical cycle on the bulk. The equality at owner $i$ reads $A_i^+(A_i^-)^{-1}$ regardless of the location of $p(i)$. Additional families require their own simultaneous-turn checks. [Coset arrays, guards, group and return verifier](verify_opposite_bank_transports.py)
+after four additional bounded guard returns described below. The parameters $\lambda_+,\lambda_-$ are independently geodesic from the identity to the reverse numerical cycle on the bulk. The equality at owner $i$ reads $A_i^+(A_i^-)^{-1}$ regardless of the location of $p(i)$. Additional families require their own simultaneous-turn checks. [Coset arrays, guards, group and return verifier](verify_opposite_bank_transports.py)
 
 ## Reversing a bank
 
@@ -43,3 +43,15 @@ In bank two, reversing the local orientation for comparison yields $(S,a,b',X,N,
 For an interior first-bank owner $i$, follow $S_i,X_i$ to its matched junction, reverse the outgoing spoke at its second-bank counterpart, reverse $X_{b+i},S_{b+i}$, and finally reverse the outgoing first-bank spoke at $i$. This gives a separate word $A_iA_{b+i}^{-1}$. The two numerical matches occur at $i$ and at $\pi(i)$; the target disappears from the word.
 
 Use tags $m,0,1$ for comparison, direct negative and displaced negative. On first-bank oriented stems and charged edges put $(m,0,1)$, using its reverse in bank two and on mates. The displaced negative uses $a,b'$, the direct negative joins $S,X$, and the comparison uses the sector on the opposite side in each bank. These turns nest at each junction. At the private branches the three pairs of copies join in opposite orders. They therefore give simultaneous actual first-return circuits, accounting for exactly the claimed relations after identifying the names. The signed equality uses eight path steps per pair; the two negative families cost at most three and five steps per bulk site, respectively. The final degree including all these returns is at most $222k+44+48(b-2)$.
+
+## Closing the four guards
+
+The four free guard names before the final step can all be killed without dropping any bulk return. Here is a native dart certificate, using the zero-based numbering of the [array verifier](verify_opposite_bank_transports.py). Let $I(d)$ be the incoming contour slot at tree dart $d$. Let $U(t,h)$ be offset $h$ within factor unit $t$, numbering factors and offsets from zero, with the four darts at the first endpoint followed by the four at the other. Let $C(a)$ be slot $a$ of the two seam pin insertions considered as one consecutive list of darts. Write $S_i^j,N_i^j$ for the zero-based $j$th old reflected path dart, and $D_i$ for the original positive role-6 colour-0 dart numbered $3\,\mathrm{site}(6,i,\pi)$ before any reflections.
+
+| Guard | Oriented darts after installing the bulk systems |
+|---|---|
+| $0$ | $I(S_0^0),I(S_0^1),I(N_0^0),C(26),C(4),U(b+1,7),U(2,7)$ |
+| $m=b-1$ | $I(S_m^0),I(S_m^1),X_m,U(1,3),U(0,7)$ |
+| $i=b,2b-1$ | $S_i^0,S_i^1,D_i$ |
+
+Use the matching prefix ordered by increasing first-bank site, followed by sorting the remaining station values from the first station onward as in the checker. In particular unit 2 is the guard pair $(0,b)$, and the first completion factor $b+1$ pairs $b,B$. Before that completion starts, the image of the first station is $b$ while the reverse cycle requires the last station $B$. These unit addresses and the cyclic orders at all four reserved sites are consequently independent of the bulk permutation and of both bulk geodesics. None of the bulk paths enters a guard site. For each displayed path the mate of a dart and the next listed dart lie on the same refined vertex, and its reduced word after the seam substitutions is precisely the positive guard letter. The only common edge belongs to the first and second walks. At its dart used in the second walk place the second-walk copy first, and reverse the copy order at its mate. The returns then nest at all their turns. This is a check on the four fixed visit templates and the two named serial units, with the complete incoming, outgoing and mate checks given in the verifier. They add 36 darts. Thus the total size for the stated presentation, including guard closure, is at most $222k+80+48(b-2)$.

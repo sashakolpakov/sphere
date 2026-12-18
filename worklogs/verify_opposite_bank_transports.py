@@ -214,11 +214,49 @@ def check_shared(p, inner_geodesics):
             if o[0]>=len(e)]
     assert sorted(actual)==sorted(expected*2)
 
+    # Kill the four fixed guard names on the already synchronized action.
+    lam = list(range(k))
+    lam[0],lam[b-1] = b-1,0
+    for begin,local in zip((1,b+1),inner_geodesics):
+        for i,h in enumerate(local):
+            lam[begin+i] = begin+h
+    reflected,old_paths,_ = reflected_banks(pi,lam)
+    old_j = then(reflected[1],reflected[2])
+    tree = sorted({q for stem,back,_ in old_paths for d in stem+back for q in (d,old_j[d])})
+    incoming = {d:len(reflected[0])+2*i+1 for i,d in enumerate(tree)}
+    units = len(reflected[0])+2*len(tree)
+    seam_returns = units+8*(k+2)
+
+    def port(factor,offset):
+        return units+8*factor+offset
+
+    guard_walks = {}
+    stem,back,_ = old_paths[0]
+    guard_walks[0] = [incoming[stem[0]],incoming[stem[1]],incoming[back[0]],
+                      seam_returns+26,seam_returns+4,port(b+1,7),port(2,7)]
+    stem,_,arrow = old_paths[b-1]
+    guard_walks[b-1] = [incoming[stem[0]],incoming[stem[1]],arrow,port(1,3),port(0,7)]
+    for h in (b,k-1):
+        guard_walks[h] = old_paths[h][0]+[3*site(6,h,pi)]
+    native_j = then(final[1],final[2])
+    final_orders,final_walks = {},[]
+    for i,path in guard_walks.items():
+        assert cyclic_reduce(evaluate(d) for d in path) == [i+1]
+        final_walks.append([(d,i) for d in path])
+        for d in path:
+            final_orders[d] = [i]+final_orders.get(d,[])
+            mate = native_j[d]
+            final_orders[mate] = final_orders.get(mate,[])+[i]
+    complete = attach_tagged_walks(final,final_walks,final_orders)
+    assert len(complete[0]) == len(final[0])+36
+
 
 if __name__=='__main__':
     check([0,2,1,3,4,6,5,7],[(1,5),(2,6)])
     check([0,3,1,2,4,5,8,6,7,9],[(1,6),(2,7),(3,8)])
     check([0,2,3,1,4,5,7,8,6,9],[(1,6),(3,8)])
+    check_shared([0],([0],[0]))
+    check_shared([1,0],([1,0],[0,1]))
     check_shared([2,0,1],([1,0,2],[2,1,0]))
     check_shared([2,3,0,1],([3,0,1,2],[3,2,1,0]))
     print('Verified opposite-bank orientation, both seam pins, neutral spokes and the original free group.')
