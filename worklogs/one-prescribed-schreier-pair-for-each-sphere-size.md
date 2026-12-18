@@ -14,6 +14,20 @@ Let C_n count the orbits, under C(B_n,R_n), of those A satisfying A³=1 and AB_n
 
 The construction gives at least g_n different unoriented spheres with this one profile. By the [one-vertex equivalence](../sphere-reduction.md#starting-from-generalized-face-pairings), this single explicit sequence tests both alternatives for unrestricted S_N. In the probability normalization of the conjugator model the superexponential alternative is equivalent to unbounded m p_{δ_n}^{1/m}.
 
+## Direct subgroup statement in the mother
+
+With the flag names x,y,z used in the conjugator model, Γ has presentation
+
+    ⟨x,y,z | x³=y²=z²=(x⁻¹y)³=(x⁻¹z)²=1⟩.
+
+Put w=yz and Γ₁₈₀=Γ/⟪w¹⁸⁰⟫. Equivalently C_n counts conjugacy classes of index-12m subgroups H of this one fixed quotient with the following properties on Γ₁₈₀/H.
+
+* The A₄ and S₃ factors of Γ act freely.
+* The cycle partition of w is exactly 4^{2e₄} 5^{2e₅} 6^{2e₆} 9^{2e₉} with the displayed multiplicities.
+* The based first returns of w normally generate H inside H. Explicitly take h⁻¹wʲh for the j-cycle through hH and use one representative per cycle.
+
+The native x,y,z action is the restriction to a grade after identifying the other two grades by A. A physical edge contributes two w-cycles. Passing from Γ to Γ₁₈₀ loses no actions at this profile, because every cycle length divides 180. It also preserves the filled stabilizer: every conjugate of w¹⁸⁰ in the preimage of H is a power of a based first return. Thus both the full based test and the correspondence of subgroup classes carry over. This gives the same growth equivalence using one peripheral word in a fixed presentation.
+
 ## Counting the four multiplicities
 
 Use the [four-degree construction](../bounded-edge-retriangulation.md#a-smaller-fixed-quotient-and-preservation-of-a-knot). For an input with n tetrahedra and v vertices put P=sd²(T). One subdivision sends (n,v) to (24n,4n+2v) since there are n+v edges and 2n faces. Thus P has M=576n tetrahedra, V=104n+4v vertices and E=680n+4v edges. It is simplicial. Its edges have even degrees k≥4 since each edge link is a simplicial circle alternating in the two unused barycentric colours. Their sum K is 6M.
