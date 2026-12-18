@@ -105,6 +105,26 @@ def verify():
     assert areas == {6:1, 7:6, 8:21, 9:38, 10:35, 11:12, 12:6, 14:1}
     print(f'{sum(areas.values())} packet orders passed both presentations at width <= {max(areas)}.')
 
+def verify_substitutions():
+    checked = 0
+    for packets in range(2, 8):
+        for tail in permutations(range(1, packets)):
+            order = (0, *tail)
+            position = {label: i for i, label in enumerate(order)}
+            widths = [1]*packets
+            for a in reversed(range(1, packets)):
+                widths[a] += sum(widths[b] for b in range(a+1, packets)
+                                 if position[b] < position[a])
+            lengths = tuple(widths[label] for label in order)
+            offset = sum(lengths)-1
+            group = arc_presentation(order, lengths, offset)
+            assert group is not None and group.countGenerators() == 0
+            if packets <= 6:
+                native_check(order, lengths, offset)
+            checked += 1
+    print(f'{checked} all-order substitution witnesses checked through seven packets.')
+
 
 if __name__ == '__main__':
     verify()
+    verify_substitutions()
