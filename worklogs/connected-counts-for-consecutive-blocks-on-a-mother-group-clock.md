@@ -35,3 +35,25 @@ For k=3 there are 25 such one-triple inputs and 15,628 two-triple inputs. In the
     Uₘ = 25 Uₘ₋₁ + 15,628 Uₘ₋₂.
 
 The resulting base per triple is at least (25+√63,137)/2, greater than √18,303 from repeating the two-triple coefficient at even sizes. These rates are for this specific fixed anchor. The recurrence with two input sizes still has a finite exponential rate.
+
+## Consecutive triples already retain unrestricted growth
+
+Let Dₖ(m) count the inputs in Lₖ(m) with ⟨R,q⟩ also transitive. These are the inputs in the variable-length construction. For every fixed k≥2 the following are equivalent:
+
+* Unmarked sphere triangulations have unbounded log count per tetrahedron.
+* The sequence log Dₖ(m)/m has unbounded limsup.
+* The sequence log Lₖ(m)/m tends to infinity.
+
+The [two-bank rebase and native checks](the-unrestricted-count-inside-consecutive-pair-clock-actions.md) give the k=2 case. For necessity use the [square presentation of a paired registration](square-relators-in-a-bouquet-model-for-the-mother-group.md). Its input has n names, a perfect matching η and rotations u,v with ⟨u,v⟩ transitive. The connected-side normalization in that transfer retains the unrestricted count at linear cost with at most exponential inverse ambiguity. Number the sites so the full cycle L above η and u⁻¹ is the numerical cycle. On two banks rᵢ,sᵢ the square transfer has a acting by L on r and η on s, b exchanging corresponding sites and w acting by u on r and v⁻¹ on s. Its four matchings are 1,t=ab,a,aw. Renaming white sites by t⁻¹ and permuting the colours gives the three-positive-system table with inverse matchings R=b, T=t and moving row q=bw. This preserves the group on all inputs of the transfer.
+
+In the order r₁,s₁,r₂,s₂,… one has
+
+    R(rᵢ)=sᵢ,     R(sᵢ)=rᵢ,
+    T(rᵢ)=s_{ηi}, T(sᵢ)=r_{Li},
+    q(rᵢ)=s_{ui}, q(sᵢ)=r_{v⁻¹i}.
+
+The numerical clock z agrees with T on the s-bank and sends rᵢ to sᵢ. Thus T⁻¹z restricts to η on the r-bank and fixes the s-bank. T has c(Lη)=n/2+1 cycles because η is noncrossing on L. Hence c(T)+c(T⁻¹z)=2n+1, proving T≤z. The consecutive R-pairs also satisfy R≤z. The group ⟨R,T⟩ is transitive since RT acts by L on s and R exchanges the banks. The group ⟨R,q⟩ is transitive since it contains w and b, with u,v jointly transitive on the underlying names. In these named slots η,u,v can all be read back from T,q. Thus the image lies in D₂(n).
+
+For k>2 insert k−2 fresh slots after sᵢ within each R-pair in the clock. Extend R across them to one consecutive k-cycle. Extend T and q by fixing them. T remains a prefix of the new numerical clock by the noncrossing partition criterion. Both generated groups remain transitive: the new R-cycle connects all slots in a block, and the old actions connected the blocks. Each new letter is trivial by a one-letter W(q) word. W(Tq) is unchanged on old letters. In W(Rq) the step formerly entering rᵢ from the end of its R-pair now passes through the k−2 fresh letters; erasing them gives the old word. These substitutions preserve the full group, also verified by direct comparison of the reduced cyclic words. Deleting the known filler positions recovers the input. The resulting action lies in Dₖ(n) on kn sites.
+
+For sufficiency the numerical two-packet construction gives S_{4km}≥Dₖ(m)/(96km) and the same bound with Lₖ(m). Thus an unbounded normalized count on either sector suffices. Finally Lₖ(m) is positive for every m (take T=z and q=1) and supermultiplicative by the splice above. Fekete's lemma gives the extended limit of log Lₖ(m)/m as its supremum. This proves the three implications. The criterion applies to exactly the consecutive-triple seed counts used in the six-site calculation.
