@@ -41,3 +41,29 @@ In either case some $A$ update is nonzero, since $A,D$ recover $\Delta,J$. Pull 
 Thus $d=1$ on every $D$ cycle. On any such cycle $D^4$ is itself full. The restricted $A$ commutes with $D^4$, hence with $D$. The braid then gives $A=D$. From $D^6=H=D^4$ and odd $l$ we get $l=1$. Consequently $D=1$ everywhere. The permutation $E=t^{-1}$ fixes the final copy by exposure, and fullness of $t$ gives $m=1$.
 
 The three fixed transports used in the argument come from the original five-site table. If one also changes the $U$ arrow at base site 0 by $\beta$, the numerical braid persists but (2) becomes $H=\beta E^2D^4$. The proof above uses $\beta=1$.
+
+## One arbitrary changed arrow still forces identical transports at all five sites
+
+Allow the $U$ arrow at base site 0 to act by any permutation $\beta$ of the copies. The other $U$ arrows remain pure. Every passing lift still has $A=D$ numerically, and every cycle length of $D$ is coprime to six. Thus the only possible fine $P$ acts by the same $D$ at all five base sites. The necessary smaller equations are
+$$
+                     E=Dt^{-1},\qquad \beta=D^2E^{-2},\qquad oE=o ,
+$$
+where $o=m-1$.
+
+In (1) the first equation becomes $AC=\beta E^2$, with $\beta$ carrying no updates. Hence numerically $H=\beta E^2D^4$ is central in $\langle A,D\rangle$. The $\langle A,D\rangle$ orbits must equal the $\langle D,H\rangle$ orbits. Otherwise choose site potentials constant on the latter and varying across an $A$ step, as before. The $D,H$ updates vanish, hence so do those of $E=Dt^{-1}$, and all equations with updates hold even at the omitted site.
+
+On a common orbit take the quotient by the cycles of $H$. The numerical $D$ is transitive on these cycles, since $\langle D,H\rangle$ is transitive and $H$ is central. Write $h$ for their number. On the $h$ sites, $\Delta^2=J^3=1$ and $D=\Delta^{-1}J^2$ is full. If $h>1$, we can construct a nonzero character with all $D$ and $H$ updates zero.
+
+Let $f_2,f_3$ count the fixed sites of $\Delta,J$, respectively. The connected rotation map with vertex permutations $\Delta^{-1},J^2$ has one face. If its genus is $g$, then
+$$
+        2-2g=c(\Delta)+c(J)+1-h,\qquad h=12g-6+3f_2+4f_3 .
+$$
+For $g>0$, give the arrows of $\Delta,J$ rational updates satisfying their two torsion relations. This space has dimension $2h-c(\Delta)-c(J)$, since the sum around each cycle must be zero. The sum of all $D$ updates is automatically zero too, by $D=\Delta^{-1}J^2$. Requiring all its individual updates to vanish costs at most $h-1$ dimensions. At least $2g$ dimensions remain. For $g=0$, the displayed formula with $h>1$ forces $f_2\ge2$ or $f_3\ge2$. Give two fixed arrows of the corresponding permutation opposite updates in $\mathbb F_2$ or $\mathbb F_3$ and all other arrows zero updates. The torsion relations hold and the full $D$ return has zero total update. Gauge every $D$ arrow to zero. Both nonzero updates on fixed arrows are unchanged. In all cases $A,D$ recover $\Delta,J$, so some $A$ update is nonzero. Pull back from the $h$ sites and extend by zero on the other common orbits. All $H,D,E$ updates vanish, satisfying the $\beta E^2D^4$ identity and the ground condition. This contradicts passing.
+
+Therefore $h=1$ on each common orbit. On it $A,D$ commute with the same full $H$ cycle, hence with each other. Their braid gives $A=D$. Now $H=D^6$ must remain full on each $D$ cycle. This gives the coprimality assertion. The formulas for $B,C,E$ give $A=B=C=D=Et$, so all $P$-transports coincide.
+
+There is also a necessary smaller native test. Impose equality of the lifted $A,D$ updates at each site. In this quotient all four lifted $A,B,C,D$ coincide and the first row reduces to $D^2=\beta E^2$, with $E=Dt^{-1}$. Its missing equation starts at $oD^{-2}$ since the fine endpoint of its two $P$ steps is the final site. The grounded letter is the $E$ update at $o$. This is exactly the one-full native group (4) of the [smaller equations](near-full-coefficients-in-the-opposite-conjugation-test.md#one-full-coefficient-precludes-long-cyclic-fibre-lifts), at degree $m$ with variable $D$. Thus a passing lift must give a trivial smaller native group. The auxiliary clock needs its own evaluation. In the base second-return order $0,1,2,4,3$, write $\gamma=D^{-1}\beta D$. The successive copy updates in $U(P^{-1}UP)V(P^{-1}U^{-1}P)$ are $\beta,\gamma^{-1},\gamma t^{-1},1,1$. The fine second clock therefore requires $\beta t^{-1}$ full. This reduction asserts necessity.
+
+The five sites here are copies inside the four-residue opposite-conjugation model. The resulting ordinary quartic degree is $20m$. The [45-site modular certificate](switching-two-noncrossing-coefficients-on-the-five-residue-braid.md#a-noncyclic-modular-action-with-trivial-filled-stabilizer) uses a different ordinary five-residue base with a five-cycle as its coarse unknown and two further switches across residues. The certificate and the present orbit reduction apply to distinct families.
+
+The verifier reads the smaller grounded words directly inside the fine words and checks the second-return permutation. It tests the local character equations in the two- and four-site cases and on the positive-genus nine-site modular permutation pair. [Direct verifier](verify_five_site_quartic_transport_collapse.py)
