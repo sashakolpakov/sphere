@@ -169,6 +169,23 @@ def verify(rows, bounded):
                 a = names[s][k]
                 assert decode[j // 2].setdefault(a, val) == val
     assert all(len(z) == len(set(z.values())) == o for z in decode)
+    paths = [
+        ("C BD CD C", "D CD B D"),
+        ("C CD A C", "D AC CD D"),
+        ("A BD AB A", "B AB D B"),
+        ("A AB C A", "B AC AB B"),
+        ("C A", "D B"),
+        ("C BD A", "D AC B"),
+    ]
+    for idx, (uu, gg) in enumerate(paths):
+        for offset in range(m):
+            k = offset + (m if idx == 5 else 0)
+            start = address(min(6 * idx, 26), k, m)
+            for step in range(len(uu.split()) - 1):
+                for back in range(2):
+                    dart = start + step * 2 + back
+                    assert decode[0][names[uu.split()[step + 1 - back]][k]] == u[dart]
+                    assert decode[1][names[gg.split()[step + back]][k]] == g[dart]
     a0, a1 = Forest(), Forest()
     pins = []
     picks = assignment(names)

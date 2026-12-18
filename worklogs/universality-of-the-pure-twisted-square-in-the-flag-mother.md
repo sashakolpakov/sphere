@@ -226,9 +226,9 @@ residues shared by its two chambers.
 | Path | $u$ at the nodes | $g$ at the nodes |
 |---|---|---|
 | $a$ | C, BD, CD, C | D, CD, B, D |
-| $b$ | C, CD, A, A | D, AC, CD, D |
+| $b$ | C, CD, A, C | D, AC, CD, D |
 | $c$ | A, BD, AB, A | B, AB, D, B |
-| $d$ | A, AB, C, C | B, AC, AB, B |
+| $d$ | A, AB, C, A | B, AC, AB, B |
 | black | C, A | D, B |
 | white | C, BD, A | D, AC, B |
 
