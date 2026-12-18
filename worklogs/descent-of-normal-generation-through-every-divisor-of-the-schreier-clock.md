@@ -37,3 +37,45 @@ To see the absence of any fibre naming factor, suppose the parent has size \(b\)
 If \(L\) misses \(A_e\), the classification of primitive groups containing a full cycle places it in a prime affine group, a natural projective semilinear group, or one of three exceptional actions. There are polynomially many ambient models at fixed \(e\). Their orders are at most \(\exp(O(\log^2(e+1)))\): in the projective case \(e=(q^a-1)/(q-1)\), \(a=O(\log e)\), and \(q^{a^2}\log_2 q\) bounds the order. Each specified ambient \(J\) has at most \(e\) conjugates containing the numerical cycle \(c_e\). Indeed the exact number is \(|C_{S_e}(c_e)|\,|J\cap c_e^{S_e}|/|N_{S_e}(J)|\le e\). The \(2b\) entries therefore cost \(O((b+1)\log^2(e+1))=O(be)\) in the logarithm. This use of the classification relies on the classification of finite simple groups. [Jones, Theorem 1.2(1)](https://arxiv.org/pdf/1209.5169)
 
 At an alternating or symmetric step simply allow all \((e!)^{2b}\) entries, at logarithmic cost at most \(2be\log e\). For a given index chain one can sum over choices of which levels are alternating, at cost at most \(2^s\), retaining only choices of weight at most \(w\). Summing the other costs uses \(\sum_i b_i\le2m\). Finally there are at most \(m^{1+\log_2 m}\) index chains. The clock specifies their actual congruences, so this union proves the estimate. The [prime symmetric extension](prime-symmetric-index-tables-with-long-returns-in-every-reference.md) shows that the single remaining step \(L=S_h\) at prime degree, with the full normal-generation condition, already retains the entire sphere count up to degree rescaling and polynomial multiplicity.
+
+## Two incomparable block quotients cannot drive a growth record
+
+For a named successful pure-triple input of size \(m\), retain the divisors \(k\mid m\) for which the congruence modulo \(3k\) is invariant. Both \(1\) and \(m\) occur. Let \(J_m\) count inputs for which this divisor set has a **unique maximal proper member**, and put \(J_1=H_1\). This permits arbitrarily long imprimitive towers. It also permits branching in the divisor set below that member.
+
+The set is closed under least common multiple, by intersecting equivalence relations. Two distinct maximal proper members \(a,b\) therefore satisfy \(\operatorname{lcm}(a,b)=m\). The two projections of a named input determine it: for every site, the two projected images under \(p\), modulo \(3a\) and \(3b\), specify its image modulo \(3m\). The initial choice of clock origin is inherited by both projections. Normal-generation descent makes them successful. In particular
+\[
+ H_m-J_m\ \le\
+ \sum_{\substack{a,b\mid m\\a,b<m,\ \operatorname{lcm}(a,b)=m}} H_a H_b .
+\]
+The cofactors \(m/a,m/b\) are coprime integers at least two, giving \(a+b\le(1/2+1/3)m=5m/6\). At any running record of the rate, i.e. if \(\log H_m/m\ge\log H_j/j\) for every \(j<m\), this shows
+\[
+                  (H_m-J_m)/H_m\le m^2 H_m^{-1/6}.
+\]
+Even a very slow unbounded increase in the rate would therefore be carried asymptotically entirely by the inputs counted by \(J_m\) along their record sizes.
+
+In fact \(\limsup_m m^{-1}\log J_m=\limsup_m m^{-1}\log H_m\), interpreting \(\log 0=-\infty\). The infinite case follows from the record estimate. In the finite case write \(L\) for the right side. It is positive by the [noncrossing triple construction](recoverable-mergers-and-the-pure-triple-sphere-fraction.md). For any \(\epsilon>0\) there is a constant \(C_\epsilon\) with \(H_j\le C_\epsilon\exp((L+\epsilon)j)\) for all \(j\). Substitution bounds the limsup rate of \(H_m-J_m\) by \(5L/6\); thus \(J_m\) has rate \(L\). This comparison at the *same degree and rate* uses the simultaneous numerical clock and the abstract normal-generation condition on every coarse table. Keeping all relabellings independently at each level would lose the estimate.
+
+## At an unbounded rate one parent supplies the full rate at the same degree
+
+There is an exact identification of the two named stocks used above. Give an index the name \(i\) if its \(p\)-triple contains site \(3i\) of residue zero. Then \(t^3\) on that residue is the numerical shift \(i\mapsto i+1\). Identify the three layers along \(p^{-1}\); the successive \(q\)-maps give \(A,B,C\) with \(CBA=T\). Conversely start the three-layer clock at index zero in residue zero and read off the numerical path. These operations are inverse with fixed origins. They commute with congruence projections: modulo \(3a\) on the path corresponds to modulo \(a\) on the indices, since numerical names on both stocks come from the same orbit. Thus the \(H_a\) in a primitive-step count can be taken literally with no renaming loss.
+
+Write \(\rho_m=(\log H_m)/m\), and consider any sequence of running records with \(\rho_m\to\infty\). A proportion \(1-o(1)\) of its successful inputs simultaneously have the following three properties.
+
+1. There is a unique maximal proper congruence, of index size \(a\).
+2. Its primitive fibre degree \(e=m/a\) satisfies \(e>\tfrac12\exp(\rho_m/2)\).
+3. The group induced by the block stabilizer on these \(e\) sheets is \(A_e\) or \(S_e\) in its natural action.
+
+The preceding CRT estimate proves the first assertion. For any proper \(a\mid m\), the fraction of successful inputs respecting it is at most
+\[
+ \frac{H_a (e!)^{2a}}{H_m}
+ \ \le\ \exp\{-m(1-1/e)(\rho_m-2\log e)\},
+\]
+using the record inequality and \(\log(e!)\le(e-1)\log e\). If \(e\le \tfrac12\exp(\rho_m/2)\) the fraction is at most \(2^{-m}\), so the union over divisors gives the second assertion. For a maximal proper \(a\) whose relative primitive image misses \(A_e\), the numerical transport and full-cycle classification above bound its entire contribution by \(H_a\exp(Km)\) for an absolute \(K\). Summing over \(a\) gives relative mass at most \(m\exp\{Km-m\rho_m/2\}\). This proves the third assertion.
+
+Consequently, for each sufficiently large record in such a sequence there is a **single named successful parent**, of size \(a\), and a single fibre degree \(e\), for which the number \(F\) of successful natural alternating or symmetric lifts satisfies
+\[
+                     \rho_m-o(1)\ \le\ \frac{\log F}{m}\ \le\ \rho_m .
+\]
+Indeed choose one divisor contributing at least \(H_m/(2m)\) of the outputs with all three properties, and one of its at most \(H_a\) parents. The loss in logarithmic rate is at most \((\log(2m))/m+\rho_m/e=o(1)\). The parent may vary with \(m\). The clock edges apart from the coarse seam form a Schreier tree. Its remaining clock edge gives the basis element \(T^a\), and its other \(2a\) basis elements are the transported \(B,C\) arrows. Equivalently these are homomorphisms of the free block stabilizer of index \(a\) in \(F(T,B,C)\), with the image of \(T^a\) the prescribed \(e\)-cycle, and with the six first-return families tested on the induced action. A superexponential lower bound for the whole stock is equivalent to unbounded \(\log F/(ae)\) among these single-parent natural fibres. The implication from such a fibre to the unmarked sphere count follows directly from \(H_m/(48m)\le S_{2m}\). The concentration estimate is conditional on unbounded growth and does not supply any such fibre.
+
+[Fixed-origin inverse, congruence and binary rank checks](verify_block_descent_on_the_schreier_clock.py)
