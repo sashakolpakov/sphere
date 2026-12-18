@@ -7,6 +7,8 @@ Let \(s(x)=x+1\) on \(k\) sites, take a perfect matching \(p\), and set \(q(x)=p
 \]
 When the two matchings form one alternating circuit, the rational first Betti number is \(2k-2\). Killing the \(R_i\) gives exactly \(F_{k-1}\). The translated permutation is realized on the recoverable factorial stock, and these calculations measure what still separates its two sets of labels. [Expanded action and native port words](verify_independent_six_port_registration.py)
 
+For the inverse, mark the two generations of inserted darts and skip them in the rotations. The surviving negative six-port darts have the original reverse cyclic order. Undoing the two marked detaches restores the connected cubic chart. The unchanged colour-0 transition at the exterior pivot \(D_i\) lands at the middle site of physical address \(6\pi(i)+3\). Thus the decoder reads \(\pi\) before recovering the modified six-port pairing.
+
 ## Eliminating the native rows
 
 Use the letters \(A_i,B_i,C_i\) and the one exceptional letter \(Z\) after eliminating the rows that avoid the six ports. The paired six-cycles go from port \((i,h,+)\) to \((\sigma i,h+1,-)\), indices modulo six. Each step uses this pairing and then the return arc to a port. Starting at \((i,4,+)\) one reaches \((\sigma i,4,+)\) with word \(C_i A_{\sigma i}\). Around a cycle this is a cyclic shift of the product of \(A_i C_i\).
