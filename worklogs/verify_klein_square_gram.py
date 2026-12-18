@@ -36,6 +36,21 @@ def check(p, expected, rank):
     return matrix
 
 
+def dihedral(k, expected_order):
+    r = [k*(1-b) + (-j) % k for b in (0, 1) for j in range(k)]
+    s = [k*(1-b) + (1-j) % k for b in (0, 1) for j in range(k)]
+    turn = after(r, s)
+    p = after(turn, turn)
+    b = after(p, p)
+    assert {frozenset(c) for c in components(p)} == {frozenset(c) for c in components(b)}
+    x, y = after(p, r), after(p, after(r, after(s, r)))
+    assert defect(x, r) == defect(y, s) == 0
+    native = square_group(x, r, y, s)
+    assert str(native.abelianisation()) == f'Z_{expected_order}'
+    _, cotree = seam(x, r, after(x, after(s, inverse(x))), y)
+    assert len(cotree) == 1
+
+
 if __name__ == '__main__':
     check([1, 0, 3, 2], '0', 0)
     check([0, 1, 2, 3], '0', 1)
@@ -43,4 +58,7 @@ if __name__ == '__main__':
     check([0, 2, 1, 3], 'Z', 2)
     contours = check([6, 3, 4, 5, 2, 7, 0, 1], 'Z_2', 1)
     assert sorted(row[0] for row in contours) == [-1, 1]
-    print('Five independent native/Gram comparisons, including opposite primitive contours.')
+    for m in (3, 5):
+        dihedral(m, 2*m)
+        dihedral(2*m, m)
+    print('Five Klein comparisons and four native checks of both nontrivial dihedral weights.')
