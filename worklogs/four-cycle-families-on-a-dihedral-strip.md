@@ -81,8 +81,8 @@ Put V=u^(−b) and T=u^(b+2). In these generators the two remaining word familie
 
 Indeed R₀=V R_b, R₋₂=T⁻¹R_b and R_b inverts the translations. Thus R₀ P R₋₂ P=V P T P. In the mixed factor the variable at P R₋₂ P i equals the variable at P T P i by R_b symmetry and hence the inverse of the one at T P i. The two cyclic shifts V and T can be chosen to act in independent CRT coordinates: if m=pq is a product of odd coprime integers, take b≡0 modulo p and b≡−2 modulo q. Then gcd(b+1,m)=1, V translates only modulo q and T only modulo p.
 
-For h four-site orbits, a finite quotient requires
+For h four-site orbits a finite quotient requires h ≤ C₁+C₂, where C₁ counts the closed alternating components of the involutions S=R_(b+2) and J=R_bP, and C₂ counts those of R₀ and P R₋₂P. Indeed VT P=SJ and X_(J i)=Xᵢ⁻¹. On a path component J reverses the unique SJ-cycle. Its word cancels by reading the two halves in opposite order, with any J-fixed site already killed. On a closed component J exchanges the two cycles and reverses their order, giving opposite words. The same path and cycle argument applies to the difference words in the second family. Its two involutions have one fixed site apiece, hence C₂=(c(V P T P)−1)/2. In particular a necessary numerical test is
 
-    h ≤ c(VT P) − 1 + (c(V P T P) − 1)/2.
+    2h ≤ c(VT P) + c(V P T P) − 1.
 
-Indeed the sum of all the positive rows vanishes in abelianization by the sign identifications. The second family came from an overlay of two involutions with one fixed site apiece. Its unique alternating path contributes zero, and each closed alternating component contributes at most one independent row for its two opposite traversals. This condition tests the cycle inventory before attempting nonabelian elimination. It alone does not certify a passing permutation.
+This test does not count any of the unverified involutions as passes.
