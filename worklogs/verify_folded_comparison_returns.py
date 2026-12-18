@@ -118,6 +118,46 @@ def binary_word(word):
     return result
 
 
+def check_partial_words(s, u, c, z, is_forest):
+    n = len(c)
+    sigma = product(inverse(s), c) + tuple(n+i for i in inverse(u))
+    matches = list(range(2*n))
+    signs = [0] * (2*n)
+    exposed = []
+    for i in range(n):
+        if c[i] == i and z[i]:
+            exposed.append(i)
+        else:
+            matches[i], matches[n+i] = n+i, i
+            signs[i], signs[n+i] = z[i], -z[i]
+
+    all_splits = True
+    for k in exposed:
+        old = product(sigma, matches)
+        positive = [old[k]]
+        while positive[-1] not in (k, n+k):
+            positive.append(old[positive[-1]])
+        splits = positive[-1] == n+k
+        all_splits &= splits
+        matches[k], matches[n+k] = n+k, k
+        signs[k], signs[n+k] = z[k], -z[k]
+        if splits:
+            negative = [old[n+k]]
+            while negative[-1] != k:
+                negative.append(old[negative[-1]])
+            first = tuple(signs[i] for i in positive[:-1])
+            second = tuple(signs[i] for i in negative[:-1])
+            new = product(sigma, matches)
+            for start, expected in ((k, (z[k],)+second), (n+k, (-z[k],)+first)):
+                sheet = new[start]
+                word = [signs[start]]
+                while sheet != start:
+                    word.append(signs[sheet])
+                    sheet = new[sheet]
+                assert tuple(word) == expected
+    assert all_splits == is_forest
+
+
 def check(p, s, t):
     n = len(p)
     u, c, z, x, free_rank, repeated_cotree = folded_words(p, s, t)
@@ -150,6 +190,7 @@ def check(p, s, t):
         if len(row) == 1:
             k = row[0]
             forest &= components.join(owner[k], owner[u[k]])
+    check_partial_words(s, u, c, z, forest)
     if not forest:
         assert residual_deficit > 0
     if not multiple:
