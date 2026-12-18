@@ -59,3 +59,9 @@ Let p_δ be the probability that a uniformly chosen isomorphism α of the two or
         = (1+O(1/N)) (12N/e)^N p_δ / √(πN).
 
 It follows that unbounded log S_N/N is equivalent to unbounded N·p_δ^{1/N} along a sequence of degree-at-most-24 profiles. For example any such sequence with p_δ ≥ (f(N)/N)^N and f(N)→∞ suffices, however slowly f grows. Conversely a uniform p_δ ≤ (C/N)^N on those profiles proves the unrestricted exponential bound via the recoding above.
+
+There is a quantitative lower bound for one profile at every sufficiently large N. Put p_N^*=max_{δ⊢6N}p_δ with all degrees allowed. The mass inequalities, Stirling estimate and subexponential number of profiles give
+
+    S_N^{1/N} = (12/e) N (p_N^*)^{1/N} exp(O(1/√N)).
+
+In particular the [certified unrestricted growth rate greater than 11.944](unrestricted-sphere-ratios-from-pillows-and-stellar-centres.md#combined-lower-bound) gives p_N^* ≥ (2.70559/N)^N for all sufficiently large N. No bounded-degree assertion for that particular constant is needed in the equivalence above.
