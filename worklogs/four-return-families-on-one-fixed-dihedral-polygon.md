@@ -43,3 +43,9 @@ If \(a=A\in S_{2k}\) is unrestricted, take \(G=D_\infty*\mathbb Z\). The native 
 In the unrestricted mother remove one \(s\)-edge from the fixed polygon to give a Schreier tree. Its stabilizer is free of rank \(2k+1\) on the omitted edge \(z\) and the \(2k\) directed \(A\)-arrows. The \(A,rA\) returns contain no \(z\). Each \(sA,rsA\) step uses one arrow and then crosses the \(s\)-edge at its target. Only the two arrows targeting the omitted edge's ends contribute \(z,z^{-1}\). Each arrow letter occurs positively once per family, and the clock letter occurs just four times across the entire presentation.
 
 The [verifier](verify_fixed_dihedral_four_returns.py) compares the free-basis words with the native group and checks the positive-grade recovery.
+
+## A starting lower count on the numerical polygon
+
+Every noncrossing permutation $\pi$ in the cyclic order of $t$ passes. In the even subgroup use the two permutations $L=\pi$ and $M=\pi^{-1}t$. For each noncrossing partition of the numerical sites, read each block as a cycle in forward circular order to obtain $\pi$. The noncrossing cycle identity gives $c(L)+c(M)=k+1$. The incidence graph of their two orbit partitions is connected, since $LM=t$, and has $k$ edges, one per site. It is therefore a tree. The point stabilizer of the free two-generator action, filled just at the separate $L$ and $M$ first returns, is the group of this incidence graph: collapse each single-generator cycle after capping it. Consequently the stabilizer is already killed at this stage for every such $\pi$.
+
+In particular $M_k\ge \mathrm{Cat}_k=\binom{2k}{k}/(k+1)$, giving $\liminf_k k(M_k/k!)^{1/k}\ge 4e$. The equivalent superexponential target requires this normalized probability to be unbounded along some sequence.
