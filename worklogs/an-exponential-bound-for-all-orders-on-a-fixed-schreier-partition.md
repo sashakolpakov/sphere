@@ -49,3 +49,5 @@ The queues use $O(n)$ bits over all stages since each site is peeled or projecte
 $$O\left(\sum_i [k_i\log(eN_i/k_i)+(i+1)k_i]\right)=O(n)$$
 
 bits. Indeed $k_i\log(eN_i/k_i)=O(\sqrt{n k_i})=O(n2^{-i/2})$, and $(i+1)k_i\le n(i+1)2^{-i}$. All indexing and stages are determined by the fixed input and the recorded bits. A leaf split records its inverse insertion, and a whole-block projection removes only determined cycles. Reversing these operations restores the original cyclic orders. This proves the theorem.
+
+The [executable inverse](verify_fixed_partition_decoder.py) reads only the known rotations, the partition and the transmitted symbols. It distinguishes two orders on one partition and exercises a five-stage chart, newly exposed leaves and a proper normally generating image. An [algebraic projection proof and consequences for block systems](projecting-blocks-in-the-flag-stabilizer-count.md) give the subgroup interpretation and the reduction for unrestricted sphere counts.
