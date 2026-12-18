@@ -49,3 +49,12 @@ In particular the entire filled stabilizer on the one-circuit factorial family i
         F_{k-1} * \langle z_1,\ldots,z_k\mid z_1^3\cdots z_k^3=1\rangle .
 \]
 Its integral abelianization is \(\mathbb Z^{2k-2}\oplus C_3\). This separates the free factor from the cube relation without imposing any prospective return. [Check on the full coset permutations](verify_translated_matching_stabilizer.py)
+
+## A finite target with the minimum possible number of added rows
+
+In one alternating circuit take the \(u_l,v_l\) above, one representative per matching pair. Choose a distinguished owner and write \(z=R_j\). The following abstract rows give order at most nine and meet the rational rank lower bound of \(2k-2\) additional rows.
+
+* For each \(i\ne j\) set \(R_i=z^{a_i}\), putting \(a_j=1\). Change \(\lfloor(k-1)/3\rfloor\) of the other entries from 1 to −2, so that \(1\le\sum_i a_i\le3\).
+* Set every \(v_l\) and all but one \(u_l\) to prescribed powers of \(z\), using \(k-1\) rows. The exponents may be chosen in \(\{-1,0,1\}\).
+
+The remaining \(u_l\) occurs once in each native row. Eliminate it using one row. The other row now reads \(z^{3\sum_i a_i}=1\), since the exponent sums of the \(u,v\) terms of the two forward rows agree and their cube terms have opposite signs. This is the sole remaining relation, so the order is exact. The prescribed words have bounded length in \(U,V,R\), and hence in \(A,B,C\). Realizing their normal closure as first returns within \(o(k\log k)\) extra cosets, with exponential reading cost, on the factorial family would suffice. [Finite-group transfer](small-finite-groups-sphere-transfer.md)
