@@ -1,5 +1,6 @@
 """Compare eight native first returns with the middle crossing-map presentation."""
 
+from itertools import permutations
 from random import Random
 
 
@@ -154,6 +155,64 @@ def check_packets(rng):
     return checked
 
 
+def regular_table(four):
+    degree = 4 if four else 3
+    elements = list(permutations(range(degree)))
+    if four:
+        elements = [g for g in elements
+                    if sum(g[i] > g[j] for i in range(4)
+                           for j in range(i + 1, 4)) % 2 == 0]
+    reflection = (1, 0, 3, 2) if four else (1, 0, 2)
+    rotation = (1, 2, 0, 3) if four else (1, 2, 0)
+    return [tuple(elements.index(compose(g, x)) for x in elements)
+            for g in (reflection, rotation)]
+
+
+def check_port_graphs(rng):
+    verified = 0
+    for n in range(1, 5):
+        s, c = [], []
+        for i in range(3 * n):
+            u, v = regular_table(i < n)
+            offset = len(s)
+            s.extend(x + offset for x in u)
+            c.extend(x + offset for x in v)
+        d = len(s)
+        ports = list(circuits(c))
+        for _ in range(30):
+            rng.shuffle(ports)
+            h = [-1] * d
+            edge = [-1] * d
+            for i, (p, q) in enumerate(zip(ports[::2], ports[1::2])):
+                shift = rng.randrange(3)
+                for k, x in enumerate(p):
+                    y = q[(shift - k) % 3]
+                    h[x], h[y] = y, x
+                    edge[x] = edge[y] = i
+            t = compose(c, h)
+            j = compose(compose(s, t), inverse(s))
+            connected, _, _ = middle_data(h, j, h, s)
+            if not connected:
+                continue
+            # Read the literal pair of crossing h-edges along w = s c h s h.
+            transition = [0] * d
+            reported = [0] * d
+            for x in range(d):
+                y = s[h[x]]
+                reported[x] = (1 << edge[x]) ^ (1 << edge[y])
+                transition[x] = s[c[h[y]]]
+            rows = []
+            for orbit in circuits(transition):
+                row = 0
+                for x in orbit:
+                    row ^= reported[x]
+                rows.append(row)
+            assert n + 1 - rank(rows) == six_packet_dimension(h, t, s)
+            verified += 1
+    assert verified >= 70
+    return verified
+
+
 def main():
     rng = Random(34951)
     passing = checked = 0
@@ -173,6 +232,8 @@ def main():
                 passing += middle == 0
                 genera.add(genus)
     assert checked > 300 and max(genera) >= 8 and passing > 0
+    port_graphs = check_port_graphs(rng)
+    print(f"{port_graphs} one-word registered port graphs checked")
     packets = check_packets(rng)
     print(f"{packets} three-row regular-packet actions checked")
     print(f"{checked} connected charts, {passing} with zero mod-2 quotient, "
