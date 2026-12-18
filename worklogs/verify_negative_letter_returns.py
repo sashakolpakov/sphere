@@ -16,7 +16,6 @@ from verify_four_site_switches import (
 
 def signed(T, V):
     m = sum(map(len, T))
-    len(T)
     # site x has end 2*x departing, 2*x+1 arriving.
     E = perm(
         [
