@@ -61,6 +61,61 @@ def verify(triples):
     print('Verified', 4 * m, 'darts and', m, 'quadrilateral words.')
 
 
+def verify_caps(partners):
+    k = len(partners)
+    assert sorted(partners) == list(range(k))
+    m = 6 * k
+    size = 4 * m + 4 * k
+    p, q, u, registration = (list(range(size)) for _ in range(4))
+    tau = list(range(m))
+
+    def set_cycle(permutation, sites):
+        for i, j in zip(sites, sites[1:] + sites[:1]):
+            permutation[i] = j
+
+    outer = []
+    for j in range(k):
+        outer.extend(6 * j + a for a in (0, 1, 2, 4, 5, 3))
+    set_cycle(u, outer)
+    for i, j in enumerate(partners):
+        d, b, c = 6 * i, 6 * j + 2, 6 * j + 4
+        set_cycle(tau, [d, b, c])
+        set_cycle(tau, [d + 1, c + 1, b + 1])
+    for i in range(m):
+        set_cycle(p, [i, m + i])
+        set_cycle(p, [2 * m + i, 3 * m + (i ^ 1)])
+        set_cycle(q, [i, 2 * m + i])
+        set_cycle(q, [m + i, 3 * m + (i ^ 1)])
+        set_cycle(u, [m + i, 2 * m + i, 3 * m + i])
+        for role in (1, 2, 3):
+            registration[role * m + i] = role * m + tau[i]
+    minus = compose(registration, compose(q, inverse(registration)))
+    for j in range(k):
+        b, e1, e2, e3 = range(4 * m + 4 * j, 4 * m + 4 * j + 4)
+        start, end = 6 * j + 2, 6 * j + 4
+        assert u[start] == end and u[m + end] == 2 * m + end
+        u[start], u[e2], u[e3], u[e1] = e2, e3, e1, end
+        u[m + end], u[b] = b, 2 * m + end
+        set_cycle(p, [b, e1])
+        set_cycle(p, [e2, e3])
+        set_cycle(minus, [b, e2])
+        set_cycle(minus, [e1, e3])
+    assert compose(p, minus) == compose(minus, p)
+    assert all(len(cycle) == 2 for cycle in cycles(compose(p, minus)))
+    cusps = cycles(u)
+    exterior = next(set(cycle) for cycle in cusps if len(cycle) == 9 * k)
+    for y in (p, minus):
+        assert len(cycles(compose(y, inverse(u)))) - size // 2 + len(cusps) == 2
+    for j in range(k):
+        b = 4 * m + 4 * j
+        square = [b, p[b], minus[p[b]], minus[b]]
+        assert len(set(square) & exterior) == 3
+        assert any(b in cycle and m + 6 * j + 4 in cycle for cycle in cusps)
+    print('Verified', k, 'independent caps on', size, 'darts.')
+
+
 if __name__ == '__main__':
     verify([(0, 1, 2)])
     verify([(0, 4, 1), (3, 2, 5)])
+    verify_caps([0])
+    verify_caps([2, 0, 4, 1, 3])
