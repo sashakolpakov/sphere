@@ -46,3 +46,13 @@ The gaps between consecutive sites of the circle that belong to different compon
 The original circle crosses each site edge once below its bridge ends and avoids the bridges. In each disk face its arcs noncrossingly match the crossing positions on the incident edge sides. These positions and their boundary orders are known even when an edge occurs twice on one face. There are \(\exp(O(d))\) possible matchings over all faces since their total number of ends is \(2d\). Reading the cycles of these arcs and choosing a direction for each circle recovers \(p\), including the assignment of named components to its cycles. The rooted clock fixes every site label, and each of \(u,v\) has at most \(4^d\) globally noncrossing choices. This proves the stated bound.
 
 For linear \(b\), the matching upper factor allows superexponential growth. The remaining first-return words must still decide which of those registrations succeed.
+
+## Consequences for full base clocks
+
+If \(s,p\) are both full, all successful inputs satisfy the hypotheses by the six triangle rank inequalities. Here \(b=m-1\le c(sp)-1\). Therefore the entire sector with \(c(sp)=O(d/\log(d+1))\) is exponential without any condition on the two other rows. If all three equatorial comparisons are full cycles, success forces a single joint orbit. The two globally noncrossing prefix conditions and this orbit condition are then sufficient as well.
+
+There is also a four-family presentation for unrestricted \(p\) when only \(s\) is known to be full. Test first that \(u,v\) are both noncrossing in \(s^{-1}\), as required for finiteness. After collapsing the clock, the charts on \(1,s^{-1},q\) for \(q=u,v\) are simply connected and make all \(q\)-arrows trivial. They have no other nontrivial arrow left. There is now one free generator \(A_i\) for the \(p\)-arrow starting at each site, before the four comparisons involving \(p\) are imposed. Reading the \(p\)-step first, these comparisons give precisely the positive cycle products of the \(A_i\) for
+\[
+                     p,\qquad sp,\qquad u^{-1}p,\qquad v^{-1}p .
+\]
+This holds even when the prefixes of the clock move sites between different \(p\)-cycles.
