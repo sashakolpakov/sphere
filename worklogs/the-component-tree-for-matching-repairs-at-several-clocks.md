@@ -41,3 +41,11 @@ $$
                    k+s-2(k-\ell)-2G_{\rm add}.
 $$
 Indeed one can discard all irrelevant old positions except a marker on an isolated face, and view the nonisolated faces as the vertex cycles and the joins as the edge involution. The claimed identity is the componentwise permutation Euler formula. The target count for $37n+s$ sites and $17n$ cycles in each bank is $k+s-2(g-1)$. The difference is twice the sum of $G_{\rm add}$ and the cycle rank $k-g-\ell+1$ of the connected incidence graph. This proves the equivalence. The criteria apply equally to words with repeated gaps or conjugating segments. With exactly one inserted $z_i$ per pair at the direct gaps, they recover the usual genus-zero rotation test on $L,B$.
+
+## Transport between the two old clock circuits has no directed cycles
+
+For each $L$-class $U$ the cut graph retains two distinguished and distinct faces in its turn component. Denote them by $P_U,D_U$. The primary one is read at $d_{y_i}$ for $i\in U$. The other uses the $b_{x_j}$ for $Bj\in U$. Indeed the latter sites follow their own first-return circuit and never meet a private insertion. The outgoing letter there is $v_{x_j}=z_{Bj}$, whose head class is $[Bj]_L$. Thus the two choices are located in the same old turn component even though their cyclic orders can be registered separately.
+
+Draw an arrow $U\to W$ whenever a join class contains both $P_U$ and $D_W$. In every successful repair this directed graph is acyclic. An arrow gives a path of two edges in the incidence tree, from $U$ through its join class to $W$. The two face incidences of each such step are different, so the path does not immediately reverse. When two arrows are concatenated, the arrival at the common old component uses its $D$ incidence and departure uses its distinct $P$ incidence. Hence a directed cycle would produce a nonbacktracking closed walk in a tree. This also rules out loops.
+
+In particular a simultaneous rewiring cannot protect arbitrary permutations by putting every cut of the primary clock on the same repaired circuit as the secondary cut assigned to it by a permutation of a nonempty collection of old components. Such a permutation would have a directed cycle. Chains of aligned cuts are allowed, and their unpaired ends remain subject to the component-tree and rotation tests.
