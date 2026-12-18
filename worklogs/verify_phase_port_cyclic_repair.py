@@ -127,7 +127,12 @@ def check_local_repair():
         cyclic_reduce(sign * images[i + 1] for i, colour, sign in path) for path in paths
     ]
     assert port_words == [[a, -b, a, a, c], [a, c, -b]]
-    print("Both disjoint port returns and the complete three-generator presentation verified.")
+    saturation_walk = [(1, 2, -1), (22, 2, -1), (1, 1, -1), (17, 0, -1)]
+    assert not crossing_pairs([saturation_walk], corner)
+    assert cyclic_reduce(sign * images[i + 1] for i, colour, sign in saturation_walk) == [
+        -b, a, -b, -c
+    ]
+    print("Both disjoint returns, their full presentation and the saturation word verified.")
 
 
 if __name__ == "__main__":
