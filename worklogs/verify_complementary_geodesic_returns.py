@@ -10,6 +10,44 @@ from verify_pairing_triples_in_the_modular_count import word_class
 from verify_phase_port_cyclic_repair import cyclic_reduce
 
 
+def attach_walks(source, walks, orders):
+    e, r, t, labels = source
+    j = then(r, t)
+    positions = {d: (v, h) for v, face in enumerate(cycles(then(r, e))) for h, d in enumerate(face)}
+    new_e, new_r, new_t, new_labels = [old[:] for old in source]
+    slots, turns = defaultdict(list), defaultdict(list)
+    for tag, row in walks:
+        for previous, following in zip(row[-1:]+row[:-1], row):
+            left, right = j[previous], following
+            v, x = positions[left]
+            w, y = positions[right]
+            assert v == w
+            turns[v].append(sorted(((x,orders[left].index(tag)), (y,orders[right].index(tag)))))
+        start = len(new_e)
+        for d in row:
+            n = len(new_e)
+            for h, corner in enumerate((d,j[d])):
+                slots[corner].append((orders[corner].index(tag),n+h))
+                new_r.append(None)
+                new_labels.append(labels[corner])
+            new_t.extend((n+1,n))
+            new_e.extend((None,None))
+        end = len(new_e)
+        for n in range(start+1,end,2):
+            next_slot = n+1 if n+1 < end else start
+            new_e[n], new_e[next_slot] = next_slot, n
+    for chords in turns.values():
+        for (a,b),(c,d) in combinations(chords,2):
+            assert len({a,b,c,d}) == 4 and (a<c<b) == (a<d<b)
+    for d, copies in slots.items():
+        ordered = [n for index,n in sorted(copies)]
+        assert len({index for index,n in copies}) == len(copies)
+        for a,b in zip([d]+ordered, ordered+[r[d]]):
+            new_r[a] = b
+    check_action((new_e,new_r,new_t,new_labels))
+    return new_e, new_r, new_t, new_labels
+
+
 def four_families(pi, lam):
     k = len(pi)
     inv = {j: i for i, j in enumerate(pi)}
@@ -19,8 +57,6 @@ def four_families(pi, lam):
     e, r, t, labels = source
     j = then(r, t)
     old_j = then(original[1], original[2])
-    faces = cycles(then(r, e))
-    positions = {d: (v, h) for v, o in enumerate(faces) for h, d in enumerate(o)}
     paths, orders = {}, {}
 
     def dart(owner, role, colour):
@@ -69,37 +105,7 @@ def four_families(pi, lam):
             walks.append((tag, row))
             expected.append(word_class(tuple((1 if positive else -1)*(i+1) for i in orbit)))
 
-    new_e, new_r, new_t, new_labels = [old[:] for old in source]
-    slots, turns = defaultdict(list), defaultdict(list)
-    for tag, row in walks:
-        for previous, following in zip(row[-1:]+row[:-1], row):
-            left, right = j[previous], following
-            v, x = positions[left]
-            w, y = positions[right]
-            assert v == w
-            turns[v].append(sorted(((x,orders[left].index(tag)), (y,orders[right].index(tag)))))
-        start = len(new_e)
-        for d in row:
-            n = len(new_e)
-            for h, corner in enumerate((d,j[d])):
-                slots[corner].append((orders[corner].index(tag),n+h))
-                new_r.append(None)
-                new_labels.append(labels[corner])
-            new_t.extend((n+1,n))
-            new_e.extend((None,None))
-        end = len(new_e)
-        for n in range(start+1,end,2):
-            next_slot = n+1 if n+1 < end else start
-            new_e[n], new_e[next_slot] = next_slot, n
-    for chords in turns.values():
-        for (a,b),(c,d) in combinations(chords,2):
-            assert len({a,b,c,d}) == 4 and (a<c<b) == (a<d<b)
-    for d, copies in slots.items():
-        ordered = [n for index,n in sorted(copies)]
-        assert len({index for index,n in copies}) == len(copies)
-        for a,b in zip([d]+ordered, ordered+[r[d]]):
-            new_r[a] = b
-    check_action((new_e,new_r,new_t,new_labels))
+    new_e, new_r, new_t, new_labels = attach_walks(source, walks, orders)
     assert len(new_e) <= 230*k and then(new_t,new_e)[:len(e)] == then(t,e)
     if len(cycles(lam))+len(cycles([(z+1) % k for z in lam])) == k+1:
         images, rest = eliminate_short_rows(max(labels), [[labels[d] for d in o] for o in cycles(then(t,e))])
