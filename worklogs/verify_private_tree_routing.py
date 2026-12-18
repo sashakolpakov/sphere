@@ -5,8 +5,47 @@ from random import Random
 
 from verify_fixed_paired_prefix_transfer import fixed_prefixes, from_cycles
 from verify_quartet_tree_path_equations import random_tree
+from verify_permutation_cycle_splits import planar
 from verify_tree_shore_positive_cycles import compose, cycles
 from verify_two_packet_clock_trees import orbit_names
+
+
+def double_tree(q, r, t0):
+    if not planar(q, r):
+        return
+    owner = orbit_names(q)
+    grouped = defaultdict(list)
+    for v, vertex in enumerate(cycles(q)):
+        for d in vertex:
+            colour = int(d % 4 in (0, 3))
+            key = (colour, v, owner[r[d]])
+            grouped[key].append(d)
+    by_dart = {d: key for key, slot in grouped.items() for d in slot}
+    seen = set()
+    count = 0
+    for seed in range(len(q)):
+        if t0[seed] == seed or seed in seen:
+            continue
+        source = [seed]
+        count += 1
+        while source:
+            d = source.pop()
+            if d in seen:
+                continue
+            key = by_dart[d]
+            block = grouped[key]
+            opposite = grouped[by_dart[r[d]]]
+            if key[1] != key[2]:
+                si = block.index(d)
+                di = opposite.index(r[d])
+                for k in range(len(block)):
+                    assert r[block[(si+k) % len(block)]] == opposite[(di-k) % len(opposite)]
+            for a in block:
+                assert r[t0[a]] == 4*(r[a]//4) + (3 if r[a]%4 == 0 else 0)
+                seen.add(a)
+            source.extend(t0[a] for a in block if t0[a] not in seen)
+    private_classes = sum(key[0] == 0 for key in grouped)
+    assert count == 1 + private_classes - len(cycles(q))
 
 
 def check(contour, seeded):
@@ -15,6 +54,7 @@ def check(contour, seeded):
     r, _ = fixed_prefixes(n)
     t0 = from_cycles([[4*i+1, 4*i+2] for i in range(n)], 4*n)
     q = compose(t0, f)
+    double_tree(q, r, t0)
     owner = orbit_names(q)
     graph = defaultdict(list)
     for d in range(4*n):
