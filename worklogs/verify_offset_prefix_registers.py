@@ -87,6 +87,27 @@ def check_native(p, k, width):
     second = matching(2*m, second_pairs)
     left = (tau, h, second, compose(second, compose(h, tau)))
     right = (nu, h, nu, compose(nu, compose(h, nu)))
+    if width == 2:
+        rotation = compose(nu, second)
+        edge = compose(h, compose(nu, compose(tau, h)))
+        shift = tuple((j+1) % n for j in range(n))
+        u = compose(shift, compose(p, shift))
+        e = list(compose(inverse(u), compose(p, u)))
+        c = inverse(u)[0]
+        if c != n-1:
+            a, b = e[n-1], e[c]
+            assert a != c
+            e[n-1], e[c], e[a], e[b] = c, n-1, b, a
+        for offset, perm, pair in ((0, compose(p, inverse(k)), p),
+                                   (1, compose(p, k), e)):
+            for j in range(n):
+                root = m+2*j+offset
+                assert rotation[root] == m+2*perm[j]+offset
+                site = edge[root]
+                while site < m:
+                    assert rotation[rotation[site]] == site
+                    site = edge[rotation[site]]
+                assert site == m+2*pair[j]+offset
     names = oriented_packet_letters(p)
     labels = [names[j//width] if j % 2 else 0 for j in range(m)]
     labels += [0 if j % 2 else names[j//width] for j in range(m)]

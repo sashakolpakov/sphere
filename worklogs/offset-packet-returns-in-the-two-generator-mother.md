@@ -55,3 +55,20 @@ These identify all letters successively, and the singleton kills their common va
 ## Reading the registration
 
 The dense coset action is connected by marginal transitivity and the three-bank triangles. Phase increases by one under \(P\) and is constant under \(Q\). Bank increases by one modulo three under \(Q\) and is constant under \(P\). Both functions are fixed by their values at one coset, giving at most twelve phase/bank readings. At phase zero, \(Q\) identifies the three address sets. The four \(P\) steps then read the four rows in those coordinates, hence their increments. The path of \(H,T_1\) admits at most two choices of starting endpoint. Its sequential numbering reads \(J\) from \(N\) and hence \(p\) at the given width. The [fixed transfer](origami-sphere-lifts-on-one-four-cube-base.md) costs 24 tetrahedra per dense sheet with at most 576 inverse readings. This proves the inventory stated above. The [verifier](verify_offset_prefix_registers.py) compares the actual signed transition words after interior substitution and the dense and shortened native binary ranks. It also checks the explicit halfturn words.
+
+## Two compulsory plane maps on the packet addresses
+
+Passing requires componentwise planarity in two explicit packet maps. Write \(U=SpS\), \(m_0=U^{-1}pU\), and \(c=U^{-1}1\). If \(c=k\) put \(m_1=m_0\). Otherwise switch the pairs \((k,m_0 k),(c,m_0 c)\) to \((k,c),(m_0 k,m_0 c)\), defining \(m_1\). The necessary maps, specified by (vertex rotation, edge involution), are
+\[
+               (pK^{-1},p),\qquad (pK,m_1).
+\]
+In particular, for every orbit of \(\langle K,p\rangle\) the graph with vertex cycles of \(K\), paired edges \(p\), and their given rotations must be planar. Its three cycle counts are the same as for the first map.
+
+The [conjugate-cycle planarity criterion](reading-conjugate-cycle-matchings-in-the-pure-mother.md) applies to the rotations of the \(P\)-columns and the transported columns under \(Q\). Each component is planar. Between the middle and right banks this is the bipartite map with the two banks as vertex sets. Its edges are the matching occurrences, ordered by time on the middle bank and reverse time on the right bank. Its four successive matchings are \(1,A,A,B\), where \(A=NT_1\) and \(B=NHN T_2 H T_1\). Delete the consecutive duplicate by collapsing its digons. For a three-matching map with \(1,A,B\) the faces are the cycles of \(A,B,A^{-1}B\), so with \(A\) a fixed-point-free involution the rotation map with vertices \(A^{-1}B\) and edge pairs \(A\) has the same orbits and Euler characteristics. Conjugating by \(HT_1\) gives rotation \(NT_2\) and edge pairs \(HNT_1H\).
+
+The exact filled quotient already proved is independent of even width, so it suffices to use width two. Write \(u_j,v_j\) for the two \(\ell\)-sites in packet \(j\); the two \(r\)-sites are \(B_j,E_j\). The rotation at the \(B\)-ports is \(pK^{-1}\), at the \(E\)-ports it is \(pK\), and both inner sets \(u,v\) have transpositions indexed by \(p\). First use the temporary circular version of \(H\). Subdivided edges of the two outer maps then read
+\[
+ B_j\;--\;v_{pj}\;--\;v_j\;--\;B_{pj},\qquad
+ E_j\;--\;u_{Uj}\;--\;u_{pUj}\;--\;E_{m_0j}.
+\]
+The middle step in either path takes the other dart of a bivalent vertex. Removing the temporary end pair conjugates the edge pairing by \((u_1,E_k)\). This leaves every \(B\)-arm untouched. If \(Uk=1\) it also leaves the \(E\)-arms unchanged. In the other case the two edges \((E_k,u_{Uk}),(u_1,E_c)\) become \((E_k,E_c),(u_1,u_{Uk})\). The old effective pairs are different because \(c=m_0 k\) would give \(Uk=p1\), whereas \(Uk=Sp1\). Suppressing bivalent vertices now gives exactly the stated two maps.
