@@ -41,3 +41,27 @@ $$
 Indeed $3a(F)\le c(F^3)$ and $c(Q^3)\le c(Z)+e$. A passing input has zero such characters. Once $Z$ is specified, $P$ commutes with it, so the images of one representative per $Z$-cycle determine $P$. This proves both bounds.
 
 When $U=V=T^{-1}$, the exposure condition requires $(k-1)P=0$, so $Q$ fixes $k-1$. The common cube $P^3=Q^3$ commutes with $T$ and fixes this site. Hence both cubes are the identity. The triple-sum argument then gives nullity at least $k-a(P)-a(Q)-1$. For $k=3$ the fixed site of $Q$ gives $a(Q)=0$. For $k=2$ both permutations are trivial, contradicting fullness of $T$. For $k>3$ the lower bound is at least $k-2\lfloor k/3\rfloor-1>0$. Consequently both full coefficients cannot give a pass at any $k>1$.
+
+## One full coefficient precludes long cyclic fibre lifts
+
+Fix just $V=T^{-1}$, allowing arbitrarily many cycles of $U$. Then $P=QT$ and $U=P^2Q^{-2}$ by the numerical equation. The exposed condition is $oQ=o$, where $o=k-1$. The native rows away from the omitted one have the short form
+$$
+                  z_i z_{(iQ)T}=z_{iU}z_{iUQ}.                          \tag{4}
+$$
+Indeed the comparison above with $B_0$ is now exact before any cube-orbit restriction: the two ordered words ending at $j$ are $z_{jQ^{-2}}z_{jQ^{-1}}$ and $z_{jP^{-2}}z_{jP^{-1}}$. Set $i=jP^{-2}$, with $j\ne o$.
+
+Suppose this action descends to a base of degree $b$ and degree-$m$ fibres, and that the transports on the fibres all act by translations on $\mathbb Z/m$. In the numerical coordinates the base successor advances the copy once at its wrap. Suppose the full coefficient upstairs is still the inverse full successor. Then $m\le3$, already from the noncrossing condition on the other coefficient.
+
+For details, write $\sigma(F)$ for the sum modulo $m$ of a lifted permutation's translation amounts at its $b$ source sites. This sum is additive under composition since the base action permutes the sites. Write hats for lifts. Thus
+$$
+                      \sigma(\widehat T)=1,\qquad
+                      \sigma(\widehat U)=2,\qquad
+                      \sigma(\widehat U\widehat T)=3
+$$
+by $P=QT$ and $U=P^2Q^{-2}$. Over each cycle $E$ of a base permutation $F$, a full circuit has some translation amount $s_E$. Its contribution to the defect $m c(F)-c(\widehat F)$ is the transposition length $m-\gcd(m,s_E)$ of that translation. The sum of these lengths is at least $m-\gcd(m,\sigma(\widehat F))$ by the triangle inequality.
+
+Noncrossing upstairs gives $c(\widehat U)+c(\widehat U\widehat T)=bm+1$. Downstairs $c(U)+c(UT)\le b+1$ by the full base cycle, while each base cycle has at most $m$ lifts. These two inequalities force equality downstairs. Hence the two defects sum to exactly $m-1$. The resulting inequality
+$$
+                   m+1\le\gcd(m,2)+\gcd(m,3)
+$$
+allows only $m=1,2,3$. This holds equally on a cyclic intermediate fibre quotient carrying the induced full wrap: noncrossing descends by the same cycle-count argument. The assertion concerns cyclic transports, not general imprimitive actions.
