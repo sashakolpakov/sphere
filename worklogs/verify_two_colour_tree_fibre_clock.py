@@ -9,7 +9,7 @@ from verify_folded_comparison_returns import cyclic, cycles, inverse, product, r
 WALK = (1, 0, 2, 1, 0, 3)
 
 
-def circuit_visits(maps):
+def circuit_visits(maps, walk=WALK):
     b = len(maps[0])
     backwards = tuple(map(inverse, maps))
     owner = {}
@@ -20,31 +20,31 @@ def circuit_visits(maps):
         site, phase = root, 0
         while (phase, site) not in owner:
             owner[phase, site] = nc
-            colour = WALK[phase]
+            colour = walk[phase]
             site = (backwards if phase % 2 else maps)[colour][site]
-            phase = (phase + 1) % 6
+            phase = (phase + 1) % len(walk)
         assert (phase, site) == (0, root)
         nc += 1
-    assert len(owner) == 6 * b
+    assert len(owner) == len(walk) * b
     return nc, owner
 
 
-def patch_bits(phases, selected):
+def patch_bits(phases, selected, walk=WALK):
     for bits in cartesian_product(range(2), repeat=4):
-        if {r for r in phases if bits[WALK[r - 1]] != bits[WALK[r]]} == selected:
+        if {r for r in phases if bits[walk[r - 1]] != bits[walk[r]]} == selected:
             return bits
     raise AssertionError("turn incidence did not permit these switches")
 
 
-def make_patches(maps):
-    n, owner = circuit_visits(maps)
+def make_patches(maps, walk=WALK):
+    n, owner = circuit_visits(maps, walk)
     root = {0}
     patches = {}
     while len(root) < n:
         old_size = len(root)
         for site in range(len(maps[0])):
             for shore in range(2):
-                phases = range(shore, 6, 2)
+                phases = range(shore, len(walk), 2)
                 old = [r for r in phases if owner[r, site] in root]
                 if not old:
                     continue
@@ -55,7 +55,7 @@ def make_patches(maps):
                         selected.add(r)
                 if len(selected) > 1:
                     assert (shore, site) not in patches
-                    patches[shore, site] = patch_bits(phases, selected)
+                    patches[shore, site] = patch_bits(phases, selected, walk)
         if len(root) == old_size:
             return None  # disconnected input
     return patches
