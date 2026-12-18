@@ -29,3 +29,9 @@ For the moving \(A\)-shore the remaining main corridor contributes the same valu
                  Z_i+\left\lfloor\frac{s+\phi_i}{3}\right\rfloor A_i,
 \]
 taking \(\phi_i\in\{0,1,2\}\). Indeed \(t_{A_{i,s+1}}-t_{A_{i,s}}\) is \(A_i\) times the sum of the indicators \(s=2\) and \(s+\phi_i\equiv2\pmod3\). The endpoint of the moving step is \((TPi,s+\phi_i\bmod3)\). In particular, any orbit of \(TP\) with phases identically zero contributes three identical rows. It prevents triviality: the remaining square binary system then has dependent rows and hence a nonzero character.
+
+More precisely, on any balanced orbit of \(Y=TP\), the running phase sums must visit all three residues modulo 3 for the binary matrix to have full rank. To see this, let \(p_t\) be the cumulative phase up to site \(t\) of that orbit, so its successive values give a closed walk on \(\mathbf Z/3\). Put \(\xi_s=1\) when \(s=1\) and zero otherwise. Modulo 2 the carry from slot \(s+p_t\) is
+\[
+              \xi_{s+p_t}+\xi_{s+p_{t+1}}+(\phi_t\bmod2).
+\]
+The three individual rows have a common site-height part. Their sum gives that common part after adding the last phase term into its site height. Adding the common row to each individual row leaves just the incidence sums at the three vertices of the phase walk, with edge weights \(A_t\). These rows have rank at most the number of visited vertices minus one. If fewer than three states occur, the three moving returns are dependent. This criterion uses all three slot weights, beyond the constant root-flow variables.
