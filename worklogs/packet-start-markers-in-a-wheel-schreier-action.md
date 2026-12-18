@@ -14,8 +14,8 @@ There is a [square action of the mother group](two-planar-schreier-pairs-with-on
       x_u &= x_{tu}.
    \end{aligned}
    $$
-   If the two tests pass and the group is trivial, the sphere transfer applies. For fixed $t,J,j_0,\eta$ and numerical cut, $L$ different passing orders give
-   $S_{1728d}\ge L/(2304d)$ at $d=2(1+2n+|J|)$. The black pair is fixed and connected, and the white registration recovers $P$ from its order of the $A_i$.
+   If the two tests pass and the group is trivial, the sphere transfer applies. For fixed $t,J,j_0,\eta$ and numerical cut, $L$ different passing orders give, by the [four-tetrahedron transfer](four-tetrahedra-per-square-schreier-site.md),
+   $S_{4d}\ge L/(96d)$ at $d=2(1+2n+|J|)$. The black pair is fixed and connected, and the white registration recovers $P$ from its order of the $A_i$.
 
 ## Constructing the actions
 
