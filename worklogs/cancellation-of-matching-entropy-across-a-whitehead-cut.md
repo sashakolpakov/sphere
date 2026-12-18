@@ -98,3 +98,42 @@ between two such branches after their internal pairs are given. At
 a later split inside a branch, some exposed germs may still match
 outside the branch. Bounding these partial assignments across
 several cuts requires additional information.
+
+## Simultaneous matches between several banks
+
+Partition the germs into any number of banks, and now let \(t\)
+count all Whitehead edges between different banks. Prescribe the
+internal pairs at each bank, the port permutations and, at each
+exposed germ, the name of the bank containing its mate. Let \(m\)
+be the total number of inter-bank pairs. Suppose that at most \(r\)
+triangles avoiding cut corners traverse three distinct banks. The
+number of possible inter-bank matchings is at most
+\[
+ \left(\sum_{j=0}^{\min(6m,6(t+r))}\binom{6m}{j}\right)
+                         \max(1,m)^{\min(m,B+t+r)}.                 \tag{2}
+\]
+This includes \(r=0\) whenever the graph of allowed bank pairs is
+triangle-free. If each exposed germ is allowed to choose one of at
+most \(\Delta\) specified destination banks, the count increases by
+at most \(\Delta^{2m}\).
+
+Declare the triangles traversing three distinct banks exceptional as
+well as those containing cut corners. A remaining triangle projects
+to a closed walk on bank names of length at most three, after
+discarding its internal generators. The only nonempty possibility
+is a step across one bank pair followed by the return across the
+same pair. Orient generators separately for each unordered pair of
+banks, consistently between them. All good relators again identify
+two cooriented generators or give no constraint. Their identification
+graphs are disjoint across the different bank pairs, with *total*
+number of components at most \(B+t+r\) by the same quotient argument.
+
+There are \(6m\) port incidences at the exposed germs, and at most
+\(6(t+r)\) are used by exceptional triangles. Mark them once and
+trace all remaining paths entirely in their respective banks, using
+the specified internal pairs. For each pair of banks the
+corresponding source and target germ sets are known from the
+destination names. The port propagation on their traced graphs is
+exactly the earlier reconstruction. A single seed per component,
+at most \(m\) choices per seed, establishes (2). The exponent counts
+all components across the whole assembly.
