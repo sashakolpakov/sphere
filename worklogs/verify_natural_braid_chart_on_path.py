@@ -1,7 +1,6 @@
 """Compare actual three-layer chords with the closed-rail word in p and q."""
 
 from itertools import permutations
-from math import gcd
 from random import Random
 
 from verify_two_rail_involution_path import after, cycles, inverse, product, reflection
@@ -61,5 +60,5 @@ if __name__ == '__main__':
         killed = {a for a in range(3 * m) if a != omitted and q[a] == a}
         # Native singleton q rows and one p-triple row per packet suffice.
         assert all(len(set(row).difference(killed)) <= 1 for row in cycles(p))
-        assert check(p, 0) >= m - gcd(m, 2) - 1
+        assert check(p, 0) == m - 1
     print(f'{samples} exhaustively checked origins, {admitted} planar comparisons; packet stock verified through 87 sheets per rail.')
