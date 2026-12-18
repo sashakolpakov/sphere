@@ -46,3 +46,13 @@ If the count at \(v\) overflowed, replace its true value \(N\) by \(B_v+1\) and 
 Across successive segments, glue the known ordered light ports and trace the specified strand. It connects the two candidate darts precisely when their pairing occurs in the encoded \(p\). A strand exiting this prescribed route cannot return to the target along another route because all strands take simple forest paths. This supplies the path queries used in the forced-mate decoder. Every cost is linear in the original number of sites, proving the bound.
 
 The [checkpoint regression](verify_neutral_forest_path_checkpoints.py) compares every contiguous segment of test paths against the exact finite strand matching. It includes overflowing counts, nonempty connections retained across a clipped segment, and endpoints at both ends of a heavy path. The [marked-polygon decoder](verify_decoded_parallel_switches.py) independently exercises the forced recovery step with deferred dependencies.
+
+## Several arbitrary fixed rotations
+
+Let \(\alpha_1,\ldots,\alpha_s\) be fixed permutations on the named sites; they need not be involutions. Use the same unknown partial matching \(p\) in every graph \((\alpha_i,p)\), and assume each graph is planar with its specified rotation. Consider matchings for which there exists an ordering of the transpositions having at most \(j\) steps that join previously different components **in every graph simultaneously**. Their named inventory is at most
+\[
+                           \exp(O(sn))\,j! \qquad(s\ge1).
+\]
+In particular a neutral batch for two arbitrary fixed terminal rotations has exponential inventory. The order itself need not be recorded.
+
+For a witnessing order take in each graph the spanning forest of all steps which joined distinct components there. Mark its forest ends and encode the path queries independently for each of the \(s\) plane graphs. Additionally mark and pair the ends of the at most \(j\) exceptional steps in \(\exp(O(n))j!\) ways. Begin with these pairs known, and submit every available query in each graph. For the first unresolved transposition in the witness order, choose a graph where it failed to join components. Its endpoints were already connected by earlier joining steps in that forest. All these steps are known, so its two darts have a positive query in that graph. Every positive query recovers a true \(p\)-pair and the process continues. Actual loops can be pre-registered as before. The bound follows without a polygon or involution hypothesis on any \(\alpha_i\).
