@@ -182,3 +182,39 @@ of pairs.
 The [clock-merger check](verify_disconnected_anchor_clock_mergers.py)
 also verifies the split words with four independent component potentials
 in the disconnected-anchor construction.
+
+### The fixed pair is a modular coset action
+
+Choose the rank-zero matching of the periodic anchor to identify its
+two shores. Its remaining rows \(u_N,v_N\) give a transitive action
+of \(C_3*C_2\). In the forward clock order their cycles are, respectively,
+a noncrossing partition into triples and a noncrossing perfect matching.
+More precisely their cycle types, including the mixed return, are
+\[
+     u_N:3^{d_N/3},\qquad v_N:2^{d_N/2},\qquad
+     u_Nv_N:3^2 4^2 5^2 6^{72N-3}.
+\]
+To see this in permutation coordinates, set \(L=72N\). The oriented
+triples of the periodic table are \((0,2,1),(L,L+1,L+2)\), and
+\((j,j+1,j+3),(j,j+3,j+2)\) for \(0\le j<L\).
+Take each triple up to cyclic shift. Each directed pair
+\((a,b)\) occurs in one triple \((a,b,c)\). Before relabelling by
+the clock, the two permutations send \((a,b)\) to \((c,a)\) and
+\((b,a)\) respectively. These are the rank-one then rank-zero and
+the rank-two then rank-zero exchanges on an oriented flag. The mixed
+move runs around the neighbours of one vertex. These are precisely
+the indices at distance one, two or three in \([0,L+2]\), giving the
+displayed cycle type. The [permutation generator](periodic_full_clock_permutations.py)
+constructs both arrays from \(N\) and checks their types and prefix
+identities directly.
+
+There is a common positive subfamily on every one of these actions.
+For any \(p\preceq s^{-1}\) make a bipartite graph with one vertex
+per cycle of \(p\) or \(ps\), and one edge for each sheet between its
+two cycles. It is connected because \(p,ps\) generate a group
+containing \(s\). It has \(d\) edges and
+\(c(p)+c(ps)=d+1\) vertices, so it is a tree. The cycle word at a leaf
+kills its sole edge letter. Prune leaves to kill every letter using
+just the first two families. This gives at least \(\mathrm{Cat}_{d_N}\)
+numbered successful \(p\)'s for the prescribed pair. The two further
+comparisons can contribute outside that transposition interval.
