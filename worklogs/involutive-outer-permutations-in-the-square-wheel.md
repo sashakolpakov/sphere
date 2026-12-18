@@ -34,3 +34,25 @@ $$
 These assignments obey (1), including the cut. The equality for the middle row follows because $tPi$ and $tPti$ are $u$-mates, so their two factors cancel. At a $t$-moved site $i$, the classes of $Pi,i$ coincide, as do those of $Pti,ti$. At a fixed site both sides vanish identically in additive notation, or are the identity in the free group. At the cut the assignment is $1$ by the extra identification.
 
 Consequently any finite filled group forces $i$ and $ti$ to lie in the same $E$-class on every sheet. More quantitatively, make the graph of $t$-pairs on these classes and let it have $v$ vertices and $c$ components. Abelianization of the assignments supplies a rank $v-c$ quotient. This condition is computable from the planar matching $u$, the support of $t$, and the one cut pair, before choosing the remaining pairings. It explains why a local amendment whose printed chords stay within the same independent batches cannot freely connect the residual generators.
+
+## All repeated type patterns carrying one unknown involution
+
+The preceding construction admits a uniform bound even if independent new types are inserted. Let $P$ enumerate $m$ blocks of $r$ ordered sites, advancing the block number only from last to first type. On types prescribe an involution $\tau$. A paired type $v$ is matched to $\tau v$ by the index permutation $\sigma^{e_v}$, where $e_v=e_{\tau v}\in\{0,1\}$ and $\sigma$ is any unknown involution of the block numbers. A fixed type is fixed on all its sites and has $e_v=0$. Allow a cut at any site satisfying the linear reversal test.
+
+**Proposition.** For a fixed pattern, the number of $\sigma$ that both give planar charts and have trivial square group is at most $C^{rm}$, with an absolute $C$. If all exponents are zero, count distinct registrations, since the parameter then has no effect.
+
+For each paired type $v$ other than a pair involving the last type, the $u$-edges induced from its $t$-edges match the types $\tau(v+1)$ and $\tau(\tau v+1)$. Their index maps differ by $\sigma^{e_{v+1}+e_v+e_{\tau v+1}}$. An odd exponent recovers $\sigma$ from this part of the known matching $u$. There are at most $4^{rm}$ possibilities for $u$ by noncrossing in $P$.
+
+If the last type $v$ is paired, its two printed endpoint indices are
+$$
+             \sigma^{e_1}(i+1),\qquad \sigma^{e_v+e_{\tau v+1}}(i),
+$$
+taking exponents modulo two and block indices modulo $m$. If the parities differ, the output again determines $\sigma$. If both parities equal one, it gives the conjugate by $\sigma$ of the full shift on $m$ blocks. Prescribing that conjugate leaves at most $m$ choices since the full shift has cyclic centralizer. The two endpoint types in each comparison are distinct, so the matching gives a directed bijection between the specified types.
+
+It remains to treat patterns with all ordinary exponents even and with both terminal parities zero, or with last type fixed. For each nontrivial $\sigma$-orbit $D$, consider the assignment
+$$
+                 a_{(v,i)}= e_v\,\mathbf 1_{i\in D}\quad\text{in }\mathbb F_2.
+$$
+At each pair the two assignments agree as required; at a fixed site both vanish. In an ordinary middle row of (1) every index remains in the same $\sigma$-orbit, and the three exponents sum to zero. In a row crossing the end of the block the shifted first site has $e_1=0$, and the other two exponents agree. If $v$ is fixed its row is automatic. The corresponding cut presentation admits this assignment with $b=a_j$ unless $a_j$ would be nonzero on the cut. Thus at most one orbit assignment is affected by the cut.
+
+If at least one type has exponent one, the surviving assignments are nonzero and linearly independent on different orbits. Thus a trivial square group allows at most one transposition of $\sigma$, leaving at most $1+\binom m2$ choices. More generally $s$ such transpositions force a quotient of the abelianization of order at least $2^{s-1}$.
