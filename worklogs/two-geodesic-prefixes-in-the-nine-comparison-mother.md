@@ -56,3 +56,23 @@ There is also a four-family presentation for unrestricted \(p\) when only \(s\) 
                      p,\qquad sp,\qquad u^{-1}p,\qquad v^{-1}p .
 \]
 This holds even when the prefixes of the clock move sites between different \(p\)-cycles.
+
+## Entropy of full-clock completions of one fixed sphere table
+
+Fix a single connected four-row sphere table \(1,p,u,v\). Suppose a successful full clock \(s\) is added, giving the nine comparisons with the \(u,v\) pair omitted. Let \(m\) count the joint orbits of \(u,v\), and let \(r\) restrict the cyclic order of \(s\) to each of these orbits. Set
+\[
+              h=\tfrac12\bigl(|sr^{-1}|-m+1\bigr),
+              \qquad |a|=d-c(a).
+\]
+This is a nonnegative integer by the cycle count, parity and the triangle inequality. The number of such clocks with given \(h\), on the sites of the fixed table, is at most \(C^d(8h-1)!!\). Thus a stock of old tables of exponential size can gain superexponential entropy from their clock completions only with \(h\log(h+1)/d\) unbounded. In particular the successive clock concatenations that use exactly \(m-1\) joins of clock components give only exponentially many endpoints per old sphere table.
+
+To see this, every component of \(\langle u,v\rangle\) is a connected planar two-partition map relative to the reverse clock. The disk-face matching construction above with a single connected component gives at most \(C^d\) possible \(r\) in total. The original sphere table's three-colour anchor on \(1,u,v\) is planar on each component. After contracting these simply connected components, the original three \(p\)-comparison families give a connected groupoid with trivial vertex groups. Identifying its \(m\) objects gives a free group on potentials \(W_C\), one per component with one set to one. Every \(p\)-arrow now has weight \(W_{C(i)}^{-1}W_{C(p i)}\). This identified group has precisely the three positive \(p,u^{-1}p,v^{-1}p\) families on its site arrows, since the deleted anchor comparisons all have unit weight after contraction. The additional \(sp\) rows must eliminate rational rank \(m-1\).
+
+Initially the \(rp\) rows are all empty after reduction in the \(W_C\) since \(r\) preserves each \(C\). Join \(r\) to \(s\) by \(t=m-1+2h\) transpositions on the left. At each step the corresponding permutation of the \(p\)-clock rows is left-multiplied by the same transposition. In a split the old row's exponent vector is the sum of the two new ones and rank rises by at most one. In a join the two rows are replaced by their sum and rank cannot increase. Therefore at least \(m-1\) steps split and at most \(2h\) steps join. For a path of minimal length \(t\), the actual number of joins is the endpoint invariant
+\[
+ j=\tfrac12\bigl(|Q|+|Q^{-1}P|-|P|\bigr),
+ \qquad Q=sp,\quad P=rp .
+\]
+In particular at \(h=0\), every step splits and the possible \(Q\)'s lie in the noncrossing interval below \(P\).
+
+For completeness, the inventory at defect \(j\) from a fixed \(P\) is at most \(C_1^d(4j-1)!!\). Use the bipartite map with black and white rotations \(Q,Q^{-1}P\); its face permutation is \(P\) up to traversal convention. If there are \(o\) components of total genus \(G\), Euler characteristic gives \(j=G+a\) with \(a=c(P)-o\). List rooted component maps in increasing order of their minimum face labels, labelling the cycles of \(P\) by their smallest site. The [tree and dual-tree code](two-clock-face-relations-on-the-sextuple-schedule.md#further-return-families-of-bounded-homology-rank) uses \(C_2^d (4G-1)!!\) choices across all components, including the ordered composition of their sizes. Mark the minimum-labelled face in each component, record the subset of those minimum labels, and assign the remaining \(a\) labels to the remaining faces at cost \(a!\). Matching a fixed face cycle to its sites costs at most its length in cyclic origins, whose product is at most \(2^d\). A uniform choice of traversal convention, or a bit per component, fixes its orientation. Face traversal now labels every site and determines \(Q\). The product of the two factorial costs is at most \((4j-1)!!\), by matching on disjoint sets and using \(a!\le(2a-1)!!\). Summing the admissible choices \(j\le2h\) fits the asserted bound.
