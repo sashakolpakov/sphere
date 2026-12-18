@@ -67,3 +67,23 @@ Let \(U_d\) count the passing conjugacy classes of \(s\) modulo this centralizer
 The second estimate uses at most 24 lifts to the fixed coherent chart and the [one-tetrahedron mother estimate](a-universal-two-word-return-test-in-the-one-tetrahedron-sphere.md#the-reduction-and-its-inverse) at \(24d\). Both the unbounded lower-rate and exponential upper-rate questions therefore reduce to the single free permutation and these rigid six-site packets. The free permutation may send sites in one packet to several packets.
 
 [The regression](verify_two_stem_rotation_transfers.py) compares the two presentations independently over \(\mathbf F_2\): it reads the eight word lifts in the five-generator Schreier graph and separately reads the middle facial and monochromatic cycles in the rotation graph. The group identity and the arbitrary-input construction above use the integral word presentations.
+
+## Exact recovery and two finite orbit types
+
+For the canonical diagram above, the inverse multiplicity in the first inequality is actually one. Each original face of the rotation map is a hexagon: at a parameter-tetrahedron corner, the three incident parameter edges and three incident parameter faces alternate around its link. The six edge-face incidences give the six boundary corners of one region. This argument counts parameter incidences even if several names of corners, edges or faces agree after gluing. There are four such regions for each tetrahedron. Equivalently these are the six sectors surrounding a chosen old-vertex to tetrahedron-centre interval in the flag subdivision.
+
+In the parallel expansion, the old faces retain their length. The other faces are squares, one per old crossing and one per old edge. At every expanded crossing the unique incident hexagon lies diagonally opposite the square inside its old crossing block. Thus the actual old crossing squares and all their internal darts are recovered without any marks. Replace each such square by one crossing, following the two parallel edge strips on each side as one old edge. This recovers the entire oriented, side-named old rotation map. Its tetrahedral dual is the input.
+
+Moreover the faces have a checkerboard colouring with every edge strip on one side and every old face and crossing square on the other. This can be seen inside each expanded block, where the two faces adjacent to the hexagon are edge strips. It is also the colouring by the two middle first-return rows: each side of an edge has a distinct initial direction along that edge, and the two first-return families use opposite directions on every edge of each colour. The two colourings agree up to exchange by connectivity. Swapping the two parts of the vertex bipartition exchanges the row that starts along a new edge on the left with the row that starts along it on the right. We may therefore assign the part names so that \(s\) reads the edge strips. The other row reads \(sc\) with \(c=th\). These permutations advance two edges per step. Consequently \(s\) has \(12N\) transpositions, and \(sc\) has \(6N\) transpositions and \(4N\) three-cycles.
+
+There is an exact local group description. On any orbit of \(\langle s,c\rangle\) of size \(D\), the two permutations are fixed-point-free with respective uniform cycle lengths 2 and 3. Their connected bipartite rotation map has Euler characteristic
+\[
+ c(sc)-D/6\ge D/6,
+\]
+where \(c(sc)\) in this formula counts cycles on the orbit. Indeed \(sc\) has no cycle longer than three. Euler characteristic is even and at most two. Thus \(D=6\) or \(12\). At size six there are three \(sc\)-cycles, all transpositions. At size twelve there are four \(sc\)-cycles, all of length three. The first generated permutation group is a transitive quotient of \(\langle s,c\mid s^2=c^3=(sc)^2=1\rangle=S_3\) on six sites, hence regular. The second is a transitive quotient of \(\langle s,c\mid s^2=c^3=(sc)^3=1\rangle=A_4\) on twelve sites and is also regular. The cycle counts above give exactly \(2N\) six-site components and \(N\) twelve-site components.
+
+Let \(V_N\) count the passing conjugacy classes subject to these additional two orbit-type counts at \(d=24N\). Then
+\[
+                    S_N\ \le\ V_N\ \le\ U_{24N}.
+\]
+The first inequality now uses the mark-free decoder. In particular one may fix the whole table \((s,c)\) on these finite components in advance. The sole remaining choice is \(h\): it pairs distinct three-cycles of \(c\), with one of three order-reversing registrations per pair. Set \(t=ch\). The pairing and the reversal are precisely what makes \(h,t\) generate regular six-site components on the other side. Permutations preserving the fixed \((s,c)\) table supply the remaining finite-table relabellings.
