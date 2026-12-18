@@ -63,7 +63,7 @@ For example, passage through \(A\) changes the phase by \(h\mapsto2h\) and inser
 
 Write \(x_{i,h}\) for the label on \(A\) at \((i,h)\). In the [two-equation reduction](the-exact-quotient-by-the-first-copy-transport.md), the phase \(h\) row on these sites has left side
 \[
-         x_{iw_h,p}\,x_{iw_hw_p,,2p+1},\qquad p=2h+1 .
+         x_{iw_h,p}\,x_{iw_hw_p,2p+1},\qquad p=2h+1 .
 \]
 When \(q=J_i^{-1}(h)\ne0\), the right side is \(x_{iw_q,2q}\,x_{iw_qw_{2q},4q}\). Indeed the two left factors are the next two \(Y\)-arrows. On auxiliary sites \(r=s=1\), the first equation makes \(U\) identity even with labels, so \(C=A\) there and the two right factors there are successive \(A\)-arrows from phase \(q\). The shortened origin is in the connector. With \(R=w_1=w_5=E^{-1}\) and \(w_3=R^{-1}W^{-1}\), the phase-1 rows give
 \[
