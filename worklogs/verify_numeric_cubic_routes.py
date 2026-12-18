@@ -106,6 +106,27 @@ def make(copies, mixed=False):
     return dict(zip("acrsjl", [a, c, r, s, j, ell])), physical_slots, coordinate_change
 
 
+def check_detours(data, slots):
+    a, ell = data["a"], data["l"]
+    d = chain(data["r"], data["s"])
+    z = chain(inv(d), ell)
+    physical_order = next(cycles(ell))
+    all_sites = {x for row in slots.values() for x in row}
+    core = set(range(len(ell))) - all_sites
+    four = {row[h] for row in slots.values() for h in (1, 2, 4, 5)}
+    for sites, expected in [(all_sites, 1), (core, 1), (four, len(slots) + 1)]:
+        numbered = sorted(sites)
+        index = {x: i for i, x in enumerate(numbered)}
+        source = list(range(len(sites)))
+        for row in cycles(z):
+            selected = [index[i] for i in row if i in sites]
+            set_cycle(source, selected)
+        pulled = list(range(len(sites)))
+        targets = {a[x]: index[x] for x in numbered}
+        set_cycle(pulled, [targets[x] for x in physical_order if x in targets])
+        assert len(list(cycles(chain(source, pulled)))) == expected
+
+
 def inverse_word(word):
     return word.swapcase()[::-1]
 
@@ -200,7 +221,8 @@ if __name__ == "__main__":
     turn_on_copies(base, slots)
     for copies in (1, 5, 9, 21, 41):
         base, _, _ = make(copies)
-        changed, _, rename = make(copies, mixed=True)
+        changed, phase_sites, rename = make(copies, mixed=True)
+        check_detours(changed, phase_sites)
         first = evaluate(RETURN, base)
         assert len(next(cycles(first))) == 91 * copies
         assert evaluate(RETURN, changed) == chain(rename, first, rename)
