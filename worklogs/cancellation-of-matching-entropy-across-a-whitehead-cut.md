@@ -137,3 +137,64 @@ destination names. The port propagation on their traced graphs is
 exactly the earlier reconstruction. A single seed per component,
 at most \(m\) choices per seed, establishes (2). The exponent counts
 all components across the whole assembly.
+
+## Propagation through three-bank triangles
+
+One can retain all the three-bank triangles in the decoding process.
+Mark only ports of triangles containing cut corners, using at most
+\(6t\) marks among \(6m\) incidences. Keep the specified destination
+bank at each exposed germ. Form the ordinary identifications from
+good triangles that use only two banks. Let \(c_2\) be the number of
+resulting classes of crossing generators, including singletons.
+For each specified mask, the number of possible inter-bank
+matchings with those data is at most
+\[
+                   \max(1,m)^{
+           \left\lfloor(c_2+\min(c_2,B+t))/2\right\rfloor}.         \tag{3}
+\]
+The mask count is at most the binomial sum in (2) with \(r=0\).
+Formula (3) applies at any number of three-bank triangles.
+
+The ordinary identification classes can be computed separately at
+the two ends of every bank pair. Trace an unmarked port in bank
+\(U\) from a germ destined for \(V\) up to the next exposed germ.
+If this germ also has destination \(V\), the two occur in a
+two-bank triangle. Otherwise the destinations at the two ends of
+the traced arc are different and the triangle uses three banks.
+The graph of just the first type of arc gives the required classes
+on each shore. Knowing one correct mate installs the mates of all
+the germs of its class by port propagation. Thus \(c_2\) can be
+computed by summing these class counts on one prescribed shore per
+bank pair before reconstructing the rest of the pairing.
+
+Make a hypergraph on these classes by adding one triple for each
+good three-bank triangle. Its three vertices belong to three
+different bank pairs. The number \(c_*\) of connected components
+obeys \(c_*\le B+t\). In each component separately, assign rational
+potentials to its bank names, and assign each crossing generator
+the difference of the potentials at its terminal and initial
+banks. Every good relator is a closed walk in the bank names and
+its generators belong to this component or all lie outside it.
+Choose the potentials with different values at the ends of at least
+one generator in the component and set the other components'
+generators to zero. This gives one nonzero character per component,
+linearly independent by disjoint supports. Killing all internally
+paired generators and imposing the at most \(t\) exceptional
+relators yields \(B\ge c_*-t\).
+
+Root one class by specifying the mate of one germ. Trace from both
+ends of every installed pair at its corresponding ports, ignoring
+the marked incidences. On a three-bank triangle containing an
+installed \(UV\)-pair, the traces in \(U\) and \(V\) end at germs
+destined for the same third bank \(Z\). Their two mates in \(Z\)
+are joined by the third trace arc with the prescribed port numbers.
+If one of those mates is already installed, the trace in \(Z\)
+forces the other. If neither class is installed, naming one mate
+in \(Z\) installs *both* new classes. Each name therefore starts
+a component or pays for two new classes. Explore until all reachable
+classes have been installed, using fixed orders on germs and ports.
+Then start at the first remaining unpaired germ. In a valid output
+this starts a new hypergraph component. There are at most
+\(c_*+\lfloor(c_2-c_*)/2\rfloor\) names in total and at most \(m\)
+possibilities for each. The resulting bounded-depth decision tree
+proves (3).
