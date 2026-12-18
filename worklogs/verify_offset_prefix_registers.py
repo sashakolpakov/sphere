@@ -61,6 +61,21 @@ def read_macro(row, labels):
     return canonical(tuple(labels[abs(a)-1] * (1 if a > 0 else -1) for a in row))
 
 
+def check_simultaneous_reversal(p, k):
+    back_k = inverse(k)
+    if compose(p, compose(k, p)) != back_k:
+        return
+    shift = tuple((j+1) % len(p) for j in range(len(p)))
+    ps = compose(p, shift)
+    h = compose(ps, ps)
+    d = compose(back_k, shift)
+    white = compose(h, compose(d, inverse(h)))
+    t = compose(shift, inverse(white))
+    assert compose(p, compose(t, p)) == inverse(t)
+    raised = compose(shift, p)
+    assert compose(t, h) == compose(raised, compose(raised, k))
+
+
 def binary_rank(rows):
     masks = []
     for row in rows:
@@ -75,6 +90,7 @@ def check_native(p, k, width):
     n = len(p)
     m = width*n
     assert width % 2 == 0 and all(p[p[i]] == i != p[i] for i in range(n))
+    check_simultaneous_reversal(p, k)
     jr = tuple(width*p[j//width] + width-1-j%width for j in range(m))
     h = matching(2*m, ((m+j, j+1) for j in range(m-1)))
     tau = matching(2*m, ((j, m+j) for j in range(m)))
