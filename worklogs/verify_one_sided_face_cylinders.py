@@ -60,6 +60,17 @@ def example():
         marked = set(first) | set(second)
         if any(plus[j] in marked for j in marked):
             continue
+        u_inverse = inverse(u)
+        r = tuple(u_inverse[v[i]] for i in range(d))
+        edge = orbit_labels(orbits(range(d), u), d)
+        for i in marked:
+            k = u[plus[u[i]]]
+            assert h[k] == u[plus[u[r[i]]]]
+            assert len({k, plus[k], h[k], minus[k]}) == 4
+            assert {k, plus[k], h[k], minus[k]}.isdisjoint(marked)
+            assert [edge[j] for j in (k, plus[k], h[k], minus[k])] == [
+                edge[plus[j]] for j in (u[i], i, u[r[i]], r[i])
+            ]
         groups, comp = exterior_groups(plus, minus, u, marked)
         ports = orbits(sorted(marked), u, v)
         node = [comp[p[0]] for p in ports]
