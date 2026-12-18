@@ -84,6 +84,50 @@ def verify(stars, beta, cuts, h, targets, u):
     return mixed
 
 
+def check_local_stars(edges):
+    r = 1 + max(u for u, _ in edges)
+    s = 1 + max(v for _, v in edges)
+    m = len(edges)
+    h = m + r
+    n = h + s
+    u_stars = [[i for i, edge in enumerate(edges) if edge[0] == u] + [m + u] for u in range(r)]
+    v_stars = [[h + v] + [i for i, edge in enumerate(edges) if edge[1] == v] for v in range(s)]
+    u = cyclic_perm(u_stars, n)
+    v = cyclic_perm(v_stars, n)
+    # Relabel A as the initial run so the independent first-return routine can be reused.
+    def on_leaves(perm):
+        renamed = [(perm[(i + h) % n] - h) % n for i in range(n)]
+        return first_return(renamed, s)
+
+    choices = []
+    for star in u_stars:
+        local_u = [u[i] for i in star]
+        rank = {j: k for k, j in enumerate(star)}
+        local_u = [rank[i] for i in local_u]
+        local = []
+        for f in permutations(range(len(star))):
+            if len(cycles(f)) + len(cycles(after(local_u, f))) == len(star) + 1:
+                local.append([star[i] for i in f])
+        choices.append(local)
+    count = 0
+    for images in product(*choices):
+        f = list(range(n))
+        for star, image in zip(u_stars, images):
+            for i, j in zip(star, image):
+                f[i] = j
+        d = on_leaves(after(v, f))
+        e = on_leaves(after(v, after(f, u)))
+        assert len(cycles(d)) + len(cycles(e)) == s + len(set(labels(d, e)))
+        for beta in permutations(range(s)):
+            t = f[:h] + [h + v for v in beta]
+            vt = after(v, t)
+            assert on_leaves(t) == list(beta) == on_leaves(after(u, t))
+            assert on_leaves(vt) == after(d, beta)
+            assert on_leaves(after(u, vt)) == after(e, beta)
+            count += 1
+    return count
+
+
 def main():
     rng = Random(170731)
     count = mixed_count = 0
@@ -106,6 +150,13 @@ def main():
                     count += 1
     assert mixed_count > 0
     print(f'{count} registrations checked, including {mixed_count} mixed cycles')
+    examples = (
+        ((0, 0), (1, 0), (1, 1), (2, 1), (2, 2)),
+        ((0, 0), (0, 1), (0, 2), (0, 3)),
+        ((0, 0), (1, 0), (2, 0), (3, 0), (1, 1), (1, 2)),
+    )
+    local = sum(check_local_stars(edges) for edges in examples)
+    print(f'{local} local-star registrations checked against the three literal leaf returns')
 
 
 if __name__ == '__main__':
