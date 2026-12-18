@@ -56,8 +56,41 @@ def check(clock, r, t, q):
     return old_count > new_count
 
 
+def check_transport_sum(r):
+    """Compare both sides on a fixed anchor, including reverse rows outside the clock."""
+    from math import prod
+    from verify_planar_edge_fold_gate_criterion import classes
+
+    n = len(r)
+    clock = tuple((i + 1) % n for i in range(n))
+    names = tuple(range(n))
+    named = list(permutations(names))
+    a = exchange(names, compose(r, inverse(clock)))
+    b = exchange(clock, inverse(clock))
+    direct = sum(native_table(a, b, exchange(p, tau)).isSphere()
+                 for p in named for tau in named)
+    total = 0
+    for t in named:
+        if not below(clock, t):
+            continue
+        components = classes(cycles(r) + cycles(t), n)
+        counts = []
+        for component in set(components):
+            sites = [i for i, block in enumerate(components) if block == component]
+            left = tuple(sites.index(r[i]) for i in sites)
+            right = tuple(sites.index(t[i]) for i in sites)
+            x = inverse(right)
+            counts.append(sum(native_table(x, compose(left, x), compose(right, q)).isSphere()
+                              for q in permutations(range(len(sites)))))
+        total += prod(counts)
+    assert total == direct
+    print(f"Fixed four-site rotation {r}: {total} passing pairs in the exact sum.")
+
+
 def verify():
     rng = Random(4561)
+    for r in ((0, 1, 2, 3), (1, 0, 3, 2), (1, 2, 3, 0)):
+        check_transport_sum(r)
     cases = crossed = 0
     for n in range(1, 8):
         clock = tuple((i + 1) % n for i in range(n))

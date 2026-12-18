@@ -21,3 +21,13 @@ On a transitive pair this is already the native table with matchings 1,R⁻¹,T�
 Conversely every connected plane anchor admits a full cycle z above its two inverse matchings, by the [common-cycle proof](a-full-clock-for-the-unrestricted-nine-comparison-count.md#construct-the-clock-using-transpositions). A short algorithm is to start at F=R. When F has more than one cycle, transitivity gives a site i such that i and T⁻¹i belong to distinct F-cycles. Put s=(i,F T⁻¹i) and replace F by sF. This merges two F-cycles, splits one cycle of FT⁻¹ and preserves transitivity. The equality c(F)+c(T)+c(FT⁻¹)=h+2 therefore holds throughout. At termination F=z is full, above R by the successive mergers and above T by the equality. Renumbering z to the prescribed numerical order costs no existence condition. The [unrestricted flag reduction](projecting-blocks-in-the-flag-stabilizer-count.md#reduction-of-the-unrestricted-counting-question-to-partitions) has a linear size and exponential inverse inventory. At most Cat(h)² choices of the prefixes occur on a named clock. Hence maximizing M over transitive pairs R,T≤z retains exactly the unrestricted exponential-versus-superexponential growth question.
 
 The [permutation check](verify_complementary_positive_systems.py) compares the three-word presentation with the native two-packet quotient and checks that crossed old orbits leave a positive-rank free image.
+
+## An exact sum for both transports over one fixed anchor
+
+Fix z and R and allow both p and τ to vary without restrictions in the displayed two-packet coordinates. Let M(U,V) count the permutations on the named sites of a transitive pair U,V for which the three-word presentation is trivial. The exact number of sphere registrations on this fixed anchor with w exchanging the packets is
+
+    B(z,R) = Σ_{T≤z}  ∏_{C an orbit of ⟨R,T⟩} M(R restricted to C, T restricted to C).
+
+Indeed the old anchor is independent of p and τ. For a passing table the three matchings 1,t,y on packet one are 1,z⁻¹,τ. Their cycle equality is necessary for a sphere and gives c(τ)+c(zτ)=h+1 since z is full. Thus T=τz is automatically a prefix. The preceding computation is sufficient for every q=z⁻¹p on every such term. The maps (p,τ)↔(q,T) are bijective on named sheets, so the sum has no overcount. The centralizer bound on the fixed transitive anchor gives S_{4h} ≥ B(z,R)/(96h).
+
+If each transitive factor satisfies M(U,V)≤Kᵈ on d sites for a common K, the entire sum is at most Cat(h)Kʰ. Conversely any sequence of transitive factors with unbounded normalized log count enters the sum by choosing its common numerical clock. The backward choices multiply the count, while the growth classification is decided by the connected factors.
