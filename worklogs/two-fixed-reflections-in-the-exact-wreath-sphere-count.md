@@ -53,3 +53,14 @@ Use just two common target insertions at \(i_0=0\). They preserve the full clock
 The Motzkin number counts noncrossing partial matchings by the usual first-site recursion, so this is exponential in \(p\). The unrestricted reduction permits additional even cycle lengths of \(A\). Neither proof controls the success fraction across all its permitted mixed lengths.
 
 [Finite word, fixed-reflection, cycle-length, homology and padding checks](verify_fixed_reflection_wreath_sphere_reduction.py)
+
+## Four explicit return families with a numerical spanning path
+
+For any moving permutation \(A\) in the fixed-reflection test, set \(F=A^{-1}CA\) and let \(X_i\) denote the directed \(A\)-edge at site \(i\). The exact filled stabilizer is
+\[
+  \left\langle X_i\ \middle|\ W(A;X), W(TA;X), W(CA;X),
+          W(FT;\ j\mapsto X_j^{-1}X_{Tj})\right\rangle .
+\]
+Here a cycle word is read in forward orbit order. This applies to arbitrary cycle lengths of \(A\).
+
+In the four-colour Schreier graph contract the reference edges. Exchange the \(B\)-moves for \(T=A^{-1}BA\)-moves by the invertible path substitution through \(A\). The individual \(B\)-returns impose all \(T\)-returns. Together with the individual \(C\)-returns these equate the two directions on a transposition and kill each stationary loop. The transpositions of \(T,C\) form a spanning path, so their edge weights can all be set to one. The \(A\) and \(C^{-1}A\) returns read their positive \(X\)-words. The comparison \(B^{-1}A=AT\) uses the \(A\)-edge at \(Ti\), so changing the cycle index to \(Ti\) gives \(W(TA;X)\). For the remaining \(CB=CAT A^{-1}\) step start at \(i=Aj\). The negative \(A\)-edge is at \(j\) and the positive one at \(Tj\). The next \(j\)-index is \(FTj\), proving the formula.
