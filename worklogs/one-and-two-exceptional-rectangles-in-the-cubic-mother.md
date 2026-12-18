@@ -8,7 +8,7 @@ Normalize the five entries in the first row and first column of the matching tab
 \[
  \begin{pmatrix} a&b\\c&d\end{pmatrix}.
 \]
-The rectangles, up to orientation and basing, read the four entries, the four row or column differences, and the cyclic path \(a,c^{-1},d,b^{-1}\) across the internal square. In calculations with involutive entries we use its group relator \(acdb\); reversing path-versus-composition conventions takes an inverse or changes the basing. Specifically, reverse the written path and invert the four letters to get the cyclic class of \(acdb\) or its inverse under either convention once the displayed commutations below are imposed.
+The rectangles, up to orientation and basing, read the four entries, the four row or column differences, and the cyclic path \(a,c^{-1},d,b^{-1}\) across the internal square. With involutive entries its matrix in rightmost-first composition is \(bdca=(acdb)^{-1}\), so we use the inverse representative \(acdb\).
 
 ## Exactly two regular spheres
 
@@ -81,3 +81,5 @@ For \(m\ge1\) edges the number of rooted planar maps is
              T_m=\frac{2\,3^m(2m)!}{m!(m+2)!}.
 \]
 A map has \(4m\) flags and at most \(4m\) distinct rootings in this convention. Hence there are at least \(T_m/(4m)\) unrooted passing fibre actions, and between \(T_m/(144m)\) and \(T_m\) distinct induced cubic-mother actions in this stock. Their degree in \(\Lambda\) is \(144m\), and their logarithmic count is \(m\log 12+O(\log m)\). The second exceptional rectangle thus permits a genuine exponential imprimitive family already with local blue width two. Blue width three and uniform facial half-width three give the preceding unrestricted comparison. [Tutte's planar-map formula, Theorem 5.1](https://doi.org/10.4153/CJM-1963-029-x)
+
+[The direct regression](verify_cubic_rectangle_subgroups.py) lifts the four matching entries to both cubic permutations on the full nine-sheet grid. It compares the first-homology dimensions from their original returns with the smaller fibre and checks the diagonal lattices on the full grids.
