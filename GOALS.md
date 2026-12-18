@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**18 December 2026.** Two distinct second copy permutations pass at fixed first transport and fixed coefficients in the split construction. Both have explicit eliminations of all 49 generators. In one specialization the new choices satisfy $U^3=B^3=(U^{-1}B)^3=s^2=1$, $sUs=U^{-1}$ with $s,B$ fixed. [Equations and certificates](worklogs/two-cubic-transports-over-the-same-split-coefficients.md) · [Tree structure of all passing split coefficients](worklogs/cutting-the-cubic-returns-on-several-clock-cycles.md) · [Two wheel insertions](worklogs/splitting-a-chosen-arrow-in-the-two-wheel-charts.md)
+
 **18 December 2026.** In passing actions of the split cubic test, $Q^{-1}P$ on $7m$ names can have one $3m$-cycle, $m$ triples and $m$ fixed points. The substitution preserves the full group test on $m$ letters and the other return. A chain of triples works for every $m=4r+3$. [Proof and symbolic verifier](worklogs/linearly-many-product-cycles-in-passing-cubic-actions.md)
 
 **18 December 2026.** The two cubic permutations on copies can now have $Q^{-1}P=b^{-1}fbf^{-1}L$ with two independent prefixes of a full cycle $L$. The construction realizes a passing product with three cycles. The proof eliminates six of the seven sets of labels before any abelianization. Reflections give every power of $L$ at the product stage alone. [Split cubic return and checks](worklogs/commutators-splitting-the-cubic-return-into-many-cycles.md) · [Adjacent switches](worklogs/adjacent-transpositions-in-both-cubic-prefixes.md) · [Three wraps with unchanged coefficients](worklogs/three-wraps-in-repeated-opposite-conjugation-actions.md)
