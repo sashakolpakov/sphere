@@ -112,6 +112,7 @@ def verify_caps(partners):
         assert len(set(square) & exterior) == 3
         assert any(b in cycle and m + 6 * j + 4 in cycle for cycle in cusps)
     print('Verified', k, 'independent caps on', size, 'darts.')
+    return p, minus, u
 
 
 if __name__ == '__main__':

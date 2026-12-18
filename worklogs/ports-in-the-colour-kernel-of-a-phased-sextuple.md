@@ -1,0 +1,36 @@
+# Port words in the colour kernel and a finite cyclic repair
+
+Orient the edges of the [paired-triple anchor](pairing-triples-in-the-modular-schreier-count.md) from left to right and write the three colours modulo three. The corner at a dart d is the gap from d to dr. The old faces on these corners have successor φ=re, and the corner pairing is j=rt, with jφ=te. Form the graph J whose vertices are old faces and whose oriented edge at left site i and colour c goes to its j-mate and carries the letter Yᵢ. Each old return is a facial word of this ribbon graph.
+
+One may put ports into the two corners of any such edge with equal multiplicity and reverse their orders under t. Join ports in each old face disk by disjoint chords. For a closed circuit prescribed this way the two new te orbits give its word and its inverse up to cyclic shift. The old te words still occur, and the old er face filling stays planar after drawing the face chords. In particular an edge-disjoint collection of simple J-circuits can be installed with one paired pair of new darts for every used J-edge, whenever the turns at each shared face do not interleave.
+
+For opposite-shore registrations with phases εᵢ, the [colour quotient](colour-holonomy-of-modular-triple-registrations.md) survives **every** such port insertion, including chords between ports of the same shore. Give a face the type c if its two bounding colours are c and c+1. At the left gap of the oriented J-edge the type is c. The opposite right gap starts at colour c+1+εᵢ and turns backwards, so has type c+εᵢ. The voltage εᵢ is the difference of the two face types. It sums to zero around every signed closed J-walk.
+
+Concretely let f₀=1,f₁=p,f₂=x and g_c=f_c⁻¹h. Let F_c(i) name the cycle containing i in f_c⁻¹f_(c+1). Then the two ends of the oriented J-edge (i,c) are
+
+    F_c(i),     F_(c+εᵢ)(g_(c+1+εᵢ)(i)).
+
+This permits a direct check of a proposed port pairing using the cyclic order of the original face. In the order around a type-c face, a left corner at i is followed by a right corner at f_(c+1)(i); the next left corner is at f_c⁻¹ f_(c+1)(i).
+
+## Two vertices carry all connections between sextuples
+
+Use the capped pivot/packed-pair family with its exterior order and the inverse rotation on the barred sites as in the [four-role construction](factorial-registrations-at-three-interior-corners.md#one-independent-killing-relation-per-matched-triple-at-linear-cost). For each i assign the pivot pair Dᵢ,bar Dᵢ and the two packed pairs Bⱼ,Cⱼ and their mates to i, where j=π(i). Assign the four added cap sites for j to the same owner. This gives an owner to every original site and to each of its three oriented J-edges.
+
+All vertices of J are single-owner except possibly the type-1 exterior face and the type-2 long x-face. The statement holds for all choices of phases on these fixed h-pairs. Indeed p and h preserve the assignment. The three classes of anchor faces use the left-site orbits of p, u⁻¹ and x⁻¹ respectively. Every u-cusp other than the exterior belongs to one owner. To check x before the caps, its three-step exterior tour has successor fρ⁻¹. On the specified exterior order this has the long cycle through Dⱼ,B_(j−1),D_(j−1) in sequence. Its remaining cycles are the fixed sites bar Dⱼ and bar Cⱼ and the pairs Cⱼ,bar Bⱼ. The intermediate L and R sites of these short tours belong with their exterior sites, and the M-cycles are f-pairs. Caps split only the tours of Cⱼ,bar Bⱼ, using their own four sites. Thus the two stated vertices suffice. For a right corner one can recover its owner using the incident native matching 1 or p, since each consecutive colour pair includes one of them and both preserve owners. The j pair itself also preserves the owner because h does. Consequently all interactions between distinct owners in any port prescription take place at the cyclic orders of these two vertices.
+
+## Actual cyclic group from one capped sextuple
+
+Take k=1. Use positive phase at e_(bar D) and R_(bar C) and zero elsewhere. In the table an entry is an oriented J-edge (site,source colour,sign), and a negative sign traverses that same edge backwards.
+
+| Circuit | First edge | Second | Third | Fourth | Fifth |
+|---|---|---|---|---|---|
+| 1 | (L_(bar D),0,+) | (e_(bar D),2,−) | (L_D,2,+) | (L_(bar D),2,+) | (R_(bar C),2,+) |
+| 2 | (e_D,1,+) | (L_B,1,+) | (R_(bar C),1,+) | (e_B,2,+) | (e_(bar D),1,−) |
+
+These are simple closed walks on distinct edges. Their only shared vertex has noninterleaving turns. In particular ten paired pairs of new darts suffice for this port system. The [word verifier](verify_phase_port_cyclic_repair.py) constructs both permutations on all original darts, reads the face rotations and checks each turn. It eliminates only old cyclic rows of length one or two on distinct remaining letters, substituting into the entire signed presentation. This gives three remaining generators A,B,C and one old relator
+
+    (AC)² (B A⁻¹)² B C.
+
+The two actual port words are A B⁻¹ A² C and A C B⁻¹. They say B=A² C A and B=AC, equivalently C A C⁻¹=A⁻¹ and B=AC. Substituting in the old relator gives A C⁶. Thus A=C⁻⁶, B=C⁻⁵ and C¹²=1. Conversely these substitutions into a cyclic group of order twelve satisfy all three relators. The filled group after these ports is **exactly C₁₂**.
+
+This provides a bounded finite repair at one sextuple. For larger registered families the same edge lists give candidates by using Dᵢ and B_(πi),C_(πi). In the three reported multi-sextuple checks they still close and the unrepaired phase words reduce to 3k generators with just one relator. Two additional circuit words per sextuple therefore cannot give a finite group in those checks for k>1, whatever the incidence of the proposed turns. The verifier also identifies interleaving turns at the long x-face in the indicated schedules. The single-sextuple cyclic computation alone supplies no factorial count.
