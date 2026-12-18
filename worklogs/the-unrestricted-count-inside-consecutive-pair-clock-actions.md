@@ -13,4 +13,10 @@ Identify the shores by t instead. Left multiplication by t⁻¹ and reordering t
 
 The collapsed-anchor presentation is exactly W(q), W(Rq), W(Tq). For fixed η and u different v give different moving rows on a connected fixed anchor. Consequently S₄ₙ≥F(n,η,u)/(96n), using the 2n-site transitive centralizer and 48 colour and shore choices. Conversely the numerical rows recover η,u,v directly by their bank restrictions. There are at most Cat(n/2) choices for η and Cat(n) for u. Each original paired input has at least one permitted numerical reading, and no reading can give two nonisomorphic paired inputs. Thus a uniform exponential estimate for these F transfers back through the square construction even with the extra ⟨R,q⟩ transitivity requirement.
 
+There is a direct calculation of F using just n letters. On the r-bank the Rq and Tq cycles are u and Lu. Their cycle incidence graph is connected because ⟨u,Lu⟩ contains L. It is a tree because u⁻¹≤L gives c(u)+c(Lu)=n+1. Leaf elimination kills all r letters. The same two rows on the s-bank are v⁻¹ and ηv⁻¹. Starting at s and following q twice reads uv⁻¹ after the intervening r letter dies. Thus the remaining family is W(uv⁻¹), and the exact undoubled presentation is
+
+    ⟨Y₀,…,Yₙ₋₁ | W(v⁻¹), W(ηv⁻¹), W(uv⁻¹)⟩.
+
+This holds before testing the group, for every proposed v. The extra ⟨R,q⟩ condition on these variables is precisely transitivity of ⟨u,v⟩.
+
 The [native verification](verify_consecutive_pair_clock_transfer.py) compares the rebased tuple with the square tuple up to isomorphism, checks both transitivity tests and reads the old inputs back from the numerical clock.

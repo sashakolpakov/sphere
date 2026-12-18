@@ -1,6 +1,7 @@
 """Read the square chart in consecutive-pair clock coordinates."""
 
 from verify_complementary_packet_returns import component_count, exchange
+from verify_complementary_positive_systems import positive_group
 from verify_permutation_cycle_splits import barbell_wedge, native_table
 from verify_square_bouquet_transfer import circle
 from verify_tree_shore_positive_cycles import compose, cycles, inverse
@@ -36,6 +37,8 @@ def check(u, v, matching, expected):
     inverse_t = inverse(t)
     positive = native_table(inverse_t, compose(r, inverse_t), compose(t, q))
     assert square.isoSig() == positive.isoSig()
+    surviving = positive_group((inverse(v), compose(matching, inverse(v)), compose(u, inverse(v))))
+    assert surviving.abelianisation() == square.homology()
     assert old.isSphere() == square.isSphere() == expected
     print(f"{n} paired sites, {square.size()} tetrahedra, sphere={expected}")
 
