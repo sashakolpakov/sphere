@@ -159,3 +159,79 @@ constructs the abelianized relation matrix from the nine comparison
 words on the original sheets. The selected cases distinguish a failure
 in either test from a passing example, and include overlapping selections,
 fixed points and non-involutive cycles.
+
+## Stability under changes to either extra permutation
+
+Allow arbitrary permutations \(v,w\) as the two extra rows in place of
+\(p_I,p_J\). Suppose some pair of cycle subsets has
+\[
+             |v p_I^{-1}|+|w p_J^{-1}|\le t
+\]
+in transposition length. Among all choices of \(p,v,w\) with the rooted
+\(d\)-cycle fixed, the number giving a finite return quotient is at most
+\[
+                         C^d d^{O(t)}.
+\]
+Thus changing \(O(d/\log(d+1))\) transpositions, even on sheets selected
+from the entire action, preserves the exponential upper bound.
+
+First, one transposition editing a row changes the rational first Betti
+number of the full nine-comparison quotient by at most six. Work with
+the edge vector space indexed by row and source sheet, using the identity
+row as a gauge. The graph stays connected thanks to the clock, so its
+cycle rank stays fixed. For each of the three comparisons incident to
+the edited row only two of that row's directed arrows have changed.
+Every old return cycle avoiding those arrows persists with the same
+vector, since the inverse arrows have the same endpoints as well off
+the edited pair. There are at most two other cycles for that comparison
+before the edit and at most two after. The span of the unchanged rows
+therefore has codimension at most six in either relation span.
+Consequently a successful edited action has an unedited model of first
+Betti number \(b\le 6t\).
+
+Here is the count at first Betti number \(b\) for the unedited system.
+In the notation of the proof above set \(\dim V=2g\), and let the two
+radicals have dimensions \(r_I,r_J\). Their sum has codimension \(b\)
+in \(V\). It follows that
+\[
+  (g-r_I)+(g-r_J)\le b,\qquad
+  \operatorname{rank}A_{I'}+\operatorname{rank}A_{J'}\le 2b,\qquad
+  \operatorname{rank}A-\operatorname{rank}A_D\le 2b.
+\]
+Indeed \(V_I\) sits in its radical's orthogonal complement, whose
+quotient by that radical has dimension \(2g-2r_I\). The same works
+for \(J\). Finally \(V_D\) contains the sum of the two radicals.
+Restricting an alternating form to a subspace of codimension at most
+\(b\) cuts its rank by at most \(2b\).
+
+For clarity, a matching of \(k\) chords in one prescribed cyclic order
+with interlacement rank \(r\) has at most \(C^{k+1}(2k+2)^{O(r)}\)
+descriptions. Its successor cycles form the vertices of the dual graph.
+Join two vertices by the chord whose two sides they contain, allowing
+loops. This dual graph is connected since the original clock is a
+single cycle (the matching and the successor generate a transitive
+group). Mark a spanning tree of the dual. The \(r=k+1-c_R\) chords
+outside the tree can be encoded by their slots and pairing. Removing
+the tree chords merges faces, one per removed tree edge, to leave one
+cycle. Relative to this remaining successor cycle, reinserting all
+the tree chords consists entirely of splits. Their pairs are
+noncrossing there. Marking slots and recording one parenthesis string
+suffices. This proves the count without assuming that deleting just
+\(r\) chords from the original clock would leave a noncrossing diagram.
+
+Apply this encoding separately to \(I',J'\). Their total rank costs
+\(d^{O(b)}\). It remains to encode the chords outside \(D\) relative
+to its specified successor cycles. Inserting them increases rank by
+two for each join and zero for each split. The number of joins is at
+most \(b\). Make a graph on the initial cycles using the remaining
+chords as edges, and mark a spanning forest. Insert the forest edges
+first. Each joins two cycles, so there are at most \(b\) such edges.
+Record their ends and mates at cost \(d^{O(b)}\). Now the remaining
+chords lie within the resulting individual cycles. In those cyclic
+orders their summed interlacement rank is at most \(2b\), by the split
+and join formula applied separately on each cycle. The one-cycle
+encoding finishes the description at cost \(C^{O(d)}d^{O(b)}\).
+The original slot marks, the two membership choices and empty slots
+are charged as in the exact case. Finally list the at most \(t\)
+transpositions, with the choice of row at each step, to recover
+\(v,w\). Summing over smaller costs preserves the stated bound.
