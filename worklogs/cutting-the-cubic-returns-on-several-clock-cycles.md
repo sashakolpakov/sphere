@@ -1,0 +1,74 @@
+# Cutting the cubic returns on several clock cycles
+
+For the [split cubic action of the flag mother](commutators-splitting-the-cubic-return-into-many-cycles.md), write \(K=d\), \(T=Q^{-1}P\), \(H=Q^{-1}K^{-1}Q\) and \(S=T^{-1}H\), using right actions. We compute the native group after cutting the \(T\)-cycles. A tree condition gives triviality with one cut per cycle. With two cuts the words can retain an arbitrary pairing in a presentation that provably gives the trivial group. The shortest factorizations impose a lower bound on the number of cycles in another return. It excludes both constructions at growing coefficient length.
+
+## The exact reduction for any number of cuts
+
+Take a set \(D\) containing the support of \(S\) and the distinguished site 0. Put \(U=DQ\), and suppose it meets each \(T\)-cycle. One can always add fixed sites of \(S\) to arrange this. On \(U\), let \(\phi\) be first return under \(T\) and \(\sigma=Q^{-1}SQ\) restricted to \(U\). Label an arc by its last site \(u\in U\); it runs from the site immediately following the previous mark through \(u\). Write \(h(u)\) for the label of the arc containing \(uQ^{-1}\). These arc labels refer to actual sites, so \(h\) is a function and need not be invertible.
+
+Set \(j=iP\) in the ordinary row. Since \(iK^{-1}Q=iQH=jS\), it reads
+\[
+                     z_j z_{jP}=z_{jS}z_{jSQ}.
+\]
+At \(j=0\) omit the first factor, since \(0P=0\). For \(j\notin D\) the row identifies the letters at \(jQ\) and \(jP=jQT\). These are exactly the uncut clock edges. Contracting them is a Tietze elimination, leaving one generator \(x_u\) per arc. The remaining relations are
+\[
+                 x_{h(u)} x_{\phi(u)}
+                    = x_{h(\sigma(u))} x_{\sigma(u)}
+                    \qquad(u\in U),                                 \tag{1}
+\]
+with the first factor on the left omitted at \(u=0Q\). In particular \(h(0Q)=\phi(0Q)\) because \(0P=0\).
+
+There is a numerical counterpart. Put \(R=KT^{-1}\), extend \(\sigma=Q^{-1}SQ\) to all sites, and write \(W=UQ\). With \(j=iP\) as above, we have
+\[
+     (jQT)Q=iT^{-1},\qquad (jSQ)Q=iK^{-1}.
+\]
+Hence \((\sigma^{-1}T)Q=QR\). Each arc of \(T\) on \(U\) maps under \(Q\) to an arc of \(R\) on \(W\) in its given order. The first return of \(R\) on \(W\) is the transport of \(\sigma^{-1}\phi\) under this same restriction of \(Q\). In particular every \(R\)-cycle hits \(W\).
+
+## The cycle count forced by both shortest factorizations
+
+Let \(L=b K c=f h_0 g\) be shortest, \(u=b^{-1}fb\), \(H=u h_0u^{-1}\), and \(T=u f^{-1}L\). Use \(c(\cdot)\) for the number of cycles and \(|\cdot|\) for transposition length. Every such action satisfies
+\[
+      c(K^{-1}T)\ \ge\ |K|+1,\qquad c(H^{-1}T)\ \ge\ |H|+1 .
+\]
+Indeed \(b^{-1}L=(b^{-1}f)b^{-1}(b^{-1}f)^{-1}T\). Inserting a conjugate of \(b^{-1}\) into a product changes its cycle count by at most \(|b|\). Shortness therefore gives
+\[
+ |K|+|b|+1=c(K^{-1}b^{-1}L)\le c(K^{-1}T)+|b|.
+\]
+For the other bound, conjugate \(f^{-1}L\) by \(u\) to get \(T u^{-1}\), with \(|u|=|f|\). Apply shortness in the same way. Because \(KT^{-1}\) has the same cycle count as \(K^{-1}T\), the return in the previous section satisfies
+\[
+                c(\sigma^{-1}\phi)\ge |K|+1 .
+\]
+Here the cycle count on the left is taken on \(U\). Also \(H^{-1}T=S^{-1}\), giving \(|S|+|K|\le n-1\) on \(n\) sites.
+
+## One cut per cycle
+
+Suppose \(U\) is a transversal and \(S\) is a single cycle on \(D\). Thus \(\phi=1\). Suppose that the arrows \(u\mapsto h(u)\) give a rooted tree with a loop at the root \(0Q\). This condition can always be arranged at the level of the group test when \(\langle T,Q\rangle\) is transitive. On the \(T\)-cycles draw the arrows from the cycle of \(j\) to the cycle of \(jQ\). The resulting directed graph is connected and each vertex has equal indegree and outdegree, so it is strongly connected. Take one incoming arrow for every nonroot vertex along a spanning tree directed away from the root, and use \(j=0\) for the root loop. Their sources give \(D\); an arbitrary full order on \(D\) can now be tried for \(S\).
+
+The unshortened rows equate all products \(x_{h(u)}x_u\) around the cycle \(\sigma\). Removing just the root comparison leaves those products equal along a spanning path of that cycle. The shortened row gives \(x_{0Q}=x_{0Q}^2\). Induction from the root now kills every generator. The same conclusion holds for the single-site cycle.
+
+For fixed numerical \(T,K,H\), and with \(D\) supplied if necessary, the entire one-cut tree family has only exponentially many different \(Q\). Record \(U,W\) as two bitmaps. The permutation \(R=KT^{-1}\) is full because \(\sigma^{-1}T\) joins the cycles of \(T\) at a transversal using one full cycle. Its first return on \(W\) is transported from \(S^{-1}\) on \(D\) by \(d\mapsto dQ^2\). One cyclic alignment therefore gives the entire latter map. At the root \(0Q=0T^{-1}\), and its \(Q\)-image is known from the alignment. Knowing \(Q\) at the last mark of an arc gives it on the whole arc by tracing backwards along \(T\) and \(R\). Here each arc is a whole \(T\)-cycle. Whenever a recovered cycle contains \(d\in D\), we know its child mark \(dQ\) and that mark's image \(dQ^2\). Propagating down the specified tree completes the table. In the full split test the two shortest factorizations themselves cost only exponentially many choices: each consists of two successive noncrossing prefixes and a forced complement, and a prefix of a permutation is noncrossing separately on its cycles. The cycle-count bound gives the stronger necessary condition \(K=1\) here, since \(R\) is full.
+
+## Two cuts and a signed pairing
+
+Suppose \(\phi\) and \(\sigma\) are fixed-point-free involutions whose paired edges give one alternating circuit. Write its sites in the order for which
+\[
+      \phi=(a_i\ b_i)_{i\bmod r},\qquad
+      \sigma=(b_i\ a_{i+1})_{i\bmod r}.
+\]
+For each \(i\) assume \(h\) carries \(a_{i+1},b_i\) to the two sites of the pair \(a_{\pi(i)},b_{\pi(i)}\), in this order if \(\epsilon_i=1\) and in the opposite order if \(\epsilon_i=-1\). Here \(\pi\) can be any permutation. A direct sufficient arrangement for this matching of pairs is two marks \(U\) per \(T\)-cycle, one site of \(D\) in each of its two arcs, with \(S\) exchanging those two sites on every cycle.
+
+**If \(\sum_i\epsilon_i=1\) or \(-1\), (1) presents the trivial group.** At the two rows of the \(i\)th pair, before shortening, one has
+\[
+  x_{a_{i+1}} x_{a_i}^{-1}
+    =x_{h(a_{i+1})}^{-1}x_{h(b_i)}
+    =x_{b_{i+1}}x_{b_i}^{-1}.
+\]
+Omit the pair containing the shortened row for this first comparison. The remaining path still shows that \(x_{a_i}^{-1}x_{b_i}=w\) is independent of \(i\). On every pair, including the exceptional pair, at least one intact row then gives
+\[
+           x_{a_{i+1}}=w^{\epsilon_i}x_{a_i}.
+\]
+Indeed the letters evaluated at \(\pi(i)\) cancel in their original order. Following the whole circuit gives \(w^{\sum_i\epsilon_i}=1\). The exponent hypothesis kills \(w\) and makes all letters equal. The shortened row kills their common value. This argument imposes no ordering condition on \(\pi\) at the word level. In this sector \(R\) has exactly two cycles, by the first-return calculation. Consequently the shortest factorizations give \(|K|\le1\). More generally, if the two matchings have \(c\) alternating components, their product has \(2c\) cycles and \(2c\ge |K|+1\). A growing coefficient needs many such components and a way to link their residual words.
+
+The existing [seven-residue construction with linearly many cycles](linearly-many-product-cycles-in-passing-cubic-actions.md) uses a different distribution. There \(T^{-1}H\) induces \((1\ 2)(3\ 4\ 5\ 6)\) on residues and fixes residue zero, with transport \(\ell^{-1}I\) there. Thus for \(D=\operatorname{supp}(S)\cup\{0\}\), every short triple of \(T\) has all three sites in \(U\), every fixed point has its one site there, and the large cycle has at least \(2m\) cuts. Its six local eliminations identify further letters after the initial arc contractions.
+
+[Ordered-word, numerical first-return, and multiple-cut checks](verify_cut_cubic_returns.py)
