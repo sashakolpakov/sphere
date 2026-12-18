@@ -119,6 +119,51 @@ def example():
         alive.difference_update([i, mate[i]])
 
 
+def growing_pair(m):
+    r = 4 * m + 1
+    size = r + 2
+    first = list(range(2 * size))
+    second = []
+    mate = first[:]
+    colour = [0] * len(first)
+    blocks = []
+    for a in (0, size):
+        b = a + size - 1
+        mate[a], mate[b] = b, a
+        block = list(range(a + 1, b))
+        blocks.append(block)
+        for j in range(0, r - 1, 4):
+            for v in (block[j], block[j + 1]):
+                mate[v], mate[v + 2] = v + 2, v
+        for v in block[1::2]:
+            colour[v] = 1
+    for block in reversed(blocks):
+        second += ([block[-1] + 1] + list(reversed(block[1::2]))
+                   + list(reversed(block[::2])) + [block[0] - 1])
+    kept = native(mate, first, second, colour)
+    t, s = perm(first), perm(second)
+    pc = product(mate, product(s, product(t, mate)))
+    assert sorted(len(c) for c in cycles(pc) if len(c) > 1) == [r, r]
+    a = product(t, mate)
+    f = product(inverse(a), mate)
+    for block in blocks:
+        k = on_support(inverse(a), block)
+        vv = []
+        for c in cycles(product(k, f)):
+            val = 0
+            for v in c:
+                if v != mate[v]:
+                    val ^= 1 << min(v, mate[v])
+            vv.append(val)
+        assert mod_two_rank(vv) == 2 * m
+    alive = {i for i in first if i != mate[i]}
+    while alive:
+        singleton = next(row for row in ([v for v in c if v in alive] for c in kept)
+                         if len(row) == 1)
+        i = singleton[0]
+        alive.difference_update([i, mate[i]])
+
+
 if __name__ == '__main__':
     example()
     rng = Random(15)
@@ -139,4 +184,4 @@ if __name__ == '__main__':
                 c = rng.choice([j for j in range(2) if classes[j]])
                 second.append(classes[c].pop())
             native(mate, first, second, colour)
-    print('Checked 372 synchronized pages and the native two-lane sphere certificate.')
+    print('Checked 372 synchronized pages and two-lane ranks through 24 per lane.')
