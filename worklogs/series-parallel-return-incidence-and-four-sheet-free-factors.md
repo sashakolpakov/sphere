@@ -132,3 +132,45 @@ two-block quotient. In the three-sheet construction the same argument
 excludes the regular cyclic action, leaving \(S_3\). These finite
 tests alone do not count the extensions \(D\) of the specified
 series-parallel graph.
+
+## All the presentations above one tree have one Whitehead graph
+
+Keep the cyclic relators \(x_i x_{Di}^{-1}x_{ADi}\) as written. The
+Whitehead graph of this one-vertex triangular presentation is
+independent of the extension, after naming the negative germs
+separately from the positive germs. In fact its treewidth is at most
+four, even if \(A\) has fixed points. The pairing of a positive germ
+with the negative germ of the same generator still depends on the
+extension.
+
+A corner from one letter to the next joins the inverse germ of the
+first to the germ of the second. The three corners therefore give
+the \(D\)-cycles on negative germs, the \(A\)-cycles on positive
+germs, and the matching from \(+i\) to \(-Pi\). Renumber negative
+germs by \(P^{-1}\). The matching is now the identity and their
+cycles follow \(E\). Finally rename those right-side indices by
+\(W\). There are two ports \(L_i,R_i\) per edge \(i\) of the
+original return tree. Its black nodes contribute the two copies of
+each actual \(A\)-cycle on their incident ports. A white node
+contributes the matching edges \(L_iR_{Wi}\).
+
+For a tree decomposition temporarily add all edges \(L_iR_i\).
+Each black-node piece is then a circular ladder, with corresponding
+ports occurring in the same order on both sides. Each white-node
+piece is an even cycle, with the same conclusion for the underlying
+simple graph at valence one or two. Each circular ladder has a path
+decomposition of width at most four. After reserving column zero,
+form an ordinary open ladder on the other columns. For each
+consecutive pair of columns \(j,j+1\) use the bags
+\(\{L_j,R_j,L_{j+1}\}\) and
+\(\{R_j,L_{j+1},R_{j+1}\}\) in sequence. Include both vertices
+of column zero throughout, so the wraparound edges are covered.
+The ladders on fewer than three columns admit a single bag of size
+at most four. The white even cycles have width at most two. Across
+each returning tree edge the two pieces share the clique
+\(\{L_i,R_i\}\). Join their decompositions at bags containing that
+pair. The tree of pieces ensures the resulting decomposition is a
+tree and occurrences of each vertex remain connected. Deleting the
+temporarily added edges proves the width bound for the indicated
+Whitehead graph. This decomposition records the cyclic relators
+before cyclic free reductions at repeated letters.
