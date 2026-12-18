@@ -28,3 +28,11 @@ Indeed the equations give \(H_1(G;\mathbb Z)=0\). The finite-quotient argument a
 In \(A_5\), the equation \(v^{-2}wv^2=w^2\) forces \(w=1\). The possible nonidentity cycle types have orders two, three, and five. Order two is impossible in the equation. Conjugation carrying a 5-cycle to its square would induce the permutation \(i\mapsto 2i\) on \(\mathbb Z/5\), followed by a translation. This is odd. A conjugator in \(A_5\) inverting a 3-cycle must swap two letters of its support and swap the other two letters outside its support. It has order two. It cannot be \(v^2\), since \(A_5\) contains no element of order four. Thus every projection of \(G\) to such an \(A_5\) kills all the \(w_i\), contradicting surjectivity. This excludes every remaining nontrivial factor.
 
 Applying the certificate to a growing coset family requires proving its equations from the registered cycle words and counting the registrations up to simultaneous conjugacy. The individual-row test above limits attempts to impose the equations directly.
+
+## The mixed closing words on punctured triples
+
+In the [punctured triple word family](mixed-power-conjugacy-caps-on-punctured-triple-words.md), a necessary condition for a simultaneous literal sphere diagram of the prescribed rows is \(\lambda B=B\) for **every** surviving triple. In fact put in just the three puncture singletons, the old \(u_B v_B w_B\) rows and the \(v_Bw_B^{-1}\) rows. The private letters of each triple eliminate \(u_B,w_B\), leaving a free group with basis \(h_B=v_B\). A remaining single row for \(B\), after a cyclic shift, reads
+\[
+               h_{\lambda B}h_Bh_{\lambda B}^{-1}h_B^{-2}.
+\]
+If \(\lambda B\ne B\), its cyclically reduced length is five, whereas \(h_B^{\pm1}\) has length one. This contradicts the single-row test. Thus all nonidentity paths and involutions in that candidate fail the literal diagram test, even in the cases where its abstract complete presentation is trivial. The comparison applies to realization of those individual cycle words. The separate graph-carrier bound in the cited construction uses a different realization.
