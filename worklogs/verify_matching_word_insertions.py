@@ -168,6 +168,71 @@ def group(n, rows):
     return g
 
 
+def flip(w):
+    return [-x for x in w[::-1]]
+
+
+def potentials(b, tr, t, v, words):
+    m = 2 * len(b)
+    u, y, s, _ = match_table(b)
+    z = [words[m + 2 * i + 1] for i in range(len(b))]
+    dc = {2 * i: z[i] for i in range(len(b))}
+    rc = {7 * m + 2 * i: flip(words[2 * i]) for i in range(len(b))}
+    w = {}
+    for c in cycles(comm(u, y)):
+        label = [(dc | rc)[j] for j in c if j in dc or j in rc]
+        assert len(label) <= 1
+        for j in c:
+            w[j] = label[0] if label else []
+    for i in range(len(b)):
+        a = z[b[i]]
+        r0 = flip(words[2 * i])
+        l = z[(b[i] - 1) % len(b)]
+        k = z[(i - 1) % len(b)]
+        j0 = z[b[(b[i] + 1) % len(b)]]
+        assert [w[y[2 * i + j * m]] for j in range(9)] == [
+            [],
+            a,
+            l,
+            r0,
+            flip(words[2 * s[b[i]]]),
+            z[i],
+            [],
+            j0,
+            z[i],
+        ]
+        assert [w[y[2 * i + 1 + j * m]] for j in range(9)] == [
+            a,
+            [],
+            k,
+            r0,
+            flip(words[2 * s[i]]),
+            [],
+            z[i],
+            j0,
+            [],
+        ]
+    for h, i in enumerate(tr):
+        w[9 * m + h] = z[b[i]]
+    c = comm(t, v)
+    assert sum(len({tuple(w[x]) for x in r}) > 1 for r in cycles(c)) == 1
+    for i in range(len(t)):
+        assert reduced(flip(w[v[i]]) + w[v[t[i]]]) == reduced(words[t[i]])
+    return w
+
+
+def check_words(t, v, w, words, loc, lam):
+    ti = inverse(t)
+    for block in cycles(lam):
+        raw = [a for i in block for a in words[loc[i]]]
+        walk = []
+        for i in block:
+            walk.extend(w[v[loc[i]]])
+            walk.extend(flip(w[v[ti[loc[lam[i]]]]]))
+        first = w[v[ti[loc[block[0]]]]]
+        assert reduced(raw) == reduced(flip(first) + walk + first)
+
+
 def main():
     rng = Random(510)
     for n in range(1, 13):
@@ -176,6 +241,7 @@ def main():
             b = perm([p[j : j + 2] for j in range(0, len(p), 2)])
             tr = p[::2]
             t, v, words = cut(b, tr)
+            w = potentials(b, tr, t, v, words)
             target = len(t) + 2 - 2 * count(v)
             g = positive_group(t, v)
             assert not g.countRelations() and g.countGenerators() == n
@@ -197,6 +263,7 @@ def main():
             tt, vv = direct(t, v, lists, lam)
             assert comm(tt, vv) == predicted(t, v, lists, lam)
             assert count(comm(tt, vv)) <= target + s
+            check_words(t, v, w, words, loc, lam)
             if not rep:
                 g = positive_group(tt, vv)
                 rows = [[a for i in c for a in words[loc[i]]] for c in cycles(lam)]
