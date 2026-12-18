@@ -30,4 +30,16 @@ For the other bank the same cut argument applies to $J$, since its $g$ circuit c
 
 There is also a one-sided version. If $I$ has size $g$ and its cut is connected, the same free presentation holds using **all** the $\mathcal D$ rows, regardless of the rank on the second bank. To use this as a sufficient condition one may instead exhibit $g$ selected $B,X$ circuits whose substituted opposite words normally generate $F_g$, and check $c(R)=m-2g$. The exponents of those words then have rank $g$, so independence and connectedness of the first cut follow. This separates the numerical return-cycle condition from a group test on words that only use consecutive pairs of entries in the list $b_1,\ldots,b_s,1$.
 
+## Unique recovery in the four-site circuit family
+
+Use the coordinates of the [paired-step presentation](a-free-group-on-a-matching-of-the-steps-of-one-path.md). Here $m=4g+1$, $A,U$ give a prescribed path, $B$ commutes with $U$ and fixes $4g$, $A,B$ give a path, $V$ is noncrossing in $UA$, and $Y=BVB$. Let $u$ be the number of alternating $U,V$ circuits, and $v$ the number of alternating $A,Y$ circuits, excluding each path. On every passing input, $B$ is determined by the two matchings $V,Y$ alone. The number of passing inputs at fixed $u$ is at most
+$$
+                      C^m m^{2(g-u)},\qquad u\le g.
+$$
+In particular the range $g-u=O(m/\log m)$ is exponential even with every registration and every eligible noncrossing $V$ allowed.
+
+To see the recovery, the pairs of $U$ edges carry the free letters $c_i$ of that presentation, with $c_{Ui}=c_i$, $c_{Bi}=c_i^{-1}$ and $c_{4g}=1$. If $\langle U,V,B\rangle$ has any orbit off $4g$, set all its letters equal to the nonidentity element of $C_2$ and the others to the identity. These assignments meet the signed pairing requirements. Since $Y=BVB$ preserves the orbit, every $c_i^{-1}c_{Yi}$ vanishes, contrary to passing. Thus this group is transitive. Its subgroup $\langle U,V,Y\rangle$ is normalized by $B$ and has index at most two. Its orbits consequently have the same size, and $m$ is odd. It is itself transitive. Start at $4g$ with known image $4g$ and propagate $B$ along each of the three named arrows by commuting with $U$ and interchanging $V$ and $Y$. This determines every image.
+
+The $v$ opposite words must normally generate $F_g$, so $v\ge g$. Since $B$ commutes with $U$, the permutation $UY$ has the same $2u+1$ cycles as $UV$, and $YA$ has $2v+1$ cycles. Form the usual bipartite rotation for the factorization $(UY)(YA)=UA$. Its numerical product is full, so one distinguished edge recovers all site names. It has exactly $m-(2u+1)-(2v+1)+1=2(2g-u-v)$ edges outside a spanning tree. In particular $u+v\le2g$. Encode a rooted plane spanning tree, all extra-slot positions in its corners, and the pairing of the slots across the two sides. Only the latter requires more than an exponential number of possibilities, at most $m^{2(2g-u-v)}$. This recovers $UY$ and hence $Y$. There are only $m\,\mathrm{Cat}_{2g}$ possible noncrossing $V$, since its fixed point and the noncrossing perfect matching on the remaining sites specify it. The unique recovery of $B$ proves the bound.
+
 [Checks against the native free words, signed overlaps and finite-group assignments](verify_free_words_at_full_matching_minor.py)

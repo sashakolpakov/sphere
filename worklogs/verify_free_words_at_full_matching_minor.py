@@ -3,6 +3,7 @@
 from itertools import combinations, permutations, product
 from random import Random
 
+from verify_path_matching_free_words import choose
 from verify_relative_matching_cuts import rank
 from verify_schreier_fibre_forests import (
     bank,
@@ -175,6 +176,32 @@ def pick(rng, m):
     return out
 
 
+def check_unique_recovery(g, rng):
+    a, u, b, v, _ = choose(g, rng)
+    m = len(u)
+    y = [b[v[j]] for j in b]
+    x = [b[j] for j in u]
+    _, native = model(a, b, x, y)
+    if rank(native) != m - 1:
+        return 0
+    image = {m - 1: m - 1}
+    stack = list(image)
+    while stack:
+        i = stack.pop()
+        for p, q in ((u, u), (v, y), (y, v)):
+            j, k = p[i], q[image[i]]
+            if j in image:
+                assert image[j] == k
+            else:
+                image[j] = k
+                stack.append(j)
+    assert [image[i] for i in range(m)] == b
+    count_u = ct(u, v) - 1
+    count_v = ct(a, y) - 1
+    assert g <= count_v <= 2 * g - count_u
+    return 1
+
+
 def main():
     rng = Random(82317)
     checks = 0
@@ -198,7 +225,10 @@ def main():
         assert found == {expected}
         orders.update(found)
         checks += n
-    print(f"Verified {checks} finite-group equalities. Nonzero minor orders: {sorted(orders)}.")
+    recovered = sum(check_unique_recovery(g, rng) for g in (1, 2, 3) for _ in range(100))
+    assert recovered
+    print(f"Verified {checks} finite-group equalities and {recovered} matching recoveries.")
+    print(f"Nonzero minor orders: {sorted(orders)}.")
 
 
 if __name__ == "__main__":
