@@ -21,3 +21,15 @@ Since |s|=2n−1 and |K|=n−1, the geodesic condition for q is exactly the disp
 Use the moving matching relations to write the letter at N indexed by σ(i) as the inverse of the letter at Oᵢ. On O sites the return pq is σ⁻¹A, giving the first positive family of its pair. On N sites it is σC⁻¹. Transport these latter indices back by σ⁻¹. Their letters are now negative and their traversal order is C⁻¹σ. Inverting each cycle word reverses its traversal and gives precisely the positive family for σ⁻¹C. For the clock s the same computation uses A=1 and C=K. These are all return words, proving the stated group equality.
 
 Recording the numbered moving matching recovers σ without recording either auxiliary chain. The lower transfer allows the full list of noncrossing page pairs. Hence it applies even when two different input permutations use different stages. The number of literal layers, six, is independent of the lengths of the four intermediate permutations in transpositions. The [adaptive geodesic construction](two-adaptive-geodesics-certify-every-permutation.md) allows more retained stages and charges their selected words individually. Its arbitrary schedules do not by themselves give certificates using just the two stages per chain here.
+
+## Folding a longer chain
+
+For two parity-exchanging pages q = q(A,C) and q′ = q(A′,C′), their relative permutation preserves parity and has length |A⁻¹A′|+|C⁻¹C′|. The condition q ≼ q′ is therefore precisely
+```
+       |A′⁻¹A|+|A⁻¹C|+|C⁻¹C′| = |A′⁻¹C′|.
+```
+Since both endpoint pairs already belong to geodesics from 1 to K, this is equivalent to 1 ≼ A′ ≼ A ≼ C ≼ C′ ≼ K.
+
+Consequently any chain with 2r intermediate stages folds into a chain with r intermediate stages on twice as many sheets. Pair the first with the last, the second with the penultimate, and continue. Start the folded chain at the innermost pair and proceed outwards. Use the same fold independently on the other chain and the same matching for the moving permutation. The preceding signed-word calculation then recovers every original intermediate stage, together with the common endpoints. To iterate in the same orientation, simultaneously reflect the enlarged cyclic order if necessary, turning the forward full cycle into the standard predecessor K at that degree.
+
+For two input chains with at most k ≥ 1 intermediate stages apiece, repeat stages or endpoints to bring both to k′ = 2 raised to the ceiling of log₂(k). Iteration gives a native four-family action on k′n sheets with the same full group. Each fold stores the previous moving permutation in the matching independently of any stages, so the numbered final matching recovers the original σ. Thus M distinct σ certified with at most k such stages per chain give S at 4k′n tetrahedra at least M/(96k′n). In particular, exp(Ω(n log n)) certified σ with o(log n) full stages would suffice for a superexponential sphere bound.
