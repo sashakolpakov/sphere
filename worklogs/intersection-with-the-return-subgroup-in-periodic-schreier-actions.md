@@ -67,3 +67,13 @@ An isomorphism between these extensions centralizes e and the single-residue s-c
 The native table uses two copies of the 6n sites on each of its two shores. There are at most 48 readings of colours and shore. Each reading recovers the numerical cycle and both partitions on it with their correspondence. The source singletons identify the columns. Each singleton is the common start of a source column c,b,a and target column a,b,c. The interval correspondence therefore recovers the three transports on the columns without choosing an origin. This proves the unmarked count.
 
 [Verification of the two registrations, site returns, filled group and numerical block systems](verify_fixed_return_symmetric_extensions.py). A different [two-type construction](split-registrations-at-one-noncrossing-interval-return.md) also gives exponential multiplicity at fixed returns.
+
+## An upper bound for all completions of the six-slot words
+
+Put T=V∘U. In the prefix equality above the sum of the terms containing D is at least |T∘e⁻¹|, and |U|+|V| is at least |T|. Their lower bounds sum to at least n−1. Equality forces |U|+|V|=|T| and T below e. Both U and V are below T. Their joint orbits are the cycles of T: both preserve the cycles, and their product runs around each. On a cycle of size h the two restricted lengths sum to h−1, by additivity and the triangle inequality on each restriction.
+
+After the singleton c words die, apply the free-quotient argument to the remaining words ab,b²a. Passing forces P and B to preserve each orbit of U,V. On such an orbit U=B∘V∘B⁻², so c(U)=c(V∘B⁻¹) and c(V)+c(U)=h+1. The permutations B,V generate U,V among their words and act transitively. The permutation Euler inequality gives
+
+    c(V) + c(B) + c(V∘B⁻¹) ≤ h+2.
+
+Thus B is a full cycle and V is below B. Up to relabelling at most Cat(h) such pairs (B,V) exist, by fixing the full cycle first. The pair determines U. Identifying its transitive U,V action with the prescribed one takes at most h choices. At one fixed return action there are therefore at most the product of h Cat(h) over its T-cycles passing completions, hence at most 8^n. This estimate uses the particular two-word equation; the overgroup formula above allows arbitrary base words.
