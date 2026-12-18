@@ -117,6 +117,18 @@ def check_native(p, k, width):
     first = {read_macro(row, names) for row in comparison[n:n+short_count]} - {()}
     last = {read_macro(row, names) for row in comparison[n+short_count:]} - {()}
     assert actual == [set(), set(), first, last]
+    if width == 2:
+        back = inverse(compose(h, tau))
+        wrap = right[-1]
+        actual_words = set()
+        for cycle in circuits(compose(inverse(rotation), edge)):
+            letters = [letter for z in cycle for letter in
+                       (labels[back[z]], -labels[wrap[back[z]]]) if letter]
+            if any(z >= m and (z-m) % 2 == 0 for z in cycle):
+                assert not letters
+            else:
+                actual_words.add(canonical(letters))
+        assert actual_words - {()} == last
     pi = sigma = tuple(range(2*m))
     rows = []
     for a, b in zip(left, right):
