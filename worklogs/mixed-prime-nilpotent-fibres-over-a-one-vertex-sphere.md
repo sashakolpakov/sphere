@@ -42,3 +42,11 @@ $$
 $$
 
 The inner sum is over ordered pairs consisting of one cycle U of wᵢ on Y and one cycle V on Z. In particular the left-hand side is at most Σᵢ αᵢβᵢ, by bounding each summand by (|U|−1)(|V|−1). This necessary condition concerns a product action on the entire cartesian product rather than an arbitrary invariant subset.
+
+## Coprime cycle lengths without nilpotence
+
+Suppose now the base and the source are both one-vertex spheres. Every intermediate action L between K and H has one vertex by surjectivity on vertex corners, as well as finite Q(L). The three index equalities for a cartesian decomposition Y×Z therefore hold without a return generation hypothesis. If at each return every cycle length on Y is coprime to every cycle length on Z, the same comparison forces one full cycle on the product and all other returns trivial. In particular the statement applies when the two restricted return orders are coprime at every slot. The map from the fibre to Y×Z must be a bijection.
+
+For clarity, uniform cycle lengths force normality here independently of the structure of the fibre image. Suppose each wᵢ has constant cycle length lᵢ on the fibre, allowing this length to depend on i. Then every conjugate in K of wᵢ raised to lᵢ belongs to H. Up to conjugation in H these are exactly the based first returns in H, since all sheets use this same exponent. Hence R(H) equals the normal closure in K of the wᵢ raised to lᵢ. For a sphere H=R(H), so H is normal in K. With one full cycle and every remaining return trivial the action is regular and an element has order the full degree, which makes the image cyclic. This proves cyclic regularity for the preceding coprime-cycle product even if its image was not assumed solvable.
+
+There is a numerical variant if the source has at most V vertices. Write v_Y,v_Z,v_X for the respective vertex counts. When the pairwise cycle lengths are coprime, the Euler computations give Σᵢ≠ⱼ αᵢβⱼ=v_Y v_Z−v_X≤V²−1. If both |Y|−v_Y and |Z|−v_Z exceed V²−1, the two nonzero index lists must again be supported at the same single return. For example if α has at least two positive entries, then Σᵢ≠ⱼ αᵢ is at least one for each j, and the double sum is at least |Z|−v_Z. A single remaining slot can have more than one cycle in the multiple-vertex case.
