@@ -80,6 +80,68 @@ def check_tree(rng, k):
                for i in range(2*k+1))
 
 
+def check_singleton_clock(rng, n):
+    a = tuple(rng.sample(range(n), n))
+    p_cycles = cycles(compose(a, compose(a, a)))
+    potential = {i: label for label, block in enumerate(p_cycles, start=1) for i in block}
+    widths = [1] + [rng.randrange(1, 5) for _ in range(rng.randrange(1, 6))]
+    source = list(range(len(widths)))
+    target = list(range(len(widths)))
+    rng.shuffle(source)
+    rng.shuffle(target)
+    powers = [0] + [rng.randrange(7) for _ in source[1:]]
+    size = sum(widths)
+    packet = [t for t in source for _ in range(widths[t])]
+    new = [t for t in target for _ in range(widths[t])]
+    phase_step = [new.index(t) + j - packet.index(t) for j, t in enumerate(packet)]
+    starts = {new.index(t) for t in target}
+
+    def transport(i, t):
+        if t == 0:
+            return (i+1) % n
+        for _ in range(powers[t]):
+            i = a[i]
+        return i
+
+    row = [size*transport(i, t) + phase_step[j]
+           for i in range(n) for j, t in enumerate(packet)]
+    all_divisible = True
+    for start in starts:
+        j = start
+        exponent = 0
+        while True:
+            t = packet[j]
+            exponent += powers[t]
+            j = phase_step[j]
+            if j in starts:
+                break
+            assert t != 0
+        all_divisible &= exponent % 3 == 0
+        for i in range(n):
+            end = row[size*i+start]
+            while end % size not in starts:
+                end = row[end]
+            image = i
+            for _ in range(exponent):
+                image = a[image]
+            assert end == size*((image+(t == 0)) % n)+j
+
+    if all_divisible:
+        for orbit in cycles(row):
+            reduced = []
+            for x in orbit:
+                i, j = divmod(x, size)
+                if packet[j] == 0:
+                    continue
+                for letter in (-potential[i], potential[row[x] // size]):
+                    if reduced and reduced[-1] == -letter:
+                        reduced.pop()
+                    else:
+                        reduced.append(letter)
+            assert not reduced
+    return all_divisible
+
+
 def main():
     rng = Random(77199)
     for k in range(1, 65):
@@ -88,7 +150,10 @@ def main():
         for offsets in (False, True):
             for _ in range(12):
                 check_columns(rng, groups, offsets)
-    print('Checked circle normalization on 64 trees and 216 marked macro transports.')
+    divisible = sum(check_singleton_clock(rng, n) for n in range(2, 11) for _ in range(100))
+    assert 0 < divisible < 900
+    print('Checked 64 trees, 216 macro transports and 900 singleton-clock templates, '
+          f'including {divisible} with full private-cycle potential cancellation.')
 
 
 if __name__ == '__main__':
