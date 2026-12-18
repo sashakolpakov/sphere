@@ -1,0 +1,31 @@
+# Unrestricted sphere growth reduces to four-edge-connected quartet graphs
+
+For the [fixed quartet permutations](two-fixed-prefixes-for-the-unrestricted-sphere-count.md), let A_d count passing named q on d quartets such that every cut separating a nonempty proper subset of quartets has at least four q-arrows in total. For d=1 the condition is empty. Then
+
+    limsup log S_N/N is infinite  ⇔  limsup log A_d/d is infinite,
+
+with zero coefficients omitted on the right. The cutoff counts all directed q-arrows across the cut, with multiplicity. There are 17 one-quartet cores and 1,700 two-quartet cores.
+
+## Cutting a connected action into cores
+
+Every quartet vertex has four incoming and four outgoing arrows, so all cuts are even. On the vertices of a connected passing quartet graph G take the equivalence relation that no two-edge cut separates them. It is transitive since a cut separating two vertices separates at least one from any given third vertex. The quotient by these classes, keeping the edges between classes, is a cactus: its edges are in simple cycles and two distinct cycles meet in at most one vertex. Indeed the quotient is connected with no bridges. Every two distinct classes still have a two-edge cut separating them since any original two-edge cut respects the classes. Three edge-disjoint paths between a pair of vertices are impossible. Two different cycles intersecting at two or more vertices would give three such paths. A pair of parallel edges is a cycle of length two. Every cactus cycle is directed consistently, since a balanced directed graph decomposes into directed simple cycles and each edge between classes belongs to only one undirected cycle.
+
+At a class C, each incident cactus cycle corresponds to a branch outside C attached by exactly two edges, one outward and one inward. This follows by deleting C from the cactus. In G, either shore of a two-edge cut is connected because every component of a shore requires at least two cut edges. Remove each such branch and restore one directed edge to C, from the source slot of the outward arrow to the target slot of the inward arrow. The permutation on C is its torso. The [two-edge cut theorem](return-cycle-ports-and-two-edge-cuts-on-the-fixed-anchor.md) shows at each removal that both pieces pass in their induced numerical orders. The other branches retain their boundary arrows. A cut of the torso lifts to a cut of G of the same size: place each outside branch on the side of its outgoing attachment. Its contribution then agrees with that of its restored torso edge, even for a restored loop. Thus the torso has no two-edge cut.
+
+## Inventory with an inverse
+
+Forget the global quartet names temporarily, retaining the four slot roles at every vertex. Root the bipartite incidence tree of classes and cactus cycles at a class. At a torso of size d choose its passing row in an induced numerical order (at most A_d choices) and mark its distinct restored arrows (at most 2^{4d} choices). At a nonroot torso mark which of these leads to the parent cycle (at most 4d choices). Order its child cycles by the numerical source slot of the corresponding marked arrow. At a cycle node order the child torsos by the directed cycle starting immediately after its parent torso. This is a rooted ordered tree with at most 2n−1 nodes on n total quartets, since every cycle node has at least two incident torsos. Shapes, site allocations and all the indicated marks have at most Cⁿ possibilities for an absolute C, by the ordered tree bound and compositions of n.
+
+To decode, at each cycle node remove the marked arrow of each incident torso and send the freed source to the freed target of the next torso in directed order. This reconstructs G with every slot and q-arrow up to a permutation of the quartets. For a connected passing q the [first-return clock decoder](return-cycle-ports-and-two-edge-cuts-on-the-fixed-anchor.md#reading-a-cut-and-the-clock-from-the-action) recovers the numerical order up to at most n origins. Thus if A_d≤Kᵈ uniformly, every connected coefficient is at most C₁ⁿKⁿ. The [noncrossing partition formula](noncrossing-factorization-on-the-fixed-four-slot-anchor.md) gives an exponential estimate on all named q, which transfers to unrestricted spheres. In the other direction each A_d contributes directly to S_{8d} with divisor at most 192d.
+
+For two quartets the only nontrivial cut is their separation. Of the 3,221 connected rows, the exact two-edge count is the square of the total available attachment ports on a singleton. Among the 17 singleton rows the lengths of the Tq-cycle through l have multiplicities 5,4,6,2 at lengths 1,2,3,4. The resulting number is (5+8+18+8)²=1,521, leaving 1,700 rows in A₂. The [verifier](verify_quartet_two_edge_cuts.py) also counts these rows directly.
+
+## A positive lower construction with recoverable choices
+
+From any core q on d≥2 quartets, choose t distinct numerical gaps and insert one singleton quartet in each gap. At a gap just before lᵢ choose any port on its F-cycle, of length Lᵢ, and a passing singleton with any of its eligible ports. The original choices at different gaps use disjoint F-cycles, as proved by the clock decoder. The active cofacial switches therefore commute across the chosen gaps and all outputs pass. Number the result starting at the original first quartet and put any singleton in the last-to-first gap last in the numerical order.
+
+The inserted quartets each have a two-edge cut. The original quartets still form a single four-edge-connected class: replace each removed original edge by its two crossing arrows via the corresponding singleton vertex to lift old edge-disjoint paths. Hence the original core is the unique nonsingleton class, and restoring the edges reads every original input and attachment. In particular if K_n counts all connected passing rows, coefficientwise one has
+
+    Σ Kₙ zⁿ ≥ Σ_{d≥2} Σ_{q a core of size d} zᵈ ∏_{i=1}^d (1+39 Lᵢ z).
+
+The 39 choices include both the singleton and its port. Taking one fixed d and t gives K_{d+t} ≥ A_d binom(d,t)39ᵗ for 0≤t≤d. This retains the labelled attachment information entirely within q. The comparison with the core upper inventory shows that a divergent per-quartet growth rate ultimately requires a divergent core rate.
