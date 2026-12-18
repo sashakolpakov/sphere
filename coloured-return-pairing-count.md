@@ -1,6 +1,6 @@
 # Counting the full four-coloured sphere class by pairing two planar maps
 
-The characteristic-two refinement now gives $C^n(n+1)^{8n/29}$ for the whole mod-two homology-sphere class. The proof below retains its every-field scope and its separate raw-priority estimate. [Refinement and compatible Heegaard maps](coloured-jacket-sweep.md)
+Merged return circulations give \(\log\#\le (2n/9)\log(n+1)+O(n(\log\log(n+3))^2)\) for the homology-sphere class over every field. With a strictly exponential prefactor, the characteristic-two sweep gives \(C^n(n+1)^{8n/29}\). The proof below gives the earlier every-field raw-priority estimate. [Merged return circulations](worklogs/linear-combinations-recover-four-coloured-polygon-ports.md) · [Characteristic-two sweep and compatible Heegaard maps](coloured-jacket-sweep.md)
 
 Let $2n$ be the number of tetrahedra of a connected orientable four-coloured manifold triangulation. Its dual graph has $n$ vertices on each side, with four perfect matchings of colours $0,1,2,3$. Root it at a positive vertex, as in the one-trivial-square subgroup model. Write $V$ for the number of primal vertices. Fix any field $F$ and a first Betti budget $b$. For a pair of colours $i,j$, let $c_{ij}$ be the number of alternating $ij$ cycles and let $v_{ijk}$ count connected components of the $ijk$ subgraph. Write
 $$

@@ -1,6 +1,6 @@
 # Counting all cubic amalgam subgroups by pairing spots
 
-For characteristic two, the later [four-sevenths theorem](cubic-four-sevenths-minors.md) improves the bounds below to $C^a(a+1)^{(3a+11b)/7}$ and gives $C^a(a+1)^{3a/7}$ for all sphere-producing subgroups. The $4a/9$ estimate here applies over every field, including rational homology spheres with two-torsion.
+Merged return circulations give \(\log\#\le (a/3)\log(a+1)+O(a\log\log(a+3))\) for all the zero-Betti subgroups over every field. With a strictly exponential prefactor, the characteristic-two four-sevenths theorem gives \(C^a(a+1)^{(3a+11b)/7}\) and \(C^a(a+1)^{3a/7}\) for all sphere-producing subgroups. The \(4a/9\) estimate below applies over every field, including rational homology spheres with two-torsion. [Merged three-ended ports](worklogs/linear-combinations-recover-four-coloured-polygon-ports.md#three-ended-ports-in-the-cubic-amalgam) · [Four-sevenths theorem](cubic-four-sevenths-minors.md)
 
 Let $\Lambda=S_3*_{C_2}S_3$, let $p=rs$, and let $R_H$ be the normal closure in an actual torsion-free index-$6a$ subgroup $H$ of all its intersections with conjugates of $\langle p\rangle$. Put
 $$
