@@ -1,0 +1,35 @@
+# Three normal closures on the same primitive coset action
+
+In the quartic mother \(G=\langle a,t\mid a^4=w^4=1\rangle\), put \(w=tat^{-1}at,\ e=w^{-1}aw\). In the finite image of a transitive coset action write
+\[
+D_+=\langle\!\langle ea^{-1}\rangle\!\rangle,\quad D_-=\langle\!\langle ea\rangle\!\rangle,\quad D_0=\langle\!\langle a^2\rangle\!\rangle,\quad B=[[D_+,D_-],D_0].
+\]
+For fixed \(s_0\), the number of conjugacy classes of torsion-generated index-\(n\) subgroups whose \(B\) has no \(A_s\) section for \(s>s_0\) is at most \(C_{s_0}^{n}\). A section is a quotient of a subgroup. This includes solvable \(B\). The three individual normal closures can have unrestricted orders and orbit sizes.
+
+## The three sets of blocks
+
+Write \(R_i\) for the corresponding normal closures in the abstract mother. The image of a torsion-generated subgroup under a quotient homomorphism is torsion-generated. Thus its point stabilizer on the \(D_i\)-orbits is torsion-generated in \(G/R_i\). For \(R_0\) this gives exponential inventory by the short-return involution theorem. Torsion in \(G/R_0\) is conjugate into a cyclic vertex factor and hence into the image of \(\langle a\rangle\) or \(\langle w\rangle\). Conjugates of both defining powers are already killed by first returns on the cosets. [Quartic amalgam](two-fourth-powers-suffice-in-the-native-mother.md) · [Involutive count](exponential-count-when-one-short-native-return-is-an-involution.md)
+
+For a sign \(\epsilon\), put \(d=t^{-1}at,\ s=ad\). The two vertex groups of \(G\) have generators \((a,w)\) and \((a,d)\), with common edge generators \(a,e=w^{-1}aw=s^{-1}ds\). Imposing \(e=a^\epsilon\) gives an amalgam over \(C_4=\langle a\rangle\). Its first vertex group is \(C_4\rtimes C_4\) with action by exponent \(\epsilon\). In the second vertex group \(V\), the minus sign gives \(asa^{-1}=s^2\), hence \(s^{15}=1\). The finite semidirect product \(C_{15}\rtimes C_4\) realizes these relations since \((a^{-1}s)^4=s^{15}\). The plus sign gives \(ada=dad\). With \(\Delta=ada\), \(z=(ad)^3=\Delta^2\) is central since conjugating by \(\Delta\) interchanges \(a,d\). Modulo \(z\) the group is a quotient of the octahedral triangle group \((2,3,4)\), using \(s^3=\Delta^2=(s^{-1}\Delta)^4=1\). Its central cyclic subgroup thus has finite index \(m\le24\). The transfer to that subgroup takes \(z\) to \(z^m\). It is obtained by right multiplication on a transversal and taking the product of the central multipliers. This gives a homomorphism. The abelianization of \(V\) is cyclic of order dividing four, so \(z^{4m}=1\). This proves finiteness. In both cases \(a\) still has order four, witnessed in the plus case by setting \(a=d\) in \(C_4\).
+
+A torsion-generated subgroup of an amalgam of finite groups has a tree for its coset orbit graph. Quotienting the Bass–Serre presentation by the vertex stabilizers gives the free group of that graph, where every torsion element vanishes. Record the rooted tree, one transitive vertex action at each node, its incident edge orbits and their identifications with those at its neighbours. The vertex groups are fixed finite groups, so node degrees, the number of local choices and the size of every equivariant edge bijection are bounded. There are at most \(2n\) nodes. Rooted plane trees decorated by these finite alphabets give an exponential upper bound for each sign, including the choice of a base sheet.
+
+## Putting the normal images on the same fibre
+
+Let \(P\) stabilize the chosen coset in the finite permutation image \(L\). The three based block actions determine the orbit of their base triple under the diagonal action, with stabilizer
+\[
+                         K=PD_+\cap PD_-\cap PD_0 .
+\]
+Thus the based \(L/K\) table has exponential inventory even if the three original partitions have different sizes or intersect in singletons. Each of their degrees is at most \(n\). No relative conjugator between the three based tables has to be specified.
+
+Consider any maximal step \(P\le V<U\le K\). For each \(i\), \(U=(U\cap D_i)P\), by writing an element of \(U\) as \(d p\). Each \(U\cap D_i\) is therefore normal in \(U\) and transitive on \(U/V\). If the primitive image of \(U\) on this set contains its natural \(A_s\) for \(s=[U:V]\ge5\), all three normal images contain \(A_s\). Perfectness gives
+\[
+ \operatorname{im}_{U/V}\bigl([[U\cap D_+,U\cap D_-],\,U\cap D_0]\bigr)\ \supseteq\ A_s.
+\]
+The subgroup in parentheses lies in \(B\). Taking the preimage of \(A_s\) inside it gives the asserted section. In particular, whenever such a step occurs, the three normal closures realize the same alternating group on the very same relative cosets.
+
+Pull a saturated chain from \(K\) to \(P\) back to the two-generated mother. An index-\(b\) parent has at most \(b+1\) generators by Schreier. For a primitive group \(J\le S_s\) up to conjugacy, there are at most \(s\,|J|^{b+1}\) based choices at the next step. The primitive types number \(s^{O(\log s)}\). Those omitting the natural alternating group have order at most \(4^s\). The resulting cost is \(\exp(O(bs))\) at a step of this kind, and \(\exp(O_{s_0}(bs))\) also for the bounded natural steps. Absolute indices at least double, so the sum of the \(bs\)'s is at most \(2n\). The possible index sequences cost at most \(2^n\). This proves the claimed bound up to simultaneous conjugacy. [Pyber–Shalev, primitive group types](https://www.sciencedirect.com/science/article/pii/S0021869396968180) · [Maróti, primitive group orders](https://www.renyi.hu/~maroti/primitive.pdf)
+
+There is also a uniform estimate when the cutoff grows. Suppose a chain has all its natural alternating or symmetric steps of degree at most (M), with (Mge5). At each such step the group order contributes at most ((s!)^{b+1}le M^{2bs}). The primitive type counts, all other steps, and the three base actions still contribute at most (C^n) altogether. The inventory is thus at most (C^n M^{4n}), with (C) independent of (M). In a stock of (exp(n f(n))) passing actions with (f(n)	oinfty), all but a fraction (exp(-n f(n)/2+O(n))) have a common natural step of degree greater than (exp(f(n)/8)) in every such chain. This applies also to an iterated-log rate.
+
+The same intersection proof works for any fixed finite set of normal closures with exponentially counted based block actions and any fixed nesting of commutators of their transitive normal images at the common primitive step. At every degree \(n=7+8k\) at least \(4^k\) successful classes in the quartic mother have \(B=A_n\) in its natural action. In the seven-site seed, \(A=(0\,1\,2\,3)\) and \(W=(1\,5)(2\,6)\) in cycle notation. The supports of \(E=W^{-1}AW\) and \(A\) differ. Every join preserves both restrictions to these seven sites because its exchanging permutation commutes with \(A\). Thus \(EA^{-1},EA,A^2\) all remain nonidentity and even. The full sheet image contains \(A_n\), so simplicity and perfectness give \(D_+=D_-=D_0=B=A_n\). All three block actions have one sheet. [Construction and proof](cutting-fixed-cosets-and-generating-the-natural-alternating-group.md)
