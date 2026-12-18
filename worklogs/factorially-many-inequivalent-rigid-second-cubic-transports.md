@@ -46,3 +46,11 @@ $$
 The triangle inequality gives $c(h)+c(hq)\le k+c(q)$ and $c(q)+c(qp)\le k+1$. Equality in both gives exactly the two prefix inequalities. After fixing the full $p$ up to conjugacy, there are therefore at most $\operatorname{Cat}(k)^2$ choices of $(q,h)$ in this direct transfer, with $t=h^{-1}q$ recovered, and at most $k$ origins for the changed row. The factorial relative theorem uses the freedom outside these prefixes.
 
 The same numerical condition follows from the fixed two-permutation rotation on $39k$ sites. On the thirteen residues the $s$-then-$B$ cycles are $(1),(2),(0\,12\,5\,6\,10\,7\,9\,3\,8\,11\,4)$. Their copy returns are respectively $P,H$ and the two inverses once each in cyclic order. Since $s$ has seven cycles and $B$ has five per copy, the cycle equality for this connected planar rotation again reads $c(P)+c(H)+c(HP)=3k+2$.
+
+## All target choices on the last two banks
+
+Keep any $D$ cycling the three banks in order and allow every $P$ fixing $I$ pointwise and permuting $J\cup K$. On $K$ make a partial permutation by putting $Dj\to Pj$ for each $j\in J$ with $Pj\in K$. Its components are directed cycles and directed paths, including singletons. The exact group of the square is free on one generator for each directed cycle. Indeed the $I$ rows still kill $J$. The internal $J$-rows equate the generators along each path or cycle; a path terminal $Dj$ has $Pj\in J$, so its remaining $J$-row kills that component. The $K$ rows each solve for a different $I$ generator, imposing no further condition.
+
+In the rigid case every component is a path. Then the pair $P,H$ and the three bank masks determine the entire $D$, even if none of its individual arrows were supplied. First $H|_K=(D|_J)^{-1}$ since $D^{-2}K=I$ and $P$ fixes $I$. The equation $H D^2 j=D Pj$ determines $D(Dj)$ at a terminal $Dj$ because $D|_J$ is known. Along a partial arrow $Dj\to Pj$, the same equation recovers $D(Dj)$ from $D(Pj)$. Working backwards recovers $D|_K$. Finally $H D^2 a=D Pa$ for $a\in K$ gives $D(Da)$ because $Pa\in J\cup K$. These are all arrows out of $I$.
+
+Thus this broader family has at most $3^{3k}$ rigid solutions on any fixed named $P,H$, including the cost of all possible bank masks. The factorial gain proved above is in inequivalent joint actions with varying pure pair.
