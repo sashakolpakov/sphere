@@ -45,3 +45,24 @@ The through-cycle has all \(L\)-sites in increasing order, followed by precisely
 Cutting the identity chords now separates the remaining presentations. Each region is a run of active blocks, with the next inactive block included as its terminal block if one exists. For each \(j\) before the last block of a region, its chord starts at \(B_{a_{Pj}}\) and ends at the unique retained \(L\)-end in block \(P(j+1)\). This end precedes the cut when the target is inactive. For all other targets it is the last site of the block. Hence the cyclic endpoint orders and the oriented words \(A_j^{-1}A_{j+1}\) agree exactly with the all-reversed two-site presentation on this region. The source at its last \(j\) contributes no extra chord, by the cut or by the terminal convention. The block letters in distinct regions are disjoint. Cutting along a chord carrying identity partitions the boundary readings into the readings of the pieces, with the original identity factor omitted; consequently the full quotient is the free product of these region quotients.
 
 There are at most \(2^k\) interval compositions and \(2^k\) active masks. If region lengths in blocks are \(n_i\), their macro-involutions have at most \(\prod_i O(n_i^6)=\exp(O(k))\) total possibilities. The reversing phase is specified by one site on each partner interval, costing at most \(\prod_j |I_j|\le 2^k\). This includes all the independent choices of \(K\) allowed above. Simultaneous conjugacy can only reduce this named inventory.
+
+## A second almost-geodesic permutation for arbitrary reversible blocks
+
+Here \(K\) may be any noncrossing permutation on the numerical \(k\)-clock \(S\), and \(pKp=K^{-1}\) as above. Put \(a=\#\)pairs of exchanged \(K\)-cycles and \(h=\#\)self-paired cycles. For the pre-seam matching let \(c_0\) count circuits of \(r=pK,m_0\). Then \(c_0\le a\) identically. At a successful registration \(a-1\le c_0\le a\). These two values are the genus-one and genus-zero cases of a second named permutation on the numerical clock.
+
+Indeed, with transposition length denoted by \(|\cdot|\), put
+\[
+   H=(pS)^2,\qquad K_0=p m_0=S H^{-1} S^{-1}H,\qquad D=K^{-1}S,\qquad M=H D H^{-1}.
+\]
+The identity for \(K_0\) follows by expanding \(m_0=(SpS)^{-1}p(SpS)\); it gives \(K_0^{-1}S=H^{-1}SH\). The alternating graph of \(r,m_0\) has \(h\) paths, since the \(h\) self-paired \(K\)-cycles give exactly two \(r\)-fixed ends apiece. Thus \(rm_0\) has \(2c_0+h\) cycles. By conjugacy and the geodesic property of \(K\),
+\[
+ |M|+|M^{-1}S|=|D|+|K^{-1}K_0|
+ =(2a+h-1)+(k-h-2c_0)=k-1+2(a-c_0).
+\]
+The triangle inequality gives \(c_0\le a\). The alternating-circuit bound and the single seam switch give \(c_0\ge a-1\) at vanishing rational homology. Consequently both \(K\) and \(M\) can be recorded in \(O(k)\) bits. For \(M\), the rotations \(M,M^{-1}S\) form a rooted bipartite one-face map of genus \(a-c_0\le1\). Any spanning tree leaves at most two edges outside it; the tree and the positions and pairing of the four additional ends cost \(O(k)\) bits. The numbered face reconstructs the site labels.
+
+At fixed \(K,M\), \(H\) transports cycles of \(D\) to cycles of \(M\). If \(d_\ell\) cycles have length \(\ell\), this costs at most \(\prod_\ell d_\ell!\,\ell^{d_\ell}\) choices. Knowing \(H\) determines \(p\) up to \(k\) choices. In fact \(Q=pS\) satisfies \(QS^{-1}Q^{-1}=S H^{-1}\), so its action on one site determines it everywhere. Alternatively, \(p\) registers the cycles of \(K\) directly. If it exchanges \(a_\ell\) pairs of length \(\ell\), choosing their shores by bitmaps, and their phases and the fixed-cycle reflections in at most \(2^{O(k)}\) ways, leaves at most \(\prod_\ell a_\ell!\) registrations. For specified profiles, the resulting upper bound is
+\[
+     \exp(O(k))\min\left\{\prod_\ell d_\ell!,\ \prod_\ell a_\ell!\right\}.
+\]
+The sharper exponential inventory above uses the interval condition. For a general noncrossing \(K\), the two factorial products can still both have superlinear logarithm.
