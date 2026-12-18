@@ -67,6 +67,13 @@ def check_small_cases():
                 and component_count(cycles(rotation) + cycles(u), n) == 1
             }
             assert direct == trees
+            if n <= 5:
+                fixed_row = inverse(other)
+                second_rotation = compose(rotation, fixed_row)
+                for clock in clocks:
+                    q = inverse(clock)
+                    small = native_table(fixed_row, second_rotation, compose(other, q))
+                    assert small.isSphere() == (clock in direct)
             if all(len(block) <= 2 for block in cycles(comparison)):
                 assert len(direct) == count_trees(rotation, comparison)
             checked += 1
