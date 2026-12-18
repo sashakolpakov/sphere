@@ -111,6 +111,19 @@ def check(name, table, *unused):
         assert len(block) == 4 and len(octet) == 8
     assert len(cycles(compose(square_rotation, exchange))) == len(squares) + 2
     assert len(cycles(compose(square_match, exchange))) == 2 * len(cycles(d))
+    # Restriction to the even subgroup V_4 * Z on black sites.
+    def black(row):
+        assert all(row[i] % 2 == 0 for i in range(0, 2 * m, 2))
+        return tuple(row[i] // 2 for i in range(0, 2 * m, 2))
+
+    s = black(compose(square_rotation, square_match))
+    w = black(compose(inverse(square_rotation), square_match))
+    t = black(compose(square_match, exchange))
+    assert compose(s, w) == compose(w, s)
+    assert all(len({i, s[i], w[i], s[w[i]]}) == 4 for i in range(m))
+    st, wt = compose(s, t), compose(w, t)
+    assert components((list(range(m)), st, wt)) == 1
+    assert len(cycles(st)) + len(cycles(wt)) == len(squares) + 2
     assert components((list(range(m)), a, c)) == 1
     assert all(len(block) == 2 for block in cycles(compose(inverse(a), c)))
     clock = a.copy()
