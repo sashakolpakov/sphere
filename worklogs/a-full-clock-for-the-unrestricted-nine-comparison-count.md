@@ -218,3 +218,30 @@ kills its sole edge letter. Prune leaves to kill every letter using
 just the first two families. This gives at least \(\mathrm{Cat}_{d_N}\)
 numbered successful \(p\)'s for the prescribed pair. The two further
 comparisons can contribute outside that transposition interval.
+
+### The added clock comparison can kill linear abelian rank
+
+The extra \(ps\) relation family has unbounded effect even with
+\(\langle u,v\rangle\) transitive. For every odd \(k\ge3\), put
+\(d=2k\), \(s(i)=i+1\) modulo \(2k\), and take \(u,v,p\) to be
+the three reflections
+\[
+                i\longmapsto 2a+1-i,\qquad a=0,1,2
+\]
+respectively. Each is a noncrossing perfect matching in the clock.
+The product of any two different ones translates by two or four
+up to sign. Since \(k\) is odd, this product has just two cycles,
+one on each parity class, and each pair of reflections acts transitively.
+
+Before adjoining \(ps\), the \(p\)-cycles identify the two letters
+of each matched pair as inverses. Keep the \(k\) letters on the even
+sites. Each of \(pu^{-1}\) and \(pv^{-1}\) has one cycle containing
+all even sites and one containing all odd sites. In abelianization
+the two resulting rows are the all-ones vector and its negative.
+Thus the three-family group has abelianization exactly
+\(\mathbb Z^{k-1}\). With \(ps\) adjoined the group is trivial by the
+tree elimination for \(p\preceq s^{-1}\). The new comparison therefore
+can kill at least \(k-1\) independent generators in abelianization
+using the same \(2k\) sheets. This particular family supplies one
+prescribed \(p\) per degree; its contribution here is the rank
+calculation.
