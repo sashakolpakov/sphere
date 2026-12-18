@@ -69,3 +69,15 @@ More generally, if \(zy\) has uniform order \(k\ge2\) and \(zyx\) uniform order 
  \langle z,g\mid z^2=g^k=1,\ zgz=g^{-1}\rangle .
 \]
 On \(n\) cubic sites the contracted crossing map has \(n/2\) vertices, \(n\) edges, \(n/\ell\) faces and genus \(1+n/4-n/(2\ell)\). There are \(n/(2k)\) blue circles. At success the blue class span must have dimension at least the genus, since the complementary monochromatic system is isotropic. Thus \(1/k+1/\ell>1/2\). Only the spherical rotation triangle groups at the first vertex factor can occur. In the canonical case this gives exactly \(A_4*_{C_3}S_3\) with sole remaining word \(zx\).
+
+## A counted positive stock with blue width two
+
+Keep \(x,y,z\) fixed-point-free involutions. Require only the additional condition that \(g=zy\) is a fixed-point-free involution, and let both \(zx\) and \(zyx=gx\) have arbitrary cycle lengths. In this case the passing fibre actions are *exactly* the flag actions of connected planar maps, allowing loops and parallel edges.
+
+Indeed \(g,z\) now commute and their product \(y\) also has no fixed points, so every \(\langle g,z\rangle\)-orbit is a regular Klein orbit. Regard \(z,x,g\) as the rank-zero, rank-one and rank-two exchanges of a flag. Start with one rank-labelled triangle per site and glue its three sides by these exchanges. The link of a vertex of the resulting triangulation is the alternating polygon on the corresponding pair of exchanges; two-edge polygons are allowed. The result is a connected closed surface, possibly nonorientable. Its flags recover an ordinary cellular map: each regular Klein orbit is one edge with two ends and two sides, the alternating \(x,g\)-orbits are vertices, and the alternating \(z,x\)-orbits are faces. Equivalently one obtains this surface by capping all the alternating bicolour circuits of the cubic graph. Their normal generators are exactly those supplied by \((zg)^2\), the first returns of \(gx\), and the first returns of \(zx\), in addition to the individual involution returns. Thus passing means that this closed surface has trivial fundamental group, which is precisely genus-zero orientable case. Conversely the rank exchanges on the actual flags of any connected planar map meet all these conditions.
+
+For \(m\ge1\) edges the number of rooted planar maps is
+\[
+             T_m=\frac{2\,3^m(2m)!}{m!(m+2)!}.
+\]
+A map has \(4m\) flags and at most \(4m\) distinct rootings in this convention. Hence there are at least \(T_m/(4m)\) unrooted passing fibre actions, and between \(T_m/(144m)\) and \(T_m\) distinct induced cubic-mother actions in this stock. Their degree in \(\Lambda\) is \(144m\), and their logarithmic count is \(m\log 12+O(\log m)\). The second exceptional rectangle thus permits a genuine exponential imprimitive family already with local blue width two. Blue width three and uniform facial half-width three give the preceding unrestricted comparison. [Tutte's planar-map formula, Theorem 5.1](https://doi.org/10.4153/CJM-1963-029-x)
