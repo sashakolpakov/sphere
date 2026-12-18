@@ -1,6 +1,7 @@
 """Compute smallest quartet cuts independently by unit-capacity directed flow."""
 
 from collections import deque
+from fractions import Fraction
 from itertools import permutations, product
 from random import Random
 
@@ -12,6 +13,26 @@ from verify_tree_shore_positive_cycles import cycles
 
 def backward(size):
     return tuple((i - 1) % size for i in range(size))
+
+
+def expansion(size, edges):
+    """Evaluate the undirected edge boundary with multiplicity on every shore."""
+    edges = tuple(edges)
+    return min(Fraction(sum(((mask >> i) ^ (mask >> j)) & 1 for i, j in edges),
+                        mask.bit_count())
+               for mask in range(1, 1 << size) if 2 * mask.bit_count() <= size)
+
+
+def check_expansion(first, second):
+    size = len(first[0])
+    _, a, b, c = first
+    identity = tuple(range(size))
+    table_edges = ((i, size + j) for row in (identity, a, b, c) for i, j in enumerate(row))
+    table_expansion = expansion(2 * size, table_edges)
+    first_expansion = expansion(size, (edge for row in first for edge in enumerate(row)))
+    second_expansion = expansion(4 * size, (edge for row in second for edge in enumerate(row)))
+    assert first_expansion >= 2 * table_expansion
+    assert second_expansion >= first_expansion / (36 + 4 * first_expansion)
 
 
 def directed_cut(rows):
@@ -77,6 +98,8 @@ def check(a, c, b, exhaustive):
     assert directed_cut(second_rows) == (3 if expected_shores else 4)
     if exhaustive:
         assert all_small_shores(second_rows) == expected_shores
+        if size > 1:
+            check_expansion(first_rows, second_rows)
     r2, t2, q2 = quartet(*second_rows)
     third_rows = (backward(16 * size), r2, q2, t2)
     assert directed_cut(third_rows) == 4
