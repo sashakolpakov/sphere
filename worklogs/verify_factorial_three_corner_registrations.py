@@ -61,7 +61,7 @@ def verify(triples):
     print('Verified', 4 * m, 'darts and', m, 'quadrilateral words.')
 
 
-def verify_caps(partners):
+def verify_caps(partners, *, separate_banks=False):
     k = len(partners)
     assert sorted(partners) == list(range(k))
     m = 6 * k
@@ -74,8 +74,13 @@ def verify_caps(partners):
             permutation[i] = j
 
     outer = []
-    for j in range(k):
-        outer.extend(6 * j + a for a in (0, 1, 2, 4, 5, 3))
+    if separate_banks:
+        for offsets in ((0, 1), (2, 4, 5, 3)):
+            for j in range(k):
+                outer.extend(6 * j + a for a in offsets)
+    else:
+        for j in range(k):
+            outer.extend(6 * j + a for a in (0, 1, 2, 4, 5, 3))
     set_cycle(u, outer)
     for i, j in enumerate(partners):
         d, b, c = 6 * i, 6 * j + 2, 6 * j + 4
