@@ -75,6 +75,35 @@ def check(l, m, marks, sigma):
     return good and len(cycles(compose(l, mp))) == 1 and tuple(range(b)) != sigma
 
 
+def recover(l, mp, ordering):
+    n = len(l)
+    component = {i: part[0] for part in cycles(l) for i in part}
+    kept = set()
+    for i in ordering:
+        tail, head = component[i], component[mp[i]]
+        if tail != head:
+            kept.add(i)
+            component = {j: tail if value == head else value for j, value in component.items()}
+    assert len(kept) == len(cycles(l)) - 1
+    marks = sorted(set(range(n)) - kept)
+    m = list(mp)
+    for first in marks:
+        start = mp[first]
+        end = start
+        while end in kept:
+            end = mp[end]
+        m[end] = start
+    assert all(len(set(part) & set(marks)) == 1 for part in cycles(m))
+    assert len(cycles(m)) + len(cycles(l)) == n + 1
+    assert len(cycles(compose(l, m))) == 1
+    im = inverse(m)
+    sigma = tuple(marks.index(im[mp[i]]) for i in marks)
+    for site in range(n):
+        old = marks[sigma[marks.index(site)]] if site in marks else site
+        assert m[old] == mp[site]
+    return m, marks, sigma
+
+
 def test():
     random = Random(1407)
     total = successful_splices = 0
@@ -93,9 +122,17 @@ def test():
             for sigma in permutations(range(len(marks))):
                 successful_splices += check(l, m, marks, sigma)
                 total += 1
+    for n in range(1, 20):
+        for trial in range(4):
+            l = tuple(random.sample(range(n), n))
+            t = tuple(range(1, n)) + (0,)
+            mp = compose(inverse(l), t)
+            m, marks, sigma = recover(l, mp, random.sample(range(n), n))
+            check(l, m, marks, sigma)
     assert successful_splices > 0
     print(f"{total} shuffles agree on the literal signed face words and group checks; "
-          f"{successful_splices} nonidentity shuffles certify a full-clock passing action.")
+          f"{successful_splices} nonidentity shuffles certify a full-clock passing action. "
+          "76 arbitrary polygons reconstruct at the same degree.")
 
 
 if __name__ == "__main__":

@@ -83,6 +83,70 @@ give a second matching. In topological order the word in each pair
 therefore has precisely one surviving occurrence, killing its potential.
 This is a certificate for the nonabelian stabilizer.
 
+## Recovering the permutation and the initial tree
+
+Root at a sheet and number any full output along its \(LM'\)-circuit.
+Upon specifying the \(b\) marks, cut their outgoing \(M'\)-arrows. Each
+remaining path is precisely one old \(M\)-cycle with its unique marked
+arrow removed. Close every path individually and keep the intact
+cycles. This recovers \(M\). Comparing \(M\) with \(M'\) recovers
+\(\sigma\), and numbering from the same root along \(LM\) restores the
+canonical input names. Thus forgetting even the entire initial tree and
+the marks costs at most \(\binom nb\) on \(n\) sheets.
+
+In particular let \(H_{n,b}\) count all successful rooted tree,
+mark-set and shuffle inputs with a full output clock, counting input
+trees in the canonical \(LM\) names. For the named fixed polygon
+count and the unmarked sphere count one has
+\[
+       M_n\ \geq\ \frac{H_{n,b}}{\binom nb},\qquad
+       S_{4n}\ \geq\ \frac{H_{n,b}}{96n\binom nb}.
+\]
+There is no factorial loss from discarding the pre-splice record.
+
+## Every fixed-polygon action is one such shuffle at the same degree
+
+One can require a mark in **every** initial \(M\)-cycle. For any
+full-circuit output \((L,M')\) on \(n\) sheets form its connected
+multigraph \(G\) on the \(x=c(L)\) cycles of \(L\), joining \([i]\)
+to \([M'i]\) by the edge named \(i\). Choose a spanning tree \(T\) of
+\(G\) and cut every outgoing \(M'\)-arrow whose edge is outside \(T\).
+Every \(M'\)-cycle meets a cut, since its edges form a nonempty closed
+trail with distinct edge names in \(G\). Close each resulting path
+individually to get \(M\), marking the former end. There are exactly
+\(b=n-x+1\) marks.
+
+Each path of retained arrows visits distinct \(L\)-vertices, since
+its edges lie in a tree. The old incidence graph of \(L,M\) replaces
+that path by one star on exactly the \(L\)-vertices it visited.
+These stars are connected together, since their original paths cover
+the spanning tree. A path of length zero adds a leaf. The incidence
+graph has \(x+b=n+1\) vertices and \(n\) edges and is consequently a
+tree. Matching each marked path end to its required next path gives
+the unique \(\sigma\) realizing this output.
+
+Conversely, if every old \(M\)-cycle carries one mark, opening each
+star of the initial incidence tree at its mark replaces it by a path
+through its \(L\)-vertices. Those paths form a spanning tree of \(G\):
+they are connected and have \(n-b=x-1\) edges. The constructions are
+inverse with a root fixed. Thus the exact multiplicity over a named
+output is the number of spanning trees of its \(G\). This includes
+\(x=1\), with the empty spanning tree counted once.
+
+For each marked, rooted initial tree let \(h\) count its shuffles with
+a full output circuit and trivial filled stabilizer. There are at most
+exponentially many initial templates on \(n\) sheets. A pair with tree
+incidence is a rooted plane bipartite tree, and marking one site per
+\(M\)-star costs at most \(2^n\). Since every output has between one
+and \(2^n\) spanning trees, the following equivalence is degreewise,
+up to an absolute exponential factor:
+\[
+        \log M_n = \max_{\text{marked rooted templates}}\log h+O(n).
+\]
+In particular the lower-bound target can be tested on the best single
+fixed rotation and its mark pairing at each degree, with **no** loss
+in the sheet count.
+
 The [verifier](verify_simultaneous_polygon_seams.py) compares the full
 signed cyclic words with a direct tracing of the changed commutator
 on the original sheets. It also computes the original mother
