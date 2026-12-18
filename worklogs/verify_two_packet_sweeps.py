@@ -130,7 +130,9 @@ def main():
                 assert check([1]*m, [1]*m, order, forced=(p, q)) == 0
                 tested += 1
     rng = Random(34628)
-    for d in range(3, 64, 2):\n        edited_matchings(d, rng)\n    for _ in range(32):
+    for d in range(3, 64, 2):
+        edited_matchings(d, rng)
+    for _ in range(32):
         m = rng.randrange(2, 9)
         widths = [[rng.randint(1, 4) for _ in range(m)] for phase in range(2)]
         order = [0, *rng.sample(range(1, m), m-1)]
