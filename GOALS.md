@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**18 December 2026.** For rigid type $(1,1,1)$ triples with $s$ fixing the $U$ singletons, the first full relation forces the labels on $C^3$ to vanish over $\mathbb F_3$. This is the dual of the relative label calculation. The full mod-three obstruction now uses just one vector on the copy sites, including for the factorial stock with auxiliary triples. [Exact criterion and row-space checks](worklogs/the-dual-cube-equations-for-the-first-transport.md)
+
 **18 December 2026.** On $39k$ sites the relative second-transport test has at least $(k!)^5/(13k^2(3k)!)$ nonisomorphic transitive passes with varying coefficients. This is an exact quotient of the full $7m$-letter system by the labels on the first copy transport. Two labelled equations on $m$ copies retain the full system. A sphere lower bound still needs a shortest-factor extension passing the numerical return and killing those first labels. [Factorial stock](worklogs/factorially-many-inequivalent-rigid-second-cubic-transports.md) · [Thirteen-site substitution](worklogs/a-thirteen-site-triangular-chart-for-the-universal-twisted-square.md) · [Exact quotient](worklogs/the-exact-quotient-by-the-first-copy-transport.md)
 
 **18 December 2026.** With $s,B$ fixed, the second cubic transport has an exact relative test on one potential per $B$-cycle. Each orbit of $\langle U,B\rangle$ has fixed-site counts $(1,1,1)$ or $(3,0,0)$ for $U,B,U^{-1}B$. Pairing the $U$-triples by $s$ gives a graph on those orbits. At cycle rank $r$, at most $C^m(2r-1)!!$ second transports on $m$ names survive. [Relative stabilizer and counting proof](worklogs/triangular-orbits-of-the-second-cubic-transport.md)
