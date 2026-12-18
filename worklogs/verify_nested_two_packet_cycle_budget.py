@@ -29,6 +29,47 @@ def surface_budget(alpha, p, zeta):
     return twice_genus + incidence_rank
 
 
+def singleton_forest(alpha, p, c, zeta, is_zero, is_sphere):
+    m = len(p)
+    nu = compose(inverse(p), zeta)
+    phi = compose(alpha, p)
+    delta = compose(alpha, zeta)
+    orbits_x = classes(cycles(alpha) + cycles(p) + cycles(c), m)
+    orbits_y = classes(cycles(nu) + cycles(c), m)
+    vertices = list(range(2*m))
+    missing = []
+    surplus = 0
+    for block in sorted(cycles(c), key=len, reverse=True):
+        i = block[0]
+        a, b = vertices[orbits_x[i]], vertices[m + orbits_y[i]]
+        if a != b:
+            vertices = [a if k == b else k for k in vertices]
+        elif len(block) > 1:
+            surplus += 1
+        else:
+            missing.append(i)
+    d, v = tuple(delta), tuple(nu)
+    forest = True
+    for k in missing:
+        j = inverse(v)[k]
+        parents = classes(cycles(d), m)
+        assert parents[j] == parents[phi[k]]
+        if parents[j] == parents[k]:
+            forest = False
+            break
+        v, d = list(v), list(d)
+        v[j], v[k] = v[k], v[j]
+        d[j], d[k] = d[k], d[j]
+    if forest:
+        assert all(v[k] == k for k in missing)
+        assert tuple(d) == compose(phi, v)
+        assert len(cycles(delta)) - len(cycles(d)) == len(missing)
+    if is_zero:
+        assert forest
+    if surplus == 0:
+        assert is_sphere == forest
+
+
 def random_noncrossing(rng, sites, alpha):
     if len(sites) < 2:
         return
@@ -63,6 +104,7 @@ def main():
             base = native_table(x, b, w0)
             assert base.homology().rank() == defect
             assert base.isSphere() == (defect == 0)
+            singleton_forest(alpha, p, identity, zeta, defect == 0, base.isSphere())
             base_count += 1
             nonzero += bool(defect)
             c = list(identity)
@@ -73,6 +115,7 @@ def main():
             if planar(x, w) and planar(b, w):
                 deformed = native_table(x, b, w)
                 assert deformed.homology().rank() >= defect - (m - len(cycles(c)))
+                singleton_forest(alpha, p, c, zeta, deformed.homology().rank() == 0, deformed.isSphere())
                 deformed_count += 1
     print("Native unmerged charts:", base_count, "of positive rank:", nonzero)
     print("Planar deformations checked:", deformed_count)
