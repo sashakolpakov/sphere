@@ -81,7 +81,40 @@ def trace(genus, vacancies, block, kind):
     assert all(weights[s] == () for s in range(4 * genus, size))
 
 
+def check_doubled_access(original):
+    # The old sites are odd and their canonical preceding spares are even.
+    size = 2 * len(original)
+    wires = list(range(size))
+    for i, target in enumerate(original):
+        wires[2 * i + 1] = 2 * target + 1
+    seen = set()
+    for old in range(len(original)):
+        if old in seen:
+            continue
+        cycle = orbit(original, old)
+        seen.update(cycle)
+        if len(cycle) < 3:
+            continue
+        cycle = [2 * i + 1 for i in cycle]
+        for step in range(len(cycle) - 2):
+            pivot = cycle[-step]
+            j = wires[pivot]
+            k = wires[j]
+            assert j % 2 == 1
+            spare = j - 1
+            assert wires[spare] == spare
+            for i, target in ((pivot, spare), (spare, k)):
+                delta = [(end - 1) % size for end in wires]
+                assert (target in orbit(wires, i)) != (target in orbit(delta, i))
+                wires[i], wires[target] = wires[target], wires[i]
+            assert wires[j] == k and wires[k] == j
+    assert all(wires[wires[i]] == i for i in range(size))
+    assert any(wires[i] == i for i in range(0, size, 2))
+
+
 if __name__ == "__main__":
+    from itertools import permutations
+
     checks = 0
     for g in range(1, 9):
         for vacancies in (0, 1, 5):
@@ -90,3 +123,10 @@ if __name__ == "__main__":
                     trace(g, vacancies, block, kind)
                     checks += 1
     print(f"{checks} native switch traces verified.")
+    doubling_checks = 0
+    for n in range(1, 7):
+        for original in permutations(range(n)):
+            check_doubled_access(original)
+            doubling_checks += 1
+    check_doubled_access(tuple(range(1, 75)) + (0,))
+    print(f"{doubling_checks} canonical doubled charts and one 75-cycle verified.")
