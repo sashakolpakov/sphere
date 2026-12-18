@@ -5,6 +5,7 @@ from random import Random
 from regina import engine as regina
 
 from verify_cyclic_channel_repair import common_clock
+from verify_permutation_cycle_splits import native_table
 from verify_two_interval_orders_in_the_wheel import interval_data
 from verify_wheel_peripheral_quotient import wheel_group
 from verify_wheel_registration_counts import compose, cycles, inverse
@@ -61,7 +62,7 @@ def difference_words(starts, targets, widths, clock):
             for b, h in zip(targets, widths)]
 
 
-def native(targets, target_lengths, clock, g):
+def matching_rows(targets, target_lengths, clock, g):
     n = len(clock)
     f = [(i + 1) % n for i in range(n)] + list(range(n, 2 * n))
     for start, length in zip(targets, target_lengths):
@@ -76,7 +77,61 @@ def native(targets, target_lengths, clock, g):
         a[start] = n + targets[g[j]]
     c = compose(f, a)
     b = compose(inverse(a), s)
+    return a, b, c
+
+
+def native(targets, target_lengths, clock, g):
+    a, b, c = matching_rows(targets, target_lengths, clock, g)
     return wheel_group(common_clock(a, c), a, b, c)
+
+
+def check_direct_action():
+    # Read both packet orders after forgetting the names on both shores.
+    examples = [
+        ((0, 2, 1), (1, 1, 2), 3),
+        ((0, 1, 2), (1, 1, 1), 0),
+        ((0, 2, 3, 1), (1, 1, 1, 1), 0),
+        ((0, 2, 3, 1), (1, 1, 1, 3), 5),
+    ]
+    rng = Random(21377)
+    seen = set()
+    for order, lengths, offset in examples:
+        k = len(order)
+        _, targets, _, sizes, clock, names = interval_data(order, lengths, offset)
+        mu, words, active = marked_data(targets, clock, names)
+        # Remove every orbit disjoint from the marked starts.
+        widths = tuple(sum(names[x] == i for x in active) for i in range(k))
+        _, targets, _, sizes, clock, _ = interval_data(order, widths, sum(x < offset for x in active))
+        m = len(clock)
+        g = tuple((j - 1) % k for j in range(k))
+        a, b, c = matching_rows(targets, sizes, clock, g)
+        x = inverse(c)
+        table = native_table(x, compose(a, x), compose(c, b))
+        passes = prefix(mu, g) and presentation(k, words).countGenerators() == 0
+        assert table.size() == 4*m and table.isSphere() == passes
+        seen.add(passes)
+        left, right = (tuple(rng.sample(range(2*m), 2*m)) for _ in range(2))
+        renamed = [compose(right, compose(row, inverse(left)))
+                   for row in (tuple(range(2*m)), inverse(a), inverse(c), b)]
+        _, ar, cr, br = [compose(inverse(renamed[0]), row) for row in renamed]
+        sr = compose(inverse(ar), br)
+        fr = compose(inverse(cr), ar)
+        labels = {site: j for j, cycle in enumerate(cycles(fr)) for site in cycle}
+        root = next(cycle for cycle in cycles(fr) if len(cycle) == m)
+
+        def runs(row):
+            seq = [labels[row[i]] for i in root]
+            return [seq[j] for j in range(m) if seq[j] != seq[j - 1]]
+
+        sources, destinations = runs(sr), runs(ar)
+        assert len(sources) == len(destinations) == k
+        readings = set()
+        for j in range(k):
+            source = sources[j:] + sources[:j]
+            start = destinations.index(source[0])
+            readings.add(tuple((destinations.index(t) - start) % k for t in source))
+        assert order in readings
+    assert seen == {False, True}
 
 
 def verify():
@@ -129,4 +184,5 @@ def verify():
 
 
 if __name__ == '__main__':
+    check_direct_action()
     verify()
