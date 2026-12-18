@@ -69,3 +69,20 @@ There is a verified passing stock before the two supplemental families are used.
     c(P) + c(u²P) = m+1,
 
 the positive P and u²P words alone kill every X. Build a bipartite graph with one vertex per cycle in either family and one edge i between the cycles containing i. It is connected since (u²P)P⁻¹ is a full cycle on odd m. The displayed count says it is a tree. At a leaf the cycle product kills its single surviving letter. Remove it and iterate. In the circular order given by u² the permutations satisfying the count are the usual noncrossing permutations with reversed cyclic orientations on their blocks. Indeed the two cycle permutations specify a connected orientable one-face bipartite map; the displayed equality is the tree condition. Conversely the corners of a rooted plane bipartite tree read its two permutations and its ordered one-face tour, with the root edge fixing the cyclic labelling. Thus exactly the m-th Catalan number of labelled choices pass this way. A faster stock would require using the two remaining families, or finite residual groups with controlled order.
+
+### Involutions preserving the axis pairs
+
+Suppose in the last presentation that P is an involution commuting with R_b. The P and R_bP families then give X_(P i)=Xᵢ⁻¹ and X_(R_b i)=Xᵢ. There is exactly one free letter per four-site orbit of ⟨P,R_b⟩ after these two families. On two-site orbits either P or R_bP fixes both sites, since R_b on odd m has only one fixed point. Such sites are killed by their singleton returns. A one-site orbit also dies. On a four-site orbit the two displayed identifications give one unrestricted generator and its inverse.
+
+Put V=u^(−b) and T=u^(b+2). In these generators the two remaining word families are the following.
+
+* For each cycle of VT P, take the positive product of its Xᵢ in cycle order.
+* For each cycle of V P T P, take the product of the factors Xᵢ X_(T P i) in cycle order.
+
+Indeed R₀=V R_b, R₋₂=T⁻¹R_b and R_b inverts the translations. Thus R₀ P R₋₂ P=V P T P. In the mixed factor the variable at P R₋₂ P i equals the variable at P T P i by R_b symmetry and hence the inverse of the one at T P i. The two cyclic shifts V and T can be chosen to act in independent CRT coordinates: if m=pq is a product of odd coprime integers, take b≡0 modulo p and b≡−2 modulo q. Then gcd(b+1,m)=1, V translates only modulo q and T only modulo p.
+
+For h four-site orbits, a finite quotient requires
+
+    h ≤ c(VT P) − 1 + (c(V P T P) − 1)/2.
+
+Indeed the sum of all the positive rows vanishes in abelianization by the sign identifications. The second family came from an overlay of two involutions with one fixed site apiece. Its unique alternating path contributes zero, and each closed alternating component contributes at most one independent row for its two opposite traversals. This condition tests the cycle inventory before attempting nonabelian elimination. It alone does not certify a passing permutation.
