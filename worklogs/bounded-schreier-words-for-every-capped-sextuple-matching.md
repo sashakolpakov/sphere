@@ -1,0 +1,27 @@
+# Bounded-length Schreier words on all k! registrations
+
+Use the [two-phase registration](ports-in-the-colour-kernel-of-a-phased-sextuple.md). The mother throughout the corner construction is M=C₂*C₂*C₂, on e,t,rt. There are 28k left sites and 168k darts. Write J for the graph on re-orbits with labelled edge involution rt. Give the pivot pair at position i and the packed part at position π(i) their common packet index i. Each packet graph has 84 undirected J-edges. Distinct packets share only H₁,H₂, the long type-1 and type-2 orbits. Each packet contains a path joining them. The original permutation is recoverable up to an exponential marking factor by the [original inverse](factorial-registrations-at-three-interior-corners.md#one-independent-killing-relation-per-matched-triple-at-linear-cost).
+
+There is a prescription of O(k) relators, each of length at most 168, whose joint normal closure reduces the filled stabilizer to C₃ **for every π**. Each edge occurs a bounded number of times in the whole prescription, uniformly in k. Every word individually is a permissible return.
+
+Take the fundamental simple circuits of a spanning forest of each packet. There are at most 84 circuits per packet, each of length at most 84. Fill their labels. The individually based packet groups are C₃ by the [nonabelian calculation](ports-in-the-colour-kernel-of-a-phased-sextuple.md#saturating-j-gives-exactly-c₃-for-every-permutation). In each packet the word zᵢ of a path from H₁ to H₂ generates that C₃. Add the k−1 circuits which traverse such a path in packet i and return through packet i+1. They are simple when the paths are simple since their interiors belong to distinct packets. This identifies all zᵢ. Every walk through the union splits at its visits to the two shared vertices, and each hub-to-hub segment after local filling is trivial or reads zᵢ to the appropriate signed power. All closed J-walks therefore vanish. The face-type character remains onto C₃. The original facial words are J-walks as well. Each edge is used at most 84 times by the packet basis and twice by consecutive comparisons. Private packet circuits chosen arbitrarily by this proof need not have compatible turns even inside a packet.
+
+## Simultaneously identifying all the inter-packet paths
+
+The k−1 comparisons identifying zᵢ can all be realized **in one extension**, preserving the original returns and all k! registrations. For j=π(i) use the path
+
+    (e_Dᵢ,1,+),  (L_Bⱼ,1,+),  (R_barCⱼ,1,+).
+
+These are the first three steps of the second five-edge circuit in the two-phase calculation. The path begins and ends at the pivot visit i in the respective hub. Its two intermediate vertices are private to its packet. Its start lies at the type-1 exterior corner at e_Dᵢ. At the other end the phase at R_barCⱼ is one. Its source gap of type 1 goes to gap type 2 opposite h(R_barCⱼ)=L_barDᵢ, on the L_barDᵢ,R_Dᵢ,e_Dᵢ visit at H₂.
+
+The pivot visits have opposite cyclic orders at H₁ and H₂. At H₁ the left successor is u⁻¹, reading the exterior backwards. At H₂ it is x⁻¹. For x the consecutive triples L_barDᵢ,R_Dᵢ,e_Dᵢ and L_barBⱼ,R_Bⱼ,e_Bⱼ occur in backwards exterior order: x³ on the exterior is fρ⁻¹ and takes Dᵢ to B_(i−1) and then D_(i−1). Inverting x reads the pivots forwards. The caps occur on other x-orbits. Right corners insert the intervening visits and preserve these orders.
+
+Use one copy of each path for each incident adjacent comparison, one at the end packets and two in the interior for k≥2. Insert consecutive slots at repeated corners and reverse their order under t at the paired corner. At internal path vertices take the parallel nonalternating pairing. The order of copies is reversed from one path end to the other: one reversal per edge and one per internal turn. At H₁ join the rightmost copy at visit i to the leftmost copy at visit i+1, indexing visits in their cyclic order after a cut. Reverse these choices at H₂. These turns do not alternate. The paired returns read zᵢz_(i+1)⁻¹ and the opposite readings. This costs 12(k−1) new darts. One bit per final dart marks the original darts. No packed visit is needed for these turns.
+
+A further k words fit together with all these comparisons. Take in each packet the four backwards edges
+
+    (e_barDᵢ,2), (M_Cⱼ,2), (e_barDᵢ,1), (R_barCⱼ,0).
+
+These are the four-edge words used for the single-packet C₃ calculation. The only meeting with a hub is a turn between two consecutive corners in the pivot visit at H₁. They are the left corner at e_barDᵢ and the right corner at L_barDᵢ, adjacent via the native p-edge. Neither is the endpoint of the three-edge comparison path. The non-hub turns of the four-edge walk occur at types 0 and 2, whereas both intermediate vertices of the three-edge path have type 1. They consequently fit simultaneously. Other packets have disjoint internal vertices. Thus the k four-edge rows and the k−1 comparisons together require at most 20k−12 extra darts. Every original relator and the entire original pairing are retained.
+
+For the full C₃ conclusion one still needs simultaneous relations sensitive to the difference between pivot and packed visits. The [visit-potential calculation](ports-in-the-colour-kernel-of-a-phased-sextuple.md) exhibits that difference as an actual character on crossing inputs if all additional passages stay in individual visits or compare same-visit paths. [Permutation check for the simultaneous turns](verify_shared_hub_returns.py)
