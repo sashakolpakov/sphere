@@ -151,6 +151,9 @@ def verify():
             short_starts, smaller, _, short_sizes, reduced, short_names = interval_data(
                 order, reduced_widths, reduced_offset)
             new_mu, new_words, short_active = marked_data(smaller, reduced, short_names)
+            for j, word in enumerate(new_words):
+                shift = sum(reduced[short_starts[i]] - short_starts[i] for i in word)
+                assert (smaller[j] + shift) % len(reduced) == smaller[new_mu[j]]
             assert (new_mu, new_words) == (mu, words)
             assert len(short_active) == len(active) == len(reduced)
             compressed += len(active) < len(clock)
