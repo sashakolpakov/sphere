@@ -58,6 +58,15 @@ def cut_and_check(rows, marks):
             old.join(v, w)
     assert end_graph.count() - old.count() == z - 1
 
+    planar_boundary = s + 2 * end_graph.count() == sum(
+        len(cycles(multiply(inverse(p), q))) for p, q in ((h, f), (h, j), (f, j))
+    )
+    if planar_boundary:
+        joint = orbits(f, j, h)
+        for root in {joint.find(i) for i in range(s)}:
+            points = [i for i in range(s) if joint.find(i) == root]
+            assert filled_betti([induced(p, points) for p in (h, f, j)]) == 0
+
     new_a = a + [n + x for x in f]
     new_b = b + [n + x for x in j]
     new_c = c + list(range(n, n + s))

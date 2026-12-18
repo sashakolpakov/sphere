@@ -34,3 +34,15 @@ More generally write F₁,F₂,F₃ for any three returns at a nonempty marked s
 For a subsequent change of the physical switch colour, all bicolour circuits avoiding the old physical colour stay within single old blocks. Two different bicolour families incident to any new physical colour include at least one family avoiding the old colour. Any common circuit pair for the new colour therefore has its sites in a single old block. These are restrictions on common-pair recycling; operations using a different kind of centre or more than one physical switch colour in the same gluing have additional projected words.
 
 [Direct checks of marked submaps, face components, proper dipoles and the transversal](verify_marked_return_submap.py)
+
+## Extracting the chosen addresses without paying for the unmarked donor
+
+For any nonempty set S of arrows of one colour in a sphere, use the same three positive first returns F₁,F₂,F₃. If each component of the three-colour bipartite graph with matchings F₁,F₂,F₃ has a planar rotation system in its native colour order, then **each joint orbit of the four-row table (I,F₁,F₂,F₃) gives a sphere**. In total these tables have exactly 2|S| tetrahedra, irrespective of the old donor size. The planarity hypothesis has the explicit test
+[
+ c(F_1^{-1}F_2)+c(F_1^{-1}F_3)+c(F_2^{-1}F_3)=|S|+2r.
+]
+The other three marginal plane conditions already hold by restriction in the original sphere.
+
+Indeed the three nonidentity colour rows and their pairwise face disks form the indicated closed surfaces. Contract each as a simply connected subcomplex. The remaining identity arcs and the three families of face words are precisely the abstract marked-edge graph on r vertices from the preceding section, with its old projected return words. Identifying those r vertices according to the actual u pierced components gives the quotient obtained by collapsing all pierced donor regions and erasing the old rows that thereby read the identity. Its group vanishes as a quotient of the old sphere group. Adjoining a vertex per identification class and an interval from each abstract vertex to its class describes this identification by contractible stars. The incidence graph of the z original components and the u identification classes has r edges and is connected, and r−u=z−1 makes it a tree. Therefore the filled abstract component groups appear as a free product. They are all trivial.
+
+More generally this free-product argument proves triviality of those projected marked-edge groups even when the interface has positive genus. In that case contracting its three-colour components kills their surface groups, so the marked-edge quotient alone does not imply normal generation in the native four-row table. In particular an induced sphere construction needs the stated planar-interface test.
