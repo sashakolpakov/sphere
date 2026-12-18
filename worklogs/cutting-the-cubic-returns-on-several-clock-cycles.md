@@ -40,6 +40,22 @@ For the other bound, conjugate \(f^{-1}L\) by \(u\) to get \(T u^{-1}\), with \(
 \]
 Here the cycle count on the left is taken on \(U\). Also \(H^{-1}T=S^{-1}\), giving \(|S|+|K|\le n-1\) on \(n\) sites.
 
+Passing also forces \(\langle\sigma,\phi\rangle\) transitive on \(U\), for any choice of cuts as above. In the ordinary abelianization, the row vectors of (1) sum to zero separately on every orbit: the first terms cancel by \(\sigma\) and the last terms by \(\phi,\sigma\). These disjoint dependencies give ordinary nullity at least the number of orbits. Changing one row can reduce nullity by at most one. The transitive permutation Euler inequality gives
+\[
+ c(T)+(|U|-|S|)+c(K^{-1}T)
+    =c(\phi)+c(\sigma)+c(\sigma^{-1}\phi)\le |U|+2.
+\]
+It follows that \(|S|\ge c(T)+|K|-1\). Combining the two bounds proves
+\[
+                    \boxed{2|K|\le n-c(T)=|T|}.
+\]
+This also gives \(c(T)\le n/3+2\) since the [zero triple-sum character calculation](triples-in-the-opposite-conjugation-equation.md#the-range-in-which-the-marked-cycles-can-vary) gives \(|K|\ge n-1-a-b\) for \(a,b\) genuine triples of \(P,Q\), and \(a+b\le2n/3\). That character calculation uses the ordinary rows and a single shortened site, and applies without a full \(T\).
+
+More precisely, put \(p=c(H^{-1}T)-|K|-1\), \(q=c(K^{-1}T)-|K|-1\), and let \(2g=|U|+2-c(\phi)-c(\sigma)-c(\sigma^{-1}\phi)\). On every pass these three nonnegative quantities satisfy
+\[
+                     p+q+2g=|T|-2|K|.
+\]
+
 ## One cut per cycle
 
 Suppose \(U\) is a transversal and \(S\) is a single cycle on \(D\). Thus \(\phi=1\). Suppose that the arrows \(u\mapsto h(u)\) give a rooted tree with a loop at the root \(0Q\). This condition can always be arranged at the level of the group test when \(\langle T,Q\rangle\) is transitive. On the \(T\)-cycles draw the arrows from the cycle of \(j\) to the cycle of \(jQ\). The resulting directed graph is connected and each vertex has equal indegree and outdegree, so it is strongly connected. Take one incoming arrow for every nonroot vertex along a spanning tree directed away from the root, and use \(j=0\) for the root loop. Their sources give \(D\); an arbitrary full order on \(D\) can now be tried for \(S\).
@@ -67,7 +83,7 @@ Omit the pair containing the shortened row for this first comparison. The remain
 \[
            x_{a_{i+1}}=w^{\epsilon_i}x_{a_i}.
 \]
-Indeed the letters evaluated at \(\pi(i)\) cancel in their original order. Following the whole circuit gives \(w^{\sum_i\epsilon_i}=1\). The exponent hypothesis kills \(w\) and makes all letters equal. The shortened row kills their common value. This argument imposes no ordering condition on \(\pi\) at the word level. In this sector \(R\) has exactly two cycles, by the first-return calculation. Consequently the shortest factorizations give \(|K|\le1\). More generally, if the two matchings have \(c\) alternating components, their product has \(2c\) cycles and \(2c\ge |K|+1\). A growing coefficient needs many such components and a way to link their residual words.
+Indeed the letters evaluated at \(\pi(i)\) cancel in their original order. Following the whole circuit gives \(w^{\sum_i\epsilon_i}=1\). The exponent hypothesis kills \(w\) and makes all letters equal. The shortened row kills their common value. This argument imposes no ordering condition on \(\pi\) at the word level. In this sector \(R\) has exactly two cycles, by the first-return calculation. Consequently the shortest factorizations give \(|K|\le1\). More generally, if the two matchings have \(c\) alternating components, their product has \(2c\) cycles and \(2c\ge |K|+1\). But ordinary nullity one forces their joint action connected, even if the function \(h\) is arbitrary. Thus two cuts per cycle together with a matching on the cuts always gives \(|K|\le1\) on a pass.
 
 The existing [seven-residue construction with linearly many cycles](linearly-many-product-cycles-in-passing-cubic-actions.md) uses a different distribution. There \(T^{-1}H\) induces \((1\ 2)(3\ 4\ 5\ 6)\) on residues and fixes residue zero, with transport \(\ell^{-1}I\) there. Thus for \(D=\operatorname{supp}(S)\cup\{0\}\), every short triple of \(T\) has all three sites in \(U\), every fixed point has its one site there, and the large cycle has at least \(2m\) cuts. Its six local eliminations identify further letters after the initial arc contractions.
 
