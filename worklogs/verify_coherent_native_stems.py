@@ -46,7 +46,7 @@ def cycles(p):
     return result
 
 
-def relative_group(selected):
+def relative_group(selected, keep_boundaries=False):
     a, t = host()
     orbits = cycles(a)
     owner = {i: j for j, cycle in enumerate(orbits) for i in cycle}
@@ -72,13 +72,21 @@ def relative_group(selected):
             labels.append(())
     assert len({component(j) for j in range(len(parent))}) == 1
 
+    incoming = [()] * len(a)
+    outgoing = [()] * len(a)
+    if keep_boundaries:
+        for number, orbit_index in enumerate(sorted(marked)):
+            end = orbits[orbit_index][-1]
+            outgoing[end] = (count + 1 + 2 * number,)
+            incoming[end] = (count + 2 + 2 * number,)
+
     relations = []
     paths = {}
     for i in range(len(t)):
         d = t.index(a[t[i]])
         p = a[d]
         assert t[p] == i
-        word = reduced(labels[i] + inverse(labels[d]) + labels[p])
+        word = reduced(labels[i] + incoming[t[i]] + inverse(labels[d]) + outgoing[d] + labels[p])
         if owner[i] in marked:
             paths[i] = word
         elif cyclic_reduction(word):
@@ -88,7 +96,7 @@ def relative_group(selected):
     while relations:
         for index, word in enumerate(relations):
             counts = Counter(map(abs, word))
-            private = next((k for k, v in counts.items() if v == 1), None)
+            private = next((k for k, v in counts.items() if v == 1 and k in generators), None)
             if private is not None:
                 break
         else:
@@ -129,6 +137,15 @@ def main():
     assert orbits[0] == [(), c, b, a, ()]
     assert orbits[1] == [(), a, reduced(a + b + inverse(a)),
                          reduced(ab + c + inverse(ab)), ()]
+    generators, orbits = relative_group({0, 3}, keep_boundaries=True)
+    assert generators == {3, 7, 15}
+    assert orbits[0][1:-1] == [c, b, a]
+    assert orbits[1][1:-1] == [a, reduced(a + b + inverse(a)), reduced(ab + c + inverse(ab))]
+    boundary = [orbits[0][-1], orbits[0][0], orbits[1][-1], orbits[1][0]]
+    assert all(len(w) == 1 for w in boundary)
+    assert [w[0] for w in boundary] == list(range(boundary[0][0], boundary[0][0] + 4))
+    assert boundary[0][0] > max(generators)
+    print("With both incoming and outgoing boundary clocks open the core is F7.")
     print("All four single stems have trivial core. The opposite pair gives F3 and ten based pointers.")
 
 
