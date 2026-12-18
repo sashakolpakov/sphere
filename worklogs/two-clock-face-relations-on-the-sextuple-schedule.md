@@ -71,3 +71,17 @@ To bound the successful inventory, insert a marked bridge joining the two split 
 Deleting marked bridges recovers the split vertex rotations R, and contracting them identifies the original blocks. The routing H that continues the original clock from I(j) to O(j) is an involution commuting with R. At an odd block it is Rᵈ. At an even block it exchanges the two d-cycles; after choosing the image of one end in the other cycle, commutation and the involution property determine it. This costs at most d choices per even block, with product at most 2ⁿ. Now H and the root recover the clock tour, hence all site names. The product HR sends incoming end I(j) to I(γj), recovering γ. Thus the displayed count bounds actual permutations on the fixed cyclically ordered set.
 
 This argument applies to a presentation that fills all three specified cycle families with the same positive site generators. Applying it to a larger mother-group filling requires a reason that further relators preserve the computed first homology, or a comparable estimate on how many independent classes they kill.
+
+## Further return families of bounded homology rank
+
+Suppose additional relators are now allowed, possibly depending on γ. If the subgroup spanned by their images in rational abelianization has rank at most r, then the number of γ for which the resulting group is finite satisfies
+
+    count ≤ Cⁿ (2r−1)!!,
+
+where the empty matching factor is one. In particular this remains exponential when r=O(n/log(n+1)). For a final group with first Betti number at most b the same formula holds with r+b in place of r.
+
+Indeed write G for the sum of the split-map genera and t for the cycle rank of T. The preceding rank calculation gives 2G+t≤r for a finite final group. Insert bridges only along one spanning tree of T, leaving the two ends of each of its t excess identifications at distinct vertices. The resulting connected orientable map has genus G, as each bridge joins two previously distinct components in their chosen orientations. Flag the 2t unjoined vertices and record their pairing in (2t−1)!! ways. Each original split vertex belongs to only one identification, so the flags use one bit per vertex.
+
+A connected orientable genus-G map on O(n) edges has at most C₀ⁿ (4G−1)!! rooted descriptions. Keep a spanning tree and the 2G edges outside both this tree and a disjoint dual spanning tree. These retained edges have one complementary disk: the original faces join along the tree of removed dual edges. Insert the 4G excess ends in the plane tree's contour corners, then specify their arbitrary pairing. The corner positions, recorded in order within each corner, cost O(n) bits by stars and bars. The deleted edges give a noncrossing matching in the single complementary disk, with their positions in its corners again costing O(n) bits. The one-vertex tree uses a distinguished initial corner, and marking the root in the recovered map costs O(log(n+1)) bits. This is the same [tree and dual-tree encoding](multicurve-piece-registration-and-the-refined-genus-budget.md) used elsewhere in the mother-group counts.
+
+The two matching factors multiply to at most (2(2G+t)−1)!! by placing their slots in disjoint consecutive intervals. Bridge flags, edge orientations and the even-block rotation phases are still exponential. The O(n²) choices of G and t fit into the exponential factor. The identical argument with 2G+t≤r+b gives the bounded-Betti variant.
