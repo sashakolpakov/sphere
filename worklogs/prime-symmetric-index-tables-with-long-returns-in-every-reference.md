@@ -6,6 +6,8 @@ Let \(H_m\) count the named successful [pure-triple path inputs](the-universal-t
 \]
 Each table generates the **natural symmetric group \(S_h\)** on its indices. For every choice of reference colour, the other three rows have combined [involution defect](nearly-involutive-returns-in-the-universal-path-count.md) at least \(\lfloor(h-m-1)/2\rfloor\). After any change of free basis whose individual words have length at most \(h/32\) in that reference, the combined defect is at least \(h/16\). The primitive action here is on the \(h\) indices. The associated pure-triple action on \(3h\) sites has its residue system, and the path on \(6h\) sites has its two rails.
 
+The [earlier prime-block symmetric promotion](prime-block-symmetric-monodromy-for-all-spheres.md) realizes natural symmetric monodromy for sphere encodings. Here the full transversal survives promotion from every successful path table, with polynomial inverse multiplicity and the simultaneous bounds on all references and short changes of basis.
+
 ## Preserving the native group and its single transversal
 
 Contract the triples in a successful input and name the ordered four matchings \((1,A,B,C)\) so that \(CBA\) is full. Indeed for \(t=qp^{-1}\), identify its fibres along the triples of \(p\). The order of the three \(q\)-restrictions visited by \(t^3\) starting in residue zero is \(A,B,C\), and \(t^3\) is full on that fibre. Conversely a named-colour table with a full product defines a path by placing its three permutations successively as the restrictions of \(q\), taking \(p^{-1}\) to advance between the three copies of each index, and numbering the full orbit of \(t=qp^{-1}\) from an origin. Its success is equivalent to that of the coloured table by the universal path theorem.
