@@ -39,7 +39,7 @@ Consequently any finite filled group forces $i$ and $ti$ to lie in the same $E$-
 
 The preceding construction admits a uniform bound even if independent new types are inserted. Let $P$ enumerate $m$ blocks of $r$ ordered sites, advancing the block number only from last to first type. On types prescribe an involution $\tau$. A paired type $v$ is matched to $\tau v$ by the index permutation $\sigma^{e_v}$, where $e_v=e_{\tau v}\in\{0,1\}$ and $\sigma$ is any unknown involution of the block numbers. A fixed type is fixed on all its sites and has $e_v=0$. Allow a cut at any site satisfying the linear reversal test.
 
-**Proposition.** For a fixed pattern, the number of $\sigma$ that both give planar charts and have trivial square group is at most $C^{rm}$, with an absolute $C$. If all exponents are zero, count distinct registrations, since the parameter then has no effect.
+**Proposition.** For a fixed pattern, the number of $\sigma$ that both give planar charts and have finite square-group abelianization is at most $C^{rm}$, with an absolute $C$. If all exponents are zero, count distinct registrations, since the parameter then has no effect.
 
 For each paired type $v$ other than a pair involving the last type, the $u$-edges induced from its $t$-edges match the types $\tau(v+1)$ and $\tau(\tau v+1)$. Their index maps differ by $\sigma^{e_{v+1}+e_v+e_{\tau v+1}}$. An odd exponent recovers $\sigma$ from this part of the known matching $u$. There are at most $4^{rm}$ possibilities for $u$ by noncrossing in $P$.
 
@@ -49,10 +49,16 @@ $$
 $$
 taking exponents modulo two and block indices modulo $m$. If the parities differ, the output again determines $\sigma$. If both parities equal one, it gives the conjugate by $\sigma$ of the full shift on $m$ blocks. Prescribing that conjugate leaves at most $m$ choices since the full shift has cyclic centralizer. The two endpoint types in each comparison are distinct, so the matching gives a directed bijection between the specified types.
 
-It remains to treat patterns with all ordinary exponents even and with both terminal parities zero, or with last type fixed. For each nontrivial $\sigma$-orbit $D$, consider the assignment
+It remains to treat patterns with all ordinary exponents even and with both terminal parities zero, or with last type fixed. Assign arbitrary group letters $w_i$ to block numbers and put
 $$
-                 a_{(v,i)}= e_v\,\mathbf 1_{i\in D}\quad\text{in }\mathbb F_2.
+                 a_{(v,i)}=w_{\sigma^{e_v}i}^{-1}w_i .
 $$
-At each pair the two assignments agree as required; at a fixed site both vanish. In an ordinary middle row of (1) every index remains in the same $\sigma$-orbit, and the three exponents sum to zero. In a row crossing the end of the block the shifted first site has $e_1=0$, and the other two exponents agree. If $v$ is fixed its row is automatic. The corresponding cut presentation admits this assignment with $b=a_j$ unless $a_j$ would be nonzero on the cut. Thus at most one orbit assignment is affected by the cut.
+The assignments invert across each $t$-pair and are the identity at each fixed site. At an ordinary pair, the right side in (1) reads
+$$
+ w_{\sigma^{e_v}i}^{-1}
+ w_{\sigma^{e_{\tau v+1}+e_v}i}
+ w_{\sigma^{e_{v+1}}i}^{-1}w_i.
+$$
+The middle terms cancel by the parity condition. In a row crossing the end of the block the shifted first phase has exponent zero, so its factor is the identity. The other two exponents agree, giving the same equality. If the last type is fixed its row is automatic. Set $b=1$ and choose the letters constant on the orbit of the cut block, so the equations with the cut also hold.
 
-If at least one type has exponent one, the surviving assignments are nonzero and linearly independent on different orbits. Thus a trivial square group allows at most one transposition of $\sigma$, leaving at most $1+\binom m2$ choices. More generally $s$ such transpositions force a quotient of the abelianization of order at least $2^{s-1}$.
+If at least one type has exponent one, choose one letter equal to $1$ on each uncut transposition orbit, and give its partner an independent free generator. Each such generator occurs as an assigned $a_{(v,i)}$ or its inverse. Thus $s$ transpositions of $\sigma$ give a free quotient of rank at least $s-1$. Finite abelianization allows at most one transposition, leaving at most $1+\binom m2$ choices.
