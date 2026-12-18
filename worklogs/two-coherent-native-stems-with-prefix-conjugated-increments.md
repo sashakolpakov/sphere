@@ -43,3 +43,27 @@ Before the \(i\)-th increment put \(s=g_{i-1}\), \(u=s^{-1}g_i\), \(d_i=h u\) an
                      k_{s u}=d_i^{-1}h\,k_s\,d_i h^{-1}.
 \]
 Thus a choice of the new permutation \(d_i\) affects both the present two filled returns and the permutation entering the next pair. The calculation gives no size estimate for the successful stock with both \(h\) and \(j\) moving.
+
+## Exact two-clock test in a specialization of the five-generator class
+
+Use \(d_1,d_2,d_3\) as the free increments, with the notation above. Take \(d_1,d_3\) to act identically. Their singleton returns eliminate their edges on every sheet. Set \(d=d_2\), \(k=h j h^{-2}\). The remaining free group is \(F(h,k,d)\) and its return classes are
+\[
+               h,\ k,\ kh,\ d,\ kd,\ [d,h^{-1}]k .
+\]
+In fact the first increment leaves \(j h^{-1}\), conjugate to \(k\), while \(j\) is conjugate to \(kh\). The second gives \(d,kd\) and the last leaves \(d^{-1}h k d h^{-1}\), cyclically the sixth word. The commutator convention here is \([u,v]=uvu^{-1}v^{-1}\).
+
+Let \(k\) interchange the two copies of \(m\) sites. On the first copy let \(d,h^{-1}\) act by full cycles \(X,Y\); on the second let them act by \(X^{-1},Y^{-1}\). In this sector **no choice with \(m\ge2\) has trivial filled stabilizer**. If the filled abelianization is finite it has order \(m\,2^{c(XY)-1}\), where \(c\) counts all cycles.
+
+The \(h,k,kh\) chart is connected and has trivial filled local group. In its bipartite \(h,k\) rotation system there are two \(h\)-vertices with \(m\) parallel \(k\)-edges, the two rotations are mutually inverse, and the \(kh\)-cycles cap all digons. The \(d,k,kd\) chart has the same property. Gluing the two filled charts along the \(m\) filled \(k\)-orbits leaves \(m\) edges between two nodes. Take \(z_i\) for the edge name of \(k\)-orbit \(i\), with \(z_1=1\). A path within the first chart has weight one and a \(d\)-step or \(d^{-1}\)-step carrying site \(i\) to \(j\) has weight \(z_i^{-1}z_j\) by entering and leaving the second chart. Thus the final returns must span rank \(m-1\).
+
+Read words as right actions. Put \(Z=XY\) and \(V=X^{-1}ZX\). The commutator's effect on the first copy is \(ZV^{-1}\), and on the second it is \(V^{-1}Z\). The \(k\)-step switches copies. The number of final return rows is the number of cycles of \(ZV^{-2}Z\). This permutation is even, so at least \(m-1\) rows implies that it is the identity. Equivalently \(V^2=Z^2\), or \(Z^2X=XZ^2\). Now every final return consists of two commutator traversals and two \(k\)-steps.
+
+For an integer-valued test function on the sites, use the same letters \(X,Y,Z,V\) for the operators \(Pf(i)=f(iP)\). Reading the first commutator at \(i\) gives row operator \(-I+X-Z+ZX^{-1}\). The second, starting at \(iZV^{-1}\), gives
+\[
+           -ZV^{-1}+Z X^{-1}Z^{-1}-Z^{-1}+Z^{-1}X .
+\]
+Here \(ZV^{-2}=Z^{-1}\). The total row operator is therefore
+\[
+                       (I-ZX^{-1})(I+Z^{-1})(X-I).
+\]
+Since \(X\) is full, \(X-I\) maps the rational sum-zero space onto itself. Every even \(Z\)-cycle supplies an independent alternating kernel vector of \(I+Z^{-1}\) in that space. If all \(Z\)-cycles are odd, the determinant of the middle factor on the sum-zero space is \(2^{c(Z)-1}\), from the product \(2\) on each cycle and the eigenvalue 2 on constants. The absolute determinants of the other two factors on that space are both \(m\), since \(ZX^{-1}=XYX^{-1}\) is full too. The matrix has zero row and column sums, hence every signed principal cofactor is its sum-zero determinant divided by \(m\), and all maximal minors obtained by deleting one row and one column agree in absolute value. Setting \(z_1=1\) drops one column, so their greatest common divisor gives the asserted order of the finite abelianization.
