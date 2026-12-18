@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**18 December 2026.** With $s,B$ fixed, the second cubic transport has an exact relative test on one potential per $B$-cycle. Each orbit of $\langle U,B\rangle$ has fixed-site counts $(1,1,1)$ or $(3,0,0)$ for $U,B,U^{-1}B$. Pairing the $U$-triples by $s$ gives a graph on those orbits. At cycle rank $r$, at most $C^m(2r-1)!!$ second transports on $m$ names survive. [Relative stabilizer and counting proof](worklogs/triangular-orbits-of-the-second-cubic-transport.md)
+
 **18 December 2026.** Two distinct second copy permutations pass at fixed first transport and fixed coefficients in the split construction. Both have explicit eliminations of all 49 generators. In one specialization the new choices satisfy $U^3=B^3=(U^{-1}B)^3=s^2=1$, $sUs=U^{-1}$ with $s,B$ fixed. [Equations and certificates](worklogs/two-cubic-transports-over-the-same-split-coefficients.md) · [Tree structure of all passing split coefficients](worklogs/cutting-the-cubic-returns-on-several-clock-cycles.md) · [Two wheel insertions](worklogs/splitting-a-chosen-arrow-in-the-two-wheel-charts.md)
 
 **18 December 2026.** In passing actions of the split cubic test, $Q^{-1}P$ on $7m$ names can have one $3m$-cycle, $m$ triples and $m$ fixed points. The substitution preserves the full group test on $m$ letters and the other return. A chain of triples works for every $m=4r+3$. [Proof and symbolic verifier](worklogs/linearly-many-product-cycles-in-passing-cubic-actions.md)
