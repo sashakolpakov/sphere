@@ -103,8 +103,10 @@ def verify(edge_count, corners, orders, pipes=None):
 
 
 def solve(data, executable, pipes=None):
-    corners = link_edges(data)
-    edge_count = len(data["edges"])
+    return solve_corners(len(data["edges"]), link_edges(data), executable, pipes)
+
+
+def solve_corners(edge_count, corners, executable, pipes=None):
     lines = [f"{edge_count} {len(corners)}"]
     lines.extend(" ".join(map(str, corner)) for corner in corners)
     command = [str(executable)]
