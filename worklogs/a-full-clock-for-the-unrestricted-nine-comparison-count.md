@@ -145,3 +145,40 @@ its possible reconstructions. [Flag-table dictionary](nine-permutation-compariso
 The [factorization check](verify_full_clock_for_planar_anchors.py) verifies
 the transposition product, selects the tree, and checks both prefix
 distances against the resulting full cycle.
+
+## A single specified pair at each input size
+
+The maximum over two noncrossing partitions can also be removed. For
+input size \(N\), put \(d_N=432N+6\). There are explicit
+\(u_N,v_N\preceq s^{-1}\) on \(d_N\) letters, independent of the input
+triangulation, for which the numbered count \(M_N\) of successful
+\(p\)'s in the four-family test satisfies
+\[
+         S_N\le M_N\le d_N\,96\cdot24(96d_N)\,S_{96d_N}.
+\]
+Use the [periodic anchor](universal-periodic-sphere-anchor.md) with
+\(t=24N,b=1\). Its stated numbered fourth-row count is at least
+\(S_N\), its degree is \(18t+6\), and its three-colour table is
+connected and planar. Identify shores at the identity matching and
+take \(u_N,v_N\) from the other two rows. Construct the clock by the
+factorization above, conjugating all rows by the same fixed bijection.
+Everything here precedes the choice of \(p\). To make all choices
+deterministic, number the periodic flags lexicographically in the
+given construction, take each cycle of \(u_N^{-1}v_N\) from its least
+site in increasing order of these minima, and factor it as successive
+transpositions at that site. Accept a factor for the tree whenever it
+merges two current components. Send the least site to 1 and number
+the remaining sites by the forward clock.
+
+Distinct fourth-row assignments still give distinct numbered
+permutations after this relabelling. The connected-anchor argument
+puts them all in the four-family test. Conversely a cyclic conjugacy
+class has at most \(d_N\) numbered representatives with this clock,
+giving the stated upper inequality. Thus an unbounded logarithmic
+rate for spheres is equivalent to an unbounded logarithmic rate of
+successful permutations even along this single prescribed sequence
+of pairs.
+
+The [clock-merger check](verify_disconnected_anchor_clock_mergers.py)
+also verifies the split words with four independent component potentials
+in the disconnected-anchor construction.
