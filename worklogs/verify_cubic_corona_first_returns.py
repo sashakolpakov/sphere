@@ -125,7 +125,21 @@ def check_local_stars(edges):
             assert on_leaves(vt) == after(d, beta)
             assert on_leaves(after(u, vt)) == after(e, beta)
             count += 1
-    return count
+    mixed = 0
+    rng = Random(40531)
+    samples = permutations(range(h)) if h < 8 else (rng.sample(range(h), h) for _ in range(12000))
+    for image in samples:
+        fu = after(image, u[:h])
+        o = len(set(labels(image, u[:h])))
+        if len(cycles(image)) + len(cycles(fu)) + r != h + 2 * o:
+            continue
+        f = list(image) + list(range(h, n))
+        d = on_leaves(after(v, f))
+        e = on_leaves(after(v, after(f, u)))
+        rank = s + len(set(labels(d, e))) - len(cycles(d)) - len(cycles(e))
+        assert rank <= 2 * (r - o)
+        mixed += int(r > o)
+    return count, mixed
 
 
 def main():
@@ -155,8 +169,11 @@ def main():
         ((0, 0), (0, 1), (0, 2), (0, 3)),
         ((0, 0), (1, 0), (2, 0), (3, 0), (1, 1), (1, 2)),
     )
-    local = sum(check_local_stars(edges) for edges in examples)
+    runs = [check_local_stars(edges) for edges in examples]
+    local = sum(count for count, _ in runs)
+    mixed = sum(count for _, count in runs)
     print(f'{local} local-star registrations checked against the three literal leaf returns')
+    print(f'{mixed} mixed-star permutations checked against the cycle-rank bound')
 
 
 if __name__ == '__main__':
