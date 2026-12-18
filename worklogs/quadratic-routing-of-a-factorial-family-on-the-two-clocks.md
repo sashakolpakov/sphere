@@ -23,3 +23,7 @@ $$
                    1+\sum_{j=1}^{n-1}|v_{j+1}-v_j|
 $$
 zero traversals. Each zero traversal costs two inserted sites. The base stays at $37n$ sites regardless of the permutation. This proves the quadratic bound. It supplies a word repair for a factorial numerical stock, but the current word length does not give an unbounded logarithmic count per tetrahedron.
+
+## A near-linear word budget for a thinner superexponential stock
+
+Take $n=bk$, $k\ge4$, split the numerical order into consecutive blocks of length $k$, and have the cycle path visit these blocks in increasing order. In each block it starts at the smallest and ends at the largest index, visiting the other $k-2$ sites in any order. The interblock steps all have displacement one. The above disjoint routing gives at most $n+2nk+2$ inserted sites for each of the $((k-2)!)^b$ resulting matchings. Thus, for instance on a subsequence with $k\asymp\log n$, a linear-size base supports $\exp((1+o(1))n\log\log n)$ inputs with simultaneous normal generators of length $O(n\log n)$. The logarithm of the count is $(1+o(1))n\log k$ as $k$ grows. To infer an unbounded sphere rate from this thinner stock one still needs the charged construction size to be $o(n\log k)$.
