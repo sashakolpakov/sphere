@@ -35,6 +35,17 @@ The two actual port words are A B⁻¹ A² C and A C B⁻¹. They say B=A² C A 
 
 This provides a bounded finite repair at one sextuple. For larger registered families the same edge lists give candidates by using Dᵢ and B_(πi),C_(πi). In the three reported multi-sextuple checks they still close and the unrepaired phase words reduce to 3k generators with just one relator. Two additional circuit words per sextuple therefore cannot give a finite group in those checks for k>1, whatever the incidence of the proposed turns. The verifier also identifies interleaving turns at the long x-face in the indicated schedules. The single-sextuple cyclic computation alone supplies no factorial count.
 
+## Realizing the colour group itself at one sextuple
+
+There is a second pair of permitted curves in the same phased sextuple giving exactly C₃. In the edge numbering 3i+c of the verifier their oriented walks are
+
+    +3, +52, −20, +5, −21
+    −5, −68, −4, −51.
+
+Only the edge 5 is shared. Give it two slots in each of its matched corners, with the first walk before the second at the positive end and the order reversed at the negative end. The check of all cyclic turns then has no interleavings. The other used edges each require one paired pair of ports, for nine such pairs in total. In roles the first path uses e_(bar D), R_(bar C), L_D, e_(bar D), L_(bar D), with the stated colours and signs. The second uses e_(bar D), M_C, e_(bar D), R_(bar C). Its only shared-hub turn is wholly inside the four-slot pivot visit at the exterior hub.
+
+In the same A,B,C presentation the two return words are B C A⁻¹ B A⁻¹ and B⁻¹ A B⁻¹ C⁻¹. Up to cyclically changing the start and reversing a word these are wA and w for w=C⁻¹B⁻¹AB⁻¹. Hence A=1 and C=B⁻². The old relator now says B³=1; the nonzero phase maps B to a generator of the colour group, so the full group is C₃.
+
 ## Saturating J gives exactly C₃ for every permutation
 
 For the specified two positive phases per owner, impose all closed J-walks, temporarily allowing any crossing between their turns. The resulting **nonabelian group is C₃** for every k and every π. Thus extending the local cyclic repair requires a sufficiently strong set of simultaneously admissible curves. The complete cycle presentation itself retains no extra group.

@@ -59,7 +59,8 @@ def setup(partners):
     return phases, paths, corner, face_words
 
 
-def crossing_pairs(paths, corner):
+def crossing_pairs(paths, corner, parallel=None):
+    parallel = parallel or {}
     turns = defaultdict(list)
     for circuit, path in enumerate(paths):
         for step, edge in enumerate(path):
@@ -67,7 +68,10 @@ def crossing_pairs(paths, corner):
             initial_face, index = corner[edge]
             terminal_face, previous_index = corner[i, c, -sign]
             assert initial_face == terminal_face, (circuit, step)
-            a, b = sorted((index, previous_index))
+            site, colour, outgoing = edge
+            a = (index, outgoing * parallel.get((circuit, site, colour), 0))
+            b = (previous_index, -sign * parallel.get((circuit, i, c), 0))
+            a, b = sorted((a, b))
             turns[initial_face].append((circuit, a, b))
     crossings = []
     for face, chords in turns.items():
@@ -132,7 +136,13 @@ def check_local_repair():
     assert cyclic_reduce(sign * images[i + 1] for i, colour, sign in saturation_walk) == [
         -b, a, -b, -c
     ]
-    print("Both disjoint returns, their full presentation and the saturation word verified.")
+    other_path = [(1, 0, 1), (17, 1, 1), (6, 2, -1), (1, 2, 1), (7, 0, -1)]
+    parallel = {(0, 1, 2): -1, (1, 1, 2): 1}
+    assert not crossing_pairs([other_path, saturation_walk], corner, parallel)
+    assert cyclic_reduce(sign * images[i + 1] for i, colour, sign in other_path) == [
+        b, c, -a, b, -a
+    ]
+    print("Disjoint ports for both cyclic groups and the three-generator presentation verified.")
 
 
 if __name__ == "__main__":
