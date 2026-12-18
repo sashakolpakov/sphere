@@ -1,5 +1,8 @@
 """Read two free-group sheet words from the actual interval-exchange wheel."""
 
+from random import Random
+
+from verify_permutation_cycle_splits import native_table
 from verify_interval_exchange_marked_orbits import (
     marked_data, matching_rows, native, prefix, presentation,
 )
@@ -71,6 +74,16 @@ def verify_one(d, a, step, lam, sigma):
 
     # Use the wheel rows, without the starting numerical coordinates of the sheets.
     a_row, b_row, c_row = matching_rows(targets, sizes, k, mu)
+    reciprocal = inverse(c_row)
+    table = native_table(reciprocal, compose(a_row, reciprocal), compose(c_row, b_row))
+    assert table.size() == 4*m and table.isSphere() == (g.countGenerators() == 0)
+    random = Random(341913)
+    left, right = [tuple(random.sample(range(2*m), 2*m)) for _ in range(2)]
+    matchings = (tuple(range(2*m)), inverse(a_row), inverse(c_row), b_row)
+    named = [compose(right, compose(row, inverse(left))) for row in matchings]
+    identity, reciprocal_a, reciprocal_c, b_row = [compose(inverse(named[0]), row) for row in named]
+    assert identity == tuple(range(2*m))
+    a_row, c_row = inverse(reciprocal_a), inverse(reciprocal_c)
     f = compose(c_row, inverse(a_row))
     bank_matching = compose(a_row, b_row)
     root = next(orbit for orbit in cycles(f) if len(orbit) == m)
@@ -90,7 +103,7 @@ def verify_one(d, a, step, lam, sigma):
                 registration[y] = x, z
                 y = read_k[y]
         assert len(registration) == m
-        zero = [relabel[i, 0] for i in range(n)]
+        zero = [left[relabel[i, 0]] for i in range(n)]
         sheet = {x: i for i, x in enumerate(zero)}
         for x in root:
             token, z = registration[x]
