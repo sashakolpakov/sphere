@@ -1,9 +1,10 @@
 """Verify the circuit splices and two-colour lift at the level of labelled matchings."""
 
-from itertools import product as cartesian_product, permutations
+from collections import Counter
+from itertools import product as cartesian_product, combinations, permutations
 from random import Random
 
-from verify_folded_comparison_returns import cycles, inverse, product
+from verify_folded_comparison_returns import cyclic, cycles, inverse, product, reverse
 
 WALK = (1, 0, 2, 1, 0, 3)
 
@@ -114,6 +115,36 @@ def recover(maps, n, patches):
     return tuple(original)
 
 
+def coloured_words(maps, labels):
+    words = Counter()
+    for i, j in combinations(range(4), 2):
+        back = inverse(maps[j])
+        successor = product(back, maps[i])
+        for orbit in cycles(successor):
+            word = tuple(letter for site in orbit
+                         for letter in (labels[i][site], -labels[j][successor[site]]))
+            key = min(cyclic(word), cyclic(reverse(word)))
+            if key:
+                words[key] += 1
+    return words
+
+
+def check_edge_words(a, b, c, d, s, u):
+    n = len(a)
+    ident = tuple(range(n))
+    zero = (0,) * n
+    aa, bb, cc = [tuple((j+1) + n*i for j in ident) for i in range(3)]
+    original = coloured_words((ident, a, b, c), (zero, aa, bb, cc))
+    for orbit in cycles(a):
+        word = tuple(aa[i] for i in orbit)
+        original[min(cyclic(word), cyclic(reverse(word)))] += 1
+    reversed_a = tuple(-aa[i] for i in inverse(a))
+    reversed_c = tuple(-cc[i] for i in inverse(c))
+    doubled = coloured_words((tuple(range(2*n)), d, s, u),
+                             (zero*2, zero*2, aa+reversed_a, bb+reversed_c))
+    assert original == doubled
+
+
 def check(maps):
     old_count, _ = circuit_visits(maps)
     patches = make_patches(maps)
@@ -130,6 +161,7 @@ def check(maps):
     u = b + tuple(n + z for z in inverse(c))
     clock = product(d, product(u, s))
     assert len(cycles(clock)) == 1
+    check_edge_words(a, b, c, d, s, u)
     return True
 
 
