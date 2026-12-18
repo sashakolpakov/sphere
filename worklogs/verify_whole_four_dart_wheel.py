@@ -98,6 +98,19 @@ def check(name, table, *unused):
             if h == 2:
                 radial.add(x)
     assert all(sorted(row) == list(range(m)) for row in (a, c, d))
+    # D_8 * C_2 on the two darts of each centre edge.
+    square_rotation, square_match = [None] * (2 * m), [None] * (2 * m)
+    exchange = tuple(i ^ 1 for i in range(2 * m))
+    cback, dback = inverse(c), inverse(d)
+    for i in range(m):
+        square_rotation[2*i], square_rotation[2*i+1] = 2*a[i]+1, 2*cback[i]
+        square_match[2*i], square_match[2*i+1] = 2*d[i]+1, 2*dback[i]
+    assert compose(square_match, compose(square_rotation, square_match)) == inverse(square_rotation)
+    for block in cycles(square_rotation):
+        octet = set(block) | {square_match[i] for i in block}
+        assert len(block) == 4 and len(octet) == 8
+    assert len(cycles(compose(square_rotation, exchange))) == len(squares) + 2
+    assert len(cycles(compose(square_match, exchange))) == 2 * len(cycles(d))
     assert components((list(range(m)), a, c)) == 1
     assert all(len(block) == 2 for block in cycles(compose(inverse(a), c)))
     clock = a.copy()
