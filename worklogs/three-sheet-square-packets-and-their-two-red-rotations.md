@@ -69,3 +69,31 @@ Indeed the centralizer of a transitive permutation tuple acts freely on sheets. 
 \]
 
 In the other direction the [four-tetrahedron transfer](four-tetrahedra-per-square-schreier-site.md) gives \(A_k\le96S_{12k}\), with an absolute reading bound even for disconnected charts. Thus unbounded logarithmic count per tetrahedron is equivalent to unbounded logarithmic count per triple in this single-permutation experiment. The rank obstruction above applies when all four charts are connected; the universal inverse uses the unrestricted experiment.
+
+## Exact free products for arbitrary packet rotations
+
+More generally require simultaneous transitivity and all four componentwise planar tests, allowing arbitrary splitting ranks. Reduce the two red rotations as above, deleting any whole \(P\)-cycle on \(w\)-sites and any whole \(B\)-cycle on \(u\)-sites. They are isolated in their respective red charts. Denote the two numbers of deleted cycles by \(n_P,n_B\). In the binary incidence description they are precisely the monochromatic closed components of the two types: the cycle itself has all outputs targeting the specified role. Let \(h\) count only the mixed directed cycles. Let \(c_0\) be the number of joint orbits of \(\tau,\alpha,\beta\) on the red darts. The native four-colour table splits into \(c_0\) closed manifold tables. Write their filled groups as \(K_1,\ldots,K_{c_0}\). The original filled stabilizer is
+\[
+                  K_1*\cdots*K_{c_0}*F_{h-c_0+1}.
+\]
+Thus for a sphere the mixed pairings join the native components in a tree and the individual native groups are trivial.
+
+Indeed a monochromatic cycle has one nonempty side in the split-label contour description; attached ordered subtrees insert labels in that same contour. Thus \(c(\Gamma)=k+2h+n_P+n_B\). Each mixed cycle has two contours. Its blue \(P\)-links connect their union: start at any split label and follow its hidden outgoing arrow to the first left-entry ancestor. On the cycle this passes to the next cycle node receiving a left entry, so the nonempty subsequence of all such nodes is one directed cycle. All other labels lead to it. On a monochromatic component with no left-entry node the same procedure leads to its invisible \(P\)-vertex instead; adding that vertex still produces a connected part for the single nonempty contour. If there are left-entry nodes but no right-entry nodes there is also only one contour. The analogous argument applies to blue \(B\) links. On rooted trees the earlier orbit proof is unchanged.
+
+Consequently the original blue \(P\)-orbit partition on visible darts is obtained from the native 123 components by joining the two contours of each mixed cycle. Write \(b_0,b\) for the original native 123 count and the resulting blue orbit count. Every blue orbit meets visible darts, so \(b_0\le b+h\). The native 123 Euler sum minus its dart count is
+\[
+ c(\alpha)+c(\tau\beta)+c(\Gamma)-2k=2b+2h .
+\]
+To see this, replace \(c(\alpha)=c(P)-n_P\), \(c(\tau\beta)=c(BS)-n_B=c(PT)-n_B\) and use blue planarity. Every permutation pair on \(b_0\) orbits has Euler sum minus dart count at most \(2b_0\). Equality throughout follows. All 123 components are planar, and the \(h\) joins form a forest on those vertices. The same proof on the other side gives planar 023 components and a forest there. The two red pairs were already planar, including after omission of isolated components. This proves the assertion about the native tables.
+
+Take the native seam graph for all \(c_0\) components together, along with all its \(\beta\)-cycle attaching words. On passing to the triad seam graph identify exactly the \(h\) pairs of blue vertices just found. Every invisible \(P\)-cycle adds one pendant edge at a new isolated red vertex; it occurs in none of the words, since neither \(u_i\) nor \(v_i\) belongs to its cycle. Every invisible \(B\)-cycle gives an identically empty word at \(u\)-sites. After these deletions the surviving rows are literally the old cyclic paths in the quotient graph, since the \(B\)-returns still reduce to their same two red factors. One may implement the vertex identifications by adding \(h\) auxiliary edges and contracting them: the forest assertion makes this a forest contraction even before any relator is imposed. At the level of groups, adding the edges to the disjoint components connects their \(c_0\) groups by a free product and contributes one free generator per edge outside a connecting tree. The quotient is connected by the original transitivity. This gives the formula.
+
+Once a pair of mixed contours is assigned, the local hidden data on its incident labels have an exponential code. Mark the splits that are on the directed cycle. Their cyclic subsequences on its two sides are specified by the two contour orders, with their relative interleaving and phases costing at most an exponential in their combined length. At each remaining input on that directed cycle attach an ordered tree, distributing the contour's remaining splits in their own cyclic order. The same description on one contour handles a monochromatic cycle. Leaf names are prescribed by \(\alpha\). Thus the only unbounded registration operation across these components is the choice of which mixed contours to pair. The free-product condition restricts these pairs to a tree when the final group is trivial.
+
+In the uniform permutation experiment above, Stirling's formula gives \(\big((3k)!/k!\big)^{1/k}\sim(27/e^2)k^2\). Therefore
+\[
+   \limsup_{N\to\infty}\frac{\log S_N}{N}=\infty
+   \quad\Longleftrightarrow\quad
+   \limsup_{k\to\infty} k^2 p_k^{1/k}=\infty .
+\]
+Any divergent multiplier at this scale suffices.

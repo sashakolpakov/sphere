@@ -3,6 +3,7 @@
 from verify_two_cyclic_return_splittings import after, components, defect, inverse
 from verify_rectangle_return_group import square_group
 from verify_flag_origami_realization import decode_triangulation, flag_matchings, regina
+from verify_double_colour_black_splices import triangulation as native_triangulation
 
 
 def from_cycles(n, cycles):
@@ -132,6 +133,37 @@ def check_rank_flags(tri):
         assert group.countGenerators() == 0
 
 
+def check_factors(p, expected):
+    k = len(p)//3
+    r, s, t, c = chart_data(k)
+    b = after(p, c)
+    names = [i for i in range(len(p)) if i%3 != 2]
+    tau = [names.index(r[i]) for i in names]
+    alpha = first_return(p, names)
+    beta = first_return(b, [i+1 for i in names])
+    gamma = after(tau, after(beta, inverse(alpha)))
+    n_p = len(components(p)) - len(components(alpha))
+    n_b = len(components(b)) - len(components(beta))
+    h = (len(components(gamma)) - k - n_p - n_b)//2
+    parts = components(alpha, beta, tau)
+    assert (n_p, n_b, h, len(parts)) == expected
+    assert len(components(alpha, gamma)) == len(components(p, t)) + h
+    assert len(components(after(tau,after(beta,tau)), gamma)) == len(components(b, t)) + h
+    total_rank = h - len(parts) + 1
+    for part in parts:
+        sites = sorted(part)
+        rows = [[sites.index(row[i]) for i in sites]
+                for row in (list(range(2*k)), tau, beta, after(tau,alpha))]
+        native = native_triangulation(rows)
+        assert native.isValid() and native.isClosed()
+        total_rank += native.homology().rank()
+        assert native.isSphere()
+    group = square_group(after(p,r), r, after(p,t), s)
+    assert group.abelianisation().rank() == total_rank
+    group.simplify()
+    assert group.countGenerators() == total_rank and group.countRelations() == 0
+
+
 if __name__ == '__main__':
     p = [0, 4, 3, 1, 5, 2]
     _, _, closed, group = controls(p, [0, 1, 3, 4])
@@ -159,4 +191,8 @@ if __name__ == '__main__':
     for triangulation in (regina.Example3.threeSphere(), regina.Example3.lens(5, 2),
                           regina.Example3.sphereBundle(), regina.Example3.threeTorus()):
         check_rank_flags(triangulation)
-    print('Verified the rank loss, rooted inverses and four noncontracted rank-flag inputs.')
+    check_factors([0, 1, 3, 4, 5, 2], (0,0,1,2))
+    check_factors([0, 4, 3, 1, 5, 2], (0,0,1,1))
+    check_factors([0, 4, 2, 1, 5, 3], (1,1,0,1))
+    check_factors([5, 1, 0, 4, 2, 8, 7, 6, 3], (0,1,1,2))
+    print('Verified rooted inverses, four noncontracted rank-flag inputs and four free products.')
