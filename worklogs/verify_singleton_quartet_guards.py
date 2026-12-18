@@ -74,6 +74,48 @@ def predicted_rank(p, q, guards):
     return len(bit) - rank(rows)
 
 
+def mixed_check(rng, p, q, additions):
+    old_q = q
+    sectors = [i if i % 2 and q[i] != i else -1 for i in range(len(q))]
+    for _ in range(additions):
+        old_d = len(p)
+        before = rng.randrange(old_d)
+        if rng.randrange(2):
+            sectors.append(sectors[inverse(q)[before]])
+            q = list(q)
+            predecessor = q.index(before)
+            q[predecessor] = old_d
+            q.append(before)
+            p = tuple(p) + (old_d,)
+            q = tuple(q)
+        else:
+            sectors.append(-1)
+            p = list(p)
+            predecessor = p.index(before)
+            p[predecessor] = old_d
+            p.append(before)
+            q = tuple(q) + (old_d,)
+            p = tuple(p)
+    symbols = sorted(set(sectors) - {-1})
+    bit = {symbol: 1 << i for i, symbol in enumerate(symbols)}
+    edge = [0] * len(q)
+    for x, y in enumerate(q):
+        i, j = sectors[x], sectors[y]
+        if i != j:
+            assert i >= 0 and old_q[i] == j
+            edge[y] = bit[i]
+    assert sorted(x for x in edge if x) == sorted(bit.values())
+    right = compose(q, compose(inverse(p), inverse(q)))
+    rows = [sum(bit[x] for x in cycle)
+            for cycle in circuits(old_q) if cycle[0] in bit]
+    for face in circuits(compose(p, right)):
+        row = 0
+        for x in face:
+            row ^= edge[x] ^ edge[right[x]]
+        rows.append(row)
+    assert len(symbols) - rank(rows) == direct_rank(p, q)
+
+
 def main():
     rng = Random(182963)
     tested = 0
@@ -89,8 +131,10 @@ def main():
             assert direct_rank(p2, q2) == predicted_rank(p, q, guards)
             p3, q3 = insert_before(p, guards), q + added
             assert genus(p3, q3) >= genus(p, q)
+            mixed_check(rng, p, q, rng.randrange(d + 1))
             tested += 1
-    print(f"{tested} direct word-rank comparisons and {tested} transposed genus comparisons")
+    print(f"{tested} direct word-rank comparisons and {tested} transposed genus comparisons, "
+          f"plus {tested} adaptive mixed-guard comparisons")
 
 
 if __name__ == "__main__":
