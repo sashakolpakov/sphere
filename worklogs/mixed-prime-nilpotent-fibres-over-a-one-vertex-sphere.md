@@ -15,6 +15,12 @@ $$
 
 Indeed the upstairs edge count is the sum of the cycle counts, and is also n₀|Y|+v_L by the manifold Euler identity. If the return images act transitively, the sum of their indices is at least |Y|−1: join the sheets in each cycle by a path of length one less than that cycle. Their union is connected. It follows that v_L=1 and the sum equals |Y|−1. Each intermediate between H and K has finite Q(L) by the [forced-intermediate result](normal-generation-over-an-intermediate-flag-stabilizer.md). No constraint on the number of upstairs vertices was imposed.
 
+## One full cycle controls the block systems
+
+Under the transitive-return hypothesis of the preceding observation, take the product of all based return images in any fixed order. The product is a full cycle on Y. In fact express each cycle of length l as l−1 transpositions on its own letters, choosing a factorization of the given cycle. The complete list of transpositions connects Y and has exactly |Y|−1 terms, so its edge multigraph is a tree. Adding the terms in multiplication order, the next edge always joins distinct existing forest components. Inductively the running product has one cycle on each component, since multiplication by a transposition with ends in different cycles merges those cycles. The final product has just one cycle.
+
+In particular, the relative deck group, the centralizer of the transitive monodromy group in the symmetric group on Y, is cyclic since it centralizes this full cycle. Every regular relative action under the hypothesis has cyclic image. The centre of the image is cyclic as well. Every block system is determined by its block size: for a regular cycle a block containing the origin is the unique subgroup of the cyclic coordinate group of that size. Thus every admitted successive index-p tower in a p-power fibre has a unique intermediate action at each degree. In particular a transitive exponent-p action of degree greater than p cannot belong to this class.
+
 ## The deficit identity on a cartesian product
 
 Write the finite nilpotent image P as a product of Sylow subgroups. Its point stabilizer splits as the product of its intersections with those factors, since the prime-power parts of each element are powers of that element. Consequently X is the cartesian product of its transitive prime-power fibres. All nontrivial Sylow factors have nontrivial fibres since the P-action is faithful.
