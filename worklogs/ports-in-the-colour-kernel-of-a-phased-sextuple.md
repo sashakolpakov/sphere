@@ -69,3 +69,15 @@ It remains to impose the old te returns on these coordinates. In a left te circu
 Retain these exceptional traversals and contract all the segments between them to turns at owners. In the backwards-matching direction the exceptional edges run from pivot j to the packed visit at j and from there to pivot j+1. Thus they form the original directed circular tour on the 2k visits before identifying the two visits of each owner. Contraction of the actual phased circuits prescribes a bijection between the two incoming and the two outgoing edges at each owner. It can continue through the same visits or switch them. This description makes no assumption about how the phases induce these choices. A circuit avoiding exceptional edges evaluates to zero. The voltage of a recorded circuit is, up to common sign, the sum of potential changes at its turns: zero at a straight turn, and λᵢ or −λᵢ on the opposite turns of a switch.
 
 If any owner is straight, its coordinate never appears. If every owner switches, the number of resulting circuits is at most k+1, and their row sum is zero. If two owner chords interlace, perform their switches on the directed circle first. The first splits the circle; the second joins the two resulting parts. Every remaining switch adds at most one circuit, leaving at most k−1. These rows cannot span all k rational coordinates. A nonzero surviving character has infinite image. This proves the necessity, including the case of arbitrary numbers of within-visit ports. Cross-visit port passages can contribute a nonzero coordinate themselves and are outside this restriction.
+
+## A three-spoke star gives the cyclic quotient with one auxiliary letter
+
+For one owner with the same two positive phases, use three paths from $H_1$ to $H_2$. Number each positive edge by $3s+c+1$ (one more than the zero-based edge numbers in the preceding two-circuit certificate). The signed paths and their reduced words are
+```
+ +2,+26,+53     AC
+ +5,−9          B
+ −52,−6,+21     C⁻¹B⁻¹A.
+```
+The intermediate old face IDs, using the order in the local checker, are $(17,20)$, $(28)$ and $(11,22)$. They are all distinct. The starting angular positions are $(0,16,15)$ in face 14 and the respective ending positions are $(5,6,9)$ in face 21. The orders are opposite. Hence the [paired-star insertion](a-pair-of-stars-for-shifted-cross-visit-schreier-returns.md) pairs the terminal arm of each path with its own initial arm. The three new rows equate the three displayed words to the same auxiliary letter, up to replacing that common letter by its inverse.
+
+Set $d=B^{-1}A$. From $AC=B$ we have $C=A^{-1}B$. The equality $C^{-1}B^{-1}A=B$ then gives $d^2=B$. Consequently $A=d^3$ and $C=d^{-1}$. The old row $(AC)^2(BA^{-1})^2BC$ is precisely $d^3$. Conversely these substitutions satisfy all the original and new rows when $d^3=1$, and generate the presented group. Thus the extension gives exactly $C_3$. These paths end at both the pivot and the packed visits on the long face; running this three-spoke registration once per owner for an arbitrary matching requires simultaneous angular compatibility there.
