@@ -45,4 +45,14 @@ Up to simultaneous relabelling, encode the tree $D$ with its rooted plane readin
 
 In the original full-clock inventory, the common triple names only affect simultaneous conjugacy. A root coset specifies the numerical names by the $t$ walk, giving at most $3\ell$ readings. The result counts arbitrary permutations of the triple names subject to the repeated-image condition, including arbitrary permutations of whole fixed-multiplicity packets.
 
+## Allowing exceptional triples anywhere in the register
+
+If at most $k$ names $i$ have all three $P_j i$ distinct, the entire passing numerical inventory is at most
+$$
+                          C^\ell(k+1)^{8k/29}.
+$$
+In particular $k=O(\ell/\log(2\ell))$ gives an exponential bound.
+
+On the good sheets the repeated arrows have distinct black ends and distinct white ends by the majority injection. Select one witnessing pair of colours on every such arrow. Process the three possible colour pairs in a fixed order, changing reference to one of the pair and deleting all the selected fixed sites of that type in one batch. The [partial fixed-sheet deletion theorem](deleting-fixed-sheets-in-the-universal-six-return-count.md#a-matching-test-using-all-four-colours) gives sphere components after each batch, and an exponential inverse in the old size across all components. A selected arrow for a later batch still has both ends present, so its two equal transports remain intact through the earlier splices. After the three batches the component sizes $k_i$ sum to at most $k$. Ordered lists of sizes, roots and the three stage records cost $C^\ell$. The [four-colour bound](../coloured-jacket-sweep.md) on each surviving component contributes at most $C^{k_i}(k_i+1)^{8k_i/29}$. Multiplying and rooting the original full clock proves the estimate. The same three batches work for any chosen disjoint set of repeated edges from those three colours without a prescribed list of exceptional sheets.
+
 [Independent check against the original three families of coset returns](verify_disjoint_pure_triple_pages.py)
