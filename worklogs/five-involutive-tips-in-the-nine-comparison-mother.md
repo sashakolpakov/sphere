@@ -28,6 +28,24 @@ For q=r,s the permutations p,b are involutions. An alternating path component of
 
 Indeed the two involution families give at most C_r+C_s abelian rows and the z⁻¹ rows sum to zero in abelianization. The original graph has free rank k−1. A matched pair that gives the same two-end transposition on both sides imposes x_i=x_j. If such direct equalities connect every edge index to the root, the actual nonabelian group is trivial. Longer alternating rows are retained by the formula and can impose additional relations.
 
+## What remains when a matching reverses all translation cycles
+
+Take two identical odd m by n tiles and match every site. Write the matching from the first tile to the second as
+
+    (i,h) ↦ (π(i), θᵢ − h).
+
+Here π permutes the m columns and the θᵢ are independently chosen modulo n. There are m! n^m candidate matchings with the tile coordinates fixed. Only n have trivial filled stabilizer. More precisely, a finite filled stabilizer forces π to be the identity. In that case its full group is
+
+    free product over {i,j} in E of C_ord(θᵢ + θⱼ).
+
+Here E comprises the nonloop edges of the two involutions R(i)=−i and S(i)=1−i. These edges form a path on the m columns. The order is taken in Z/n and a cyclic factor of order one is trivial.
+
+Indeed the restricted second-tile permutation b for z⁻¹ is z on the first tile, and p is z⁻¹. The singleton pb-cycles therefore identify the n edge variables in each column. Write the collapsed variable as Xᵢ. One chosen Xᵢ is one. For either F=R or S the other return families project from the tiles to the overlay of F and π⁻¹Fπ on columns. Every upstairs relator becomes a power of the word on its projected cycle. By the path and cycle calculation above a closed alternating component contributes at most one independent abelian row, and a path contributes zero. Each involution on the m columns has only (m−1)/2 transpositions, so its overlay has at most (m−1)/2 closed components, with equality only if the two involutions coincide. To span the m−1 columns of the abelian presentation both overlays must attain equality. Thus π commutes with R and S. It commutes with the full cycle SR, so is a translation. Commuting with R forces twice this translation to vanish, hence π is the identity because m is odd.
+
+Now set π to the identity. For F=R,S put j=F(i). On site (i,h) the mixed two-step pb stays in column i and sends h to h−θᵢ−θⱼ. Each letter pair on that cycle is XᵢXⱼ⁻¹. At a column fixed by F the word cancels. For other columns the relators are exactly the powers in the formula, with redundant copies and inverses. The connected column diagram has m−1 edges since R and S have one fixed column apiece, and their product generates all translations. Pass to the basis of successive differences along this path to obtain the asserted free product.
+
+In particular there are n successful labelled phase rows, one arbitrary value at one end and the uniquely forced negative at every step. Exactly one nonzero edge sum gives a finite cyclic quotient of the displayed order. Two or more such sums give an infinite group by the reduced-word theorem for free products. The conclusion uses normal generation of the original point stabilizer and distinguishes finite torsion from rational rank zero.
+
 ## The sector with six involutive tip comparisons
 
 If bd⁻¹ also has order dividing two, the extra square makes t invert z. The resulting group is
