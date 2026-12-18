@@ -20,6 +20,7 @@ Then
  \qquad
  T_d\ \le\ 96\cdot 24(96d)\, S_{96d}.
 \]
+The earlier [direct four-side table](five-block-imprimitive-lifts-of-the-four-positive-cycle-systems.md#a-direct-four-side-table) sharpens the second inequality to \(T_d\le96d\,S_{4d}\), since it bounds even the count with a fixed clock origin.
 In particular the unrestricted upper and lower growth alternatives both
 reduce to this one full clock. The choices of \(u,v\) cost at most
 \(\mathrm{Cat}_d^2\), since the prefixes of a full cycle are its oriented
