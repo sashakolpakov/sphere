@@ -56,6 +56,30 @@ More precisely, put \(p=c(H^{-1}T)-|K|-1\), \(q=c(K^{-1}T)-|K|-1\), and let \(2g
                      p+q+2g=|T|-2|K|.
 \]
 
+## A tree joining two planar systems on every pass
+
+In fact both cycle-count inequalities above are equalities on **every** pass, even if \(\langle P,Q\rangle\) has multiple orbits. The proof uses the fixed origin from the split cubic test.
+
+First put \(J=\langle T,K,H\rangle\). For any binary function \(f\) constant on \(J\)-orbits, define
+\[
+           \lambda_i=f(iQ)-f(i)=f(iP)-f(i).
+\]
+The second equality holds since \(P=QT\). Summing along either triple, including fixed points with multiplicity three, gives zero. Also \(\lambda_{iK^{-1}}=\lambda_i\) by \(K^{-1}Q=QH\). Both pair sums in the ordinary row therefore equal \(-\lambda_i\), and \(\lambda_0=0\) since \(0P=0\). This solves the shortened row as well. Consequently on a pass every such function is invariant under \(Q\), so \(Q\) preserves each \(J\)-orbit individually, as does \(P\). If there were more than one \(J\)-orbit, assigning zero on the orbit of the origin and one on another whole orbit would itself give a nonzero solution to all the shortened equations. Hence \(J\) is transitive.
+
+Let \(t=c(T)\), \(a=o(T,K)\) and \(b=o(T,H)\), where \(o\) denotes the number of joint orbits. The ordinary permutation Euler inequalities give
+\[
+       c(T)+c(K)+c(K^{-1}T)\le n+2a,\qquad
+       c(T)+c(H)+c(H^{-1}T)\le n+2b .
+\]
+By the shortest-factor lower bounds, \(2a,2b\ge t+1\). Form a bipartite graph with the \((T,K)\)-orbits on one side, the \((T,H)\)-orbits on the other, and one edge per \(T\)-cycle joining the orbits containing it. It is connected by transitivity of \(J\), so \(a+b\le t+1\). Everything is therefore sharp:
+\[
+  a=b=(t+1)/2,\qquad
+  c(K^{-1}T)=c(H^{-1}T)=|K|+1 .
+\]
+Both permutation maps \((K^{-1},T)\), \((H^{-1},T)\) are planar on every component, and their bipartite incidence graph of components is a tree. In the cut formula this sets \(p=q=0\) and yields \(2g=|T|-2|K|\).
+
+The abstract triple \((T,K,H)\) up to simultaneous relabelling consequently admits an exponential code in \(n\), independently of the choice of the external clock. Root the component tree at a marked site and record each rooted planar permutation map with its two distinguished vertex colours. Use the order in a fixed rooted traversal to name its \(T\)-vertices. At each such vertex other than the parent attachment, record the child map attached there. The shared cyclic word is the same \(T\)-cycle in both maps; its alignment costs at most its length (or root the child map at its aligned first site). The sum of map edge counts is \(2n\), the sum of the shared cycle lengths is \(n\), and rooted plane maps and ordered trees each have an exponential inventory. The additional conjugating action \(Q\) is not determined by this code.
+
 ## One cut per cycle
 
 Suppose \(U\) is a transversal and \(S\) is a single cycle on \(D\). Thus \(\phi=1\). Suppose that the arrows \(u\mapsto h(u)\) give a rooted tree with a loop at the root \(0Q\). This condition can always be arranged at the level of the group test when \(\langle T,Q\rangle\) is transitive. On the \(T\)-cycles draw the arrows from the cycle of \(j\) to the cycle of \(jQ\). The resulting directed graph is connected and each vertex has equal indegree and outdegree, so it is strongly connected. Take one incoming arrow for every nonroot vertex along a spanning tree directed away from the root, and use \(j=0\) for the root loop. Their sources give \(D\); an arbitrary full order on \(D\) can now be tried for \(S\).
