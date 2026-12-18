@@ -34,3 +34,19 @@ Given the wheel, read f=CA⁻¹ and s=AB. For k≥2 the root bank is the unique 
     S_{16m} ≥ H/(48k M₀).
 
 This denominator is independent of the uncompressed widths. The [regression](verify_interval_exchange_marked_orbits.py) compares the native eight-word quotient, the substituted arc systems, and the smaller exchange after deleting entire unmarked orbits.
+
+## A second free presentation with relator lengths equal to the packet widths
+
+On the compressed exchange use numerical sites modulo M. The exact arc presentation for μ≤g is equivalent to the following one. Remove the K-arrow out of the last site of every source interval. This leaves k directed paths, allowing single sites. Write d[x] for the free letter of the path containing x. For each target interval starting at b of width h impose the single word
+
+    d[b+h−1] d[b+h−2] ⋯ d[b] = 1.
+
+Thus the maximum relator length in this presentation is the maximum retained packet width, even if an individual first return has much greater length. To prove that every component after cutting is a path, suppose a K-orbit avoids all source ends. Translating it forward by one gives another K-orbit containing no source start, hence no target start. Compression excluded any such orbit. Cutting k arrows on cycles meeting the cuts therefore leaves exactly k paths.
+
+Introduce potentials p_x with p_b=1 at target starts and p_{Kx}=p_x t_i at each site x in source interval i. Following the marked arcs determines the potentials from the t_i, and consistency at their ends gives exactly the arc words. Conversely we may eliminate each t_i. Equality of the expressions p_x⁻¹p_{Kx} along consecutive sites x,x+1 in the same source interval becomes
+
+    p_{Kx+1} p_{Kx}⁻¹ = p_{x+1} p_x⁻¹
+
+since K(x+1)=Kx+1 there. Set d_x=p_{x+1}p_x⁻¹. Within each numerical target interval the potentials are recovered from its initial potential 1 by successive left multiplication. Its final step gives exactly the reverse-order word above, because the next interval also starts at potential 1. The only other relations are d_{Kx}=d_x on the uncut arrows. Identifying the letters along those paths proves the presentation, including its word order.
+
+For example, eliminate all width-one and width-two words at once. Make a graph on the k path letters, pin the vertices in singleton words, and give each two-letter word d_u d_v an edge imposing d_v=d_u⁻¹. A pinned component dies. An unpinned bipartite component is infinite cyclic, and an unpinned component with an odd circuit has order two. Components use disjoint letters. Every longer target word reads directly in their free product, with signs obtained from path parity. If just one unpinned component remains, the order of the entire quotient is given by the greatest common divisor of the exponent sums of these remaining words, including 2 for an odd component and with gcd zero denoting the infinite cyclic group. This supplies a normal-generation check for families with long return times and only a few longer intervals.

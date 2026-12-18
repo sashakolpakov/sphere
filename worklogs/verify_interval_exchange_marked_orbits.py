@@ -44,6 +44,23 @@ def presentation(k, words):
     return group
 
 
+def difference_words(starts, targets, widths, clock):
+    n = len(clock)
+    ends = {(i - 1) % n for i in starts}
+    path = {}
+    for j, first in enumerate((b - 1) % n for b in targets):
+        site = first
+        while True:
+            assert site not in path
+            path[site] = j
+            if site in ends:
+                break
+            site = clock[site]
+    assert len(path) == n
+    return [[path[(b + t) % n] for t in reversed(range(h))]
+            for b, h in zip(targets, widths)]
+
+
 def native(targets, target_lengths, clock, g):
     n = len(clock)
     f = [(i + 1) % n for i in range(n)] + list(range(n, 2 * n))
@@ -76,13 +93,19 @@ def verify():
             assert set(starts) <= active
             reduced_widths = tuple(sum(names[i] == j for i in active) for j in range(k))
             reduced_offset = sum(i < offset for i in active)
-            _, smaller, _, _, reduced, short_names = interval_data(order, reduced_widths, reduced_offset)
+            short_starts, smaller, _, short_sizes, reduced, short_names = interval_data(
+                order, reduced_widths, reduced_offset)
             new_mu, new_words, short_active = marked_data(smaller, reduced, short_names)
             assert (new_mu, new_words) == (mu, words)
             assert len(short_active) == len(active) == len(reduced)
             compressed += len(active) < len(clock)
 
             arc_group = presentation(k, words)
+            dual_words = difference_words(short_starts, smaller, short_sizes, reduced)
+            dual_group = presentation(k, dual_words)
+            assert dual_group.abelianisation() == arc_group.abelianisation()
+            if dual_group.countGenerators() == 0 or arc_group.countGenerators() == 0:
+                assert dual_group.countGenerators() == arc_group.countGenerators() == 0
             trial = tuple(rng.sample(range(k), k))
             choices = {e_back}
             choices.update(g for g in (mu, trial) if prefix(g, e_back))
