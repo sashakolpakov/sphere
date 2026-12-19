@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Alternating quartic cores with one vertex colour and two edge types already carry the whole count. On $m$ vertices let $B_m$ count those for which the red, blue and combined circuit families normally generate the graph group. Then $S_N\le B_{6N}$ and $B_m\le48S_{4m}$. [Proof](worklogs/alternating-quartic-cores-in-the-modular-mother.md) · [Checks](worklogs/verify_alternating_quartic_cores.py)
+
 **19 December 2026.** A four-generator quotient over the 48 blocks gives a test using any conjugator $L$ for which $Y,LYL^{-1}$ are both prefixes of the same full cycle $P$. Take one letter per $LYL^{-1}$ cycle and positive products around $L$ and $LYP^{-1}$. This carries the one-vertex count with $3(N+1)$ to $5(N+1)$ names and no projection loss. [Reduction](worklogs/four-free-transports-in-the-modular-mother.md) · [Checks](worklogs/verify_four_modular_transports.py)
 
 **19 December 2026.** In the modular mother take the index-48 kernel and use nine of its first returns as a free basis. After filling them the rank is $k=8d+1-\sum c(X_i)$. Every core of rank $k\ge2$ has a realization on at most $11(k-1)$ names preserving the full group. Unbounded log count per rank of distinct passing cores, taken over arbitrary degrees, is equivalent to the desired lower bound. [Proof](worklogs/the-rank-of-a-fibre-in-the-modular-mother.md) · [Bases](worklogs/verify_modular_free_bases.py) · [Signed words](worklogs/verify_modular_core.py)
