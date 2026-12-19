@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** For $\Gamma=A_4*_{C_3}S_3$ the uniformly resetting product systems $y_i=y_{A(i)}y_{B(i)}$ have at most $C^n$ simultaneous classes, now allowing **all incoming degrees and transient states**. A common cyclic order permits adjacent twin contractions, including at a fixed root. The final degrees and ordered trees recover all expansions. [Proof](worklogs/uniform-reset-at-arbitrary-degrees-in-the-flag-mother.md) · [Permutation and recovery checks](worklogs/verify_uniform_reset_all_degrees.py) · [A three-bank bound for triangular returns](worklogs/three-banks-in-the-triangular-return-test.md)
+
 **19 December 2026.** Each passing flag action admits nonnegative integral weights $d_p=d_a+d_b+e$, $e\in\{0,1\}$, for its ordered products. In the cubic mother compatible directions on both sides give a forest of minority occurrences. A separate bound on conjugacy classes is $2^{O(g+D)}R!$ when the required initial pairs have a forest of binary inverse rows of total difference length $D$ with at most $R$ arbitrary roots. [Proof and recovery algorithm](worklogs/integer-weights-and-recovery-in-the-cubic-mother.md) · [Weight and path checks](worklogs/verify_cubic_mother_weights.py)
 
 **19 December 2026.** In the cubic mother take products $y_i=y_{A(i)}y_{B(i)}$ in which every state occurs twice as an input. If every sufficiently long word in $A,B$ acts as a constant, the connected rotation test forces the binary shift register on $2^d$ names. There are exactly four indexed orders for $d>0$. [Classification by the simultaneous quotient](worklogs/uniform-reset-on-the-doubly-cubic-mother.md) · [Permutation checks](worklogs/verify_uniform_reset_doubly_cubic.py)
