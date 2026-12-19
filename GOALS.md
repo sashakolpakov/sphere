@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** For arbitrary row permutations $\tau_j$ of the matched-cycle columns put $h=\sum_j(n-c(\tau_j))$. A pass needs $h\ge d$. At $h=d$ binary rank alone forces the full group $C_3$, and the exponential recovery theorem extends to all these permutations, including long cycles and repeated rows. [Proof](worklogs/minimum-length-column-permutations-on-the-matched-cycle.md) · [Checks](worklogs/verify_minimum_column_permutations.py)
+
 **19 December 2026.** The entire matched-cycle construction with disjoint row exchanges and both tree tests has an exponential upper bound. The cycle equality forces every exchange in the first permutation to split. A two-sheet action then determines which visit names are mates from the three transposition graphs. [Rank](worklogs/mixed-column-exchange-rank.md) · [Recovery](worklogs/exponential-recovery-for-mixed-column-exchanges.md) · [Rank checks](worklogs/verify_mixed_column_exchange_rank.py) · [Lift checks](worklogs/verify_mixed_exponential_recovery.py)
 
 **19 December 2026.** In the cubic mother, let $\theta,F\theta F^{-1}$ both be prefixes of a fixed full cycle on $k$ names. Use one generator per $\theta$-cycle and read its occurrences around the $F$-cycles. The number of named pairs $(\theta,F)$ giving trivial group is at most $144 S_{24k}$. A distinguished transposition recovers the origin. The transfer includes unbalanced word lists. [Proof](worklogs/noninvolutive-prefixes-in-the-cubic-mother.md) · [Checks](worklogs/verify_noninvolutive_cubic_prefixes.py)
