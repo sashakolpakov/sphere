@@ -21,7 +21,7 @@ $$
          B_g\le C^g\max_{30g\le m\le90g+8} S_{4m}.                    \tag{2}
 $$
 
-In particular unbounded $B_g^{1/g}$ is equivalent to unbounded $S_N^{1/N}$ by the [one-vertex comparison](../sphere-reduction.md#the-reduction-with-size-control). There is no second noncommutative test to pass.
+In particular unbounded $B_g^{1/g}$ is equivalent to unbounded $S_N^{1/N}$ by the [one-vertex comparison](../sphere-reduction.md#the-reduction-with-size-control). There is no second noncommutative test to pass. The [unimodular direction argument](a-mixed-direction-at-the-original-index.md) gives a sharper comparison at exactly $g=N+1$ on a restricted set of coefficients. The [component version](surplus-cycles-in-the-paired-triple-test.md) handles surplus cycles.
 
 ## Two pairs on the same darts
 
