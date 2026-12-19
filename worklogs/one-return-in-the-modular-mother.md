@@ -29,6 +29,8 @@ with the fibre action specified by three permutations. We also give
 $V_r\le 48(6r) S_{36r}$. Permutations and group words act rightmost
 first except for lists specified in traversal order.
 
+The [48-block refinement](forty-eight-regular-blocks-in-the-modular-mother.md) improves the first inequality to $S_N\le U_{96N}$ and recovers the projection intrinsically.
+
 ## Five blocks for the unrestricted direction
 
 Use the [two-generator transfer](origami-sphere-lifts-on-one-four-cube-base.md)

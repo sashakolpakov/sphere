@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** In the modular mother, $S_N\le U_{96N}$ with no projection loss. The $48$ regular blocks are recovered from the identity transports of $w^2$. Every pass has return-length gcd $1,2$ or $3$. The latter two cases force regular quotients of orders $48$ and $1440$ respectively. Each of these regular actions is the unique pass with its constant return length. [48 blocks](worklogs/forty-eight-regular-blocks-in-the-modular-mother.md) · [Checks](worklogs/verify_modular_regular_48.py) · [Divisors](worklogs/first-return-divisors-in-the-modular-mother.md) · [Checks](worklogs/verify_modular_return_divisors.py)
+
 **19 December 2026.** In the four-block mother the second-image rank bound now gives an exponential count when $\operatorname{rank}\Phi^2(F)=O(d/\log^{3+\epsilon}(d+2))$ for any fixed $\epsilon>0$, with no degree restriction. The proof reconstructs the cyclic orders at successive degree thresholds. [Proof](worklogs/degree-free-exponential-bound-for-square-zero-substitutions.md) · [Checks](worklogs/verify_degree_free_square_zero.py)
 
 **19 December 2026.** A three-block quotient of the commutator mother admits a test by differences of one group-valued potential. In the signed path family the products are over nested intervals and the only unknown is a signed permutation. In the two-star test, $s$ pairs of triples sharing two slots reduce the factorial factor to $(g-s)!$ even for arbitrary relative rotations. [Potentials](worklogs/three-block-potentials-in-the-commutator-mother.md) · [Checks](worklogs/verify_three_block_commutator.py) · [Parallel pairs](worklogs/removing-parallel-pairs-in-a-balanced-registration.md) · [Checks](worklogs/verify_balanced_parallel_pairs.py)
