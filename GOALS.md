@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** The free mother can retain a permutation $\tau$ directly as the first return on its longest $q$ cycle. A schedule now needs $c(\tau)-1$ moves, and the simultaneous conjugacy loss for the numbered permutation is at most $n$. For two copies of an odd list of size $m$, an insertion rule gives at least $(m-2)!/2^{(m-3)/2}$ different successful twists. The separate-swap schedule has quadratic cost. [Proof](worklogs/a-permutation-at-the-end-of-the-interval-moves.md) · [Checks](worklogs/verify_twisted_interval_moves.py)
+
 **19 December 2026.** The four-block mother admits a restriction equivalent to the full growth question. On one ordered circle take consecutive lists and a noncrossing partition into packets, with sizes from two to five. Count bijections sending lists to packets in cyclic order under the root and group tests. The reduction uses at most $15n-10$ slots per contracted input on $n$ names, with exponential decoding loss. [Proof](worklogs/positive-words-from-one-star-in-the-four-block-mother.md) · [Checks](worklogs/verify_positive_star_paths.py)
 
 **19 December 2026.** A closed sequence of $n-1$ interval moves gives an action of the free mother with one coset per retained occurrence. A directed tree on the move labels reduces the nonabelian test to connectivity and a signed cycle sum when the visits are paths. A unique longest return recovers the names for a loss of at most $576n$. [Proof](worklogs/closed-interval-moves-in-the-free-mother.md) · [Checks](worklogs/verify_closed_interval_moves.py)
