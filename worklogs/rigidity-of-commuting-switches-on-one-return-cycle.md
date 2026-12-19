@@ -86,22 +86,13 @@ Thus $\sigma=1$. Every cut dual invariant function now gives $b_s=0$ at every po
 
 ## The exact remaining choices
 
-For each cut component with port $s$ take its rooted permutation triple $(K_0,y,z_0;s)$. Form $H_s$ from the cut presentation on that component by omitting row $s$. Distinguish the elements
+Let $G_s$ be the full group of the cut component rooted at $s$. For **every** cyclic order $\eta$ of the pieces the group after switching by $\eta$ is exactly
 $$
-                   a_s=x_s x_{K_0s},\qquad b_s=x_{z_0s}
+                             *_{s\in S} G_s .
 $$
-in this group. For any cyclic ordering $\eta$ of the components use its permutation of ports as the switch. Then the native group is exactly
-$$
-        \left(*_{s\in S} H_s\right)
-                 /\langle\!\langle a_s b_{\eta s}^{-1}:s\in S\rangle\!\rangle.
-$$
-Indeed $\sigma=1$ means the rows on $K_0 S$ merely permute singleton kills. Only the right sides of the port rows change after this reordering. Every cyclic order gives transitivity and cycle equality since the two first returns had split completely. The full group test still matters.
+In fact the invariance of the whole presentation works for any switch with $\sigma=1$, regardless of the first returns. Row $Kt$ reduces to $x_{K^2t}=1$ for each port $t$. The letter $x_{Kt}$ now occurs only in row $t$. This follows since $z$ fixes $Kt$, $S$ misses $KS$, and $K^2 S$ misses $KS$ too. Eliminate this private letter and row. The switched system has the very same private letters, and the singleton rows are only permuted among themselves. The two reduced presentations coincide. In the cut system the generators and rows split by component, giving the free product formula.
 
-If one order passes, each $H_s$ has infinite cyclic abelianization. Each component has one more generator than retained rows. For every prime the sum of these component nullities is at least $p$ and at most $p$ by the $p$ added rows. This forces rank one and no torsion in each integral abelianization. Write $A_s,B_s$ for the two marked images in a primitive integer coordinate. A necessary condition, independent of the order, is
-$$
-                      \left|\prod_s A_s-\prod_s B_s\right|=1 .
-$$
-This is the determinant of the cyclic system of remaining rows.
+Thus one passing order forces every cut piece to pass, and all orders then pass. Transitivity and cycle equality are automatic for any cyclic order since the two first returns had split completely. For the resulting exact generating function see [ordered sequences of rooted pieces](counting-rooted-cubic-squares-at-a-fixed-point-of-z.md).
 
 With $S$ retained as a subset, simultaneous conjugacy classes of the switched triples are in bijection with cyclic strings of the rooted component types, restricted to the orders that give the desired group. Indeed $S$ recovers the cutting permutation and the order. Conversely rooted isomorphisms in corresponding positions carry the switch to the switch. In particular for multiplicities $m_j$ of the rooted types, the number of unmarked classes is at most $p!/\prod_j m_j!$. If every order passes, removing $S$ costs at most $2^n$ and the number before removal is at least $p!/(p\prod_j m_j!)$.
 

@@ -59,9 +59,10 @@ def marker(b, y, z, i, j, count):
     z = list(z) + [x, f, t, *extra]
     z[i], z[x] = z[x], z[i]
     z[j], z[t] = z[t], z[j]
-    z[f] = extra[0]
-    for a, c in zip(extra, extra[1:] + [t]):
-        z[a] = c
+    if extra:
+        z[f] = extra[0]
+        for a, c in zip(extra, extra[1:] + [t]):
+            z[a] = c
     return b, y, tuple(z)
 
 

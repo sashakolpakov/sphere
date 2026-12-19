@@ -24,7 +24,7 @@ Suppose $S\cap KS=\varnothing$ and $z$ fixes $KS$ pointwise. For **any** permuta
 $$
          u=K R K^{-1},\qquad K'=K u,\qquad z'=z R .
 $$
-Then $(K')^2=y K'z'$. Indeed $u K=K R$, $u$ commutes with both $z$ and $R$, and $K u K u=K^2 R u$. On $KS$ the group rows just kill all $x_j$ for $j\in K^2S$, in a different order. Outside $S\cup KS$ the rows agree. Thus if the rows outside $S$ already kill the letters on $zS$, the entire group is unchanged. The same $R$ works for different $K$, even when $KS$ varies.
+Then $(K')^2=y K'z'$. Indeed $u K=K R$, $u$ commutes with both $z$ and $R$, and $K u K u=K^2 R u$. On $KS$ the group rows just kill all $x_j$ for $j\in K^2S$, in a different order. Outside $S\cup KS$ the rows agree. The entire group is unchanged. After cancelling each row at $Ki$ for $i\in S$, the letter $x_{Ki}$ occurs only in row $i$, so we can eliminate all the changed rows. See the [free product formula](rigidity-of-commuting-switches-on-one-return-cycle.md#the-exact-remaining-choices). The same $R$ works for different $K$, even when $KS$ varies.
 
 ## The sixteen names
 
