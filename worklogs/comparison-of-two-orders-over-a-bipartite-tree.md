@@ -163,7 +163,7 @@ $$
            s_{LVj}s_{Vj}^{-1}=s_{Xj}s_j^{-1}.                     \tag{5}
 $$
 Keep just one origin for the moment. This frees $k-1$ independent
-letters: in each component write $s_i=h r_i$ with $r=1$ at its
+letters. In each component write $s_i=h r_i$ with $r=1$ at its
 chosen origin. The factor $h$ cancels from both labels in (4), so
 also from their defining comparison. This substitution is reversible
 by reading $h$ at the origin. Hence (5) with a single origin presents
