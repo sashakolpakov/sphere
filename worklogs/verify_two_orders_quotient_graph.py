@@ -3,7 +3,18 @@
 from itertools import permutations, product
 
 from verify_comparison_of_two_orders import (
-    INV, MULT, count, direct, inv, mul, nullity, orbits, perm, recover, solves, tree_words,
+    INV,
+    MULT,
+    count,
+    direct,
+    inv,
+    mul,
+    nullity,
+    orbits,
+    perm,
+    recover,
+    solves,
+    tree_words,
 )
 
 
