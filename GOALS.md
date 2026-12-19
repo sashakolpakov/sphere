@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** On $6g$ residual flags, $g=N+1$, the two actions $(T,E),(R,C)$ share $R=TE$. Aligning their cycles must give $CTCT=1$. The full quotient has a balanced presentation after deleting the equations of any spanning tree of the incidence graph $X$. On passing actions the resulting integral matrix is unimodular. A remaining cycle rank controls partial identifications. [Permutation and word proof](worklogs/two-permutation-actions-on-the-residual-flags.md) · [Checks](worklogs/verify_residual_flag_actions.py)
+
 **19 December 2026.** On actual substituted actions, one list of common $C_3$ orbits suffices in $\Gamma=A_4*_{C_3}S_3$. The recovered arrows at role 8 already align $3N-1$ of the $4N$ orbits. The remaining $C_3\wr S_{N+1}$ record recovers the two factors and every other old name. [Explicit walks](worklogs/one-list-of-cosets-after-the-cubic-orbit-joins.md) · [Renaming test](worklogs/verify_one_list_of_cosets.py)
 
 **19 December 2026.** In the index-six subgroup of $\Lambda=S_3*_{C_2}S_3$, three bijections of return lists of lengths $4,9,6$ determine the universal action once the coefficients and the insertion record are fixed. Every insertion merges three pairs of cycles, so that record, including all selected arrows, costs $O(n)$ bits. Knowing one arrow in each row determines a full binary rank solution even among competitors of deficient rank. [Proof](worklogs/three-matched-returns-determine-the-universal-cubic-extension.md) · [Checks](worklogs/verify_three_matched_returns.py)
