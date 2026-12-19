@@ -24,9 +24,9 @@ Suppose every $X$ cycle is balanced. We show $h=1$ by a calculation on the finit
 
 For a connected plane pair $(X,K)$ a rational vector $e$ on marks has zero sums on all $X$ and $K$ cycles precisely when
 $$
-                    e_d=v_d-v_{Kd},\qquad v_{XK d}=v_d.              \tag{1}
+                    e_d=v_d-v_{Kd},\qquad v_{KX d}=v_d.              \tag{1}
 $$
-The right side sums to zero since $v_{Kd}=v_{X^{-1}d}$. The kernel on $v$ is one-dimensional by connectivity. The space of vectors with both zero sums has dimension $4n-c(X)-c(K)+1$ by the incidence matrix of the connected bipartite graph of cycles. This equals $c(XK)-1$, proving the claim.
+The right side sums to zero since $v_{Kd}=v_{X^{-1}d}$. Indeed $KX$ fixes the values of $v$, so applying it at $X^{-1}d$ gives that identity. The kernel on $v$ is one-dimensional by connectivity. The space of vectors with both zero sums has dimension $4n-c(X)-c(K)+1$ by the incidence matrix of the connected bipartite graph of cycles. This equals $c(XK)-1$, proving the claim.
 
 Choose one component $H$ of $(X,I)$. Take $e$ supported on $H$, with $+1$ at the $A$ marks, $-1$ at the $a$ marks and zero elsewhere. Balance gives zero sums on $X$, and opposite marks in each $K$ cycle lie in the same component, giving zero sums on $K$. Take $v$ from (1).
 
