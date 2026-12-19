@@ -28,7 +28,7 @@ $$
  \sigma=K^{-1}U,\qquad
        C_0=\widehat P,\qquad C_1=1,\qquad C_2=J_\sigma,\qquad C_3=J_1\widehat P .
 $$
-The two shore bits and the two bank bits specify four blocks, with the regular Klein four action on the blocks. The individual permutations on one shore obtained by two successive steps include
+The shore bit and the bank bit specify four blocks, with the regular Klein four action on the blocks. The individual permutations on one shore obtained by two successive steps include
 $$
   C_0 C_1^{-1}=\widehat P,\qquad
   C_2 C_3^{-1}=\widehat Q=(K^{-1},V),\qquad

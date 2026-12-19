@@ -65,13 +65,15 @@ $$
 $$
 Around a cycle of $UT$, the product of these labels is cyclically the product of $z_i^{-1}z_{iU}$ along that cycle. On a $U$ cycle this latter product telescopes. The same tree calculation for $U,UT$ with the second prefix equality kills every difference $z_i^{-1}z_{iU}$. Equivalently one generator $z$ remains per $U$-cycle. Now $u^{-1}kp^{-1}$ out of $i$ reads exactly $z_i$. Its cycles are those of $V=U^{-1}KP^{-1}$.
 
-In fact **one can omit both $p$ and $k$ from (1) when both permutations are full**. The $p$ return is already implied by $u,up$. Use $u$ and $up$ as free generators in place of $u,p$. The first-return relations make the transport along every generator polygon independent of the chosen arc. Their cycle incidence is the first tree above, so joining these polygons successively at their one common site leaves unique transport, including around $P$. Indeed $K=UVP$ and the $z$ labels are constant on $U$-cycles, so its cyclic word is the same as the one for $VPU$. The permutation $PU$ has length $c(U)-1=c(V)-1$. Since $VPU$ is full, every step of a shortest transposition factorization of $PU$ joins two current cycles starting from $V$. Each joined cyclic word is a concatenation of its predecessor words up to their choices of origin. The positive $V$ words therefore imply the $K$ word. Conversely a pass with the four rows implies a pass with all six by taking a quotient, so the necessary prefix and balance conditions used here cost no extra tests.
+In fact **one can omit both $p$ and $k$ from the pass test (1) when both permutations are full**. Under the prefix and balance equalities this even preserves the group. The $p$ return is already implied by $u,up$. Use $u$ and $up$ as free generators in place of $u,p$. The first-return relations make the transport along every generator polygon independent of the chosen arc. Their cycle incidence is the first tree above, so joining these polygons successively at their one common site leaves unique transport, including around $P$.
+
+For the other return, $K=UVP$ and the $z$ labels are constant on $U$-cycles, so its cyclic word is the same as the one for $VPU$. The permutation $PU$ has length $c(U)-1=c(V)-1$. Since $VPU$ is full, every step of a shortest transposition factorization of $PU$ joins two current cycles starting from $V$. Each joined cyclic word is a concatenation of its predecessor words up to their choices of origin. The positive $V$ words therefore imply the $K$ word. Conversely a pass with the four rows implies a pass with all six by taking a quotient, so the necessary prefix and balance conditions used here cost no extra tests.
 
 Equivalently put $v=u^{-1}kp^{-1}$ and $w=up$. This changes the free basis. Since $k=uvp$, the last word is conjugate to $v^{-1}u v u^{-1} w$. Thus the [split commutator](splitting-a-commutator-return-in-the-five-generator-mother.md) admits this restriction
-$
+$$
  \text{fill } u,\ v,\ w,\ v^{-1}u v u^{-1}w,\qquad
  \text{require }u^{-1}w,\ uv u^{-1} w\text{ full}.
-$
+$$
 The same growth equivalence holds with these tests. In particular, if $B_d$ counts these passing unrooted triples with both displayed products full then $B_d=T_d\le48S_{4d}$.
 
 [Checks on the 48 blocks, lifted first returns and the four-word quotient](verify_six_index_forty_eight_words.py)
