@@ -39,6 +39,14 @@ The [auxiliary-tree circuit decoding](the-binary-rank-of-two-interval-substituti
 
 For \(c=0\) there is a sharper graph choice. Contract all \(W\)-edges of \(G\); its vertices are the joint \(Z,W\) components, weighted by site count. The allowed \(D\)'s are exactly unions of these vertices. The same proof works using the expansion and cycle lengths of this contracted graph, with only the \(X\)-edge parities to test. A single contracted vertex needs no cut correction.
 
+## A bound using only the known alternating orbits
+
+Let \\(C\\) run over the orbits of \\(X,W\\). Independently of the expansion, the walk code above costs
+\\[
+                 O\\!\\left(s+\\sum_C |C|\\log(1+|C|)\\right)
+\\]
+bits, with the same further exceptional-node cost. For this alternative always take the side \\(D\\) excluding the \\(Z\\)-singleton. It has even size, so there are no singleton corrections. A segment in a \\(W,W_2\\) orbit follows an alternating path or circle without reusing any matching edge; it has length at most the number of sites in that orbit (or that number plus one). A break belongs to \\(J\\), to an endpoint or to one of its first three \\(Y\\)-images, or to the \\(X\\)-mate of such a site. Each physical site occurs in only a bounded number of these marked sets over all nodes. Hence over one \\(W,W_2\\) orbit there are \\(O(|C|)\\) starting positions counted with their multiplicities, where \\(C\\) is its preimage under \\(Y\\). Encode the length of each such segment in \\(O(\\log(1+|C|))\\) bits. The advertised cost follows. In particular bounded alternating orbit size gives exponential inventory at cubic rank zero even for arbitrarily small expansion.
+
 ## An overlap determinant
 
 If \(T(T^2+T+I_s)=0\), then \(\ker T\) and \(\operatorname{im}T\) are complementary. A vector in their intersection is both killed by \(T\) and killed by \(T^2+T+I_s\), hence it is zero. The image is spanned by endpoint differences of the \(M\)-edges on \(X\)-stations. Its quotient records one parity per joint \(X,M\) circuit, omitting the path with the singletons. The kernel has basis the cuts \(\partial_X(YD)\) with \(D\) one such circuit, since \(YD\) runs over the non-root \(Z,W\) circuits. Consequently the square matrix
