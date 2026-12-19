@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Fix a tree and a noncrossing pairing of its extra darts. The only free choice is a signed bijection of their edge sets. For a tree edge $e$ let $\Phi(e)$ be the tree path between its paired ends. The test requires a cycle count and $e=\Phi(e)$ forcing all letters trivial. If $N_k$ is the maximum passing inventory on one such pair with $k$ edges each, then $M_{k+1}\le\exp(O(k))N_k$ and $N_k\le768kS_{32k}$. A spanning forest in the second graph gives the exact first image. [Proof](worklogs/iterating-signed-tree-paths-in-the-four-block-mother.md) · [Checks](worklogs/verify_four_block_tree_paths.py)
+
 **19 December 2026.** One fixed four-block quotient of $C_2*\mathbb Z*C_2$ suffices, with $x=(02)(13)$, $t=(01)$ and $y=(03)(12)$. Only three transports can be nonidentity. On $4r$ letters the test has a rotation $X$ of type $4^r$, a perfect matching $P$ and a partial matching $Q$ joining the $X$ cycles in a tree. Its conjugate is disjoint and noncrossing on the full return. The remaining equations identify group differences. The number $L_r$ of passing triples satisfies $M_r\le4rL_r\le768r S_{32r}$. [Proof](worklogs/a-universal-four-block-quotient-with-one-full-return.md) · [Checks](worklogs/verify_four_block_full_return.py)
 
 **19 December 2026.** In the commuting equation with $J^2=(TU^{-1})^2=1$, a binary pass forces $\Sigma$ to preserve each component of $T,U$. On components of size greater than six it must be the identity. The nonidentity cases have size two or six, and the six-site case occurs under full normal generation. [Proof](worklogs/two-slot-blocks-with-an-involutive-coefficient-ratio.md) · [Checks](worklogs/verify_two_slot_ratio.py)
