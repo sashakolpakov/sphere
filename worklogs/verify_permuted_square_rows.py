@@ -1,5 +1,6 @@
 """Check the packet order and replay the double-matching correspondence inverse."""
 
+from itertools import permutations
 from random import Random
 
 from verify_positive_tree_branch_extension import cycles, inverse, product
@@ -18,6 +19,34 @@ def switch(size, pairs):
 
 def count(permutation):
     return len(cycles(permutation))
+
+
+def first_return(permutation, keep):
+    result = list(range(len(permutation)))
+    omitted = 0
+    for cycle in cycles(permutation):
+        order = [i for i in cycle if i in keep]
+        if order:
+            for i, j in rotation(order).items():
+                result[i] = j
+        else:
+            omitted += 1
+    return tuple(result), omitted
+
+
+def orbit_count(p, q):
+    remaining = set(range(len(p)))
+    total = 0
+    while remaining:
+        total += 1
+        stack = [remaining.pop()]
+        while stack:
+            i = stack.pop()
+            for j in (p[i], q[i]):
+                if j in remaining:
+                    remaining.remove(j)
+                    stack.append(j)
+    return total
 
 
 def order_blocks(beta, t):
@@ -166,6 +195,63 @@ def check_three_banks(k, rng):
     assert count(mul(inverse(t), inverse(p))) == count(e)
     assert mul(w, h, e) == mul(rho, f, inverse(lam), inverse(rho), inverse(f))
 
+    selected = {i for i in range(k) if rng.randrange(2)}
+    other = set(range(k)) - selected
+    join = switch(3 * k, [(k + psi[i], 2 * k + i) for i in selected])
+    t_new = mul(t, join)
+    x, y = mul(inverse(v), psi), mul(inverse(psi), rho, v)
+    xret, hidden_x = first_return(x, other)
+    yret, hidden_y = first_return(y, selected)
+    first = mul(alpha, psi, yret)
+    second = mul(inverse(rho), inverse(lam), xret, inverse(psi), inverse(alpha))
+    for direct, expected, omitted in (
+        (mul(t_new, inverse(q)), first, hidden_y),
+        (mul(inverse(t_new), inverse(p)), second, hidden_x),
+    ):
+        compressed, closed = first_return(direct, set(range(k)))
+        assert compressed[:k] == expected and closed == omitted
+
+    # With psi=1 compare the masked scalar criterion to the two independent
+    # Euler and forest tests on arbitrary unlabelled actions.
+    x, y = inverse(v), mul(inverse(f), v, v)
+    xret, hidden_x = first_return(x, other)
+    yret, hidden_y = first_return(y, selected)
+    r = mul(v, inverse(mul(xret, yret)))
+    a, b = mul(x, inverse(xret)), mul(inverse(yret), y)
+    roots = hidden_y + hidden_x
+    extra = orbit_count(a, b) - roots
+    assert count(mul(inverse(f), r)) == roots + 2 * extra
+    goal = k + 2 * orbit_count(f, r)
+    assert (count(f) + count(r) + roots == goal) == (
+        extra == 0 and count(f) + count(r) + count(mul(inverse(f), r)) == goal
+    )
+    if extra == 0 and all(selected.intersection(z) for z in cycles(v)):
+        same_orbits = set()
+        for i in range(k):
+            queue = [i]
+            found = {i}
+            while queue:
+                a = queue.pop()
+                for j in (f[a], r[a]):
+                    if j not in found:
+                        found.add(j)
+                        queue.append(j)
+            same_orbits.add(v[i] in found)
+        assert same_orbits == {True}
+
+    if k <= 5:
+        inverse_f = inverse(f)
+        candidates = [
+            tuple(rotation((0, *p))[i] for i in range(k))
+            for p in permutations(range(1, k))
+        ]
+        best = min(
+            k - count(mul(r, lam, inverse_f))
+            for lam in candidates
+            if count(mul(lam, inverse_f)) + count(f) == k + 1
+        )
+        assert best == k + 2 * orbit_count(f, r) - count(f) - count(r) - 1
+
 
 def main():
     rng = Random(840901)
@@ -194,7 +280,7 @@ def main():
         sigma = tuple(sigma_dict.get(i, i) for i in range(len(beta)))
         clock = reps[:3] + others[:5] + reps[3:] + others[5:]
         verify_inverse(beta, reps, sigma, clock, rng)
-    for k in (2, 3, 9, 14):
+    for k in (2, 3, 5, 9, 14):
         for _ in range(8):
             check_three_banks(k, rng)
     print(
