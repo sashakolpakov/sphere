@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Fix $\langle b,t\rangle$ in $\Gamma=A_4*_{C_3}S_3$ and compare two extensions by $u=ab$. The $S_3$ packets in which all three pairings change form a binary circulation in the graph $Q$ of $A_4$ orbits. Once the supplied pairs $I$ connect the $\langle b,t\rangle$ orbits, the residual cost is at most $2^{O(N)}(\beta(Q_0)-r_I)!$. Here $Q_0$ keeps untouched packets and $r_I$ is the rank of an explicit pairing of cycle spaces. Full column rank forces uniqueness even if untouched cycles remain. [Proof](worklogs/disagreement-cycles-of-extensions-in-the-flag-mother.md) · [Checks](worklogs/verify_disagreement_cycles.py)
+
 **19 December 2026.** On $6g$ residual flags, $g=N+1$, the two actions $(T,E),(R,C)$ share $R=TE$. Aligning their cycles must give $CTCT=1$. The full quotient has a balanced presentation after deleting the equations of any spanning tree of the incidence graph $X$. On passing actions the resulting integral matrix is unimodular. A remaining cycle rank controls partial identifications. [Permutation and word proof](worklogs/two-permutation-actions-on-the-residual-flags.md) · [Checks](worklogs/verify_residual_flag_actions.py)
 
 **19 December 2026.** On actual substituted actions, one list of common $C_3$ orbits suffices in $\Gamma=A_4*_{C_3}S_3$. The recovered arrows at role 8 already align $3N-1$ of the $4N$ orbits. The remaining $C_3\wr S_{N+1}$ record recovers the two factors and every other old name. [Explicit walks](worklogs/one-list-of-cosets-after-the-cubic-orbit-joins.md) · [Renaming test](worklogs/verify_one_list_of_cosets.py)
