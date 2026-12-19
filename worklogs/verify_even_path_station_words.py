@@ -110,6 +110,68 @@ def check_fixed_reflections(k):
         assert check(q, fixed, moving) == 1
 
 
+def free(*pieces):
+    out = []
+    for piece in pieces:
+        for letter in piece:
+            if out and out[-1] == -letter:
+                out.pop()
+            else:
+                out.append(letter)
+    return tuple(out)
+
+
+def reverse(word):
+    return tuple(-letter for letter in reversed(word))
+
+
+def check_cross_square_words(signed):
+    m = len(signed)
+    k = 2*m+1
+    assert m % 2 and sorted(abs(v) for v in signed) == list(range(1, m+1))
+    size = 2*k
+    # Specify the inverse station permutation and lift it with preserved signs.
+    pi = list(range(k+1))
+    for j, image in enumerate(signed, 1):
+        pi[j] = image if image > 0 else k+image
+        pi[k-j] = k-pi[j]
+    vi = tuple(pi[i] if i <= k else -pi[-i % size] % size for i in range(size))
+    reflection = tuple((-i-1) % size for i in range(size))
+    ri = product(vi, reflection)
+    moving = inverse(ri)
+    target = tuple((k-2-i) % size for i in range(size))
+    source = tuple((k-i) % size for i in range(size))
+    assert product(ri, product(target, moving)) == source
+    # The unlabelled decoder takes pairs of out-neighbours.
+    station = lambda j: min(j, size-j)
+    pairs = {tuple(sorted((station(moving[i]), station(moving[size-i])))) for i in range(1, k)}
+    assert pairs == {(j-1, j+1) for j in range(1, k)}
+
+    b = [(j+1,) for j in range(m+1)]
+    b.append(reverse(b[m]))
+    w = [b[0]] + [b[image] if image > 0 else reverse(b[-image]) for image in signed]
+    tail = [(), ()]
+    for j in range(1, m):
+        tail.append(free(tail[j-1], w[j], reverse(b[j+1])))
+    a1 = free(tail[m-1], w[m], reverse(tail[m]))
+    a = [free(a1 if j % 2 else (), word) for j, word in enumerate(tail)]
+    d = a + [free(a[j], b[j]) for j in reversed(range(m+1))]
+    gi = lambda i: d[station(i % size)]
+    for j in range(1, m+1):
+        i = j-1
+        assert not free(reverse(gi(i)), gi(target[i]), reverse(w[j]))
+        i = (-j-1) % size
+        row = free(reverse(gi(i)), gi(target[i]), reverse(w[j]))
+        assert row == free(b[j+1], reverse(w[j]), b[j-1], reverse(w[j]))
+    native_binary = []
+    for x, y in cycles(target):
+        row = 0
+        for i in (x, y, ri[x], ri[y]):
+            row ^= 1 << station(i)
+        native_binary.append(row)
+    assert k-rank(native_binary) == 1
+
+
 if __name__ == "__main__":
     for k in (3, 8, 19):
         q, fixed = setup(k)
@@ -131,4 +193,7 @@ if __name__ == "__main__":
     assert check(moved_target, fixed, moving) == 1
     for k in (3, 7, 19, 47):
         check_fixed_reflections(k)
+    check_cross_square_words([2, -3, 1])
+    check_cross_square_words([-5, 1, 3, -2, 4])
+    check_cross_square_words([3, 6, -4, 1, -7, -2, 5])
     print("Verified the native and face-word ranks, their orbit bounds, and the odd antipodal example with independent station flips.")

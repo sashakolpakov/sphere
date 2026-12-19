@@ -48,4 +48,32 @@ Now \(KQ'=T^k\) is a fixed-point-free involution. The two \(K\)-ends are paired 
 \]
 Transitivity follows from the unchanged directed station endpoints. This proves the plane-pair test for all choices and gives exactly \(\binom{(k-1)/2}{l}\) distinct named registrations of this form at the displayed vertex and face counts. At central \(l\) both counts grow linearly, and the family has unbounded interval lengths as \(k\) increases. The construction uses one bit per square across all values of \(l\).
 
+## Permuting the squares and recovering the path
+
+The same fixed pair allows every permutation of its squares as a candidate. In fact let \(V\) commute with both \(K,Q'\), fixing the two endpoint stations individually, and again take \(R=SV\). The normalizer of the two reflections acts on the \(m=(k-1)/2\) squares by the entire symmetric group. The group test still has binary first Betti number **exactly one for every such permutation**, including the nonplanar choices.
+
+To see the full word system, choose coordinates \(i\in\mathbb Z/(2k)\) with
+\[
+ K(i)=-i,\quad S(i)=-1-i,\quad Q(i)=k-2-i,\quad Q'(i)=k-i.
+\]
+Indeed start with \(T(i)=i+1, K(i)=-i\) and multiply the coordinate by the inverse of \((k-1)/2\) modulo \(2k\), which is \(k-2\). Name the stations \([i]=\min(i,2k-i)\) for \(0\le i<2k\). The permutation \(p\) on stations induced by \(V\) respects \(j\leftrightarrow k-j\). Put \(A_j=d_j, B_j=d_{k-j}\) and \(b_j=A_j^{-1}B_j\) for \(0\le j\le m\). Define
+\[
+ w_j=d_{p^{-1}j}^{-1}d_{k-p^{-1}j}.
+\]
+The \(w_1,\ldots,w_m\) are the \(b_1,\ldots,b_m\) in an arbitrary signed permutation order, and \(w_0=b_0\). The exact remaining group is
+\[
+ b_0=b_1,\qquad
+ b_{j-1}=w_j b_{j+1}^{-1}w_j\quad(1\le j\le m),
+           \qquad b_{m+1}=b_m^{-1}.
+\]
+In fact at \(i=j-1,-j-1\) the two native equalities respectively read
+\[
+ A_{j-1}^{-1} B_{j+1}=w_j=A_{j+1}^{-1}B_{j-1}.
+\]
+For \(1\le j<m\) the first equality gives \(A_{j+1}=A_{j-1} w_j b_{j+1}^{-1}\). The second gives the displayed relation on the \(b\)'s. At \(j=m\) take \(A_{m+1}=B_m,B_{m+1}=A_m\); its first equality becomes \(A_m=A_{m-1}w_m\) and eliminates the otherwise free \(A_1\), since \(A_0=1\) and the even and odd recursions carry distinct initial letters on the left. At the end \(j=0\) the single remaining equation is \(b_1=b_0\). Every native row is accounted for, the other half of the indices reversing these same equalities. Modulo two this equates every second letter and joins the two parities at the end, independently of all signed choices.
+
+There is nevertheless an exponential bound on the number of plane registrations **for any fixed \(K,S\) path** with \(R=SV\) and any \(V\) commuting with \(K\). No condition on the word group or on \(Q'\) is needed. Use the connected plane directed station graph from the first section, with all arrows reversed, so its arrows go from \([i]\) to \([Ri]\). In the fixed \(S\)-path station numbering \(0,\ldots,k\), the two out-neighbours of a paired station \(x\) are exactly \(p(x)-1,p(x)+1\). The two singletons map to the stations at the ends under \(p\). From the anonymous graph join the two out-neighbours at each paired station. The result is precisely the disjoint union of the even and odd paths in the fixed \(S\)-order, including any singleton path. Choosing a parity and direction for each gives at most eight ways to recover every station name.
+
+The anonymous connected rotation costs \(O(k)\) bits: retain a rooted plane spanning tree, list the remaining edge ends at its corners, and record the noncrossing pairing of their ends in the complementary disc. The edge directions cost one more bit per edge. Once its stations are named, at each two-site station one bit assigns its outgoing arrows to the two sites and one bit does the same for its incoming arrows. This recovers all of \(R\) in its original names. The preceding sphere-cover candidate family therefore has exponential order even if its arbitrary signed permutation of squares and all local flips are allowed.
+
 [Direct permutation and binary incidence checks](verify_even_path_station_words.py)
