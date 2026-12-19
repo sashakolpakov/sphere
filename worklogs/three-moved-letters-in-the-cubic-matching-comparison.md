@@ -1,6 +1,6 @@
 # Three moved letters in the cubic matching comparison
 
-**Main result.** If the permutation Euler defect $2g$ defined in (3) is at most $2G_*$ on every pair of extensions with common fixed set, the log count is $O(q+G_*\log(2q))$. The proof uses the binary rank and iterates a tensor estimate on shrinking sets of components. A weaker sufficient hypothesis, proved at the end, lets the defect grow with the number of changed cycles.
+**Main result.** If the permutation Euler defect $2g$ defined in (3) is at most $2G_*$ on every pair of extensions with common fixed set, the log count is $O(q+G_*\log(2q))$. The proof uses the binary rank and iterates a tensor estimate on shrinking sets of components. A weaker sufficient hypothesis lets the defect grow with the number of changed cycles. The [last section](#an-equivalent-lower-bound-target-over-one-reference) reduces the unrestricted question to counting just the exceptional alternatives over one passing reference.
 
 Use the [single epimorphism of the cubic mother](universal-extensions-of-one-symmetric-action-in-the-cubic-mother.md). Fix $Y,Z$ and a passing involution $B=KZ^{-1}$. Allow any second solution $C$ of the matching equation with the same fixed points as $B$. We need the binary rank of the reference only. Write
 $$
@@ -134,3 +134,28 @@ $$
 This is summable to $O(q)$ on the halving sequence. This proves the assertion.
 
 One can replace the reciprocal power in (5) by any nonincreasing function $\phi(u)$ of $u=\log(q/e)$ such that $\int_0^\infty \phi(u)\,du<\infty$, assuming $\phi$ nonnegative and finite at zero. Indeed choose $\log L$ at least one greater than the length of the level set $\{u\ge0:\phi(u)>p/(40M q)\}$ and keep $L\ge80q/p$. To sum the extra costs, at fixed $u$ sum the $p$ with $p<40M q\phi(u)$. Their sum is at most $80M q\phi(u)$ by halving. Integrate this bound. For example a denominator $(1+u)\log^{1+\epsilon}(2+u)$ is sufficient. No such uniform estimate on comparison defects has been proved here.
+
+## An equivalent lower-bound target over one reference
+
+There is no need to exclude every exceptional pair. In fact one can require the following conditions **simultaneously** on all the alternatives being counted.
+
+Fix $L_0\ge1$, a finite set of primes $\mathcal P$ and $M>0$. Within the [universal family defining $E_q$](universal-extensions-of-one-symmetric-action-in-the-cubic-mother.md), maximize over the coefficient pair and a single passing reference $B$. Let $H_q$ count, at the maximum, the other passing matchings $C$ with the same fixed set such that
+
+* every nontrivial cycle of $h=BC$ has length greater than $L_0$, and $\operatorname{ord}(h)$ is coprime to the primes in $\mathcal P$,
+* with $D=\operatorname{supp} h$ and $2e$ the number of its nontrivial cycles,
+$$
+          \frac{|D|}{2}-|D\setminus ZD|
+               > \frac{M q}{(1+\log(q/e))^2}.                   \tag{6}
+$$
+
+Then, with an absolute constant in the exponent,
+$$
+ H_q\ \le\ E_q\ \le\
+       \exp\!\left(O\big((1+\log L_0+|\mathcal P|+\sqrt M)q\big)\right)
+       (1+H_q).                                                  \tag{7}
+$$
+In particular unbounded log count per name for $1+H_q$ is equivalent to the original lower bound. Formula (6) needs only the cycle data of $h$ and a set difference. In the permitted list of short $Z$ cycles, a two- or three-cycle meeting $D$ partially contributes either zero or $-1/2$ to the left side. Its positive terms apart from the two possible exceptional cycles therefore come from whole cycles contained in $D$.
+
+Use the iteration for (5) with $G_*=0$, $\epsilon=1$, and increase $L$ to at least $L_0$. Its total logarithmic cost, including the extra prime tests and the initial fixed set, is $O((1+\log L_0+|\mathcal P|+\sqrt M)q)$. At the selected tensor row, if at most $2(1+H_q)$ candidates survive, stop. Otherwise discard all the exceptional alternatives for that reference, retaining at least half the candidates. The candidates apart from the reference now satisfy the reverse weak inequality in (6) because the cycle and prime conditions hold on the original names. Its left side is exactly $t$. This directly supplies the bound on $t$ needed for halving, even without the $3e$ term of (3). The extra losses of two at the successive steps are absorbed in (7). The first inequality is immediate.
+
+For example, along any subsequence with $f=(\log E_q)/q\to\infty$, take $L_0=\lfloor\exp(\sqrt f)\rfloor$, $\mathcal P$ the first $\lfloor\sqrt f\rfloor$ primes and $M=f$. Then one reference must retain at least $\exp((f-O(\sqrt f))q)$ passing alternatives satisfying all the restrictions. This is a necessary concentration of any superexponential count, conditional on its existence.
