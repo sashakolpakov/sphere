@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** On actual substituted actions, one list of common $C_3$ orbits suffices in $\Gamma=A_4*_{C_3}S_3$. The recovered arrows at role 8 already align $3N-1$ of the $4N$ orbits. The remaining $C_3\wr S_{N+1}$ record recovers the two factors and every other old name. [Explicit walks](worklogs/one-list-of-cosets-after-the-cubic-orbit-joins.md) · [Renaming test](worklogs/verify_one_list_of_cosets.py)
+
 **19 December 2026.** In the index-six subgroup of $\Lambda=S_3*_{C_2}S_3$, three bijections of return lists of lengths $4,9,6$ determine the universal action once the coefficients and the insertion record are fixed. Every insertion merges three pairs of cycles, so that record, including all selected arrows, costs $O(n)$ bits. Knowing one arrow in each row determines a full binary rank solution even among competitors of deficient rank. [Proof](worklogs/three-matched-returns-determine-the-universal-cubic-extension.md) · [Checks](worklogs/verify_three_matched_returns.py)
 
 **19 December 2026.** A pair of nonconjugate actions on 165 names shows that binary rank permits genuine variation on independent three-cycles. The signed determinants are both $9$, and the entire eleven-tag construction has a character onto $C_3$. A separate bound handles fixed sites inside the erased three-cycles. [Construction and determinant](worklogs/empty-three-cycles-can-carry-variation.md) · [Checks](worklogs/verify_empty_three_cycle_variation.py) · [Fixed-site bound](worklogs/fixed-sites-on-three-cycle-common-returns.md)
