@@ -1,6 +1,6 @@
 """Check projected determinants and lifting identities using exact integers."""
 
-from math import gcd, prod
+from math import gcd
 
 from verify_comparison_of_two_orders import count, inv, mul, orbits, perm
 

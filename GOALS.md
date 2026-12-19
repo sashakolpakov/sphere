@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** In the doubled $A_4*C_2$ action with involutive transport $\sigma$, the test on $2k$ packets reduces to a graph on $k$ packets with two sets of alternating returns. With fixed slots the projected group must be trivial and the endpoint graph connected. Without fixed slots the required group is $C_2$ with the walk parity map. [Proof](worklogs/paired-returns-of-involutions-on-doubled-cubes.md) · [Checks](worklogs/verify_paired_cube_returns.py)
+
 **19 December 2026.** The matching test descends to $\Delta=A_4*C_2$ on $12N$ slots. First returns of $eu,fu$ must normally generate a free stabilizer of rank $5N+1$. If $R_N$ is the number of passing named matchings, unbounded $(\log R_N-N\log N)/N$ suffices and is necessary. Two cubic permutation maps and a comparison of products on cubes give an exact test in arbitrary groups. [Proof](worklogs/the-twelve-slot-action-of-the-free-product-a4-c2.md) · [Checks](worklogs/verify_twelve_slot_action.py)
 
 **19 December 2026.** A binary shuffle survives in the five-return mother with $\binom{2d-2}{d-1}$ distinct passing classes on $9d+1$ cosets. The unique integer assignment of sum one on each row recovers the anonymous registers. In the separate diagonal twisted square $K^2=ZKZ$, even integral abelianization restricts the passing inventory to $\exp(O(\sqrt n))$ via the central quotient. [Shuffles](worklogs/binary-shuffles-in-the-five-return-mother.md) · [Central quotient](worklogs/the-diagonal-twisted-square-and-its-central-quotient.md) · [Shuffle checks](worklogs/verify_five_return_shuffles.py) · [Determinant checks](worklogs/verify_diagonal_twisted_square.py)
