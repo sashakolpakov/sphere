@@ -4,16 +4,22 @@ from itertools import combinations
 from random import Random
 
 from verify_five_directed_returns import inv, mul, parts, perm, plane, transitive
-from verify_uniform_eight_cycle import inverse as backwards
 from verify_nine_k33_returns import cyclic_word
 from verify_two_block_five_returns import nullity, relations
+from verify_uniform_eight_cycle import inverse as backwards
 from verify_universal_slot_lifts import PAIR, advance
 
 # Contract P from layers 1,2 and retain alpha as generator 4.
 SMALL = [
-    (1,), (3, 4), (2,),
-    (2, -4), (1, -4), (3,),
-    (2, 3), (1, 2, -4), (3, 1),
+    (1,),
+    (3, 4),
+    (2,),
+    (2, -4),
+    (1, -4),
+    (3,),
+    (2, 3),
+    (1, 2, -4),
+    (3, 1),
 ]
 
 
@@ -68,7 +74,8 @@ def free_words(triple):
 
     def substitute(word):
         return cyclic_word(
-            t for i in word
+            t
+            for i in word
             for t in (labels[i - 1] if i > 0 else backwards(labels[-i - 1]))
         )
 
@@ -109,12 +116,12 @@ def integral(triple, defect):
     a, b, c = triple
     u = [
         [sign * int(i in o) for i in range(len(a))]
-        for g, sign in ((a, 1), (c, -1)) for o in parts(g)[1:]
+        for g, sign in ((a, 1), (c, -1))
+        for o in parts(g)[1:]
     ]
     v = [[int(i in o) for i in range(len(a))] for o in parts(b)]
     matrix = [
-        [sum(x[b[i]] * (y[b[i]] - y[i]) for i in range(len(a))) for y in u]
-        for x in u
+        [sum(x[b[i]] * (y[b[i]] - y[i]) for i in range(len(a))) for y in u] for x in u
     ]
     value = det(matrix)
     if len(u + v) == len(a):
@@ -149,11 +156,10 @@ def closure(triple, root, rng):
     # Give the three charts unrelated slot names.
     pairs = list(combinations(range(3), 2))
     names = {p: tuple(rng.sample(range(d), d)) for p in pairs}
-    charts = {
-        p: {t: mul(names[p], triple[t], inv(names[p])) for t in p}
-        for p in pairs
+    charts = {p: {t: mul(names[p], triple[t], inv(names[p])) for t in p} for p in pairs}
+    other = {
+        (p, t): next(q for q in pairs if q != p and t in q) for p in pairs for t in p
     }
-    other = {(p, t): next(q for q in pairs if q != p and t in q) for p in pairs for t in p}
     match = {}
 
     def align(t, p, i, q, j):
@@ -209,7 +215,7 @@ def verify(triple, rng):
 def grow(triple, rng):
     # One new vertex, with a pair of opposite consecutive parallel slots
     # in the remaining chart. All three charts stay connected and plane.
-    a, b, c = rng.sample(range(3), 3)
+    _, b, c = rng.sample(range(3), 3)
     i = rng.randrange(len(triple[0]))
     d = len(triple[0])
     out = [list(g) + [d] for g in triple]
