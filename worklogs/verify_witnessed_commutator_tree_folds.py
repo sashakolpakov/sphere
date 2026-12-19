@@ -1,6 +1,7 @@
 """Verify the witnessed four-factor reduction and its partial-map inverse, in path order."""
 
 from collections import Counter
+from itertools import pairwise
 from random import Random
 
 from verify_complementary_matching_forests import orbit_labels
@@ -74,6 +75,7 @@ def check(s, edges, rng, passing_seed, drop, stats):
     d, e = path(s, comp, si), path(s, inverse(a), si)
     q = path(inverse(p), r, p, inverse(r))
     target = path(w, q)
+    insertion_check(p, r, w, [i for i in range(n) if rng.randrange(4) == 0])
     product = path(a, b, d, e)
     assert sorted(map(len, cycles(target))) == sorted(map(len, cycles(product)))
     base = orbit_labels(b, d)
@@ -117,6 +119,33 @@ def check(s, edges, rng, passing_seed, drop, stats):
     assert tuple(recovered) == si
     ws = path(b, si, d, s)
     assert (path(s, ws), ws, path(a, b)) == (p, w, r)
+
+
+def insertion_check(p, r, w, targets):
+    n = len(p)
+    xy = {b: (n + 2 * i, n + 2 * i + 1) for i, b in enumerate(targets)}
+    pp = list(p) + [-1] * (2 * len(xy))
+    extra = [0] * (len(pp) - n)
+    for b, (x, y) in xy.items():
+        pp[inverse(p)[b]], pp[x], pp[y] = x, y, b
+        extra[x - n], extra[y - n] = y, x
+    rr = tuple(r) + tuple(extra)
+    ww = tuple(w) + tuple(extra)
+    r1 = path(inverse(p), r, p)
+    q = path(r1, inverse(r))
+    qq = path(inverse(pp), rr, pp, inverse(rr))
+    for i in range(n):
+        segment = [i]
+        if i in xy:
+            segment.append(xy[i][0])
+        if r1[i] in xy:
+            segment.append(xy[r1[i]][1])
+        segment.append(q[i])
+        assert all(qq[j] == k for j, k in pairwise(segment))
+    ss = path(pp, ww)
+    for b, (x, y) in xy.items():
+        assert rr[x] == ww[x] and rr[y] == ww[y]
+        assert ss[x] == x and ss[y] == w[b]
 
 
 def main():
