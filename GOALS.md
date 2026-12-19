@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** One fixed four-block quotient of $C_2*\mathbb Z*C_2$ suffices, with $x=(02)(13)$, $t=(01)$ and $y=(03)(12)$. Only three transports can be nonidentity. On $4r$ letters the test has a rotation $X$ of type $4^r$, a perfect matching $P$ and a partial matching $Q$ joining the $X$ cycles in a tree. Its conjugate is disjoint and noncrossing on the full return. The remaining equations identify group differences. The number $L_r$ of passing triples satisfies $M_r\le4rL_r\le768r S_{32r}$. [Proof](worklogs/a-universal-four-block-quotient-with-one-full-return.md) · [Checks](worklogs/verify_four_block_full_return.py)
+
 **19 December 2026.** In the commuting equation with $J^2=(TU^{-1})^2=1$, a binary pass forces $\Sigma$ to preserve each component of $T,U$. On components of size greater than six it must be the identity. The nonidentity cases have size two or six, and the six-site case occurs under full normal generation. [Proof](worklogs/two-slot-blocks-with-an-involutive-coefficient-ratio.md) · [Checks](worklogs/verify_two_slot_ratio.py)
 
 **19 December 2026.** In every block system of a pass for $C_2*\mathbb Z*C_2$, both involutions have exactly $p\bmod2$ fixed blocks. For each block cycle take the gcd of the fibre cycle lengths. Within a return family the gcds are pairwise coprime. The largest abelian quotient of the block stabilizer killing the point stabilizer is cyclic and computable from these numbers. For odd $p$ its order is at most two. [Proof](worklogs/abelian-quotients-between-two-stabilizers-in-the-involution-mother.md) · [Checks](worklogs/verify_involution_stabilizers.py)
