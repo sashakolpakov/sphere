@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** For a minimum transposition tour on $n$ names with $k$ positive cycle tests, the free subgroup of index 24 in the flag mother now uses exactly $M=n+\sum_v d_v$ sites. Here $d_v$ counts names whose successor varies in a subtree. Four tags recover every test up to common relabelling. The uniform cost falls from $O(nk)$ to $O(n(1+\log k))$ and the stabilizer quotient is preserved even for failed tests. [Proof](worklogs/compressing-positive-returns-on-a-tree-in-the-flag-mother.md) · [Checks](worklogs/verify_compressed_positive_tree.py)
+
 **19 December 2026.** Repeated insertions can change either generator of the dihedral subgroup, use fresh sites and have disjoint supports. They still give at most exponentially many actions from one seed when the available transitive hosts have exponential count. [Proof](worklogs/layers-of-insertions-on-both-axes-of-the-mother.md) · [Checks](worklogs/verify_mixed_axis_layers.py)
 
 **19 December 2026.** A swap splitting the $A,AYX$ cycles and merging the $AX,AY$ cycles preserves all four comparison tests. One integer projection gives the new abelianization. When the affected edges are bridges, a signed path gives the full stabilizer quotient. All cyclic orders occur, including infinite order. [Proof and simultaneous version](worklogs/diagonal-swaps-and-bridge-paths-in-the-four-return-mother.md) · [Checks](worklogs/verify_diagonal_bridge_paths.py)
