@@ -55,4 +55,22 @@ Summed over the tree these vertex charges are linear. For a target vertex presen
 
 The equality in (2) and the counting argument apply with loops, repeated edges and disconnected child graphs. A universal $O(k)$ bound for $B$ does not follow from the linear sum of the unweighted overlap sizes. The weights on early splits can be of order $\log k$.
 
-[Checks of (2) on two trees, without requiring a small separator for the identities](verify_schreier_separator_rank.py)
+## A second estimate using three colours
+
+For an internal split colour the source edges by $A,B$ and the exterior $C$. Write $H_i$ for the image of colour $i$. Let $\mathcal J_{ij}$ be the set of connected components of $H_i\cap H_j$, including isolated vertices. Mark a component if it contains the image of a source vertex incident with both colours $i,j$. Form a binary matrix with one column per **unmarked** pair component, and one row per connected component of $H_A\cap H_B\cap H_C$. Each row has a one at each of its three containing pair components unless marked.
+
+**All columns are independent.** Indeed a kernel vector prescribes, at each target vertex, differences between the colours represented in its fibre. Use zero at marked components. The triangle equations make these differences consistent, so choose one value per colour at this vertex with the prescribed differences. Give each source vertex the value at its image for any incident colour. This is well-defined by the marks. On any target edge the differences of values along its lifts all agree. For two different colours lifting that edge, the difference between colours is the same at the two endpoints by the common pair component.
+
+Consequently these edge differences descend to a binary cochain of $G$ whose pullback is exact. Surjectivity on cycle spaces makes the cochain vanish on every target cycle, so it is a difference of vertex values on $G$. The original function on the connected $X$ differs from that pulled-back potential by a constant. It is therefore constant on each fibre and all the proposed differences vanish.
+
+In particular every unmarked component in $I_R$ must meet the exterior image, and **distinct** unmarked components can be assigned distinct triple components by a nonsingular minor. This uses global surjectivity only. The condition can be sharpened further. Make a bipartite graph $J$ on $\mathcal J_{AC},\mathcal J_{BC}$ with one edge per triple component. If $u_{AB}$ counts unmarked $AB$ components, and $p_{ij}$ counts marked $ij$ components, then
+$$
+                       u_{AB}\le \beta(J)+p_{AC}+p_{BC}.
+$$
+Indeed the unmarked $AC,BC$ columns form part of the transposed graph incidence matrix, whose full rank is $|E(J)|-\beta(J)$. Removing the marked columns loses at most their number. The unmarked $AB$ columns must be independent modulo those remaining.
+
+Thus (1) also holds with $B$ replaced by $\sum_R w_R\beta(J_R)$, using this new graph at each split. The number of pair marks at a split is bounded by a constant times the current and inherited source boundary sizes. Each newly shared source vertex can contribute only down the descendant chains containing its incident edges. The source degree is bounded, so summing its charges costs $O(\log^2(2m_R))$ from the split at which it first appears. This gives the same linear bound as before.
+
+For example, with at most two source vertices over each target vertex, every triple component contains the image of a source boundary vertex, by the pigeonhole principle. Its count is then bounded by the same boundary estimate, and the entire inventory is exponential. In the cubic application there are usually more than two vertices per fibre. Edge multiplicity three does not give this vertex condition.
+
+[Checks of (2), weighted cancellation and the three-colour matrix rank on two trees](verify_schreier_separator_rank.py)

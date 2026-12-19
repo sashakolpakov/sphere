@@ -1,8 +1,10 @@
 """Verify overlap deficits on a subdivided three-edge map of a passing clock."""
 
+from itertools import combinations
 from math import log2
 from random import Random
 
+from verify_complementary_clock_factorials import rank
 from verify_perfect_cubic_clock import (
     combine,
     construct,
@@ -50,10 +52,39 @@ def mapped_graph(m, l):
         source.extend((path[r], path[r + 1]) for r in range(3))
         mapping.extend([name[il[i]], name[i], name[il[j]]])
     assert sorted(mapping) == [i // 3 for i in range(len(source))]
-    return source, mapping, ends
+    return (
+        source,
+        mapping,
+        ends,
+        {**{i: i for i in set(owner.values())}, **{k + i: owner[i] for i in range(k)}},
+    )
 
 
-def test(source, mapping, ends, order):
+def check_three(parts, source, mapping, ends, image):
+    src = [{v for e in group for v in source[e]} for group in parts]
+    edges = [{mapping[e] for e in group} for group in parts]
+    verts = [{image[v] for v in group} for group in src]
+    masks = {v: 0 for v in set.intersection(*verts)}
+    cols = 0
+    for i, j in combinations(range(3), 2):
+        common = verts[i] & verts[j]
+        labels = {v: v for v in common}
+        for edge in edges[i] & edges[j]:
+            u, v = ends[edge]
+            a, b = labels[u], labels[v]
+            if a != b:
+                labels = {w: a if z == b else z for w, z in labels.items()}
+        marked = {labels[image[v]] for v in src[i] & src[j]}
+        bits = {}
+        for name in set(labels.values()) - marked:
+            bits[name] = 1 << cols
+            cols += 1
+        for v in masks:
+            masks[v] |= bits.get(labels[v], 0)
+    assert rank(masks.values()) == cols
+
+
+def test(source, mapping, ends, image, order):
     charges = []
 
     def visit(part):
@@ -69,6 +100,14 @@ def test(source, mapping, ends, order):
             pos = len(s) // 2
             ca, ga, da, va, ta, ua = visit(part[:pos])
             cb, gb, db, vb, tb, ub = visit(part[pos:])
+            if len(part) > 15:
+                check_three(
+                    [part[:pos], part[pos:], set(order) - s],
+                    source,
+                    mapping,
+                    ends,
+                    image,
+                )
             cc, bc = parameters(ta & tb, ua & ub, ends)
             d = cc - ga - gb + cg
             e = len(va & vb) - ca - cb + cx
@@ -89,13 +128,13 @@ def main():
     rows = flag_matchings(regina.Example3.threeSphere())
     rows = (tuple(range(len(rows[0]))), *rows)
     m, y, z, _, _ = construct(tuple(rows[i] for i in (3, 0, 2, 1)))
-    source, mapping, ends = mapped_graph(*replace(*join(m, y, z)))
+    source, mapping, ends, image = mapped_graph(*replace(*join(m, y, z)))
     order = list(range(len(source)))
-    test(source, mapping, ends, order)
+    test(source, mapping, ends, image, order)
     Random(417).shuffle(order)
-    test(source, mapping, ends, order)
+    test(source, mapping, ends, image, order)
     print(
-        "Checked exact deficits and all weighted cancellations for two subdivision trees."
+        "Checked exact deficits, weighted cancellations and three-colour ranks on two trees."
     )
 
 
