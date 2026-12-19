@@ -71,7 +71,8 @@ the number of ordered edge lists passing (4) and admitting some
 choice for (3). There is no further test on the orders. In particular
 we can start with any second Hamilton cycle and any bijection of
 the first cycle's edges to the second cycle's edges, choosing which
-end of each image is $p_i$.
+end of each image is $p_i$. The [simultaneous parity test](choosing-the-two-names-at-each-hamilton-vertex.md)
+checks existence of a choice for (3) in quadratic time.
 
 ### From first returns to the three tests
 
