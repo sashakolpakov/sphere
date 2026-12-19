@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** For paired returns on doubled cubes a pass gives common slot names. If all returns meeting one parallel family have length four, there are at most exponentially many classes. Permitting five specified pairs there to give digons instead already recovers exactly the one-vertex count on $24n$ projected vertices with the indicated period conditions. Only one pair outside the parallel family has variable lengths. [Square proof](worklogs/common-slot-names-and-square-returns-on-doubled-cubes.md) · [Five pairs](worklogs/five-prescribed-digons-already-carry-the-full-sphere-count.md) · [Square checks](worklogs/verify_common_cube_colours.py) · [Pair checks](worklogs/verify_five_prescribed_digons.py)
+
 **19 December 2026.** In the doubled $A_4*C_2$ action with involutive transport $\sigma$, the test on $2k$ packets reduces to a graph on $k$ packets with two sets of alternating returns. With fixed slots the projected group must be trivial and the endpoint graph connected. Without fixed slots the required group is $C_2$ with the walk parity map. [Proof](worklogs/paired-returns-of-involutions-on-doubled-cubes.md) · [Checks](worklogs/verify_paired_cube_returns.py)
 
 **19 December 2026.** The matching test descends to $\Delta=A_4*C_2$ on $12N$ slots. First returns of $eu,fu$ must normally generate a free stabilizer of rank $5N+1$. If $R_N$ is the number of passing named matchings, unbounded $(\log R_N-N\log N)/N$ suffices and is necessary. Two cubic permutation maps and a comparison of products on cubes give an exact test in arbitrary groups. [Proof](worklogs/the-twelve-slot-action-of-the-free-product-a4-c2.md) · [Checks](worklogs/verify_twelve_slot_action.py)
