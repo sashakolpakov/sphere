@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** A direct finite-group lift gives $L_h(A,C)\le48n^{\Omega(h)} S_{2nh}$ for the positive rows $X_i X_{P^{-1}i} X_{Q^{-1}i}=1$ presenting a group of order $h$, with fixed plane coefficients $A=P^2Q^{-1}$ and $C=Q^2P^{-1}$. In particular a cyclic quotient of order three suffices when it is the full presented group, at $6n$ tetrahedra. [Proof](worklogs/disjoint-supports-and-a-positive-three-letter-return.md) · [General finite lifts](worklogs/finite-stabilizer-quotients-in-the-twisted-square.md) · [Checks](worklogs/verify_positive_three_letter_return.py)
+
 **19 December 2026.** In the eight-cycle action $U,V$ need at least one alternating path. If the whole graph is one path and $p^3=1$, a prefix $D$ of the full cycle $H=UV$ gives the search $b^2=DV,\ a=Hb^{-1},\ a^3=1$ with words (3). For $m>6$ a pass needs at least two more $a$-cycles than even $b$-cycles, and at least three more if all $b$-cycles are even. [Integer determinant and proof](worklogs/two-characters-and-a-cycle-determinant-in-the-eight-cycle-mother.md) · [Checks](worklogs/verify_eight_cycle_determinant.py)
 
 **19 December 2026.** On any fixed connected plane rotation with $2r$ stars and $m$ links, pair stars by reversing cyclic order. The only required test is normal generation by the alternating words, with arbitrary lengths and redundancies. Reduction needs at most $\max(0,m-2r)$ triangles. Inserting two-port stars along old links gives an exact Catalan multiplier for each old word. [Proof](worklogs/any-word-length-on-one-fixed-rotation.md) · [Checks](worklogs/verify_any_word_length.py)
