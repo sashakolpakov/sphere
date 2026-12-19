@@ -81,6 +81,40 @@ def check_elimination(d, active_rows, pure_rows, graph_j, forest_j, allowance):
     assert len(known) == d
 
 
+def rank_three(mat):
+    basis = {}
+    for row in mat:
+        v = [x % 3 for x in row]
+        while any(v):
+            i = next(j for j, x in enumerate(v) if x)
+            if i not in basis:
+                basis[i] = [x * v[i] % 3 for x in v]
+                break
+            v = [(x - v[i] * y) % 3 for x, y in zip(v, basis[i])]
+    return len(basis)
+
+
+def signed(a, u, v, edge_id, edges, rows):
+    # Each uv cycle of starts orients all v crossings of its label.
+    signs = [0] * len(a)
+    for part in edges:
+        i = part[0]
+        while not signs[i]:
+            signs[i] = 1
+            signs[v[i]] = -1
+            i = u[v[i]]
+        assert i == part[0]
+    assert all(signs)
+    result = []
+    for f in rows:
+        i = f[0]
+        row = [0] * len(edges)
+        for j in (i, a[i], a[a[i]]):
+            row[edge_id[j]] += signs[j]
+        result.append(row)
+    return result
+
+
 def verify(tri):
     a, u, v = flag_matchings(tri)
     b = product(inverse(a), u)
@@ -96,6 +130,15 @@ def verify(tri):
     raw = [[edge_id[i], edge_id[a[i]], edge_id[a[a[i]]]] for i, *_ in rows]
     matrix = [reduce(xor, (1 << e for e in row)) for row in raw]
     assert rank(matrix) == n + 1
+    oriented = signed(a, u, v, edge_id, edges, rows)
+    assert rank_three(oriented) == n + 1
+    for row, bits in zip(oriented, matrix):
+        assert sum((x % 2) << j for j, x in enumerate(row)) == bits
+    for i in range(n):
+        assert all(
+            sum(z * ((s == i) - (t == i)) for z, (s, t) in zip(column, qq)) == 0
+            for column in zip(*oriented)
+        )
     restricted = pairing(matrix, pp, qq)
     stats = Counter()
     rng = Random(1199)
@@ -176,6 +219,39 @@ def verify(tri):
                 if part not in mixed:
                     assert pure.setdefault(part, sorted(row)) == sorted(row)
             assert len(pure) == q - len(mixed)
+            # Tree hits and rank in characteristic three.
+            b_zero = d - (
+                ne
+                - len(supplied)
+                - rank_three([[oriented[i][e] for e in x] for i in binary])
+            )
+            assert 0 <= b_zero <= d + beta_l - s
+            degrees = Counter(j for _, j in graph_j)
+            pure_degrees = [degrees[part_id[part]] for part in pure]
+            assert set(pure_degrees) <= {1, 3}
+            assert pure_degrees.count(1) <= r + b_zero
+            assert d + len(groups) <= counts["A"] + 2 * len(mixed) + 2 * k_initial
+            if len(initial) == nv - 1 and not k_initial and not mixed:
+                assert len(supplied) == ne and not d
+                stats["tree closures"] += 1
+            if len(initial) - k_initial == nv - 1:
+                extra = {next(e for e in x if x[e] == cid) for cid in range(d)}
+                known = initial | extra
+                pivots = []
+                while len(known) < ne:
+                    i = next(
+                        i
+                        for i, row in enumerate(raw)
+                        if sum(e not in known for e in row) == 1
+                    )
+                    e = next(e for e in raw[i] if e not in known)
+                    assert abs(oriented[i][e]) == 1
+                    pivots.append(i)
+                    known.add(e)
+                rest = set(range(len(rows))) - set(pivots)
+                assert len(forest(n, qq, rest)[0]) == n - 1
+                assert len(rest) - n + 1 == k_initial + d
+                stats["triangular complements"] += 1
             check_elimination(
                 d,
                 active_rows,
@@ -204,4 +280,5 @@ if __name__ == "__main__":
     ):
         total.update(verify(tri))
     assert total["pure-B components"] and total["positive beta J"] and total["strict"]
+    assert total["tree closures"] and total["triangular complements"]
     print(dict(total))
