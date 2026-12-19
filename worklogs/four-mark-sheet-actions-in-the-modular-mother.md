@@ -39,6 +39,9 @@ counts the unlabelled paired orders. The [gap compression](removing-unmarked-gap
 and [three-involution realization](two-full-orders-and-three-involutions-in-the-modular-mother.md)
 give $E_d\le 2^{16d}\,96\cdot24(768d) S_{768d}$.
 Unbounded $\log(1+I_d)/d$ therefore suffices for the sphere bound.
+The [three-factor formula](the-product-of-three-rotations-on-four-mark-sheets.md)
+separates the registration of the cycles and gives two positive
+word tests in a special case.
 
 ## Reading the permutations
 
