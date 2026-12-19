@@ -94,6 +94,71 @@ def check(f, p, short):
         assert [v for v in right if v in names] == ([f[i]] if i in short else [])
 
 
+def general_gap_data(f, p, lengths):
+    n = len(f)
+    u = product(p, inverse(f))
+    gap = {i: [i + n * h for h in range(lengths[i])] for i in f}
+    z = rotation(entries(gap, c) for c in cycles(f))
+    t = product(z, {a: u.get(a, a) for a in z})
+    t2 = product(t, t)
+    phi = {}
+    types = {}
+    for i in f:
+        j = p[i]
+        if lengths[i] == 3:
+            types[i], phi[i] = "long", f[i]
+        elif lengths[i] == 2:
+            types[i], phi[i] = "medium", z[j]
+        elif lengths[j] > 1:
+            types[i], phi[i] = "isolated", z[z[j]]
+        else:
+            types[i], phi[i] = "consecutive", z[p[j]]
+        assert phi[i] == t2[z[i]]
+    y = {x: x for x in z}
+    y.update({phi[i]: phi[u[i]] for i in f})
+    assert product(t2, t) == product(y, product(t2, z))
+
+    # Test the exact order of the factors remaining in the defining
+    # word x_i = g_(zi) g_(tzi), after eliminating the private letters.
+    for i in f:
+        surviving = [v for v in (z[i], t[z[i]]) if v in f]
+        expected = [] if types[i] == "long" else [f[i]]
+        if types[i] == "consecutive":
+            expected.append(f[p[i]])
+        assert surviving == expected
+    return types, phi, z, y, t
+
+
+def check_competing_roots():
+    n = 11
+    names = range(2 * n)
+    f = {i: i for i in names}
+    lengths = {i: 2 if i < n else 3 for i in names}
+
+    def paired(shift):
+        pairs = [[i, n + (i + shift) % n] for i in range(n)]
+        return rotation(pairs)
+
+    p, q = paired(0), paired(1)
+    assert product(p, p) == product(q, q)
+    types, phi, z, y, t = general_gap_data(f, p, lengths)
+    types_q, phi_q, z_q, y_q, _ = general_gap_data(f, q, lengths)
+    assert types == types_q and z == z_q and y == y_q
+    assert {phi[i]: types[i] for i in names} == {phi_q[i]: types[i] for i in names}
+    r = product(inverse(p), q)
+    sigma = product(inverse(phi), phi_q)
+    active = {i for i in names if r[i] != i}
+    hidden = {i for i in names if types[i] in {"medium", "isolated"}}
+    assert all(sigma[i] == (r[i] if i in hidden else i) for i in names)
+    x = {i: int(i in active & hidden) for i in names}
+    assert any(x.values())
+    assert all(x[f[i]] == int(i in active and p[i] not in hidden) for i in names)
+    u = product(p, inverse(f))
+    g = {i: x[i] ^ x[u[i]] if i in f else 0 for i in z}
+    assert any(g.values())
+    assert all(g[i] ^ g[t[i]] ^ g[t[t[i]]] == g[z[i]] ^ g[t[z[i]]] for i in z)
+
+
 if __name__ == "__main__":
     rng = Random(17319)
     for n in (1, 2, 3, 6, 11, 31):
@@ -103,4 +168,6 @@ if __name__ == "__main__":
             check(f, p, set())
             check(f, p, set(f))
             check(f, p, {i for i in f if rng.randrange(2)})
-    print("Verified the full cube, short and long gap words, and compressed first returns.")
+            general_gap_data(f, p, {i: rng.randrange(1, 4) for i in f})
+    check_competing_roots()
+    print("Verified the full cube, all gap words, compressed first returns, and the mod-2 witness.")
