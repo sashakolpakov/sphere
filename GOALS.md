@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Two full cycles $P,Q$ on $2m$ sites and one two-colour matching $X$ carry the unrestricted count. Require separate noncrossing, $c(P^{-1}QX)=m$, and triviality of $m$ substitution equations. Each red letter reads the intervening blue letters in $Q$ and each blue letter reads the intervening red letters in $P$. A successful class gives an unmarked sphere on $4m$ tetrahedra with at most exponential loss. [Proof](worklogs/one-matching-in-two-full-schreier-orders.md) · [Checks](worklogs/verify_two_schreier_orders.py)
+
 **19 December 2026.** The unrestricted count survives at the minimum possible sum of the two binary crossing ranks. In the modular interval orders every blue equation can have one empty side, and the other side contains its own letter once and otherwise only letters of the opposite type. Inputs with $N$ tetrahedra and $V$ vertices give $6N+V-1$ letters with at most exponential loss. [Proof](worklogs/minimum-crossing-rank-in-the-modular-mother.md) · [Checks](worklogs/verify_minimum_crossing_rank.py)
 
 **19 December 2026.** The interleaved lifts of the four-mark base in the modular mother are exactly index-$d$ subgroups of a free group of rank five with two full cycles and eight specified first-return families generating the stabilizer. The four noncrossing tests follow from three binary row dependencies. The signed group reduces to $d$ rows of length six with one letter pinned. [Proof](worklogs/four-mark-sheet-actions-in-the-modular-mother.md) · [Checks](worklogs/verify_four_mark_sheet_actions.py)
