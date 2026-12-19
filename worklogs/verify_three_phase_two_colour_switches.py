@@ -93,6 +93,32 @@ def test_switch(bits, index):
     return bits1
 
 
+def check_distant_pairs(k, pairs, planar):
+    # A_i = i, D_i = k+i, O = 2k.
+    n = 2 * k + 1
+    a = list(range(k))
+    d = list(range(k, 2 * k))
+    bud = 2 * k
+    s0 = perm(n, a + [bud])
+    s1 = perm(n, *zip(a, d))
+    s2 = perm(n, [x for pair in zip(d, a) for x in pair] + [bud])
+    match = perm(n, *pairs)
+    rows = [product(match, s0), product(match, s1), s2]
+    contour = product(*rows)
+    assert len(cycles(contour)) == 1
+    assert tuple(rows[1][rows[1][i]] for i in a) == match[:k]
+    expected = product(match[:k], perm(k, a), match[:k])
+    for i in a:
+        j = contour[i]
+        while j >= k:
+            j = contour[j]
+        assert j == expected[i]
+    comparison = product(rows[1], inverse(rows[2]))
+    assert (len(cycles(rows[1])) + len(cycles(comparison)) == n + 1) == planar
+    if planar:
+        check_core(rows)
+
+
 def main():
     for count in (1, 2, 3, 5, 8):
         bits = [0] * count
@@ -103,6 +129,11 @@ def main():
             check_core(rows)
             reading = decode(rows)
             assert any(reading == bits[i:] + bits[:i] for i in range(count))
+    for pairs, planar in [
+        ([], True), ([(0, 7)], True), ([(0, 7), (1, 4), (2, 3), (5, 6)], True),
+        ([(0, 5), (1, 6)], False), ([(0, 4), (1, 5), (2, 6), (3, 7)], False),
+    ]:
+        check_distant_pairs(8, pairs, planar)
     print("All local switches, full contours, nonabelian group tests and ring readings verified.")
 
 
