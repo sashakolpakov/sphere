@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** The interleaved lifts of the four-mark base in the modular mother are exactly index-$d$ subgroups of a free group of rank five with two full cycles and eight specified first-return families generating the stabilizer. The four noncrossing tests follow from three binary row dependencies. The signed group reduces to $d$ rows of length six with one letter pinned. [Proof](worklogs/four-mark-sheet-actions-in-the-modular-mother.md) · [Checks](worklogs/verify_four_mark_sheet_actions.py)
+
 **19 December 2026.** Iterating the free choice of an interval end from a seed of size $g_0$ gives at most $C^{g_0+n}$ outputs after $n$ steps. The proof orders insertions by their shared slots and bounds the sum of the logarithms of the distances used to read them, allowing either colour and either order at every step. [Proof](worklogs/encoding-iterated-free-end-insertions.md) · [Checks](worklogs/verify_free_end_stack.py)
 
 **19 December 2026.** In the two interval orders, take the bipartite graph joining their crossing components by one edge per pair. With $z$ edges outside a spanning forest the count is at most $C^g g^z$. For repetitions of one template with two fixed cuts, success forces either separate copies or a regular cyclic action, with at most one registration. [Crossing components](worklogs/crossing-components-in-the-two-interval-orders.md) · [Checks](worklogs/verify_interval_crossing_components.py) · [Repeated blocks](worklogs/marked-returns-on-repeated-paired-circles.md) · [Checks](worklogs/verify_repeated_paired_circles.py)
