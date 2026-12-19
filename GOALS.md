@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** The sum of log cycle lengths pays for successive intersecting records, for arbitrary transitive matching hosts once their descriptions are given. Every split pays for its shorter offset. A gain from using the same sites repeatedly must therefore include operations with sufficiently large cumulative decreases in that sum, or a gain in the additional operations themselves. [Bound](worklogs/a-cycle-length-bound-for-intersecting-records.md) · [Exact checks](worklogs/verify_recording_cost.py)
+
 **19 December 2026.** A set connected using any of $A,AX,AY,AYX$ can be recorded by two successive families of orbit insertions using $8$ new sites per selected site. A single selected site recovers both families and the old action. Overlapping histories are readable without a factorial charge for chronological order. [Proof and counting inequality](worklogs/recovering-four-cycle-selections-from-the-last-site.md) · [Independent inverse](worklogs/verify_four_cycle_recording.py)
 
 **19 December 2026.** A subset of $r$ sites fits in one new transitive dihedral orbit in the splice exactly when the edges it gives between $A$ and $AX$ cycles are connected. An explicit host uses $4r$ sites. The inverse gives the actual selected set and original action, and repeated steps cost at most the ordering of equal-sized orbits and one root. [Construction and history bound](worklogs/recording-any-connected-set-in-one-new-dihedral-orbit.md) · [Checks](worklogs/verify_connected_site_recorder.py) · [General splice](worklogs/arbitrary-guest-contacts-in-a-four-return-splice.md)

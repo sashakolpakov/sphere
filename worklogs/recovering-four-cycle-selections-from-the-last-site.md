@@ -113,9 +113,10 @@ $$
                       \qquad (b\ge1).
 $$
 The initial site and the sequence of unordered pairs determine
-the walk. Thus one can pursue the lower bound just by finding
-walks whose logarithmic count divided by $n+b$ is unbounded.
-These are walks in the evolving action. Counting neighbours
-repeatedly in the original action would give a different quantity.
+the walk. These are walks in the evolving action. The
+[cycle length bound](a-cycle-length-bound-for-intersecting-records.md)
+shows that this walk count and even the general intersecting
+history count are at most exponential in the final degree for
+each seed.
 
 [Independent reverse traversal and signed checks](verify_four_cycle_recording.py)
