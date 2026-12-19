@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**18 December 2026.** Every subnormal block tower of the coefficients $Y,Z$ of a passing universal square forces the full $D$ action on its blocks. In particular subnormality of the coefficient point stabilizer alone gives uniqueness. For this whole sector the sharp log count, up to simultaneous conjugacy at $n=2^r$, is $r^2\log 2+O(r)$. Choosing both active returns freely at every doubling attains it with 2-group image. [Forced towers and sharp count](worklogs/forced-subnormal-blocks-and-two-free-returns-at-every-doubling.md) · [Inverse checks](worklogs/verify_subnormal_square_doubling.py)
+
 **18 December 2026.** In the three-block action of $\Gamma=A_4*_{C_3}S_3$, at $K=Y$ or $K=Z$ the twisted-square error reduces exactly to a prefix test and the original square group. Failing the prefix test gives a map onto $\mathbb Z$. Passing allows whole intervals of coefficients at the same index, yielding Catalan weights in the lower bound for $48n S_{6n}$. [Two word eliminations and the bound](worklogs/two-telescoping-tests-for-the-twisted-square-error.md) · [Checks](worklogs/verify_twisted_error_telescoping.py)
 
 **18 December 2026.** The masked family already contains the universal twisted square with $v$ a single full cycle on $2m$ inner names, $K$ a matching and $S$ one of the two alternating lists. Every square with $Y=D^2Z^{-1}D^{-1}\le s$ and $Z\le s$ keeps its whole group. Varying two auxiliary permutations gives weight $C(Y)T(Y^{-1}s)$, products of binary and ternary Catalan numbers, in a lower bound for $576m S_{24m}$. [Embedding and counting proof](worklogs/a-full-masked-successor-already-carries-the-universal-square.md) · [Inverse checks](worklogs/verify_full_masked_square.py)
