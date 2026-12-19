@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** In the four-block count the root degree in the folded Schreier graph of $\Phi^2(F)$ controls the remaining permutation choices. If the $X$ degrees are bounded and the second image has free rank $t$, the inventory is at most $\exp(O(d))d^{O(t)}$, with no group-test assumption. [Proof](worklogs/first-letters-of-the-second-image-in-the-four-block-mother.md) · [Checks](worklogs/verify_second_image_returns.py)
+
 **19 December 2026.** For a fixed named pair $P,X$ the four-block tree substitution with trivial second power gives at most $4^d\prod_{V\in\operatorname{Cyc}(X)} |V|!$ choices of $Q$. The first-return proof covers arbitrarily long nested cancellations. This is exponential for bounded cycle lengths of $X$, including the universal degree-four case. [Proof](worklogs/first-returns-for-square-zero-tree-substitutions.md) · [Checks](worklogs/verify_square_zero_tree_returns.py)
 
 **19 December 2026.** The four-block construction admits one signed generator per alternating circuit of two matchings $P,J$ on $2e$ darts. Each matching must be plane with the same rotation $T$. With $c(T)-1$ circuits the only further test is that the products along $T$ kill all the generators. A binary pivot argument produces the full fibre cycle even when every single split fails. The counts satisfy $D_e\le192 S_{16e}$ and $M_r\le4rD_{2r}$. [Proof](worklogs/alternating-circuits-in-the-four-block-lift.md) · [Checks](worklogs/verify_alternating_circuit_lift.py)
