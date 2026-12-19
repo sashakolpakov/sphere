@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** The entire matched-cycle construction with disjoint row exchanges and both tree tests has an exponential upper bound. The cycle equality forces every exchange in the first permutation to split. A two-sheet action then determines which visit names are mates from the three transposition graphs. [Rank](worklogs/mixed-column-exchange-rank.md) · [Recovery](worklogs/exponential-recovery-for-mixed-column-exchanges.md) · [Rank checks](worklogs/verify_mixed_column_exchange_rank.py) · [Lift checks](worklogs/verify_mixed_exponential_recovery.py)
+
 **19 December 2026.** In the cubic mother, let $\theta,F\theta F^{-1}$ both be prefixes of a fixed full cycle on $k$ names. Use one generator per $\theta$-cycle and read its occurrences around the $F$-cycles. The number of named pairs $(\theta,F)$ giving trivial group is at most $144 S_{24k}$. A distinguished transposition recovers the origin. The transfer includes unbalanced word lists. [Proof](worklogs/noninvolutive-prefixes-in-the-cubic-mother.md) · [Checks](worklogs/verify_noninvolutive_cubic_prefixes.py)
 
 **19 December 2026.** On three sites per name the full-square test reduces to a bipartite tree $L=XF$ and one permutation $V$. The two word families are $W(X;z)$ and $W(F;z_i^{-1}z_{V^{-1}i})$, with one origin per component. Every pass requires $VXV^{-1}\le L$ and the cycle equalities for $(F,V)$. A factorial family passes both numerical tests and leaves an explicitly computed free factor. [Tree equations](worklogs/comparison-of-two-orders-over-a-bipartite-tree.md) · [Checks](worklogs/verify_comparison_of_two_orders.py)
