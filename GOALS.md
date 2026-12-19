@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** In the eight-cycle action $U,V$ need at least one alternating path. If the whole graph is one path and $p^3=1$, a prefix $D$ of the full cycle $H=UV$ gives the search $b^2=DV,\ a=Hb^{-1},\ a^3=1$ with words (3). For $m>6$ a pass needs at least two more $a$-cycles than even $b$-cycles, and at least three more if all $b$-cycles are even. [Integer determinant and proof](worklogs/two-characters-and-a-cycle-determinant-in-the-eight-cycle-mother.md) · [Checks](worklogs/verify_eight_cycle_determinant.py)
+
 **19 December 2026.** On any fixed connected plane rotation with $2r$ stars and $m$ links, pair stars by reversing cyclic order. The only required test is normal generation by the alternating words, with arbitrary lengths and redundancies. Reduction needs at most $\max(0,m-2r)$ triangles. Inserting two-port stars along old links gives an exact Catalan multiplier for each old word. [Proof](worklogs/any-word-length-on-one-fixed-rotation.md) · [Checks](worklogs/verify_any_word_length.py)
 
 **19 December 2026.** One fixed eight-block quotient of $M_8=C_8*C_2$ suffices, with every $s$-cycle of length eight. For fixed $U^2=V^2=1,T$ satisfying (1), count $p T p=V p^3 U$ with $x_i x_{p i}x_{p^2 i}=x_{U i}x_{T p U i}$ presenting the trivial group. The maximum $D_m$ satisfies $D_m\le192m S_{24m}$ and $S_N\le C^N\max_{360N+4\le m\le420N+5}D_m$. Alternatively choose any $p$ and two matchings, then use the two differences in (6). [Proof](worklogs/a-uniform-eight-cycle-in-the-two-block-mother.md) · [Checks](worklogs/verify_uniform_eight_cycle.py)
