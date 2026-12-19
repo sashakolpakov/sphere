@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Requiring every modular return to have length divisible by three still gives $S_N\le U^{(3)}_{2880N}$ without a marking factor. Over the $180$-block quotient, $29$ eliminations reduce the $60$ returns to the three quaternion words with multiplicities $6,2,4$ and $48$ identities. The latter identify the quotient intrinsically. [Proof](worklogs/the-1440-block-quotient-carries-the-unrestricted-count.md) · [Certificate](worklogs/verify_modular_1440.py)
+
 **19 December 2026.** In the modular mother, $S_N\le U_{96N}$ with no projection loss. The $48$ regular blocks are recovered from the identity transports of $w^2$. Every pass has return-length gcd $1,2$ or $3$. The latter two cases force regular quotients of orders $48$ and $1440$ respectively. Each of these regular actions is the unique pass with its constant return length. [48 blocks](worklogs/forty-eight-regular-blocks-in-the-modular-mother.md) · [Checks](worklogs/verify_modular_regular_48.py) · [Divisors](worklogs/first-return-divisors-in-the-modular-mother.md) · [Checks](worklogs/verify_modular_return_divisors.py)
 
 **19 December 2026.** In the four-block mother the second-image rank bound now gives an exponential count when $\operatorname{rank}\Phi^2(F)=O(d/\log^{3+\epsilon}(d+2))$ for any fixed $\epsilon>0$, with no degree restriction. The proof reconstructs the cyclic orders at successive degree thresholds. [Proof](worklogs/degree-free-exponential-bound-for-square-zero-substitutions.md) · [Checks](worklogs/verify_degree_free_square_zero.py)
