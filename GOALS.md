@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** On marks common to $A,AY$, let $R$ be their common return and $P,Q$ the returns of $AX,AYX$. Changing their order to $B$ gives binary dimension $c(B)-1$ after pinning. A pass occurs exactly when $B$ is full and $R^{-1}P,R^{-1}Q$ are noncrossing in $B^{-1}$. Their joint orbits are exactly the components left by deleting the marked $a$ arrivals. [Reordering theorem](worklogs/reordering-a-common-cycle-of-a-and-ay.md) · [Checks](worklogs/verify_common_cycle_reorder.py) · [Common cuts in grid order](worklogs/grids-of-common-cuts-in-one-schreier-order.md)
+
 **19 December 2026.** In the four-return mother, a cyclic alignment of arbitrary equal-sized subsets of two common cycles splices passing actions without adding sites. Inducing $A$ on one part and $AY$ on the other recovers both inputs. For intersection sizes $s,t$ the multiplier before symmetries is $st\binom{s+t}{s}/(s+t)$. The interval presentation needs only the $m$ linear subwords, since the whole word follows by a tree elimination. [Proof and iteration condition](worklogs/splicing-common-first-returns-in-the-mother.md) · [Checks](worklogs/verify_splice_mother.py)
 
 **19 December 2026.** One full order and two matchings now suffice. Take the signed word of the second matching and require the intervals of the first, together with the whole word, to present the trivial group. In the binary alternation matrix with blocks $L,M,M^t,N$, the only other test is bipartiteness of the union of the supports of $L$ and $M^{-t}NM^{-1}$. Every colouring reconstructs a passing action of $\mathbb Z*C_2*C_2$. [Proof](worklogs/a-bipartite-test-on-one-full-schreier-order.md) · [Checks](worklogs/verify_one_order_bipartite.py)
