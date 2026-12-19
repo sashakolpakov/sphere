@@ -9,7 +9,6 @@ from verify_seven_block_lifts import assemble, check_lift, mul
 def check(a, b, s, *, seven=False):
     m = len(s)
     names = tuple(range(m))
-    assert mul(s, s, s) == names
     c = mul(inverse(s), b)
     g = mul(s, inverse(a))
     h = assemble((0, 1), (a, b))
@@ -85,6 +84,13 @@ if __name__ == "__main__":
             for i, j, k in zip(*[iter(rng.sample(s, m))] * 3):
                 s[i], s[j], s[k] = j, k, i
             check(tuple(rng.sample(s, m)), tuple(rng.sample(s, m)), tuple(s))
+    # The unknown rotation here has order ten and the numerical commutator is full.
+    check(
+        (6, 3, 2, 4, 1, 5, 0),
+        (0, 1, 3, 2, 5, 6, 4),
+        (5, 6, 4, 0, 3, 2, 1),
+        seven=True,
+    )
     for pi in ((0,), (1, 2, 0), (1, 2, 0, 3, 5, 6, 4)):
         packet_example(pi)
     print(
