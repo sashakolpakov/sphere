@@ -73,6 +73,26 @@ def check(parent, s, p, t, g):
             assert reg[xi[p[j]]] == xi[j]
             slot = sum(parent[a] == i for a in range(j))
             assert xi[j] == reg[child[i][slot]]
+    reg = tuple(inverse(h))
+    target_parent = mul(reg, up, h)
+    parts = list(range(m))
+
+    def join(a, b):
+        old, new = parts[b], parts[a]
+        parts[:] = [new if x == old else x for x in parts]
+
+    for i in range(m):
+        join(i, target_parent[i])
+        join(parent[i], parent[p[i]])
+    for i in range(m):
+        j, k0 = parent[p[t[i]]], up[i]
+        assert parts[j] == parts[k0]
+        assert parts[i] == parts[reg[j]]
+        assert parts[reg[i]] == parts[reg[k0]]
+    old_parts = len(set(parts))
+    for i in range(m):
+        join(i, reg[i])
+    assert old_parts - len(set(parts)) <= m - binary_rank(rows)
     return int(native)
 
 
