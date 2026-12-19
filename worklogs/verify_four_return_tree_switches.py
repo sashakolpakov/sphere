@@ -1,7 +1,7 @@
 """Check the four records and recover alignments after independent relabellings."""
 
 from collections import Counter
-from itertools import product
+from itertools import pairwise, product
 from random import Random
 
 
@@ -96,6 +96,21 @@ def delete_leaves(b, side, start, rng):
     return excess, removed
 
 
+def square_rank(b, sides):
+    # A square sends one bit to each of its four edges of L.
+    basis = {}
+    tab = [owners(b, p) for p in sides]
+    for i in set(owners(b).values()):
+        z = sum(1 << (j * len(b) + t[i]) for j, t in enumerate(tab))
+        while z:
+            k = z.bit_length()
+            if k not in basis:
+                basis[k] = z
+                break
+            z ^= basis[k]
+    return len(basis)
+
+
 def rename(p, labels):
     out = [None] * len(p)
     for i, j in enumerate(p):
@@ -157,7 +172,19 @@ def check(a, x, y, e, f, rng, stats):
         charts.append(tuple(rename(t, lab) for t in (b, p, q)))
         u, w = (p, q) if i % 2 else (q, p)
         c = faces(b, u, w)
-        assert c == count(mul(u, b, w))
+        circuit = mul(u, b, w)
+        assert c == count(circuit)
+        assert owners(circuit, u, w) == owners(b, p, q)
+        beta = c - count(circuit, u) - count(circuit, w) + count(b, p, q)
+        assert beta >= 0
+        assert 2 * beta == (
+            2 * count(b, p, q)
+            + 2 * n
+            - count(p)
+            - count(q)
+            - count(mul(u, b))
+            - count(mul(b, w))
+        )
         total += c
         k = count(b, u, w)
         edges = 2 * n - count(u) - count(w)
@@ -172,6 +199,9 @@ def check(a, x, y, e, f, rng, stats):
     removed = set(min(options, key=lambda t: t[0])[1])
     extra = r - genus - max(ex, ey)
     assert extra >= 0
+    common = v - square_rank(b, sides)
+    assert r - genus == ex + ey - common
+    assert extra == min(ex, ey) - common
     seeds = []
     graph = {}
     for i in range(4):
@@ -201,7 +231,42 @@ def check(a, x, y, e, f, rng, stats):
     stats["forced alignments"] += len(removed)
 
 
+def positive_deficit():
+    a = (2, 3, 8, 1, 6, 11, 9, 7, 10, 4, 0, 5)
+    x = tuple(i ^ 1 for i in range(12))
+    y = tuple((i + (1 if i % 2 else -1)) % 12 for i in range(12))
+    assert [count(t) for t in (a, mul(a, x), mul(a, y), mul(a, y, x))] == [5, 3, 3, 5]
+    rows = [
+        (i, a[2 * i + 1] // 2, (i + 1) % 6, a[(2 * i + 2) % 12] // 2) for i in range(6)
+    ]
+    cycle = [1, 4, 5, 3, 0, 2, 1]
+    assert {frozenset((p, q)) for _, p, _, q in rows} == {
+        frozenset((i, j)) for i, j in pairwise(cycle)
+    }
+    killed = {0}
+    for row, letter in zip((0, 3, 4, 5, 1), (4, 5, 2, 1, 3)):
+        word = []
+        for j, z in enumerate(rows[row]):
+            if z in killed:
+                continue
+            w = z if j % 2 == 0 else -z
+            if word and word[-1] == -w:
+                word.pop()
+            else:
+                word.append(w)
+        assert len(word) == 1 and abs(word[0]) == letter
+        killed.add(letter)
+    assert (
+        max(
+            count(mul(partial(x, e), a, partial(y, f)))
+            for e, f in product(range(64), repeat=2)
+        )
+        == 6
+    )
+
+
 def main():
+    positive_deficit()
     rng = Random(5107)
     stats = Counter()
     for m in (1, 3, 5, 9, 17, 41):

@@ -165,4 +165,114 @@ can all be done simultaneously. Thus $B$ has at least $m-k$ fixed
 points and another cycle on the remaining sites. Apply (1) with
 $r\le k$, absorbing the possible values of $r$ into the constant.
 
+## The squares span the full binary cycle space
+
+Let $Z_X,Z_Y$ be the binary cycle spaces of $T_X,T_Y$ in their
+common coordinates, one per cycle of $B$. In fact
+$$
+      g=r-\dim(Z_X+Z_Y),\qquad
+      t=\min(\epsilon_X,\epsilon_Y)-\dim(Z_X\cap Z_Y).           \tag{5}
+$$
+These equalities use only the original binary and cycle tests.
+
+We first show that the squares span the binary cycle space of $L$.
+Assign bits to its edges, writing $x_i$ for the functions constant on
+$(B,X_i)$ components and $y_j$ for those on $(B,Y_j)$ components.
+Assume the sum on each square is zero, so $x_0+x_1=y_0+y_1$.
+It suffices to recover all these bits as differences of bits at
+vertices of $L$.
+
+Put $D_i=X_i B$, $E_j=B Y_j$ and
+$C_{ij}=X_i B Y_j=X^i A Y^j$. For fixed $i$,
+$$
+               c(D_i Y_0)+c(D_i Y_1)=m+2 .
+$$
+Indeed the two permutations differ by $Y$ and together act
+transitively by binary invariance under switches. Thus the sum
+is at most $m+2$ and equality follows from the total. The same
+holds with $i,j$ interchanged and the two $X$ parts on the left.
+
+The incidence graph of $(D_i,Y_0)$ and $(D_i,Y_1)$ components,
+one edge per $D_i$ cycle, is a tree. It is connected, so if the
+respective component counts are $k_0,k_1$ then
+$k_0+k_1\le c(D_i)+1$. The two circuit counts are at most
+$2k_j-c(D_i)+|E(Y_j)|$ by the rotation formula. Their sum forces
+equality in the tree bound. Thus the values of $x_i$, constant
+on $D_i$ cycles, can be integrated on this tree. Similarly
+integrate $y_j$ using $E_j$. We obtain
+$$
+       x_i=f_{i0}+f_{i1}, \qquad y_j=h_{0j}+h_{1j},
+$$
+where $f_{ij}$ is invariant under $D_i,Y_j$ and $h_{ij}$ under
+$E_j,X_i$. Both are invariant under $C_{ij}$.
+
+Set $\ell_{ij}=f_{ij}+h_{ij}$. The function
+$$
+                w=\ell_{00}+\ell_{01}=\ell_{10}+\ell_{11}
+$$
+is $X$-invariant. Indeed each sum with first index $i$ is the sum
+of $x_i$ and two $X_i$-invariant functions. Moreover
+$$
+          w_{As}=\ell_{00}(s)+\ell_{01}(Ys),\qquad
+          w_{AYs}=\ell_{00}(Ys)+\ell_{01}(s).
+$$
+Hence $w$ solves the binary square equations and must be constant.
+The two functions in each sum therefore differ by a constant.
+Each is now invariant under both $C_{i0},C_{i1}$ and so is constant.
+
+Consequently each $f_{ij}$ differs from $h_{ij}$ by a constant,
+making both invariant under $B,X_i,Y_j$. Use $f_{ij}$ as the bits
+on the vertices of $L$ of type $ij$. These already give the $x_i$
+differences. To obtain the $y_j$ differences as well, add the
+common constant $\ell_{00}+\ell_{10}=\ell_{01}+\ell_{11}$ to
+both $f_{10},f_{11}$. This proves the spanning assertion.
+
+In the map taking the $v$ square coefficients to edge sums on $L$,
+the kernel is precisely $Z_X\cap Z_Y$ by incidence on the two
+graphs. Thus $b_1(L)=v-\dim(Z_X\cap Z_Y)$. Equations (3),(4)
+now give (5).
+
+## A second way to count the four records
+
+At a vertex of $L$ of type $ij$ one can instead record the two
+plane restrictions $(C_{ij},X_i)$ and $(C_{ij},Y_j)$. Indeed the
+pairs with the full matchings $X,Y$ are connected and plane by
+the same equalities on $C_{ij}$ used above. Deleting edges
+preserves planarity, retaining their slots. Align the restrictions
+along their common $C_{ij}$ cycles. In each component use the
+same rooted tree code as for $L$ and one phase per common cycle.
+The resulting data give $B=X_i C_{ij}Y_j$ on that component.
+
+Let $b_{ij}$ be the number of edges outside a spanning forest of
+this incidence graph, summing over all components of type $ij$.
+The number of its edges is $c(C_{ij})$, the number of components
+is $k_{ij}$, and its vertices are the components of the two plane
+restrictions. Their counts follow from their circuit counts
+$c(E_j),c(D_i)$ respectively, giving
+$$
+        2b_{ij}=2k_{ij}+|E(X_i)|+|E(Y_j)|-c(E_j)-c(D_i).
+$$
+One can thus replace the exponent $2g+t$ after (4) by
+$$
+                      t+\sum_{i,j}\min(2g_{ij},b_{ij}).          \tag{6}
+$$
+For this statement restrict to a fixed profile of the parameters,
+or use the largest exponent over permitted profiles. There are
+only polynomially many profiles. The first code includes all
+slot marks, so either code gives the data needed for alignment.
+
+## A positive deficit on six pairs
+
+Use $u_i=2i,v_i=2i+1$ with the two Hamilton matchings. In image
+order take
+$$
+                   A=[2,3,8,1,6,11,9,7,10,4,0,5].
+$$
+The second polygon reads $1,4,5,3,0,2$ cyclically. The four cycle
+counts for $A,AX,AY,AYX$ are $5,3,3,5$. With $z_0=1$ the square
+rows $0,3,4,5,1$ successively force $z_4,z_5,z_2,z_1,z_3$ to be
+trivial. The maximum of $c(B)$ over the $4^6$ switches is six,
+verified below. Thus a passing action need not admit two spanning
+trees on the given sites.
+
 [Rotation counts, forest deletion and forced reconstruction](verify_four_return_tree_switches.py)
