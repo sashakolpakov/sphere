@@ -37,6 +37,8 @@ The [full-product pure-triple reduction](recoverable-mergers-and-the-pure-triple
 
 The original \(a=xy\) on phase one is \(P\), consisting entirely of triples. Its two-step return on the other two phases is the identity \(UBR\), so every one of those sheets lies in a transposition of \(a\). Hence the set of all sheets in \(a\)-triples is **exactly phase one**, visible without labels. Recover \(P=a|_1\), \(R=t^3|_1\), and \(Q=P^2R\). In particular no choice of phase or cyclic root is required to recover the simultaneous conjugacy class. Also \(x^2y^3\) fixes every sheet of phase zero.
 
+The degree-(3d) action is imprimitive above the transitive three-point (S_3) action whenever (d>1), but its maximal regular quotient is trivial. Indeed the two return permutations have cycle-length gcd one: (a) has both lengths two and three, and the longer word has fixed sheets. The ambient normal closure of the sheet stabilizer therefore contains both (a) and (x^2y^3) by taking gcd powers of their conjugate returns. Their quotient of (F(x,y)) is trivial, since (xy=1) gives (x=y^{-1}) and then (x^2y^3=y). Thus excluding nontrivial regular quotients does not exclude this universal imprimitive stock.
+
 If \(H_k\) counts unrooted passing one-tetrahedron subgroup actions on \(k\) sheets satisfying these full-\(t\), short-return and fixed-sheet conditions, the transfers give
 \[
                  S_N\ \le\ \sum_{12N\le m\le19N-1} H_{9m},
