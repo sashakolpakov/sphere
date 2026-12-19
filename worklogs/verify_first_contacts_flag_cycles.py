@@ -9,24 +9,34 @@ def weight(j):
     return max(Q(2), Q(3 * j, 2) - 2)
 
 
+delta, beta = Q(24, 2261), Q(81, 2261)
+rho, coeff = Q(347, 2405), Q(833, 2405)
+
+
 def a(j):
+    if j in (3, 4):
+        return (1 - (3 * j - 6) * delta) / weight(j)
+    if j == 5:
+        return 1 / weight(6) + beta
     return 1 / weight(j) if j <= 10 else Q(0)
 
 
-delta, beta = Q(27, 3808), Q(123, 3808)
-rho, coeff = Q(571, 3970), Q(1309, 3970)
-eta = Q(3, 2) * (a(6) - a(7))
-assert Q(3, 2) * a(6) - Q(9, 2) * (a(5) - a(6)) >= eta >= 5 * delta
+for j in range(1, 11):
+    assert a(j) >= a(j + 1) >= 0
+    assert 1 - weight(j) * a(j) >= {3: 3, 4: 6}.get(j, 0) * delta
+assert Q(3, 2) * a(6) - Q(9, 2) * (a(5) - a(6)) == 5 * delta
 assert min(a(6) - a(7), beta) >= delta
 for q in range(1, 12):
-    assert a(q) >= a(6) + (6 - q) * beta + delta * (6 * (q <= 4) + (q >= 7))
+    floor = a(6) + (6 - q) * beta + delta * (q >= 7)
+    assert a(q) >= floor
+    assert (a(q) == floor) == (q in (5, 6, 7))
 assert (a(6) + delta) / (1 + 6 * delta) == rho
 assert (a(6) + 6 * beta + delta) / (1 + 6 * delta) == coeff
 theta = Q(51, 256)
-assert theta * (1 - rho) == Q(173349, 1016320)
-assert 1 - theta + theta * coeff == Q(880609, 1016320)
-assert (1 - rho) / 5 == Q(3399, 19850)
-assert (4 + coeff) / 5 == Q(17189, 19850)
+assert theta * (1 - rho) == Q(52479, 307840)
+assert 1 - theta + theta * coeff == Q(133877, 153920)
+assert (1 - rho) / 5 == Q(2058, 12025)
+assert (4 + coeff) / 5 == Q(10453, 12025)
 stats = Counter()
 
 
@@ -153,12 +163,14 @@ def check(edges, cycles, limit):
         if phase == 5:
             rhs += Q(9, 2) * early
         if phase >= 6:
-            rhs -= Q(3, 2) * early
+            rhs -= Q(3, 2) * special
         if phase == 10:
             rhs -= automatic
         if phase == 6:
-            rhs -= Q(3, 2) * (special - early) + small
+            small_six = small
+            rhs -= small
             charges = Counter()
+            edge_charges = Counter()
             for c in short:
                 event = next((item for item in history if c & item[2]), None)
                 before = graph(event[1]) if event else adj
@@ -170,12 +182,31 @@ def check(edges, cycles, limit):
                 else:
                     j, known, trigger = event
                     assert j <= 4 or trigger & known
+                    shared = min(c & trigger)
+                    assert not set(edges[shared]).intersection(before)
+                    key = frozenset(trigger)
+                    edge_charges[key] += 1
+                    assert edge_charges[key] <= (2 * j if j <= 4 else 6)
+                    stats["edge charges"] += 1
             assert sum(charges.values()) <= len(adj) + lost
-            assert m <= 6 * len(history) + 6 * sum(len(c) <= 4 for c in cycles) + (
+            assert m <= 6 * len(history) + 3 * k[3] + 6 * k[4] + (
                 5 * special + small + lost + Q(n, limit)
             )
         assert m <= rhs
     assert costly <= rank(used) - len(history) + automatic
+    assert len(history) >= (
+        sum(a(len(c)) for c in cycles)
+        + delta * (3 * k[3] + 6 * k[4] + 5 * special)
+        + (a(6) - a(7)) * small_six
+        + Q(automatic, 13)
+        - Q(3 * n, 2 * limit)
+    )
+    defect = n + 1 - len(cycles)
+    assert len(history) >= (
+        rho * n
+        - coeff * defect
+        + (Q(automatic, 13) - (Q(3, 2) + delta) * Q(n, limit)) / (1 + 6 * delta)
+    )
     stats["promotions"] += early
     stats["automatic"] += automatic
     stats["costly"] += costly
@@ -197,7 +228,64 @@ def chain(shortcut, limit):
     check(edges, cycles, limit)
 
 
+def edge_contact():
+    # The first four-cycle brings in an edge of the six-cycle before
+    # any vertex of the latter has appeared. Its second old edge is far away.
+    edges, cycles = [], []
+    for i in range(12):
+        edges.extend([(i, i + 1), (i + 1, 13 + i), (13 + i, i)])
+        cycles.append(set(range(3 * i, 3 * i + 3)))
+    for root, x in [(0, 25), (12, 28)]:
+        start = len(edges)
+        edges.extend([(root, x), (x, x + 1), (x + 1, x + 2), (x + 2, root)])
+        cycles.append(set(range(start, start + 4)))
+    edges.extend([(26, 31), (31, 28), (29, 32), (32, 25)])
+    cycles.append({37, 41, 44, 45, 46, 47})
+    check(edges, cycles, 3)
+
+
+def signed_flag_example():
+    # One regular tetrahedral orbit, written as ordered pairs of distinct
+    # ports. The involution ab reverses the pair, at crosses a slot.
+    order = [(1, 2, 3), (0, 3, 2), (0, 1, 3), (0, 2, 1)]
+    cross = {
+        (p, q): (p ^ 1, order[p ^ 1][2 - i])
+        for p in range(4)
+        for i, q in enumerate(order[p])
+    }
+    assert all(cross[cross[t]] == t for t in cross)
+    seen, words = set(), []
+    for start in cross:
+        if start in seen:
+            continue
+        x = start
+        word = []
+        while x not in seen:
+            seen.update((x, x[::-1]))
+            p = x[1]
+            word.append((1 + p // 2) * (-1) ** (p % 2))
+            x = cross[x[::-1]]
+        assert x == start
+        words.append(word)
+    assert len(seen) == 12 and sum(map(len, words)) == 6
+    vectors = [[w.count(i) - w.count(-i) for i in (1, 2)] for w in words]
+    assert vectors == [[-2, -2], [-1, 1]]
+    det = vectors[0][0] * vectors[1][1] - vectors[0][1] * vectors[1][0]
+    assert det == -4
+    # Each traversal of either loop is a simple signed summand. Choosing
+    # one from each word recovers the full determinant by multilinearity.
+    terms = [
+        ((-1) ** ((i < 0) + (j < 0))) * (abs(j) - abs(i))
+        for i in words[0]
+        for j in words[1]
+    ]
+    assert sum(terms) == det and any(terms)
+    assert [[x % 2 for x in v] for v in vectors] == [[0, 0], [1, 1]]
+
+
 if __name__ == "__main__":
+    edge_contact()
+    signed_flag_example()
     chain(False, 3)
     chain(True, 3)
     chain(True, 50)
@@ -232,6 +320,7 @@ if __name__ == "__main__":
             "costly",
             "stalled",
             "isolated contacts",
+            "edge charges",
         )
     )
     print("All checks passed.", dict(stats))

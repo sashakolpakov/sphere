@@ -5,7 +5,7 @@ for the [flag mother](a-quarter-bound-in-the-flag-mother.md#the-return-matrix).
 Let $b$ be the binary defect of the filled stabilizer, $g=N+1$
 and $F=g-b$. Set
 $$
-            \rho=\frac{571}{3970},\qquad A=\frac{1309}{3970}.
+            \rho=\frac{347}{2405},\qquad A=\frac{833}{2405}.
 $$
 If the remaining rank calculation uses at most $\theta$ seeds
 per independent row with linear record overhead, then
@@ -15,8 +15,11 @@ $$
                                               \log(N+1)+O(N).    \tag{1}
 $$
 For $\theta=51/256$ from the [low-column estimate](growth-of-two-entry-columns-in-the-flag-mother.md)
-the coefficients on $N,h$ are $173349/1016320$ and
-$880609/1016320$, respectively.
+the coefficients on $N,h$ are $52479/307840$ and
+$133877/153920$, respectively. In particular
+$$
+              \log S_N\le \frac{52479}{307840}N\log(N+1)+O(N).
+$$
 
 ## Choose one simple cycle per independent circuit
 
@@ -72,8 +75,7 @@ additions. Let $c_s$ count small components at the end of phase six.
 ## Two bounds on the unaccepted cycles
 
 Write $M_l$ for the number of selected cycles of length at most
-$l$. Set $w_j=\max(2,3j/2-2)$, $a_j=1/w_j$ through ten and
-$a_j=0$ thereafter. Phase sums start at one.
+$l$. Set $w_j=\max(2,3j/2-2)$. Phase sums start at one.
 
 **Exposed ports.** The argument of the
 [rechecking bound](rechecking-short-cycles-in-the-flag-mother.md#counting-exposed-ports)
@@ -84,8 +86,8 @@ $$
 \begin{aligned}
  M_l\le {}&\sum_{j\le l}w_j k_j+3N/L
     +\tfrac92 P\mathbf1_{l=5}
-    -\tfrac32 P\mathbf1_{l\ge6}\\
-   &-\left(\tfrac32(s-P)+c_s\right)\mathbf1_{l=6}
+    -\tfrac32 s\mathbf1_{l\ge6}\\
+   &-c_s\mathbf1_{l=6}
     -k_0\mathbf1_{l=10}.                                    \tag{2}
 \end{aligned}
 $$
@@ -94,24 +96,40 @@ at most $1+3e/2-3$, with $e$ its actual number of new edges.
 A small-component acceptance contributes one. In phase five a
 promoted cycle does not belong to $M_5$, so its contribution is
 at most $3\cdot5/2-3=9/2$ in a large component and zero otherwise.
-At phase six every acceptance counted by $s$ saves at least
-$3/2$ on $w_j$, as it brought at most $j-1$ edges. For promoted
-cycles this saving persists at all later prefixes. At phase six
-there is still slack at least one per small component, since
+In every prefix from six onwards, each acceptance counted by $s$
+saves at least $3/2$ on $w_j$, as it brought at most $j-1$ edges.
+This remains true if its component is small at that prefix,
+since $j$ is five or six and its contribution is only one.
+At phase six there is still slack of at least one per small component, since
 $w_j\ge2$ and the $3/2$ saving is used only at $j=5,6$. At
 phase ten an automatic acceptance saves at least one even if it
 was promoted, since it had $e=0$.
 
-Summing (2) with weights $a_l-a_{l+1}$ gives
+**Weighting the prefixes.** Set
 $$
- k\ge\sum_q a_q + \eta s+(a_6-a_7)c_s+k_0/13-O(N/L),
- \qquad \eta=\tfrac32(a_6-a_7).                               \tag{3}
+ \delta=\frac{24}{2261},\qquad\beta=\frac{81}{2261}.
 $$
-Indeed a promoted cycle saves $3a_6/2-9(a_5-a_6)/2\ge\eta$.
+Use $a_j=1/w_j$ through ten and $a_j=0$ thereafter, except that
+$$
+ a_3=\frac{1-3\delta}{w_3},\qquad
+ a_4=\frac{1-6\delta}{w_4},\qquad a_5=a_6+\beta .
+$$
+These weights are nonincreasing and $w_j a_j\le1$. Giving up
+some weight at three and four pays directly for the early acceptances
+that can receive edge charges below. Summing (2) with multipliers
+$a_l-a_{l+1}$ gives
+$$
+ k\ge\sum_q a_q+\delta(3k_3+6k_4+5s)+(a_6-a_7)c_s
+                                    + k_0/13-O(N/L).              \tag{3}
+$$
+Indeed each $k_j$ on the right of (2) now costs $w_j a_j$.
+The net saving per promoted cycle is
+$3a_6/2-9(a_5-a_6)/2=5\delta$. Every other acceptance in $s$ saves
+$3a_6/2\ge5\delta$.
 
-**First contact.** Put $B_- = M_4$, $B_+=F-M_6$. Then
+**First contact.** Put $B_+=F-M_6$. Then
 $$
-                    F\le 6k+6B_-+B_++5s+c_s+T+N/L .           \tag{4}
+        F\le 6k+3k_3+6k_4+B_++5s+c_s+T+N/L .                    \tag{4}
 $$
 Consider a cycle counted by $M_6$ and still unaccepted at the
 end of phase six. Look just before its first edge was added to
@@ -144,20 +162,22 @@ $$
  M_6 \le k'+V+T+\sum_{j\le4}2j k_j+6s
      \le 6k'+\sum_{j\le4}(3j-6)k_j+5s+c_s+T+N/L .
 $$
-Using $\sum_{j\le4} k_j\le B_-$ proves (4).
+Since $k'\le k$ and the coefficients of $k_1,k_2$ in the
+correction sum are nonpositive, adding $B_+$ proves (4).
 
 ## Constants and cost
 
-Set $\delta=27/3808$ and $\beta=123/3808$. For every positive
-integer $q$,
+For every positive integer $q$ the weights satisfy
 $$
- a_q\ge 1/7+(6-q)\beta
-       +\delta\big(6\mathbf1_{q\le4}+\mathbf1_{q\ge7}\big).
+               a_q\ge 1/7+(6-q)\beta+\delta\mathbf1_{q\ge7}.
 $$
 The check through eleven suffices because the right side decreases
-thereafter. Also $\eta\ge5\delta$, $a_6-a_7\ge\delta$ and
-$\beta\ge\delta$. Since $\sum q=6N-T$, insert these in (3)
-and use (4) to obtain
+thereafter. Equality holds at five, six and seven. Also
+$a_6-a_7\ge\delta$ and $\beta\ge\delta$. Since $\sum q=6N-T$,
+$$
+        \sum_q a_q\ge F/7+6\beta(F-N)+\beta T+\delta B_+ .
+$$
+Insert this in (3) and use (4) to obtain
 $$
  k\ge N/7-(1/7+6\beta)b+\delta(F-6k)+k_0/13-O(N/L).
 $$
@@ -182,7 +202,7 @@ as the remaining matrix has defect at most $b$. This gives (1).
 
 ## Signed returns over other fields
 
-Take $b=\dim_F((H/R_H)_{\rm ab}\otimes F)$ over a fixed field.
+Take $b=\dim_{\mathbb K}((H/R_H)_{\rm ab}\otimes\mathbb K)$ over a fixed field.
 For this paragraph replace the binary decomposition by the following
 one. Orient each original return circuit and split its directed
 edge occurrences into simple directed cycles. This also allows
@@ -195,6 +215,6 @@ apply unchanged. With the [field-independent elimination](one-fifth-by-propagati
 use $\theta=1/5$ and its $O(N\log\log(N+3))$ remainder. This gives
 $$
    \log\#\{[H]:b\le h\}
-    \le \frac{3399N+17189h}{19850}\log(N+1)+O(N\log\log(N+3)).
+    \le \frac{2058N+10453h}{12025}\log(N+1)+O(N\log\log(N+3)).
 $$
 In particular this bounds the rational homology sphere count at $h=0$.
