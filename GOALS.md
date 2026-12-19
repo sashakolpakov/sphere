@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** In the two-order test the arrows of $V$ on $\operatorname{supp} X$ suffice. Close each directed path by sending its last site back to its first to get $\nu$. If any completion passes, $\nu$ passes, the orbit partition is fixed and the exact number of passing completions is $\prod_{C\in\mathrm{Cyc}(\nu F)}\operatorname{Cat}(|C\setminus\operatorname{supp}(VXV^{-1})|)$. [Proof](worklogs/closing-the-partial-permutation-in-the-two-order-test.md) · [Checks](worklogs/verify_closing_the_partial_permutation.py)
+
 **19 December 2026.** For the matched-cycle columns with $h=d+s$, the two-sheet action bounds the dimension of discrepancies between paired visits by $s$. The coefficient cycle equality and full binary rank allow at most $K^d d^{O(s)}$ records. A superexponential count in this family would therefore need $s\log d/d$ unbounded. [Proof](worklogs/excess-length-on-the-matched-cycle.md) · [Checks](worklogs/verify_matched_cycle_excess.py)
 
 **19 December 2026.** For arbitrary row permutations $\tau_j$ of the matched-cycle columns put $h=\sum_j(n-c(\tau_j))$. A pass needs $h\ge d$. At $h=d$ binary rank alone forces the full group $C_3$, and the exponential recovery theorem extends to all these permutations, including long cycles and repeated rows. [Proof](worklogs/minimum-length-column-permutations-on-the-matched-cycle.md) · [Checks](worklogs/verify_minimum_column_permutations.py)
