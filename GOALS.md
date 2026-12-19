@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** A set connected using any of $A,AX,AY,AYX$ can be recorded by two successive families of orbit insertions using $8$ new sites per selected site. A single selected site recovers both families and the old action. Overlapping histories are readable without a factorial charge for chronological order. [Proof and counting inequality](worklogs/recovering-four-cycle-selections-from-the-last-site.md) · [Independent inverse](worklogs/verify_four_cycle_recording.py)
+
 **19 December 2026.** A subset of $r$ sites fits in one new transitive dihedral orbit in the splice exactly when the edges it gives between $A$ and $AX$ cycles are connected. An explicit host uses $4r$ sites. The inverse gives the actual selected set and original action, and repeated steps cost at most the ordering of equal-sized orbits and one root. [Construction and history bound](worklogs/recording-any-connected-set-in-one-new-dihedral-orbit.md) · [Checks](worklogs/verify_connected_site_recorder.py) · [General splice](worklogs/arbitrary-guest-contacts-in-a-four-return-splice.md)
 
 **19 December 2026.** On marks common to $A,AY$, let $R$ be their common return and $P,Q$ the returns of $AX,AYX$. Changing their order to $B$ gives binary dimension $c(B)-1$ after pinning. A pass occurs exactly when $B$ is full and $R^{-1}P,R^{-1}Q$ are noncrossing in $B^{-1}$. Their joint orbits are exactly the components left by deleting the marked $a$ arrivals. [Reordering theorem](worklogs/reordering-a-common-cycle-of-a-and-ay.md) · [Checks](worklogs/verify_common_cycle_reorder.py) · [Common cuts in grid order](worklogs/grids-of-common-cuts-in-one-schreier-order.md)
