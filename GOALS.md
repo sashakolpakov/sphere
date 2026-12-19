@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Both matchings in the alternating-circuit count may be stars with the same hub and the same leaves of sizes two and three. Fix two transitive-together noncrossing permutations $A,B$ on $n$ names. The only unknown conjugates $A$ to $B$ and must have $c(A)$ cycles. A free group substitution transposes the two positive presentations whenever their intersection matrix is nonsingular. The reduction from one-vertex inputs takes at most $5(N+1)$ names without padding. [Proof](worklogs/two-stars-and-transposition-in-the-four-block-mother.md) · [Checks](worklogs/verify_four_block_stars.py)
+
 **19 December 2026.** In the four-block count the root degree in the folded Schreier graph of $\Phi^2(F)$ controls the remaining permutation choices. If the $X$ degrees are bounded and the second image has free rank $t$, the inventory is at most $\exp(O(d))d^{O(t)}$, with no group-test assumption. [Proof](worklogs/first-letters-of-the-second-image-in-the-four-block-mother.md) · [Checks](worklogs/verify_second_image_returns.py)
 
 **19 December 2026.** For a fixed named pair $P,X$ the four-block tree substitution with trivial second power gives at most $4^d\prod_{V\in\operatorname{Cyc}(X)} |V|!$ choices of $Q$. The first-return proof covers arbitrarily long nested cancellations. This is exponential for bounded cycle lengths of $X$, including the universal degree-four case. [Proof](worklogs/first-returns-for-square-zero-tree-substitutions.md) · [Checks](worklogs/verify_square_zero_tree_returns.py)
