@@ -133,3 +133,56 @@ A starting image and the recorded permutations recover all indices
 by transitivity, giving at most \(k\) possible \(M\) per record.
 Since \(B\) is full, at most \(k\) conjugators \(\pi\) yield that
 \(M\). This proves the estimate.
+
+## Full \(L\) with arbitrary pairings on the two original components
+
+If \(L\) is full, the bound improves to **at most \(k\)** and the two
+comparison pairings need not be prescribed in advance. More precisely,
+let \(\psi_0\) be any fixed-point-free involution on the four-port
+chart preserving the \(a,c\) and \(b\) sets, with one coefficient
+component on each, and containing the two fixed pairs
+\((4_{c_i},3_{a_{Li}}),(0_{a_i},2_{c_i})\). A single exit switch
+may join the components exactly as above.
+
+In the coefficient map on \(a,c\), the fixed edges form the single
+circuit \(a_i,c_i,a_{Li},\ldots\) visiting all \(2k\) vertices.
+With only this circuit in place there are two boundary walks. In its
+forward order the incoming and outgoing slots at \(a_i\) are 3 and 0.
+At \(c_i\) they are 2 and 4. By the rotation \((0\,3\,2\,4)\),
+one boundary walk contains all the remaining \(a\) slots, in adjacent
+pairs \(2,4\); the other contains all the remaining \(c\) slots, in
+adjacent pairs \(0,3\). Adding each further paired coefficient edge
+switches two boundary exits. For the cycle equality to hold every such
+switch must split a walk; any merge loses two from the final count.
+Consequently the two banks stay separate and each has a noncrossing
+matching. A noncrossing perfect matching on an even circle joins
+opposite parities, because the intervening sites match among themselves.
+Thus the coefficient on \(a,c\) already has the form used above, and
+the forest calculation forces \(A\preceq L\) and \(C=L\).
+
+Use the two singleton pins, so a step into \(b_{\pi i}\) at any of
+its four moving corners carries \(g_i\), and a step out carries its
+inverse. Excursions through the paired \(c\)-terminals now match
+\(2_{b_j}\) directly with \(4_{b_j}\) for each \(j\): the two \(c\)
+ports are \(0_{c_i},3_{c_{Li}}\), reached from the same \(b_{\pi Li}\).
+Each such excursion has trivial word. Adjoin these fixed local pairs to
+the arbitrary original \(b\)-side matching and follow paths between
+its remaining terminals. Components without a remaining terminal have
+trivial word. This gives a fixed perfect matching \(J_b\) on the
+\(2k\) terminals of types 0 and 3, independent of \(\pi\), without any
+assumption on which types its edges join. Excursions through the \(a\)
+terminals give the complementary matching
+\[
+                J_a=\{(0_{b_{\pi i}},3_{b_{\pi R i}}):1\le i\le k\},
+                   \qquad R=A^{-1}L .
+\]
+The remaining word for an alternating polygon of \(J_b,J_a\) reads
+\(g_{\pi^{-1}j}\) or its inverse once at every terminal of copy \(b_j\)
+on the polygon. Each \(g_i\) therefore occurs exactly twice across
+the unoriented polygons. Their binary rows sum to zero. To attain
+rank at least \(k-1\) before the seam requires at least \(k\) polygons
+on \(2k\) sites. Every polygon is a double edge, so \(J_b=J_a\).
+Their rows identify \(g_i=g_{Ri}\), giving rank \(k-c(R)\).
+Thus \(R\) is full, \(A=1\), and the fixed matching \(J_b\) reads
+the entire order \(\pi L\pi^{-1}\) directly. This has at most \(k\)
+solutions for \(\pi\).
