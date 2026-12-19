@@ -27,9 +27,19 @@ def check(a, b, s, *, seven=False):
     if seven:
         assert len(cycles(long_return)) == 1
         check_lift(matching, h, long_return, long_return, unknown)
+    ci = inverse(c)
+    u = mul(ci, a, c)
+    q = mul(b, u, inverse(b), inverse(u))
+    assert mul(c, c, c) == q
+    for j in names:
+        i = c[j]
+        assert tuple(
+            ci[t] for t in (a[i], a[s[i]], a[ci[s[i]]], ci[ci[s[i]]])
+        ) == tuple(
+            t[j] for t in (u, mul(u, ci, b), mul(u, ci, ci, b), mul(inverse(q), b))
+        )
     letters = tuple(i + 1 for i in names) + tuple(-1 - i for i in inverse(g))
     f = inverse(unknown)
-    ci = inverse(c)
     for i in names:
         rhs = tuple(
             mult * letters[j]
