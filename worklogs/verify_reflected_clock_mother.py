@@ -1,6 +1,6 @@
 """Construct the reflection, compare all the groups and decode the face pairing."""
 
-from verify_doubled_triangle_mother import count, mul, orbits
+from verify_doubled_triangle_mother import count, inv, mul, orbits
 from verify_four_block_matching_tree import noncrossing, rename
 from verify_nearly_involutive_three_matching_returns import (
     regina,
@@ -52,13 +52,16 @@ def switches(H, V):
     assert len(out) == 5
 
     circles = list(orbits(H))
+    reserved = next(set(c) for c in circles if 0 in c)
     U = [i ^ 1 for i in range(len(H))]
     while True:
         components = list(orbits(U, V))
         if len(components) == 1:
             break
         index = {j: k for k, c in enumerate(components) for j in c}
-        i = next(i for i, j in enumerate(H) if index[i] != index[j])
+        i = next(
+            i for i, j in enumerate(H) if i not in reserved and index[i] != index[j]
+        )
         j = H[i]
         a, b = U[i], U[j]
         U[i], U[j], U[a], U[b] = j, i, b, a
@@ -70,6 +73,30 @@ def switches(H, V):
     U[b] = b
     assert count(U, V) == 1
     return tuple(U)
+
+
+def check_epimorphism(H, V, U):
+    X = [0]
+    for _ in range(5):
+        X.append(H[X[-1]])
+    n = len(H)
+    pos = tuple(range(n))
+    d = mul(*([mul(H, U)] * 6))
+    assert {i for i in pos if d[i] != i} == {X[i] for i in (0, 1, 3, 5)}
+    g = mul(V, H, V)
+    e = mul(inv(g), d, g)
+    assert {i for i in pos if d[i] != i and e[i] != i} == {X[0]}
+    triple = mul(d, e, d, e)
+    Y = tuple(i for i in pos if i != triple[i])
+    assert set(Y) == {X[i] for i in (0, 3, 4)}
+    # The normal closure of the triple has a connected support graph.
+    parts = list(pos)
+    pending = [(Y[0], Y[1]), (Y[0], Y[2])]
+    for i, j in pending:
+        if parts[i] != parts[j]:
+            parts = [parts[i] if v == parts[j] else v for v in parts]
+            pending.extend((a[i], a[j]) for a in (H, U, V))
+    assert len(set(parts)) == 1
 
 
 def check_group(rows, words, tri):
@@ -88,6 +115,7 @@ def check(tri):
     assert m == 12 * (tri.size() + 1)
     assert count(H, V) == 1
     U = switches(H, V)
+    check_epimorphism(H, V, U)
     n = 2 * m
     s = tuple((i + m) % n for i in range(n))
     w = V + tuple(m + i for i in U)
