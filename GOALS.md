@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**18 December 2026.** For every partial matching over the long seven-block return, three graph tests either certify a map onto $\mathbb Z$ or give the **entire** group as a free product. The factors are stabilizer quotients in $\mathbb Z*C_2$ with returns $u,j,[juj,u]$, and one $C_3$ per exchanged pair of unmerged cycles. This separates all relations shared by the distinct orbits, including the three-way joins. [Folded quotient](worklogs/folding-the-periodic-quotients-for-partial-matchings.md) · [Free product theorem](worklogs/free-product-decomposition-of-the-matching-returns.md) · [Finite-target verification](worklogs/verify_matching_free_product.py)
+
 **18 December 2026.** For $P$ a perfect matching on $2m$ names, $K=hP$ full, $|h|=m-1$ and $w=k=K$ in the seven-block action, every finite return group forces $L=hH$ to exchange the parity classes of $K$. Thus $\operatorname{Cat}_m$ bounds the entire matching case up to simultaneous conjugacy. The two-sheet Schreier presentation and the paired cycles of the commutator root rule out all mixed parities. [Doubling proof](worklogs/doubling-the-long-return-without-a-parity-assumption.md) · [Checks](worklogs/verify_doubled_long_return.py)
 
 **18 December 2026.** For the seven-block long return and any matching exchanging the two banks, every finite return group forces $[b,U]$ to be a single cycle of length coprime to six. The bound is $\operatorname{Cat}_m$ simultaneous classes on two banks of size $m$, without prescribing any order for $s$. [Two periodic quotients and the affine test](worklogs/two-periodic-quotients-force-a-single-commutator-cycle.md) · [Checks](worklogs/verify_periodic_quotients.py)
