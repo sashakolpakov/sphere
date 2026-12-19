@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** In the fixed-input comparison one can require all $\rho$-cycles to be triples. Retaining the original names, $B_t\le C^t\max_{0\le a<2t} B^{(3)}_{t+3a}$. The coefficient pair of the enlarged action is known from linear bitmaps before the unknown pairing is read. The resulting mother is $S_3*_{C_2} S_3$. [Construction](worklogs/cubic-splitting-on-a-fixed-free-hexagon-rotation.md) · [Checks](worklogs/verify_cubic_rotation_split.py)
+
 **19 December 2026.** One can impose strict Hall on the occurrence graph in both directions of the fixed-rotation comparison. Every nonempty proper set of $k$ triples must use at least $k+1$ letters. On a tight square the transpose rank forces $\langle VT,T\rho\rangle$ transitive. The cycles of $V\rho$ then give a retraction onto the group of that square, and erasing its letters preserves the coefficient equality. [Proof and linear record](worklogs/indecomposable-return-words-in-the-two-mothers.md) · [Checks](worklogs/verify_balanced_return_blocks.py)
 
 **19 December 2026.** In $\Lambda=S_3*C_2$ fix the transitive coefficient pair $V,\rho$ on $6t$ names with $c(\rho)=2t$ and $c(V\rho)=t+2$. Let $B_t$ maximize the number of admissible involutions on one such input with $t$ triangular words normally generating $F_t$. Then $B_t/(288t)\le S_{12t}$ and $S_N\le C^N\max_{\sum t_i\le N+1}\prod_i\max(1,B_{t_i})$. Thus unbounded $B_t^{1/t}$ is necessary and sufficient. The expanding reduction separately has weighted budget $\sum_i(h_i+t_i-r_i)\log(2r_i)=O_\epsilon(N)$. [Proof](worklogs/fixed-rotation-and-an-exact-free-hexagon-lower-test.md) · [Checks](worklogs/verify_return_rotation_defect.py)
