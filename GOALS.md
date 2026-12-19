@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**18 December 2026.** For the seven-block long return and any matching exchanging the two banks, every finite return group forces $[b,U]$ to be a single cycle of length coprime to six. The bound is $\operatorname{Cat}_m$ simultaneous classes on two banks of size $m$, without prescribing any order for $s$. [Two periodic quotients and the affine test](worklogs/two-periodic-quotients-force-a-single-commutator-cycle.md) · [Checks](worklogs/verify_periodic_quotients.py)
+
 **18 December 2026.** For the seven-block long-return chart with $s^3=1$ and transitive $\langle b,c\rangle$, the number of interleaved triples of cycles of $[b,U]$ is at most $3b_1(G)$. Finiteness forces transitivity and rules out every triple. An ordered bipartite tree then determines the full chart. [Two rank estimates and the three-step proof](worklogs/the-cost-of-interleaving-cube-cycles-of-the-seven-block-commutator.md) · [Checks](worklogs/verify_cube_interleaving_rank.py)
 
 **18 December 2026.** In the four-port problem with prescribed $\pi=t^2$, form $\lambda=(0_i\,2_{\pi i})_i\psi$. Let $q$ count the cycle splits from switching all $4_i,3_i$ pairs on $\lambda$. There are at most $C^m m^{O(q+|\pi|-f)}$ passing roots with at least $f$ fixed points, and none for negative budget. For involutions the $\lambda$ cycles form a known bipartite tree and both endpoint projections preserve the whole binary cycle space of the moving matching. [Rank proof and two counts](worklogs/the-two-projections-of-the-matching-on-return-cycles.md) · [Checks](worklogs/verify_two_matching_projections.py)
