@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** A single coefficient triple with $c(\sigma)+c(Z)+c(Y)+c(YZ^{-1}\sigma^{-1})=2k+2$ gives a two-way growth comparison via $a^2=Ya^2Za\sigma$ and the explicit word equations (2). Setting $Y=q^{-1}$ and $Z=\sigma^{-1}q^{-1}$ gives a free mother of rank two. For $q^2=1$ the matching equation is $\sigma^{-1}P\sigma=q(qP)^4$. In periods three and five a determinant estimate forces its signed cycle matrix to be square unimodular. [Proof](worklogs/five-occurrences-and-the-fourth-power-clock.md) · [Checks](worklogs/verify_quartic_clock.py)
+
 **19 December 2026.** Given the internal pairings on both sides of a cut of the fixed coefficient graph with $b$ crossing links, there are at most $(3t)^{2b}$ ways to complete $T$. On a balanced separator hierarchy the logarithmic count is $O(t+\sum_U e_U\log(2|U|))$ for families with a uniform bound on the sum. Here $e_U$ is the binary nullity on the letters crossing the children, tested on the words internal to $U$. [Proof](worklogs/recovering-a-crossing-pairing-from-the-two-children.md) · [Checks](worklogs/verify_return_cut_forest.py)
 
 **19 December 2026.** In the fixed-input comparison one can require all $\rho$-cycles to be triples. Retaining the original names, $B_t\le C^t\max_{0\le a<2t} B^{(3)}_{t+3a}$. The coefficient pair of the enlarged action is known from linear bitmaps before the unknown pairing is read. The resulting mother is $S_3*_{C_2} S_3$. [Construction](worklogs/cubic-splitting-on-a-fixed-free-hexagon-rotation.md) · [Checks](worklogs/verify_cubic_rotation_split.py)
