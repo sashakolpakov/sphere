@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** For a fixed named pair $P,X$ the four-block tree substitution with trivial second power gives at most $4^d\prod_{V\in\operatorname{Cyc}(X)} |V|!$ choices of $Q$. The first-return proof covers arbitrarily long nested cancellations. This is exponential for bounded cycle lengths of $X$, including the universal degree-four case. [Proof](worklogs/first-returns-for-square-zero-tree-substitutions.md) · [Checks](worklogs/verify_square_zero_tree_returns.py)
+
 **19 December 2026.** The four-block construction admits one signed generator per alternating circuit of two matchings $P,J$ on $2e$ darts. Each matching must be plane with the same rotation $T$. With $c(T)-1$ circuits the only further test is that the products along $T$ kill all the generators. A binary pivot argument produces the full fibre cycle even when every single split fails. The counts satisfy $D_e\le192 S_{16e}$ and $M_r\le4rD_{2r}$. [Proof](worklogs/alternating-circuits-in-the-four-block-lift.md) · [Checks](worklogs/verify_alternating_circuit_lift.py)
 
 **19 December 2026.** Fix a tree and a noncrossing pairing of its extra darts. The only free choice is a signed bijection of their edge sets. For a tree edge $e$ let $\Phi(e)$ be the tree path between its paired ends. The test requires a cycle count and $e=\Phi(e)$ forcing all letters trivial. If $N_k$ is the maximum passing inventory on one such pair with $k$ edges each, then $M_{k+1}\le\exp(O(k))N_k$ and $N_k\le768kS_{32k}$. A spanning forest in the second graph gives the exact first image. [Proof](worklogs/iterating-signed-tree-paths-in-the-four-block-mother.md) · [Checks](worklogs/verify_four_block_tree_paths.py)
