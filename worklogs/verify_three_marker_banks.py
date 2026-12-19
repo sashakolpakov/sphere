@@ -32,6 +32,70 @@ def signed_prefix(candidate, signs, clock):
     return length(signed) + length(mul(inverse(signed), clock)) == length(clock)
 
 
+def schedule(m):
+    sites = tuple(range(3*m))
+    s, e, t = sites[:m], sites[m:2*m], sites[2*m:]
+    p_a = permutation(3*m, list(zip(s, e)))
+    p_c = permutation(3*m, list(zip(e, t)))
+    p_b = permutation(3*m, [s, list(reversed(e)), t])
+    return s, e, t, p_a, p_b, p_c
+
+
+def check_pure_outputs(v):
+    k = len(v)
+    h = tuple((i+1) % k for i in range(k))
+    r = mul(inverse(v), h, v)
+    m = 2*k
+    s, e, t, p_a, p_b, p_c = schedule(m)
+    chunks = [[e[2*i+1], e[2*i], s[2*i], t[2*i], s[2*v[i]+1], t[2*v[i]+1]] for i in cycles(r)[0]]
+    l = permutation(3*m, [sum(chunks, [])])
+    assert all(count(mul(l, w)) == m+1 for w in (p_a, p_c))
+    b = mul(l, inverse(p_b))
+    assert count(b) == m
+    for i in range(k):
+        row = [e[2*i+1], s[2*h[i]], t[2*i+1], s[2*v[i]+1], t[2*v[i]]]
+        assert b[e[2*i]] == e[2*i]
+        assert all(b[x] == y for x, y in zip(row, row[1:] + row[:1]))
+
+
+def check_output_cycle_roots(sigma, roots):
+    k = len(sigma)
+    h = tuple((i + 1) % k for i in range(k))
+    assert length(sigma) + length(mul(sigma, h)) == k - 1
+    parts = [set(row) for row in cycles(sigma)]
+    assert all(len(row & roots) == len({h[i] for i in row} & roots) == 1 for row in parts)
+    q = len(parts)
+    m = 2 * k
+    s, e, t, p_a, p_b, p_c = schedule(m)
+    a, u = s[::2], s[1::2]
+    b, d = t[::2], t[1::2]
+    z, c = e[::2], tuple(e[(2*j - 1) % m] for j in range(k))
+    pure = [tuple(z[j] for j in row) for row in cycles(sigma)]
+    base = permutation(3*m, pure + [(a[j], c[j], b[j], d[j]) for j in range(k)])
+    direct, switches = list(pure), []
+    for j in range(k):
+        if j in roots:
+            direct.append((a[j], d[j], u[j], b[j], c[j]))
+            switches.extend([(c[j], d[j]), (b[j], a[j], u[j])])
+        else:
+            direct.extend([(a[j], c[j], b[j], d[j]), (u[j],)])
+    output = permutation(3*m, direct)
+    assert count(output) == m and output == mul(permutation(3*m, switches), base)
+    probes = [p_b, mul(p_b, p_c), mul(p_b, p_a)]
+    assert [count(mul(base, v)) for v in probes] == [1+q, k+count(mul(sigma, h)), 2*k+q+1]
+    assert [count(mul(output, v)) for v in probes] == [1, 2*k+1, 2*k+1]
+    label = {site: i for i, row in enumerate(cycles(output)) for site in row}
+    dead = set()
+    for j in range(k):
+        assert label[a[j]] == label[c[j]] == label[b[j]] == label[d[j]]
+        dead.add(label[a[j]])
+    assert all(label[u[j]] in dead for j in roots)
+    dead.update(label[z[j]] for j in roots)
+    assert all(label[z[j]] in dead for j in range(k))
+    dead.update(label[u[j]] for j in range(k))
+    assert len(dead) == m
+
+
 def check(p, r, signs, expect_pass=False):
     m = len(p)
     all_sites = tuple(range(3 * m))
@@ -81,4 +145,9 @@ if __name__ == "__main__":
     check(p, p, [True]*9, expect_pass=True)
     check(p, p, [True, False, True]*3)
     check((5, 2, 4, 1, 0, 3), (1, 3, 5, 0, 4, 2), [True, False]*3)
-    print("Verified the tree, distances, ordered words, both signed wheel criteria, and a passing maximal-excess prefix.")
+    check_pure_outputs(p)
+    for degree in (2, 3, 11, 27):
+        check_output_cycle_roots(tuple((j-1) % degree for j in range(degree)), {degree//2})
+    check_output_cycle_roots(permutation(6, [(0, 1), (2, 5), (3, 4)]), {1, 3, 5})
+    check_output_cycle_roots(permutation(6, [(0, 5, 3), (1, 2), (4,)]), {2, 4, 5})
+    print("Verified both signed wheel criteria and the passing families with pure outputs of positive density or unbounded length.")

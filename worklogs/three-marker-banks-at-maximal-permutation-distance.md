@@ -28,6 +28,67 @@ Vary a permutation \(B\) with exactly \(m\) cycles. Set \(L=B P_B\). The numeric
 
 In particular, putting \(d_i=y_i z_{T^{-1}i}^{-1}\), the group condition says that \(d_i x_i\) is a common element \(g\). Every candidate passing this test and the numerical conditions gives an unmarked sphere at \(6m\) tetrahedra with at most \(144m\) readings at this fixed labelled input.
 
+For arbitrary cycle lengths, let \([u]\) denote the \(B\)-cycle through any marker \(u\). Replace the old letter on each cycle by \(g b_{[u]}\). The presentation becomes
+
+\[
+                   b_{[e_{T^{-1}i}]}=b_{[s_i]}b_{[t_i]}
+                          \quad(0\le i<m),
+\]
+
+with no remaining pin: the old one eliminates \(g=b_{[s_0]}^{-1}\). In relation order write \(z_i'=e_{T^{-1} i}\) for the output marker. The two numerical wheels have respective ordinary edges \(z'_i\)--\(t_i\) and \(z'_i\)--\(s_i\); their hub spokes are \(s_i\) and \(t_i\) respectively, both in the same numerical order.
+
+## Pure output cycles at positive density
+
+Take \(m=2k\), with the numerical order \(T(i,0)=(i,1),\ T(i,1)=(H i,0)\) for a fixed \(k\)-cycle \(H\). Choose any \(v\le H\) and put \(R=v^{-1}Hv\). In \(R\)-order concatenate the following lists to form \(L\):
+
+\[
+ (e_{i,1},e_{i,0},s_{i,0},t_{i,0},s_{v i,1},t_{v i,1}).
+\]
+
+The matchings at the zero sites are adjacent after restricting to the appropriate two banks. Removing them leaves, in either diagram, an alternating list of \(e_{i,1}\) and the input marker of index \((vi,1)\). Pairing matching indices is noncrossing precisely at \(v\le R\), equivalent by conjugation to \(v\le H\).
+
+The \(B\)-cycles are the \(k\) pure output singletons \(e_{i,0}\) and the \(k\) five-cycles
+
+\[
+ M_i=(e_{i,1},\ s_{H i,0},\ t_{i,1},\ s_{v i,1},\ t_{v i,0}).
+\]
+
+The relation at \((i,0)\) reads \(b_{M_{H^{-1}i}}=b_{M_{H^{-1}i}}b_{M_{v^{-1}i}}\), killing every five-cycle letter. The relations at \((i,1)\) then kill the pure output letters. The image of \(t_{i,0}\) under \(L\) reads back \(v i\). This gives \(\mathrm{Cat}_k\) distinct named passing actions, with one half of their \(B\)-cycles pure output.
+
+## Output-only cycles of unbounded length
+
+Keep the same two numerical sites per packet. Give their relation markers the following names:
+
+\[
+ (a_j,c_j,b_j)=(s_{j,0},z'_{j,0},t_{j,0}),\qquad
+ (u_j,z_j,d_j)=(s_{j,1},z'_{j,1},t_{j,1}).
+\]
+
+Choose \(\sigma^{-1}\le H\) and let \(q=c(\sigma)\). Choose a set \(J\) such that both \(J\) and \(H^{-1}J\) meet each \(\sigma\)-cycle exactly once. On the \(z\)-sites set \(Bz_j=z_{\sigma j}\). At each packet place the following remaining cycles of \(B\):
+
+\[
+\begin{array}{c|l}
+ j\notin J &(a_j,c_j,b_j,d_j),\ (u_j)\\
+ j\in J &(a_j,d_j,u_j,b_j,c_j).
+\end{array}
+\]
+
+There are \(2k\) cycles in total. In the group presentation the zero row of packet \(j\) reads \(K_j=K_j^2\) for its nonsingleton packet letter \(K_j\). After these letters die, each one row equates its \(z\)-cycle letter with the letter on \(u_j\). Every \(z\)-cycle has a representative in \(J\), where \(u_j\) already has trivial letter. This kills the group.
+
+Here are the three cycle counts proving passage. Start at \(B_0\), the permutation using the two-cycle-list choice in every packet, with the same \(z\)-cycles as \(B\). Recover \(B\) by left multiplication at the roots by the disjoint factors \((c_j,d_j)(b_j,a_j,u_j)\).
+
+* In \(B_0P_B\) the \(d\)-sites give one cycle in \(H\) order. Every other cycle traces the lists \(a_j,u_j,c_{Hj},z_{\sigma j},b_{\sigma j},a_{\sigma j}\), giving \(q\) more cycles. The triples \(b_j,a_j,u_j\) are consecutive in the indicated order, so each root three-cycle just rearranges this consecutive substring, preserving its support. The root transpositions join the common \(d\)-cycle to all \(q\) others: \(c_j\) lies in the cycle corresponding to \(H^{-1}j\). Thus \(BP_B\) is a full cycle.
+* Write \(E_s=P_BP_C\). In \(B_0E_s\) every \(b_j\) is fixed, while a trace from \(a_j\) runs through \(u_j,c_{Hj},d_{Hj},z_{\sigma H j}\) to \(a_{\sigma H j}\). At a root the three-cycle turns the singleton \(b_j\) into the digon \((a_j,b_j)\), removing \(a_j\) from its previous cycle. The transposition splits off a singleton \(c_j\), because \(c_j\) still points to \(d_j\). The net gain is one cycle per root. Hence \(c(BE_s)=k+c(\sigma H)+q=2k+1\).
+* Write \(E_t=P_BP_A\). In \(B_0E_t\) there are \(k\) fixed \(c_j\), \(k\) digons \((a_j,b_j)\), one common cycle on the \(d_j\), and \(q\) cycles alternating \(u_j\to z_{\sigma j}\), \(z_j\to u_j\). At a root the three-cycle replaces the digon by a fixed \(a_j\) and inserts \(b_j\) into the cycle of \(u_j\). Its transposition inserts the formerly fixed \(c_j\) into the common \(d\)-cycle. This gives \(c(BE_t)=2k+1\).
+
+Both wheel equalities hold in the full \(BP_B\) order, as required. The cycles on the named \(z\)-sites recover \(\sigma\). The nonsingleton \(u_j\)-sites recover \(J\). Taking \(\sigma=H^{-1}\) gives one output-only cycle of length \(k\), with a choice of any one root.
+
+More generally suppose that \(k=dq\) and all chosen cycles of \(\sigma\) have length \(d\). A simultaneous transversal always exists. The bipartite multigraph on the cycle partition \(\Pi\) and its translate \(H\Pi\) has one edge per index between its two blocks. Both sides are \(d\)-regular, so Hall's condition holds. A perfect matching gives exactly a possible \(J\). The number of named registrations in this uniform family is therefore the sum, over the noncrossing partitions into \(q\) blocks of size \(d\), of the numbers of perfect matchings of these multigraphs, counting edge multiplicity. In particular it is at least
+\[
+          \frac{1}{(d-1)q+1}\binom{dq}{q}.
+\]
+Indeed the unique prefix with a given partition reads its blocks in the ambient cyclic order. Decomposing at the block of the first index gives the ordinary generating function \(C(x)=1+xC(x)^d\) for these partitions, with \(x\) marking blocks. All named registrations give unmarked spheres with the same \(144m\) reading bound.
+
 ## Three-cycles and the two fixed-point equations
 
 Suppose each \(B\)-cycle contains one site of each bank. Define permutations \(p,q\) by \(y_i=x_{p i}, z_i=x_{q i}\), and put \(r=q T^{-1}\). Changing generators to \(x_i=g b_i\) gives
