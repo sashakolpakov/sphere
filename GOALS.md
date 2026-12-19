@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** In the mother $\mathbb Z*C_2*C_2$ the unrestricted count survives with both alternating polygons connected and all four comparison pairs transitive. On $2m$ cosets only four return words remain. Equivalently match the edges of two Hamilton cycles, impose one signed square relation per edge and a single total cycle count. The construction preserves the group through paired splits and independently joins the two polygon systems. [Proof](worklogs/two-hamilton-cycles-in-the-four-return-mother.md) · [Inverse and mergers](worklogs/verify_quadrangulate_matching.py) · [Returns](worklogs/verify_two_hamilton_returns.py)
+
 **19 December 2026.** Two full cycles $P,Q$ on $2m$ sites and one two-colour matching $X$ carry the unrestricted count. Require separate noncrossing, $c(P^{-1}QX)=m$, and triviality of $m$ substitution equations. Each red letter reads the intervening blue letters in $Q$ and each blue letter reads the intervening red letters in $P$. A successful class gives an unmarked sphere on $4m$ tetrahedra with at most exponential loss. [Proof](worklogs/one-matching-in-two-full-schreier-orders.md) · [Checks](worklogs/verify_two_schreier_orders.py)
 
 **19 December 2026.** The unrestricted count survives at the minimum possible sum of the two binary crossing ranks. In the modular interval orders every blue equation can have one empty side, and the other side contains its own letter once and otherwise only letters of the opposite type. Inputs with $N$ tetrahedra and $V$ vertices give $6N+V-1$ letters with at most exponential loss. [Proof](worklogs/minimum-crossing-rank-in-the-modular-mother.md) · [Checks](worklogs/verify_minimum_crossing_rank.py)
