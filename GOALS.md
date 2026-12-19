@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Square systems with $(n-1)(d-1)$ rows transfer through an imprimitive action of the seven-word mother. The two group tests use products at the corners and in the local cyclic orders, and each local check is a permutation cycle equality. [Construction and recovery](worklogs/square-relations-in-the-seven-word-mother.md) · [Checks](worklogs/verify_square_relations_seven_words.py)
+
 **19 December 2026.** The mother $\langle h,L,U\mid LhL^{-1}=UhU^{-1}\rangle$ with returns $h,L,U,[L,h]$ retains the full growth question, even on the diagonal $L=U$. With $f$ commutator cycles the count with finite abelianization is at most $A^m f!(f-1)!$, or $A^m(f-1)!$ on the diagonal. Any unbounded rate needs $f\log(m)/m$ unbounded. [Two-way comparison and proof](worklogs/two-conjugators-of-one-permutation-in-the-mother.md) · [Checks](worklogs/verify_two_conjugators.py)
 
 **19 December 2026.** The new mother $\Gamma=\mathbb Z *\mathbb Z^2=\langle r,s,v\mid sv=vs\rangle$ uses four first returns $r,vrs,vrsr,vs^{-1}$. Two sets of dependencies force both cycle equalities whenever the stabilizer quotient has finite abelianization. Thus **every** transitive action with stabilizer quotient of order $d$ transfers at $1296md$ tetrahedra, with $m$ the index. The index-two kernel gives an equivalent seven-word count on $F_2*\mathbb Z^2$. [Proof and count](worklogs/all-finite-quotients-of-the-commuting-register-mother.md) · [Duality](worklogs/dual-equations-for-the-commuting-registers.md) · [Checks](worklogs/verify_all_commuting_registers.py)
