@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** In the four-return mother, a cyclic alignment of arbitrary equal-sized subsets of two common cycles splices passing actions without adding sites. Inducing $A$ on one part and $AY$ on the other recovers both inputs. For intersection sizes $s,t$ the multiplier before symmetries is $st\binom{s+t}{s}/(s+t)$. The interval presentation needs only the $m$ linear subwords, since the whole word follows by a tree elimination. [Proof and iteration condition](worklogs/splicing-common-first-returns-in-the-mother.md) · [Checks](worklogs/verify_splice_mother.py)
+
 **19 December 2026.** One full order and two matchings now suffice. Take the signed word of the second matching and require the intervals of the first, together with the whole word, to present the trivial group. In the binary alternation matrix with blocks $L,M,M^t,N$, the only other test is bipartiteness of the union of the supports of $L$ and $M^{-t}NM^{-1}$. Every colouring reconstructs a passing action of $\mathbb Z*C_2*C_2$. [Proof](worklogs/a-bipartite-test-on-one-full-schreier-order.md) · [Checks](worklogs/verify_one_order_bipartite.py)
 
 **19 December 2026.** There are at least $4\binom{5k+4}{k}/(d(5k+4))$ subgroup classes of index $16d$, $d=2k+1$, with all four entries of each square distinct and every partial switch having deficit at least $1+\lceil d/3\rceil$. In this sixteen-block family the sheet condition is exactly one odd gap per circular block of a noncrossing permutation. [Proof](worklogs/odd-gaps-in-an-imprimitive-four-return-action.md) · [Checks](worklogs/verify_hamilton_odd_gaps.py) · [Switch identities](worklogs/two-spanning-trees-after-switching-the-four-return-action.md)
