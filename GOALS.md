@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Iterating the free choice of an interval end from a seed of size $g_0$ gives at most $C^{g_0+n}$ outputs after $n$ steps. The proof orders insertions by their shared slots and bounds the sum of the logarithms of the distances used to read them, allowing either colour and either order at every step. [Proof](worklogs/encoding-iterated-free-end-insertions.md) · [Checks](worklogs/verify_free_end_stack.py)
+
 **19 December 2026.** In the two interval orders, take the bipartite graph joining their crossing components by one edge per pair. With $z$ edges outside a spanning forest the count is at most $C^g g^z$. For repetitions of one template with two fixed cuts, success forces either separate copies or a regular cyclic action, with at most one registration. [Crossing components](worklogs/crossing-components-in-the-two-interval-orders.md) · [Checks](worklogs/verify_interval_crossing_components.py) · [Repeated blocks](worklogs/marked-returns-on-repeated-paired-circles.md) · [Checks](worklogs/verify_repeated_paired_circles.py)
 
 **19 December 2026.** In the two interval orders one new pair of each colour can be added by two splits of relative cycles. After the splits one end can move to any slot allowed by the blue pairing, even across old red letters. The corresponding incidence identity gives an exact insertion weight and at most $g+1$ inverse readings. [Growth formula](worklogs/an-unrestricted-interval-end-in-two-modular-orders.md) · [Checks](worklogs/verify_modular_interval_insertions.py)
