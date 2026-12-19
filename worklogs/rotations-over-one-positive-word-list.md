@@ -66,3 +66,21 @@ More precisely, the first transposition of this quotient joins the two vertices.
 Mark every exceptional component and every component with more than $a$ occurrences for the first decoder in (1). There are at most $2h+n/a$ of them, so naming them and giving their unselected rotations costs only $C_b^n$. In every other component with $j$ remaining occurrences the erased plane diagram is balanced and trivial. Use the [positive sewing inverse](positive-presentations-and-binary-planar-rotations.md#a-single-permutation-coset-with-one-group-condition) to name its unmarked paired diagram at cost at most $8j S_j$ choices. The same inverse applies to arbitrary degrees since the two poles have the same degree and the port pairing reverses their order. Equivalently one can use the degree-independent [common full-cycle padding](padding-positive-rotations-to-a-common-full-cycle.md) and (2) of the [opposite cycles comparison](two-opposite-full-cycles-in-the-four-colour-mother.md), with the maximum in (2) here taken through $28a$ and its outer exponent multiplied by $28$.
 
 The anonymous graph with installed selected pairings already gives the erased rotation graph on each surviving component. An identification with the chosen paired diagram costs at most $j$ choices, since the image of one edge propagates through both rotations. This installs all missing pole pairings. The factors $8j^2$ have exponential product, and the sum of the remaining occurrence counts is at most $n$. This gives (2).
+
+## Vertex automorphisms of the fixed turn graph
+
+Let $s$ be the number of generator names, let $\Delta$ be their largest occurrence count, and let $G$ be the turn graph of the fixed words with parallel edges merged. Its $2s$ vertices retain their pole signs. Write $M$ for the pairing of the two vertices of each generator. For an absolute constant $C_1$ one has
+$$
+               A\ \le\ C_1^n\,|\operatorname{Aut}(G)\cdot M|
+                  \ \le\ C_1^n(2s)\Delta^{8s}.
+$$
+Here automorphisms preserve pole signs. These bounds also hold without the exponent rank assumption.
+
+To see this, encode the anonymous oriented connected plane rotation graph, keeping parallel edges and pole signs. This costs at most exponentially many choices in $n$. Choose a reference identification of its simple support with $G$ whenever one exists. Every identification from the given word system transports $M$ to a pairing in the same automorphism orbit. After specifying this vertex pairing, the two cyclically ordered stars of a degree-$d$ pair have at most $d$ reversing alignments. Their product is at most $2^n$ since the multiplicities sum to $n$. These alignments recover the successor $V$ on occurrences, and the rotation at one set of poles already gives $U$. Permuting parallel edges while fixing every vertex therefore costs at most this exponential factor.
+
+If any rotation passes, $G$ is simple, bipartite, connected and planar. It has at most $4s$ edges, including the two-vertex case. Its vertex automorphisms can be named by choosing the image of one root and propagating bijections of neighbour lists throughout the graph. At a vertex of simple degree $\delta$ whose image is known there are at most $\delta!$ bijections. Thus
+$$
+      |\operatorname{Aut}(G)|\le (2s)\prod_{v\in G}\deg_G(v)!
+                       \le (2s)\Delta^{\,2|E(G)|}.
+$$
+In particular, for any fixed $K$, all word families with $\log\Delta\le K n/s$ have a uniform exponential bound on the number of accepting rotations per list. This covers arbitrarily large equal multiplicities and all bounded multiplicity profiles. A fixed-word construction with unbounded logarithmic rate would need both an unbounded ratio $s\log\Delta/n$ and a superexponential orbit of the vertex pairing on the simple support.
