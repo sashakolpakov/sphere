@@ -50,3 +50,5 @@ $$
                    k\ge 1+t_0+2t_1+\gamma .                        \tag{4}
 $$
 Conversely $\langle U,J,c\rangle$ is transitive because it contains $K=(cUc^{-1})(Jc^{-1})$. Before allowing the rotation $c$, the orbits under $U,J,Q$ are exactly the $k$ components. Rotating a preserved triple can join at most two components: its exchanged $Q$-cycles already lie in one component and its invariant cycle lies in one. An exchanged pair of triples can join at most three, since corresponding $Q$-cycles across the pair already lie in the same component. Unmerged cycles add no connection. Thus $k\le 1+t_0+2t_1$. Equality in (4) forces $\gamma=0$. Form the bipartite incidence graph of the $k$ components and the $t_0+t_1$ triple events, using two incidences per preserved triple and three per exchanged pair, counted with multiplicity. It is connected and has exactly one fewer edge than vertices. Thus it is a tree. The folded graph itself has total cycle rank $e-r+k=k-1$.
+
+[Verification of the native words, fixed-cycle counts and Euler equalities](verify_folded_periodic_quotients.py).
