@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** The least cost of the positive return tree is comparable to $n+\sum_{\ell_j>0}\ell_j\log_2((2n-2)/\ell_j)$, where $\ell_j$ is the transposition distance between consecutive permutations. A weighted median split gives the upper estimate. Concentrating many changes in a few comparisons is what saves sites in this construction. [Proof](worklogs/entropy-cost-of-a-minimal-positive-tour.md) · [Checks](worklogs/verify_minimal_tour_cost.py)
+
 **19 December 2026.** For a minimum transposition tour on $n$ names with $k$ positive cycle tests, the free subgroup of index 24 in the flag mother now uses exactly $M=n+\sum_v d_v$ sites. Here $d_v$ counts names whose successor varies in a subtree. Four tags recover every test up to common relabelling. The uniform cost falls from $O(nk)$ to $O(n(1+\log k))$ and the stabilizer quotient is preserved even for failed tests. [Proof](worklogs/compressing-positive-returns-on-a-tree-in-the-flag-mother.md) · [Checks](worklogs/verify_compressed_positive_tree.py)
 
 **19 December 2026.** Repeated insertions can change either generator of the dihedral subgroup, use fresh sites and have disjoint supports. They still give at most exponentially many actions from one seed when the available transitive hosts have exponential count. [Proof](worklogs/layers-of-insertions-on-both-axes-of-the-mother.md) · [Checks](worklogs/verify_mixed_axis_layers.py)
