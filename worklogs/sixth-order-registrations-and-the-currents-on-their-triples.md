@@ -57,3 +57,34 @@ The solution dimension of (4) before (3) is $k-\operatorname{rank} M+(k+c)$. Equ
 These conditions give the entire binary test. Indeed they say that the two lifts commute and $\widehat A^2=\widehat S^3$. For commuting group elements with this equality, $(\widehat A\widehat S^{-1})^2=\widehat S$ and $(\widehat A\widehat S^{-1})^3=\widehat A$, even with nonzero $h$. Thus a pass requires $\operatorname{rank} M=c$. When $c=k$, the matrix must be nonsingular and the $2k$ commutator rows must have full rank on the $2k$-dimensional space of currents. These binary conditions allow the remaining nonabelian words to be tested on substantially fewer candidates.
 
 [Verification of the recovered permutation and the native binary rank formulas](verify_sixth_order_currents.py)
+
+## An integral condition and a counting bound for all orders
+
+Drop $t^6=1$. Continue to put $S=t^2$, $A=t^3$, so $A'=zAz^{-1}=zyS$ and $t=AS^{-1}$. Make a bipartite graph whose vertices are the $A'$- and $S$-cycles and whose edges are sites joining their two containing cycles. Write $o$ for its component count and
+$$
+ \Delta=n+c(t)-c(A)-c(S)
+       =\sum_{P\text{ cycle of }t}\bigl(|P|+1-\gcd(3,|P|)-\gcd(2,|P|)\bigr).
+$$
+For fixed $y,z$ there are at most $C^n\Delta!$ passing registrations at any fixed $\Delta$. This gives the preceding bound since the summands for lengths $1,2,3,6$ are respectively $0,0,0,2$.
+
+There is also a necessary integral test. For each component $H$ and $t$-cycle $P$ of length $l$ put
+$$
+ M_{H,P}=
+ \frac{3}{\gcd(3,l)}\#\{A\text{-cycles in }P\text{ carried by }z\text{ into }H\}
+ -
+ \frac{2}{\gcd(2,l)}\#\{S\text{-cycles in }P\text{ lying in }H\}.
+$$
+On a pass the columns generate $\mathbf Z^o$. In particular $o\le c(t)$. This matrix reduces to the preceding binary matrix on pure six-cycles.
+
+To prove the test over any field, let $h_P$ be the sum of the $t$-step labels around $P$. The required sums of the $A$-arrow labels around each $A$-cycle and the $S$-arrow labels around each $S$-cycle in $P$ are $3h_P/\gcd(3,l)$ and $2h_P/\gcd(2,l)$ respectively (the displayed integer coefficients are computed before reduction). This follows by counting laps of $P$. Equating $a_i=b_{zi}$ identifies all labels with variables on the edges of the bipartite graph. The signed incidence matrix then gives the compatibility condition $Mh=0$. The solution dimension before imposing the other conditions from the $t$-arrows is
+$$
+                         n-c(A)-c(S)+o+c(t)-\operatorname{rank} M.
+$$
+
+On an individual packet omit the registration $a_i=b_{zi}$ for the moment. The space of $a,b,h$ satisfying only their given cycle sums has dimension $2l+1-\gcd(3,l)-\gcd(2,l)$. The image of actual $t$ labels has dimension $l$, since the resulting length-three and length-two labels give $g_i=a_i-b_{ti}$. Imposing membership in this image on all packets costs at most $\Delta$ dimensions even after the registration has been imposed. The native nullity is thus at least $o-\operatorname{rank} M$. Full row rank over every prime field implies the asserted integral surjectivity by Smith normal form.
+
+For the count, the graph's cycle rank is $\beta=n-c(A)-c(S)+o\le\Delta$. Choose a spanning forest. In every $A'$-cycle delete the darts of the $\beta$ omitted edges from its cyclic list and give each deleted dart a new singleton. Denote this permutation by $A'_0$. Every original cycle retained at least one dart since the spanning tree in its component meets the vertex. The graph of $(A'_0,S)$ is the original forest with pendant edges reattached, hence remains a forest. In particular $|A'_0 S^{-1}|=|A'_0|+|S|$: factor each $A'_0$ cycle into transpositions joining a tree on its incident $S$-vertices and use the forest to see that each step joins two cycles. Hence $S\le(A'_0 S^{-1})^{-1}$.
+
+The correction $F=A'_0(A')^{-1}$ is inexpensive to record. A run of deleted sites $x_1,\ldots,x_b$ followed in an $A'$-cycle by the retained site $j$ gives $F(x_1)=j$, $F(x_{i+1})=x_i$, $F(j)=x_b$. All other sites are fixed. Record the deleted and successor sets by bitmaps. Ordering the runs by their named successors, their site lists cost at most $\beta!$ permutations and $2^\beta$ ways to separate the lists. Now $A'_0 S^{-1}=Fzy$ is known. The prefix $S$ has at most $4^n$ possibilities and determines $A=ySz$ and $t=AS^{-1}$. This proves the count.
+
+[Four-field and permutation checks for arbitrary packet lengths](verify_twisted_cube_packet_defect.py)
