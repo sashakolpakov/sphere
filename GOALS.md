@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** The four-block mother admits a restriction equivalent to the full growth question. On one ordered circle take consecutive lists and a noncrossing partition into packets, with sizes from two to five. Count bijections sending lists to packets in cyclic order under the root and group tests. The reduction uses at most $15n-10$ slots per contracted input on $n$ names, with exponential decoding loss. [Proof](worklogs/positive-words-from-one-star-in-the-four-block-mother.md) · [Checks](worklogs/verify_positive_star_paths.py)
+
 **19 December 2026.** A closed sequence of $n-1$ interval moves gives an action of the free mother with one coset per retained occurrence. A directed tree on the move labels reduces the nonabelian test to connectivity and a signed cycle sum when the visits are paths. A unique longest return recovers the names for a loss of at most $576n$. [Proof](worklogs/closed-interval-moves-in-the-free-mother.md) · [Checks](worklogs/verify_closed_interval_moves.py)
 
 **19 December 2026.** Individual cycle words can be omitted exactly along a forest of adjacent joint orbits. A maximum weight spanning tree gives the minimum retained length $M$ at full rank. The free mother $F(p,q)$ realizes the same positive group on $M$ sites for connected selections, with three extra sites per additional component otherwise. Multiplicities on at most $4n-4$ runs suffice to recover the registration. [Proof](worklogs/individual-cycle-thinning-in-the-commutator-mother.md) · [Checks](worklogs/verify_individual_cycle_thinning.py)
