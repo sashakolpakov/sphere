@@ -76,9 +76,9 @@ Again the columns are independent by invertibility. A basis of this kernel consi
 For fixed $y,z$, only the even columns are unknown pairings. The odd columns that remain unpaired are determined by their support in the given $z^{-1}y$. Supplying the set to be paired costs at most $2^m$. If $e$ is small, the paired columns can be specified with at most $m^{2e}$ choices of partners and offsets. Thus when $e=O(m/\log m)$ the whole fifth-order sector contributes at most exponentially many choices, including the prefix coefficients for a fixed full order. For larger $e$ the repeated rows are simultaneous constraints on all pairings. Their necessity alone does not imply normal generation in (2).
 
 The inequality can be sharp on an actual noncommuting pass with an even column. Take the following image lists from zero.
-$
+$$
      A=[1,3,4,2,0,6,8,9,7,5],\qquad p=[5,4,3,6,2,9,8,0,7,1].
-$
+$$
 Use $z=Ap^{-1}, y=Ap$. Then $c(y)=c(z)=5$, $p$ is a ten-cycle and $\langle z,p^2\rangle$ is transitive, so the two coefficients admit a common full cycle. There are two five-cycles in $A$, with opposite signed counts $1,-1$ in the unique column up to a common sign. The verifier checks triviality by simplifying the full three returns in the mother action.
 
 [Check of the substitutions, matrices and orbit counts](verify_fifth_order_orbits.py)
