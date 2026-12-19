@@ -1,6 +1,6 @@
 """Signed three-factor product on the sheets and its W=1 reduction."""
 
-from itertools import pairwise
+from itertools import pairwise, permutations, product
 
 from verify_five_directed_returns import parts
 from verify_four_mark_sheet_actions import full, verify
@@ -135,7 +135,40 @@ def special(c, f, F, G, passed):
     return len(parts(c, F)), len(parts(f, G))
 
 
+def commutators():
+    for d in (1, 3, 5):
+        choices = [w for w in permutations(range(d)) if 2 * cycles(w) == d + 1]
+        for c, f in product(choices, repeat=2):
+            matrix = [
+                sum(
+                    (len(set(row) & set(col)) % 2) << j
+                    for j, col in enumerate(parts(f))
+                )
+                for row in parts(c)
+            ]
+            matched = len(parts(c, f)) == 1 and rank(matrix) == len(matrix)
+            assert matched == (cycles(mul(c, inv(f), inv(c), f)) == 1)
+
+
+def concentrated(m):
+    d = 2 * m + 1
+    c = perm(d, list(range(m + 1)))
+    F = perm(d, list(range(m)) + [m + 1])
+    G = perm(d, list(range(m, d)))
+    f = perm(d, *[(i, m + 1 + i) for i in range(m)])
+    assert special(c, f, F, G, True) == (m, 1)
+    assert sorted(map(len, parts(c, F))) == [1] * (m - 1) + [m + 2]
+    E = perm(d, list(range(m)) + list(range(m + 2, d)) + [m, m + 1])
+    K = perm(d, list(range(1, m + 2)))
+    D = perm(d, [0, m + 1], [m - 1] + list(range(m + 2, d)))
+    assert mul(G, F) == E and mul(c, F, inv(c)) == K
+    assert mul(f, G, f) == c and mul(inv(K), E) == D
+
+
 def main():
+    commutators()
+    for m in (2, 3, 5, 9, 19):
+        concentrated(m)
     nontrivial = ((0, 2, 1, 3), (1, 0, 3, 2), (1, 3, 2, 0), (2, 1, 0, 3), (3, 0, 2, 1))
     check(*nontrivial)
     f = (5, 4, 3, 2, 1, 0)
