@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** For the residual actions with $\langle R,C\rangle$ transitive, every subgroup $H\le C_{S_n}(R)$ satisfying $(Th^{-1}Ch)^2=1$ for every $h\in H$ has order at most $K^n$ if the identity alignment passes the binary test. This includes arbitrary systems of imprimitivity and needs rank only at one member. With $v$ orbits the bound becomes $(2K)^n v!$. [Four-crossing argument and subgroup bound](worklogs/subgroups-of-numerical-realignments-on-residual-flags.md) · [Checks](worklogs/verify_residual_realignments.py)
+
 **19 December 2026.** Fix $\langle b,t\rangle$ in $\Gamma=A_4*_{C_3}S_3$ and compare two extensions by $u=ab$. The $S_3$ packets in which all three pairings change form a binary circulation in the graph $Q$ of $A_4$ orbits. Once the supplied pairs $I$ connect the $\langle b,t\rangle$ orbits, the residual cost is at most $2^{O(N)}(\beta(Q_0)-r_I)!$. Here $Q_0$ keeps untouched packets and $r_I$ is the rank of an explicit pairing of cycle spaces. Full column rank forces uniqueness even if untouched cycles remain. [Proof](worklogs/disagreement-cycles-of-extensions-in-the-flag-mother.md) · [Checks](worklogs/verify_disagreement_cycles.py)
 
 **19 December 2026.** On $6g$ residual flags, $g=N+1$, the two actions $(T,E),(R,C)$ share $R=TE$. Aligning their cycles must give $CTCT=1$. The full quotient has a balanced presentation after deleting the equations of any spanning tree of the incidence graph $X$. On passing actions the resulting integral matrix is unimodular. A remaining cycle rank controls partial identifications. [Permutation and word proof](worklogs/two-permutation-actions-on-the-residual-flags.md) · [Checks](worklogs/verify_residual_flag_actions.py)
