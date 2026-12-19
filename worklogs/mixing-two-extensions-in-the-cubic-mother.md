@@ -104,6 +104,6 @@ For the full group consider
 $$
                 x_i(s)x_{Di}(p_i s)=x_{Zi}(z_i s)
 $$
-on each piece. For $Q$, rows $6,7,3$ kill $x_4,x_3,x_0$ on all sheets. Rows 4 and 0 give $x_2(s)=x_5(s)=x_1(Bs)$. Row 1 becomes $x_1(s)x_5(B^{-1}As)=x_1(As)$, killing these three families. Rows 2 and 5 kill the last two. For $K$, rows $6,7,3$ kill $x_0,x_5,x_7$. Rows 0 and 1 give $x_1(s)=x_2(s)$ and $x_1(s)x_2(As)=x_1(As)$. Rows 2, 4 and 5 finish. These are group eliminations on all sheets, valid for every orbit size.
+on each piece. For $Q$, rows $6,7,3$ kill $x_4,x_3,x_0$ on all sheets. Rows 4 and 0 give $x_2(s)=x_5(s)=x_1(Bs)$. Row 1 becomes $x_1(s)x_5(B^{-1}As)=x_1(As)$, killing these three families. Rows 2 and 5 kill the last two. For $K$, rows 6 and 7 kill $x_0,x_5$. Rows 0 and 1 give $x_1(s)=x_2(s)$ and $x_1(s)x_2(As)=x_1(As)$, killing both families. Rows 2, 4 and 5 then kill $x_4,x_3,x_6$. Now row 3 reads $x_7(As)=1$ for all $s$ and finishes the elimination. These are group eliminations on all sheets, valid for every orbit size.
 
 [Permutation, projection and word checks](verify_mixing_two_cubic_extensions.py)
