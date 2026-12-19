@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** In the two interval orders one new pair of each colour can be added by two splits of relative cycles. After the splits one end can move to any slot allowed by the blue pairing, even across old red letters. The corresponding incidence identity gives an exact insertion weight and at most $g+1$ inverse readings. [Growth formula](worklogs/an-unrestricted-interval-end-in-two-modular-orders.md) · [Checks](worklogs/verify_modular_interval_insertions.py)
+
 **19 December 2026.** The two-order count now uses only $4g$ paired marks. Fix two cyclic orders $P,Q$ in which each colour is separately noncrossing. Require $c(P^{-1}Q)=2g$. Put inverse letters at the two ends of each red pair. For every blue pair equate the intervening red word in $P$ and in $Q$. Triviality of this $g$-letter presentation is the entire remaining test, and the count is exactly $D_g$. [Proof](worklogs/two-systems-of-interval-words-in-the-modular-mother.md) · [Checks](worklogs/verify_modular_interval_words.py)
 
 **19 December 2026.** In the two full orders, removing every unmarked gap leaves $m=2g+t$ gaps, a forest with $t$ components, and $t$ cycles of the relative permutation. The group has one variable per component and one cyclic product per cycle. The eliminated choices are counted exactly by ordered ternary trees. Only the bijection of the $t$ components between the two orders can cost more than exponentially many choices. [Proof](worklogs/removing-unmarked-gaps-from-two-full-orders.md) · [Checks](worklogs/verify_modular_gap_compression.py)
