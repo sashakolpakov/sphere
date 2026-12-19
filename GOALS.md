@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Each passing flag action admits nonnegative integral weights $d_p=d_a+d_b+e$, $e\in\{0,1\}$, for its ordered products. In the cubic mother compatible directions on both sides give a forest of minority occurrences. A separate bound on conjugacy classes is $2^{O(g+D)}R!$ when the required initial pairs have a forest of binary inverse rows of total difference length $D$ with at most $R$ arbitrary roots. [Proof and recovery algorithm](worklogs/integer-weights-and-recovery-in-the-cubic-mother.md) · [Weight and path checks](worklogs/verify_cubic_mother_weights.py)
+
 **19 December 2026.** In the cubic mother take products $y_i=y_{A(i)}y_{B(i)}$ in which every state occurs twice as an input. If every sufficiently long word in $A,B$ acts as a constant, the connected rotation test forces the binary shift register on $2^d$ names. There are exactly four indexed orders for $d>0$. [Classification by the simultaneous quotient](worklogs/uniform-reset-on-the-doubly-cubic-mother.md) · [Permutation checks](worklogs/verify_uniform_reset_doubly_cubic.py)
 
 **19 December 2026.** For the cubic mother $\Lambda=S_3*_{C_2}S_3$, a one-vertex input of size $N$ now gives index $6h$ with $h\le 7(N+1)$, down from $387(N+1)$. The substitutions preserve the presented group and have an inverse using $O(h)$ bits. For fixed directed coefficients one bijection remains, with exactly three occurrences per row and per column in the product test. [Transfer proof and subgroup bound](worklogs/three-occurrences-on-both-sides-in-at-most-seven-times-the-size.md) · [Permutation checks](worklogs/verify_three_occurrences_on_both_sides.py)
