@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**18 December 2026.** For a permutation $\pi$ and full cycle $s$ put $2g=m+1-c(\pi)-c(s\pi)$. Repeating each $\pi$-arrow independently through $d_i$ inverse pairs gives signed words on the original $m$ letters. One noncrossing prefix supplies at most $g$ new dimensions no matter how many repetitions are used. With two prefixes the exact cost is $4m+8\sum d_i$, and a pass forces the two added images to be complementary rank-$g$ sublattices. [Comparison proof, variable repetitions and checks](worklogs/an-odd-number-of-lists-and-one-noncrossing-permutation.md)
+
 **18 December 2026.** In the labelled cube $t^3=y t^2 z$ with $t^5=1$ the choices pair equal cycles of $z^{-1}y$. If the stabilizer passes, a block of the inverse integral relation matrix plus identity is a signed permutation on the $t$-orbits. Its cycles recover exactly the equal rows of a binary incidence matrix. In particular $c(z^{-1}y)\le c(t)$, sharp even on a nontrivial paired example. [Proof and noncommuting equations](worklogs/a-signed-permutation-on-the-fifth-order-orbits.md)
 
 **18 December 2026.** In the flag mother the five-site construction with full copy cycle reduces exactly to four active sites per copy with one system of words. A subfamily admits the permutation equation $t^3=y t^2 z$ for $y,z$ prefixes of the same full cycle. Each solution for which $g_i g_{ti}g_{t^2 i}=g_{zi}g_{tzi}$ presents the trivial group counts toward $S_{30m}$ with loss at most $48m$ on $m$ letters. Here $t$ may have any cycle type. [Reduction and recovery](worklogs/four-active-sites-per-copy-in-the-flag-mother.md) · [Checks against the original returns](worklogs/verify_four_active_sites.py)
