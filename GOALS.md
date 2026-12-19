@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**18 December 2026.** For exact square roots, put $d=\#\mathrm{Orb}(DY^{-1},DZ^{-1})$, $a=\#\mathrm{Orb}(D,Y,Z)$. A coarser prefix can remove at most $d-a$ dimensions, exactly the minimum rank already forced. Under two necessary permutation equalities a spanning forest leaves only $d-a$ extra words to test on a candidate satisfying the orbit equality. Repeating a five-site action reaches a gain of $m$ free generators on $5m$ indices. Its arbitrary-copy version leaves just one permutation and one free letter per copy. [Rank theorem and free substitution](worklogs/how-many-new-relations-can-a-coarser-prefix-supply.md)
+
 **18 December 2026.** A direct three-block transfer allows any $D$ with fixed prefixes $Y\le K\le V$ and $Z\le V$. Impose the positive $x$ words around $DK^{-1}$ and the words $x_i x_{Yi}^{-1} x_{D^{-1}Yi}^{-1}$ around $D Z D^{-2}Y$. A trivial group suffices without another numerical return test. All passing quadruples on $n$ sites count towards $S_{6n}$ with loss at most $48n$. [Proof and comparison with the original words](worklogs/reading-the-twisted-square-error-around-its-cycles.md)
 
 **18 December 2026.** Before the auxiliary equations the old $W$ labels satisfying the labelled reflection, cube and fixed-point equations form a free group of rank $2n$ on the two input arrow lists. After adding the auxiliary constraints the resulting group embeds in a quotient of the full group by the nonsingular systems theorem. The resulting rank test over $\mathbb Z$ is independent of that theorem. [Nonabelian elimination and free-word verification](worklogs/the-free-input-group-inside-the-cubic-quotient.md)
