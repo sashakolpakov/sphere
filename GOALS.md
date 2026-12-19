@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** The unrestricted count survives at the minimum possible sum of the two binary crossing ranks. In the modular interval orders every blue equation can have one empty side, and the other side contains its own letter once and otherwise only letters of the opposite type. Inputs with $N$ tetrahedra and $V$ vertices give $6N+V-1$ letters with at most exponential loss. [Proof](worklogs/minimum-crossing-rank-in-the-modular-mother.md) · [Checks](worklogs/verify_minimum_crossing_rank.py)
+
 **19 December 2026.** The interleaved lifts of the four-mark base in the modular mother are exactly index-$d$ subgroups of a free group of rank five with two full cycles and eight specified first-return families generating the stabilizer. The four noncrossing tests follow from three binary row dependencies. The signed group reduces to $d$ rows of length six with one letter pinned. [Proof](worklogs/four-mark-sheet-actions-in-the-modular-mother.md) · [Checks](worklogs/verify_four_mark_sheet_actions.py)
 
 **19 December 2026.** Iterating the free choice of an interval end from a seed of size $g_0$ gives at most $C^{g_0+n}$ outputs after $n$ steps. The proof orders insertions by their shared slots and bounds the sum of the logarithms of the distances used to read them, allowing either colour and either order at every step. [Proof](worklogs/encoding-iterated-free-end-insertions.md) · [Checks](worklogs/verify_free_end_stack.py)
