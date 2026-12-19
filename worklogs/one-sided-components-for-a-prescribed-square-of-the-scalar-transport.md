@@ -38,3 +38,26 @@ From a known arrow $t(x)=y$ recover $t(Rx)=R'y$ and $t(y)=\pi x$. Iterating the 
 For the $4$-bearing version interchange the two banks and read the attachments by $t^{-1}$. The corresponding $R$ orders the outside $3$ slots. Taking $p_4=0$ and constant potentials on the $Q$ components in (1) requires $p_{3_{ti}}=p_{3_{\pi i}}$, exactly constancy of the $3$ values on $t^{-1}$ orbits, since $\pi=t^2$. The backwards permutation has prescribed square $\pi^{-1}$, so the same two operations recover it. This proves the smaller of the two bounds.
 
 [Direct check of the face records, binary character and decoding on both banks](verify_one_sided_scalar_components.py)
+
+## Mixed vertex covers and an arbitrary number of stars
+
+Contract the components of $Q$ in the passing graph $H$. The result $J_H$ has one moving edge for each name and can have loops and parallel edges. In each component with edges choose a vertex cover, so every moving edge is incident to a chosen $Q$ component. Write $k_j\ge1$ for the cover size in component $j$. At fixed $\pi,T$ the inventory having such covers with $\sum_j(k_j-1)\le e$ is at most
+$$
+                              C^m m^{O(e)} .
+$$
+In particular one can allow *arbitrarily many stars* of arbitrary degrees, with loops allowed at their centres, at exponential cost. Neither bank needs to be confined to few components.
+
+Specify the cover by a bitmap on $Q$. The spanning tree pruning argument above connects all its vertices within each relevant component using at most $2\sum_j(k_j-1)$ specified moving edges. Again call the resulting known connected subgraph in each component its core. Each remaining $Q$ component with moving slots is outside and all its slots attach to a single core.
+
+Now both types of slot may occur outside. Work on the union of the $3,4$ slots. Let $B$ denote the moving edge involution there, write $J(3_i)=4_i,J(4_i)=3_i$, and define $P_\pi$ to apply $\pi$ on the $4$ bank and fix the $3$ bank. Then $D=P_\pi B$ sends either slot of $i$ to the opposite slot of $ti$. In particular $DJ=JD$, and $D^2$ applies $\pi$ on both banks.
+
+The same face record gives both ends of every moving edge internal to the cores. Their darts, including the specified edges, form the anchors $U$. On each outside component let $R$ rotate its mixed slots in its known boundary order. On the corresponding block in the core contour, define $R$ by the reversed contour order. Set $R=1$ on $U$. These rules give $R$ in the actual names without matching blocks to components. They give $BRB=R$ since $B$ exchanges the two rotations on an attachment. Thus $DRD^{-1}=P_\pi R P_\pi^{-1}$ is known, and $D$ is known on $U$.
+
+Suppose an orbit $\mathcal O$ under $R,D,J$ misses the anchors. Its indicator $\chi$ is invariant under $P_\pi$ and $P_\pi^{-1}$, since it is invariant under $D^2$ and $P_\pi$ acts either by $D^2$ or by the identity at each dart. Hence it is also $B$-invariant. Assign binary potential one to the outside components whose slots lie in $\mathcal O$, and zero to the others and all the cores. On a moving edge the sum of the two potentials is precisely $\chi$ at its darts: every edge in $\mathcal O$ has one outside endpoint and one core endpoint. In particular
+$$
+       p_{4_i}+p_{3_{ti}}=\chi(4_i)=\chi(3_{\pi i})
+                                  =p_{3_{\pi i}}+p_{4_{ti}} .
+$$
+The middle equality uses $J$ and $D^2$. Since potentials are constant on $Q$, this is the binary form of (1). The assignment is nonconstant within an $H$ component, because an occupied outside component touches a zero core. Hence every orbit on a pass meets an anchor. From $D(x)=y$ one reads the arrows at $Rx,Jx,y$ via $DRD^{-1}$, $DJ=JD$ and $D^2$. Propagating from the anchors recovers every arrow and proves the count.
+
+[Verification on mixed covers, including the outside-component character](verify_mixed_scalar_components.py)
