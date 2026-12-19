@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** A three-block action of $\langle h,L,U\mid LhL^{-1}=UhU^{-1}\rangle$ removes the second group test from the square construction. Each square costs eight tetrahedra by the direct four-colour count. Arbitrary closed walks with compatible plane rotations cost four tetrahedra per occurrence after subdivision. [Single group proof](worklogs/a-single-walk-group-in-the-three-layer-action.md) · [Checks](worklogs/verify_single_group_walks.py)
+
 **19 December 2026.** Square systems with $(n-1)(d-1)$ rows transfer through an imprimitive action of the seven-word mother. The two group tests use products at the corners and in the local cyclic orders, and each local check is a permutation cycle equality. [Construction and recovery](worklogs/square-relations-in-the-seven-word-mother.md) · [Checks](worklogs/verify_square_relations_seven_words.py)
 
 **19 December 2026.** The mother $\langle h,L,U\mid LhL^{-1}=UhU^{-1}\rangle$ with returns $h,L,U,[L,h]$ retains the full growth question, even on the diagonal $L=U$. With $f$ commutator cycles the count with finite abelianization is at most $A^m f!(f-1)!$, or $A^m(f-1)!$ on the diagonal. Any unbounded rate needs $f\log(m)/m$ unbounded. [Two-way comparison and proof](worklogs/two-conjugators-of-one-permutation-in-the-mother.md) · [Checks](worklogs/verify_two_conjugators.py)
