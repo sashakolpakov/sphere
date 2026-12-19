@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** In the two interval orders, take the bipartite graph joining their crossing components by one edge per pair. With $z$ edges outside a spanning forest the count is at most $C^g g^z$. For repetitions of one template with two fixed cuts, success forces either separate copies or a regular cyclic action, with at most one registration. [Crossing components](worklogs/crossing-components-in-the-two-interval-orders.md) · [Checks](worklogs/verify_interval_crossing_components.py) · [Repeated blocks](worklogs/marked-returns-on-repeated-paired-circles.md) · [Checks](worklogs/verify_repeated_paired_circles.py)
+
 **19 December 2026.** In the two interval orders one new pair of each colour can be added by two splits of relative cycles. After the splits one end can move to any slot allowed by the blue pairing, even across old red letters. The corresponding incidence identity gives an exact insertion weight and at most $g+1$ inverse readings. [Growth formula](worklogs/an-unrestricted-interval-end-in-two-modular-orders.md) · [Checks](worklogs/verify_modular_interval_insertions.py)
 
 **19 December 2026.** The two-order count now uses only $4g$ paired marks. Fix two cyclic orders $P,Q$ in which each colour is separately noncrossing. Require $c(P^{-1}Q)=2g$. Put inverse letters at the two ends of each red pair. For every blue pair equate the intervening red word in $P$ and in $Q$. Triviality of this $g$-letter presentation is the entire remaining test, and the count is exactly $D_g$. [Proof](worklogs/two-systems-of-interval-words-in-the-modular-mother.md) · [Checks](worklogs/verify_modular_interval_words.py)
