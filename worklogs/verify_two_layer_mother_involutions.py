@@ -56,7 +56,7 @@ def rank(rows):
     return len(pivots)
 
 
-def check(a, c, t, *, four_readings=True):
+def check(a, c, t, *, four_readings=True, require_pass=True):
     m = len(a)
     ident = tuple(range(m))
     ti = inverse(t)
@@ -103,9 +103,11 @@ def check(a, c, t, *, four_readings=True):
     H = [u[i] ^ u[a[i]] for i in ident]
     H.extend(sum(u[i] for i in part) for part in components(t))
     assert m - rank(H) == m - k - V + g
-    if rank(native) != 2 * m:
+    passes = rank(native) == 2 * m
+    if require_pass and not passes:
         return None
-    assert g <= d + b
+    if passes:
+        assert g <= d + b
 
     R = product(a, q)
     app = product(c, q, c)
@@ -135,10 +137,11 @@ def check(a, c, t, *, four_readings=True):
     assert defect >= 0 and defect % 2 == 0
     G = defect // 2
     assert e <= 2 * g + o and P + G == k - V + e
-    assert G + beta <= g - d + b + bb + s0 + j - 1 <= 4 * w
-    if not w:
-        assert G == beta == 0 and j == 1
-    if four_readings:
+    if passes:
+        assert G + beta <= g - d + b + bb + s0 + j - 1 <= 4 * w
+        if not w:
+            assert G == beta == 0 and j == 1
+    if four_readings and passes:
         B = product(K, inverse(Z))
         Kr = product(B, inverse(Z))
         Yr = product(Kr, B, inverse(Kr))
@@ -150,10 +153,117 @@ def check(a, c, t, *, four_readings=True):
     return w, G, beta, d, ell
 
 
+def empty_word(letters):
+    stack = []
+    for letter in letters:
+        if letter == 0:
+            continue
+        if stack and stack[-1] == -letter:
+            stack.pop()
+        else:
+            stack.append(letter)
+    return not stack
+
+
+def check_embedding(y0, z0, d):
+    """Read the exact signed rows in the original and lifted mother."""
+    n = len(d)
+    m = 3 * n
+    sites = tuple(range(n))
+    x0 = inverse(z0)
+    assert len(components(y0, z0)) == 1
+    assert cycles(y0) + cycles(z0) + cycles(product(inverse(y0), z0)) == n + 2
+
+    def pair(source, target, perm):
+        out = list(range(m))
+        for i in sites:
+            first, second = source * n + i, target * n + perm[i]
+            out[first], out[second] = second, first
+        return tuple(out)
+
+    t = tuple(2 * n + x0[i] for i in sites) + tuple(n + y0[i] for i in sites) + sites
+    ti = inverse(t)
+    p, q = pair(1, 2, sites), pair(0, 2, sites)
+    A, C = pair(0, 1, d), pair(2, 1, d)
+    F = product(t, A, ti)
+    assert product(A, C, A) == q
+    assert tuple(A[i] - n for i in sites) == d
+    assert len(components(p, q, t)) == 1
+    assert cycles(t) + cycles(product(q, p, t)) == 2 * n + 2
+    square = product(d, d) == product(y0, d, z0)
+    assert (product(C, F, C) == p) == square
+    if not square:
+        return
+    assert F == pair(2, 1, product(d, d))
+
+    # Substitute the letters into g_s g_{Ks} g_{Zs}^{-1} in that order.
+    u, v = [0] * m, [0] * m
+    for i in sites:
+        v[i], v[n + d[i]] = i + 1, -(i + 1)
+        u[2 * n + i], u[n + d[i]] = i + 1, -(i + 1)
+    Z = tuple(m + i for i in range(m)) + t
+    K = tuple(m + A[i] for i in range(m)) + product(C, t)
+    h = u + v
+    g = [h[j] for j in Z]
+    native = [(g[i], g[K[i]], -g[Z[i]]) for i in range(2 * m)]
+    zi = inverse(Z)
+    for j in range(m):
+        assert empty_word(native[zi[j]])
+        if j >= 2 * n:
+            assert empty_word(native[zi[m + j]])
+    for i in sites:
+        left, right, result = x0[i] + 1, d[x0[i]] + 1, i + 1
+        assert native[zi[m + i]] == (result, -right, -left)
+        assert native[zi[m + n + d[i]]] == (-result, left, right)
+
+    G = cycles(product(inverse(y0), z0)) - 1
+    middle = n - cycles(d)
+    readings = (
+        (A, C, t, n),
+        (product(ti, C, t), A, t, middle),
+        (F, C, ti, middle),
+        (product(t, C, ti), F, ti, n),
+    )
+    for a, c, clock, beta in readings:
+        data = check(a, c, clock, four_readings=False, require_pass=False)
+        assert data[:3] == (2 * n, G, beta)
+
+
+def check_joined_choices():
+    y = (1, 3, 4, 0, 2, 6, 7, 5)
+    z = (2, 1, 0, 3, 5, 4, 6, 7)
+    choices = ((1, 5, 7, 0, 2, 6, 4, 3), (1, 2, 4, 7, 3, 6, 0, 5))
+    for count in range(1, 4):
+        n = 8 * count
+        base_y = tuple(8 * j + i for j in range(count) for i in y)
+        base_z = tuple(8 * j + i for j in range(count) for i in z)
+        switch = list(range(n))
+        for i in range(5, n - 8, 8):
+            switch[i], switch[i + 3] = switch[i + 3], switch[i]
+        common = set()
+        for mask in range(1 << count):
+            d = tuple(8 * j + i for j in range(count) for i in choices[(mask >> j) & 1])
+            y0 = product(base_y, d, switch, inverse(d))
+            z0 = product(switch, base_z)
+            common.add((y0, z0))
+            assert cycles(d) == cycles(product(inverse(y0), z0)) == count
+            assert product(d, d) == product(y0, d, z0)
+            check_embedding(y0, z0, d)
+        assert len(common) == 1
+
+
 def main():
     checks = set()
     for m in range(1, 5):
         perms = list(permutations(range(m)))
+        for y0 in perms:
+            for z0 in perms:
+                if len(components(y0, z0)) != 1:
+                    continue
+                if cycles(y0) + cycles(z0) + cycles(product(inverse(y0), z0)) != m + 2:
+                    continue
+                for d in perms:
+                    check_embedding(y0, z0, d)
         matchings = [p for p in perms if p == inverse(p)]
         for a in matchings:
             for c in matchings:
@@ -178,7 +288,9 @@ def main():
     assert any(w == 0 for w, *_ in checks)
     assert any(w > 0 for w, *_ in checks)
     assert any(G + beta > 0 for w, G, beta, *_ in checks)
+    check_joined_choices()
     print("Two-layer roots, native ranks, common pieces and doubled Euler identities agree.")
+    print("Universal embedding, ordered nonabelian rows and four defect formulas agree.")
 
 
 if __name__ == "__main__":

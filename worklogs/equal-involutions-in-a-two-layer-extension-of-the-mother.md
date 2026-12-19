@@ -252,4 +252,103 @@ old $(1,t^{-1}i)$ as the new $(1,i)$. Both operations are
 reversible up to simultaneous renaming. The argument uses only
 the necessary mod-two test for the reversed reading.
 
+## The unequal case contains the full mother problem
+
+Take any input $Y_0,Z_0$ on $n$ names, transitive together with
+$c(Y_0)+c(Z_0)+c(Y_0^{-1}Z_0)=n+2$. Put $X=Z_0^{-1}$.
+Use $m=3n$ names $x_i,y_i,z_i$ on each of the two layers and fix
+$$
+ \begin{aligned}
+     p&=\prod_i(y_i\,z_i),& q&=\prod_i(x_i\,z_i),\\
+     t(x_i)&=z_{Xi},& t(y_i)&=y_{Y_0i},& t(z_i)&=x_i.
+ \end{aligned}
+$$
+The $p,q$ diagram consists of $n$ three-site paths. These two
+matchings let us change the type of a name while keeping its
+index. Hence transitivity follows from that of $Y_0,Z_0$.
+Also $c(t)=c(X)+c(Y_0)$. The permutation $qpt$ fixes every
+$z_i$ and alternates $x,y$ with square $Y_0X$ on the $x$ names.
+Thus $c(qpt)=n+c(Y_0^{-1}Z_0)$ and (4) holds.
+
+For a permutation $D$ on the original names put
+$$
+           A=\prod_i(x_i\,y_{Di}),\qquad
+           C=\prod_i(z_i\,y_{Di}),\qquad (a,c)=(A,C).
+$$
+Then $ACA=q$. The matching $CtAt^{-1}C$ pairs $y_{DXi}$ with
+$z_{D^{-1}Y_0Di}$, so (2) holds exactly when
+$$
+                          D^2=Y_0 D Z_0 .
+$$
+The matching $A$ reads back the whole permutation $D$. This is an
+injection into roots with fixed coefficients, even with the
+$a,q$ diagram also consisting of three-site paths. We make no
+assumption that every root for these coefficients is of this form.
+
+The full group test is preserved. Write the original native rows
+as $r_i r_{Di}=r_{Z_0i}$. For the new root let $g_s$ be the
+generators with $g_s g_{Ks}=g_{Zs}$. Set
+$u_j=g_{Z^{-1}(0,j)}$ and $v_j=g_{Z^{-1}(1,j)}$. The two
+families of relations, in multiplication order, are
+$$
+                 u_j v_{Cj}=v_j,\qquad v_j u_{tAj}=u_{tj}.
+$$
+The first family kills $u$ on $C$-fixed sites and gives inverse
+letters on $C$-pairs. The second does the same for $v$ on $A$.
+Taking $r_i=v_{x_i}$, the first family now gives
+$$
+  v_{y_{Di}}=r_i^{-1},\quad v_{z_i}=1,\qquad
+  u_{x_i}=1,\quad u_{z_i}=r_i,\quad u_{y_{Di}}=r_i^{-1}.
+$$
+The second row at $x_i$ becomes
+$r_i r_{DXi}^{-1}=r_{Xi}$, since $D^{-1}Y_0D=DX$.
+The row at $y_{Di}$ gives the same equation. Equivalently
+$r_{Xi}r_{DXi}=r_i$, exactly the original rows after reindexing.
+These eliminations are reversible in arbitrary groups.
+
+### Both defects in all four readings
+
+Put $F=tAt^{-1}$, $H=t^{-1}Ct$ and $J=tCt^{-1}$. In particular
+$F$ pairs $z_i$ with $y_{D^2i}$, while $C$ pairs it with $y_{Di}$.
+In the following table a pair of types denotes a perfect matching
+between those types, fixing the third. In each row $a'$ and $a''$
+are computed using that reading's return and matchings.
+
+| Reading | $(a,c)$ | $p$ | $q$ | $a'$ | $a''$ | $\beta$ |
+|---|---|---|---|---|---|---|
+| Original | $(A,C)$ | $yz$ | $xz$ | $yz$ | $xy$ | $n$ |
+| Swap | $(H,A)$ | $xz$ | $xy$ | $yz$ | $xy$ | $n-c(D)$ |
+| Reverse | $(F,C)$ | $xz$ | $yz$ | $xy$ | $yz$ | $n-c(D)$ |
+| Reverse then swap | $(J,F)$ | $yz$ | $xz$ | $yz$ | $xy$ | $n$ |
+
+Indeed the types follow from (2). Hence $w=2n$ throughout.
+The actions $\langle A,t\rangle$ and $\langle C,t\rangle$ are
+transitive. On the $x$ names the first induces $X$ by $t^2$ and
+$D^{-1}Y_0D=DX$ by $AtA$. These generate a group containing
+$Y_0,Z_0$, and the other types are reached by $A,t$. The second
+action has the same argument on the $z$ names. Conjugating by
+$t$ or $t^{-1}$ therefore gives a single $E$ in every row. Its
+matching $a$ has fixed sites, so $e=1$. The $a,a'$ diagrams
+consist of paths of size three, giving $P=0$. Thus in every row
+$$
+        G=n+1-c(t)=c(Y_0^{-1}Z_0)-1 .
+$$
+The two types in the $a',a''$ columns differ, leaving no common
+matching edge. The common pieces are just $a$-orbits, numbering
+$2n$. The first and last rows have $n$ components of $a,q$.
+The middle rows have $n$ isolated sites and $c(D)$ polygons.
+Indeed conjugation by $a$ identifies the $a,q$ diagram with
+$a,c$. In the swap row conjugating the latter by $t$ gives $C,F$,
+the same pair as in the reverse row up to order. Their polygon
+count is $c(D^{-1}D^2)=c(D)$. With one $E$ the incidence graph
+is connected, proving the displayed cycle ranks.
+
+For the [independent eight-site choices](independent-solutions-of-one-connected-twisted-square.md)
+on $n=8s$ original sites we have $c(D)=s$ and $c(Y_0^{-1}Z_0)=s$.
+One fixed pair on two layers of $m=24s$ names thus supports at
+least $2^s$ distinct passing roots with $w=16s$ and
+$\min(G+\beta)=8s-1$ across the four readings. This family meets
+the necessary linear defect scale for factorial growth. The
+injection itself preserves the input multiplicity.
+
 [Direct checks of the group test, the component counts and the two defects](verify_two_layer_mother_involutions.py)
