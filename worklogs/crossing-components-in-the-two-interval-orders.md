@@ -42,7 +42,7 @@ $$
 On each orbit the three factors of $A$ form a plane rotation system
 described below. Their incidence graph with the components of $H$,
 one edge per $A$ cycle, is a tree. Thus $H$ contains all the potentially
-superexponential choices. The last section allows splitting a
+superexponential choices. The arbitrary cut bound allows splitting a
 crossing component and even cutting between the ends of a pair.
 
 ## The cycle bound from the interval words
@@ -160,6 +160,52 @@ cycle of length $a$ give one of $a$ starting phases. Their product
 is again at most exponential. The resulting identification recovers
 all marks and $P=P_0L,\ Q=Q_0R$. This proves (1).
 
+## A single connected union suffices
+
+Let $B_g$ count the passing classes for the actual group test whose
+two crossing graphs have connected union, equivalently $h=1$. Then
+$$
+ B_g\le E_g\le C^g\sum_{g_1+\cdots+g_h=g,\ g_i\ge1}
+                            \prod_{i=1}^h B_{g_i}.                \tag{2}
+$$
+Here the sum runs over all ordered compositions, allowing any $h$.
+Thus unbounded $\log(1+E_g)/g$ is equivalent to unbounded
+$\log(1+B_g)/g$.
+
+First split the two orders as above. Inside each interval word for
+a blue pair one can read just the crossing block containing it in
+that order. Indeed the intervening gaps between its successive block
+marks consist entirely of complete outside pairs, whose red letters
+cancel by noncrossing. Hence the presentation is the free product
+of the presentations on the $H$ components. Each passes separately.
+The crossing-difference matrix splits into rectangular blocks on
+these components, so invertibility requires the same number $g_i$
+of pairs of each colour in each component. The inequality
+$c(A)\le z+h$ holds separately on every component by the same
+cycle-vector proof. It is saturated separately by total equality.
+
+On one component keep its local orders $P_0,Q_0$. At every step
+write $A=P_0^{-1}Q_0$ for the current relative permutation. If
+$P_0$ has more than one cycle then some $A$ cycle meets distinct
+$P_0$ cycles, by transitivity of $\langle P_0,A\rangle$. Choose
+two such marks and multiply $P_0$ on the right by their transposition.
+This concatenates two cyclic blocks and splits one $A$ cycle.
+The joint action stays transitive since the partition into $P_0$
+cycles only coarsens. The two joined blocks contain only complete
+pairs. Concatenation adds no crossings and preserves the interval
+words since a full inserted block has trivial red product. Repeat
+until $P_0$ is full and do the same for $Q_0$. If the component
+started with $V_i$ blocks in total then its initial relative cycle
+count $2g_i+2-V_i$ has increased by $V_i-2$. Thus the final orders
+give a class counted in $B_{g_i}$.
+
+The original local data are recovered by splitting that class back
+into its crossing blocks. Consequently each component record on
+the old side of the incidence tree can be specified by a class
+counted by $B_{g_i}$. The tree, the plane rotations on the new
+side and all the phases still cost exponentially many choices.
+This proves (2).
+
 ## Arbitrary cuts and their cost
 
 More generally partition the marks into any blocks on each side,
@@ -177,7 +223,7 @@ blocks. Both are nonnegative integers, the latter by the transposition
 distance and its parity. If $I$ has excess $\delta=c(A)+1-o-h$ and
 the three-factor rotations have Euler defect $2k$, then
 $$
-                    k+\delta\le d+2l .                         \tag{2}
+                    k+\delta\le d+2l .                         \tag{3}
 $$
 In particular the records admitting **whole-pair blocks** with given
 $z,l$ cost at most $C^g g^{z+4l}$ choices. This permits splitting up
@@ -186,7 +232,7 @@ even when pairs themselves are split, the bound with given $z,d$
 is $C^g g^{z+4d}$. For arbitrary simultaneous cuts one can use
 $C^g g^{z+8d+6l}$.
 
-To prove (2), the vectors $w$ obtained from $f$ lie in $\ker\partial$.
+To prove (3), the vectors $w$ obtained from $f$ lie in $\ker\partial$.
 The projection of this space to pair sums has dimension
 $$
          (4g-V+h)-(2g-d)=z+d .

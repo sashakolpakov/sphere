@@ -4,7 +4,7 @@ from collections import Counter
 from random import Random
 
 from verify_five_directed_returns import parts
-from verify_modular_interval_words import generate
+from verify_modular_interval_words import free, generate
 from verify_uniform_eight_cycle import cycles, inv, mul, perm
 
 
@@ -134,6 +134,51 @@ def glue(p, q, p0, q0, a, l, x, r, rng):
     assert mul(back, xx, inv(back)) == x
 
 
+def interval_words(order):
+    m = len(order) // 2
+    words = []
+    for i in range(m, 2 * m, 2):
+        j = order[i]
+        word = []
+        while j != i + 1:
+            assert j != i
+            if j < m:
+                word.append((j // 2 + 1) * (-1 if j % 2 else 1))
+            j = order[j]
+        words.append(free(word))
+    return words
+
+
+def rejoin(p, q, p0, q0, oldparts):
+    # Complete each connected record separately. Every intermediate
+    # cyclic block is a union of complete pairs.
+    n = len(p)
+    active = [p0, q0]
+    words = [interval_words(p), interval_words(q)]
+    assert list(map(interval_words, active)) == words
+    for side in (0, 1):
+        while cycles(active[side]) > len(oldparts):
+            classes = labels(parts(active[side]), n)
+            a = mul(inv(active[0]), active[1])
+            i, j = next((i, a[i]) for i in range(n) if classes[i] != classes[a[i]])
+            active[side] = mul(active[side], perm(n, (i, j)))
+            assert cycles(mul(inv(active[0]), active[1])) == cycles(a) + 1
+            assert interval_words(active[side]) == words[side]
+    for comp in oldparts:
+        names = sorted(comp)
+        assert sum(i < n // 2 for i in names) * 2 == len(names)
+        index = {v: i for i, v in enumerate(names)}
+
+        def local(w, names=names, index=index):
+            return tuple(index[w[i]] for i in names)
+
+        pp, qq = map(local, active)
+        assert cycles(pp) == cycles(qq) == 1
+        assert cycles(mul(inv(pp), qq)) * 2 == len(names)
+        assert canonical(pp) == local(p0) and canonical(qq) == local(q0)
+        assert len(parts(canonical(pp), canonical(qq))) == 1
+
+
 def check(p, q, p0, q0, rng, exact=False):
     n = len(p)
     m = n // 2
@@ -233,6 +278,7 @@ def check(p, q, p0, q0, rng, exact=False):
         if exact:
             assert w == 0
     if exact:
+        rejoin(p, q, p0, q0, oldparts)
         assert d == ll == delta == kk == 0
         assert rank(sums) == z and len(ca) == z + h and o == z + 1
     check_rotations(l, x, r, a)
