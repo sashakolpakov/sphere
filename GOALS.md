@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**18 December 2026.** For $P$ a perfect matching on $2m$ names, $K=hP$ full, $|h|=m-1$ and $w=k=K$ in the seven-block action, every finite return group forces $L=hH$ to exchange the parity classes of $K$. Thus $\operatorname{Cat}_m$ bounds the entire matching case up to simultaneous conjugacy. The two-sheet Schreier presentation and the paired cycles of the commutator root rule out all mixed parities. [Doubling proof](worklogs/doubling-the-long-return-without-a-parity-assumption.md) · [Checks](worklogs/verify_doubled_long_return.py)
+
 **18 December 2026.** For the seven-block long return and any matching exchanging the two banks, every finite return group forces $[b,U]$ to be a single cycle of length coprime to six. The bound is $\operatorname{Cat}_m$ simultaneous classes on two banks of size $m$, without prescribing any order for $s$. [Two periodic quotients and the affine test](worklogs/two-periodic-quotients-force-a-single-commutator-cycle.md) · [Checks](worklogs/verify_periodic_quotients.py)
 
 **18 December 2026.** For the seven-block long-return chart with $s^3=1$ and transitive $\langle b,c\rangle$, the number of interleaved triples of cycles of $[b,U]$ is at most $3b_1(G)$. Finiteness forces transitivity and rules out every triple. An ordered bipartite tree then determines the full chart. [Two rank estimates and the three-step proof](worklogs/the-cost-of-interleaving-cube-cycles-of-the-seven-block-commutator.md) · [Checks](worklogs/verify_cube_interleaving_rank.py)
