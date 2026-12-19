@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** In the modular mother take the index-48 kernel and use nine of its first returns as a free basis. After filling them the rank is $k=8d+1-\sum c(X_i)$. Every core of rank $k\ge2$ has a realization on at most $11(k-1)$ names preserving the full group. Unbounded log count per rank of distinct passing cores, taken over arbitrary degrees, is equivalent to the desired lower bound. [Proof](worklogs/the-rank-of-a-fibre-in-the-modular-mother.md) · [Bases](worklogs/verify_modular_free_bases.py) · [Signed words](worklogs/verify_modular_core.py)
+
 **19 December 2026.** Requiring every modular return to have length divisible by three still gives $S_N\le U^{(3)}_{2880N}$ without a marking factor. Over the $180$-block quotient, $29$ eliminations reduce the $60$ returns to the three quaternion words with multiplicities $6,2,4$ and $48$ identities. The latter identify the quotient intrinsically. [Proof](worklogs/the-1440-block-quotient-carries-the-unrestricted-count.md) · [Certificate](worklogs/verify_modular_1440.py)
 
 **19 December 2026.** In the modular mother, $S_N\le U_{96N}$ with no projection loss. The $48$ regular blocks are recovered from the identity transports of $w^2$. Every pass has return-length gcd $1,2$ or $3$. The latter two cases force regular quotients of orders $48$ and $1440$ respectively. Each of these regular actions is the unique pass with its constant return length. [48 blocks](worklogs/forty-eight-regular-blocks-in-the-modular-mother.md) · [Checks](worklogs/verify_modular_regular_48.py) · [Divisors](worklogs/first-return-divisors-in-the-modular-mother.md) · [Checks](worklogs/verify_modular_return_divisors.py)
