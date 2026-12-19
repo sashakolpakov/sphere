@@ -1,0 +1,181 @@
+"""Check the packet order and replay the double-matching correspondence inverse."""
+
+from random import Random
+
+from verify_positive_tree_branch_extension import cycles, inverse, product
+
+
+def rotation(order):
+    return dict(zip(order, order[1:] + order[:1], strict=True))
+
+
+def switch(size, pairs):
+    result = list(range(size))
+    for i, j in pairs:
+        result[i], result[j] = j, i
+    return tuple(result)
+
+
+def count(permutation):
+    return len(cycles(permutation))
+
+
+def order_blocks(beta, t):
+    r = len(t) // 2
+    gamma = product(inverse(t), product(beta, t))
+    blocks = {0: (0,), **{a: (beta[a], a) for a in range(1, r + 1)}}
+    block_at = {i: a for a, block in blocks.items() for i in block}
+    order = [0]
+    tail = 0
+    while gamma[tail] != tail:
+        target = gamma[tail]
+        a = block_at[target]
+        previous = block_at[tail]
+        pos = order.index(previous) + int(tail == blocks[previous][-1])
+        order.insert(pos, a)
+        tail = beta[target]
+    used = set(order)
+    for a in blocks:
+        while a not in used:
+            order.append(a)
+            used.add(a)
+            a = block_at[gamma[a]]
+    perm = list(range(len(t)))
+    for src, dst in rotation(order).items():
+        perm[src] = dst
+    ell = product(beta, perm)
+    assert count(ell) == 1
+    for matching in (beta, gamma):
+        assert count(matching) + count(product(ell, matching)) == len(t) + 1
+    return tuple(perm)
+
+
+def verify_inverse(beta, reps, sigma, clock, rng):
+    m = len(beta)
+    reps = set(reps)
+    t = tuple(rotation(clock)[i] for i in range(m))
+    ports = [(i, m + i) for i in range(m)]
+    edges = [(m + i, t[i]) for i in range(m)]
+    c = switch(2 * m, ports)
+    match = switch(2 * m, edges)
+    kc = switch(2 * m, [pair for pair in ports if rng.randrange(2)])
+    kt = switch(2 * m, [pair for pair in edges if rng.randrange(2)])
+    g = product(kc, tuple(beta) + tuple(m + i for i in product(beta, sigma)))
+    f = product(g, kt)
+    assert product(f, kt) == g
+    assert product(product(c, f), kt) == product(c, g)
+    # Give the two records independently named darts. Packet numbers in a hub
+    # are positions in the marked hub order; private cycles use just their own
+    # marked starting darts. The inverse never receives a private-to-hub map.
+    start = min(reps)
+    order = [start]
+    while sigma[order[-1]] != start:
+        order.append(sigma[order[-1]])
+    position = {a: j for j, a in enumerate(order)}
+    ids = tuple(range(2 * m))
+    names = [ids, tuple(rng.sample(ids, 2 * m))]
+
+    def record(p, labels):
+        hub = next(set(z) for z in cycles(p) if m + start in z)
+        key, dart, mate, packet_size = {}, {}, {}, {}
+        for a in reps:
+            node = position[a]
+            phase = 0
+            i = a
+            while True:
+                for site in (i, i + m):
+                    private = site not in hub
+                    block = ("private", labels[a]) if private else ("hub", node)
+                    tag = (block, phase, site // m)
+                    key[labels[site]] = tag
+                    dart[tag] = labels[site]
+                    mate[labels[site]] = labels[match[site]]
+                    packet_size[block] = len(next(z for z in cycles(beta) if a in z))
+                i = beta[i]
+                phase += 1
+                if i == a:
+                    break
+        return key, dart, mate, packet_size
+
+    records = [record(p, ids_) for p, ids_ in zip((g, product(c, g)), names)]
+    out = decode(records, len(reps))
+    assert out == {i: names[1][i] for i in ids}
+
+
+def decode(records, number_of_packets):
+    (key0, dart0, mate0, sizes), (key1, dart1, mate1, _) = records
+    aligned, pending, private_links = {}, [], {}
+
+    def align(x, y):
+        if x in aligned:
+            assert aligned[x] == y
+        else:
+            aligned[x] = y
+            pending.append((x, y))
+
+    def register_blocks(first, second):
+        for phase in range(sizes[first]):
+            for shore in (0, 1):
+                x = dart0.get((first, phase, shore))
+                y = dart1.get((second, phase, shore))
+                if x is not None and y is not None:
+                    align(x, y)
+
+    for j in range(number_of_packets):
+        block = ("hub", j)
+        register_blocks(block, block)
+
+    previous = -1
+    while len(pending) + len(private_links) > previous:
+        previous = len(pending) + len(private_links)
+        for x, y in pending:
+            align(mate0[x], mate1[y])
+            (xblock, j, side) = key0[x]
+            (yblock, k, shore) = key1[y]
+            assert (j, side) == (k, shore)
+            if xblock[0] == yblock[0] == "private":
+                private_links[xblock] = yblock
+                private_links[("second", yblock)] = xblock
+            register_blocks(xblock, yblock)
+            if xblock[0] != yblock[0]:
+                if xblock[0] == "private" and xblock in private_links:
+                    register_blocks(yblock, private_links[xblock])
+                if yblock[0] == "private" and ("second", yblock) in private_links:
+                    register_blocks(private_links[("second", yblock)], xblock)
+    return aligned
+
+
+def main():
+    rng = Random(840901)
+    for r in (2, 3, 7, 16):
+        m = 2 * r + 1
+        t = tuple(range(1, m)) + (0,)
+        for _ in range(8):
+            beta = switch(m, zip(range(1, r + 1), rng.sample(range(r + 1, m), r)))
+            sigma = order_blocks(beta, t)
+            verify_inverse(beta, range(r + 1), sigma, list(range(m)), rng)
+
+    # Two singleton representatives, nontrivial packets of both parities,
+    # and two separate intervening runs before the singleton representatives.
+    lengths = [1, 3, 4, 1, 5, 2, 6]
+    packets = []
+    for length in lengths:
+        start = sum(map(len, packets))
+        packets.append(list(range(start, start + length)))
+    reps = [z[0] for z in packets]
+    others = [i for z in packets for i in z[1:]]
+    beta_dict = {i: j for z in packets for i, j in rotation(z).items()}
+    beta = tuple(beta_dict[i] for i in range(len(beta_dict)))
+    for _ in range(64):
+        rng.shuffle(others)
+        sigma_dict = rotation(rng.sample(reps, len(reps)))
+        sigma = tuple(sigma_dict.get(i, i) for i in range(len(beta)))
+        clock = reps[:3] + others[:5] + reps[3:] + others[5:]
+        verify_inverse(beta, reps, sigma, clock, rng)
+    print(
+        "Verified oriented block orders and private-cycle correspondence propagation."
+    )
+
+
+if __name__ == "__main__":
+    main()
