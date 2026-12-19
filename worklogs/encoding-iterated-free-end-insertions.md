@@ -10,7 +10,9 @@ $$
 simultaneous isomorphism classes, for an absolute $C$. One can
 interchange the two lists or the two colours independently at each
 step. All the choices of the mobile end are included. This counts
-outputs. The number of histories can be much larger.
+outputs. The number of histories can be much larger. The same bound also
+allows [insertions crossing arbitrarily many old pairs](iterated-insertions-across-many-old-blue-pairs.md)
+with the second-list adjacencies specified there.
 
 ## Four short distances
 
