@@ -171,13 +171,25 @@ def step(a):
         return 1, "high"
     u, kind = choose_u(r, c, low)
     i = min(u)
-    banned = {j for j in c if len(low) <= 20 and len(c[j]) != 3}
+    banned = {j for j in c if len(low) <= 200 and len(c[j]) != 3}
     near = set(u)
     for _ in range(8):
         near.update(*(c[j] for j in banned))
         banned.update(*(r[h] for h in near))
     opts = [j for j in c if (inv[j] >> i) & 1]
     distant = [j for j in opts if j not in banned and (len(u) >= 5 or len(c[j]) >= 3)]
+    if kind in {"grow", "neutral", "C"}:
+        low_rows = set().union(*(c[t] for t in low))
+        ordinary = [j for j in distant if len(c[j]) == 4 or c[j].isdisjoint(low_rows)]
+        if not ordinary:
+            # Every participating contact is at distance two from a
+            # participating high column or noncontact. Low edges are a matching.
+            near_inverse = banned & set(opts)
+            for _ in range(2):
+                adjacent = set().union(*(c[j] for j in near_inverse))
+                near_inverse.update(*(r[h] for h in adjacent))
+            assert set(opts) <= near_inverse
+        distant = ordinary
     if not distant:
         pivot(a, i, min(opts))
         return 0, "bounded"
@@ -200,6 +212,8 @@ def check(a, stats):
     seeds = 0
     credit = None
     prev = None
+    protected = None
+    interval_start = 0
     while a:
         size = len(a)
         before = sum(len(x) == 2 for x in view(a)[1].values())
@@ -210,6 +224,9 @@ def check(a, stats):
         gain = m - 5 * paid
         stats[kind] += 1
         if gain > 0:
+            if protected is not None:
+                assert after >= protected - 4 * gain
+            protected = None
             assert after >= before - 8 * gain
             if credit is not None:
                 credit += gain
@@ -218,14 +235,17 @@ def check(a, stats):
             assert kind == "four" and gain == -1 and after >= 3
             assert credit is None or credit >= 2
             assert prev is None
+            if credit is not None:
+                assert seeds - 1 - interval_start <= 12 * (credit - 1)
+            interval_start = seeds - 1
             credit = 0
+            protected = 3
         else:
             assert kind in {"grow", "neutral", "A", "B", "C"}
-            assert (
-                after
-                >= before + {"grow": 1, "neutral": 0, "A": -3, "B": -1, "C": -1}[kind]
-            )
-            assert before > 20 or after >= before
+            delta = {"grow": 2, "neutral": 1, "A": -3, "B": -1, "C": 0}[kind]
+            protected = before + max(0, delta) if before <= 200 else None
+            assert after >= before + delta
+            assert before > 200 or after >= before
             assert prev != "A"
             if prev in {"B", "C"}:
                 assert kind == "A"
@@ -233,7 +253,9 @@ def check(a, stats):
             prev = kind
             stats["fives"] += 1
     assert credit is None or credit >= 2
-    assert 256 * seeds <= 51 * n
+    if credit is not None:
+        assert seeds - interval_start <= 12 * (credit - 1)
+    assert 61 * seeds <= 12 * n
     stats["matrices"] += 1
 
 
@@ -278,6 +300,15 @@ def check_matching_cases():
             if inverse(a):
                 r, c = view(a)
                 assert choose_u(r, c, set(range(m)))[1] == expected
+                if expected != "B":
+                    # Cross the cutoff with the same local matrix on each component.
+                    copies = 200 // m + 1
+                    repeated = {
+                        size * s + i: mask << (size * s)
+                        for s in range(copies)
+                        for i, mask in a.items()
+                    }
+                    assert step(repeated) == (0, "bounded")
                 break
         else:
             raise AssertionError(expected)
@@ -297,11 +328,21 @@ def main():
             a = {i: sum(1 << ((i + d) % n) for d in offsets) for i in range(n)}
             if inverse(a):
                 check(a, stats)
-    for p in range(1, 200):
-        for f in range(1 + p // 2):
-            s = 28 * p - 5 * f
-            assert s <= 51 * (p - f) and 256 * s <= 51 * (5 * s + p - f)
-    assert Fraction(51, 256) * Fraction(6, 7) == Fraction(153, 896)
+    for f in (0, 1):
+        for p in range(2 * f, 201):
+            for runs in range(p + 1):
+                if f and p < 17:
+                    assert 12 * p <= 200
+                    allowance = 8 * p - 4 * runs
+                else:
+                    allowance = 8 * p + 4 * runs
+                max_good = (2 * (allowance - 3 * f) + runs) // 3
+                s = f + max_good + 2 * runs + p
+                assert s <= 12 * (p - f)
+                assert 61 * s <= 12 * (5 * s + p - f)
+    theta = Fraction(12, 61)
+    assert theta * (1 - Fraction(347, 2405)) == Fraction(24696, 146705)
+    assert 1 - theta + theta * Fraction(833, 2405) == Fraction(127841, 146705)
     assert stats["four"] and stats["fives"]
     print("Exact binary reductions and accounting passed.", dict(stats))
 
