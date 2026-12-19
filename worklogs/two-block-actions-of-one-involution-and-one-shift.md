@@ -20,11 +20,10 @@ stabilizer in $M$.
 
 ## The equivalent count
 
-On $q\ge10$ names take one of the
-[prescribed symmetric pairs](universal-extensions-of-one-symmetric-action-in-the-cubic-mother.md)
-$Y,Z$. Thus $Y$ is an even involution, $Z$ is odd,
+On $q\ge10$ names take $Y,Z$ with $Y$ an even involution and
+$Z$ odd. Require
 $\langle Y,Z\rangle=S_q$ and $c(Y)+c(Z)+c(Y^{-1}Z)=q+2$.
-Use the cycle restrictions on $Z$ from that comparison.
+Allow every cycle type of $Z$ subject to these conditions.
 Prescribe the action $\lambda$ on two blocks $0,1$ by
 $$
   s(0,i)=(1,i),\qquad s(1,i)=(0,Z^{-1}i),\qquad
@@ -54,7 +53,12 @@ $$
  \qquad |G|=4(q!/2)^2 .
 $$
 Here $\bar s$ swaps the blocks with signs even and odd, so has
-order four. For $m$ different solutions the joint image of $M$
+order four. Equivalently prescribe $\lambda:M\twoheadrightarrow G$
+and count passing homomorphisms $\pi:M\to G$ satisfying the single
+equation $\pi\phi=\lambda$. Indeed $\pi(a)^2$ preserves both
+blocks in the wreath product. Since it conjugates $\pi(v)$ to
+$\lambda(v)$, the support condition follows. Surjectivity is
+automatic as well. For $m$ different solutions the joint image of $M$
 is the full fibre product of $m$ copies of $G$ over $C_4$.
 In particular it contains $2m$ independent alternating factors
 in the kernel of the common signed action.
@@ -112,10 +116,19 @@ images because their periods on names are unchanged.
 This gives exactly $M$ with the three words above and preserves
 the entire quotient group.
 
-The two-way comparison for the
-[universal symmetric extension](universal-extensions-of-one-symmetric-action-in-the-cubic-mother.md)
-now gives the two inequalities involving $S$ in (2), since
-(3) and (4) are its exact tests.
+The [universal symmetric extension](universal-extensions-of-one-symmetric-action-in-the-cubic-mother.md)
+uses a subset of our coefficient pairs, with additional cycle
+conditions on $Z$. Its exact tests are (3) and (4), giving the
+upper bound on $S_N$ in (2). For the other inequality the
+[successive cycle merges](seven-block-lifts-of-the-twisted-square.md)
+give a common full cycle above $Y,Z$ in transposition length
+from just transitivity and the cycle equality. Fix this numbering.
+The [three-block comparison](a-twisted-square-in-the-three-block-mother-action.md)
+on (3) and (4) now applies at $6q$. Each of the $48$ colour and
+shore readings recovers the three permutations up to simultaneous
+renaming by the [inverse](reading-the-twisted-square-error-around-its-cycles.md#forgetting-the-names).
+A renaming preserving $Y,Z$ centralizes $S_q$, hence is trivial.
+This proves $P_q\le48 S_{6q}$ for the entire inventory.
 
 ## The joint quotient
 

@@ -8,11 +8,10 @@ $2^m$ inequivalent passing $\pi$ with $\pi\phi=\lambda$.
 In particular the [independent-factor maximum](independent-alternating-factors-in-the-four-return-mother.md)
 satisfies
 $$
-                           J(2,8m+2)\ \ge\ 2^m .
+            J(2,8m+2)\ \ge\ P_{8m+2}\ \ge\ 2^m .
 $$
-Here $Z$ has a cycle of length $3m+2$. We use the general $J$
-since $P_q$ in the earlier note has additional restrictions on $Z$.
-The estimate is exponential in the number of names.
+Here $Z$ has a cycle of length $3m+2$. The estimate is exponential
+in the number of names.
 
 ## One coefficient action
 
@@ -81,9 +80,8 @@ $g_{w_i}g_{b_i}=g_{h_i}$ kills the pair at $w_i$ and
 $g_{u_i}g_{y_i}=g_{w_i}$ kills the pair at $u_i$.
 Every letter vanishes.
 
-Only the prescribed cycle restrictions for the earlier upper
-transfer used the short lengths of $Z$. The two-block word
-calculation and the joint image proof use transitivity, the
+The two-block word calculation and the joint image proof use
+transitivity, the
 cycle equality, the two signs and symmetric generation, all
 verified above. Hence the $2^m$ actions are inequivalent and
 their joint image has order

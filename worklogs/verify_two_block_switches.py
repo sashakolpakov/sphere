@@ -70,7 +70,5 @@ if __name__ == "__main__":
             fixed.add(coeff)
             images.add(v)
         assert len(fixed) == 1 and len(images) == 2**m
-        print(
-            f"{m} bits on {16 * m + 4} names give {len(images)} distinct involutions"
-        )
+        print(f"{16 * m + 4} names, {len(images)} distinct involutions")
     check(tuple(i % 2 for i in range(101)))
