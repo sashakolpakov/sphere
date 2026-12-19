@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Repeated insertions can change either generator of the dihedral subgroup, use fresh sites and have disjoint supports. They still give at most exponentially many actions from one seed when the available transitive hosts have exponential count. [Proof](worklogs/layers-of-insertions-on-both-axes-of-the-mother.md) · [Checks](worklogs/verify_mixed_axis_layers.py)
+
 **19 December 2026.** A swap splitting the $A,AYX$ cycles and merging the $AX,AY$ cycles preserves all four comparison tests. One integer projection gives the new abelianization. When the affected edges are bridges, a signed path gives the full stabilizer quotient. All cyclic orders occur, including infinite order. [Proof and simultaneous version](worklogs/diagonal-swaps-and-bridge-paths-in-the-four-return-mother.md) · [Checks](worklogs/verify_diagonal_bridge_paths.py)
 
 **19 December 2026.** Two independent permutation-map records recover every extension by the four-site construction, including disconnected histories. Arrow replacement lists restore both permutations at birth and align the new dihedral orbits at the old sources. From one fixed rooted seed there are at most $2^{6M+6R}$ outputs after adding $4R$ sites to reach degree $M$. [Decoder](worklogs/two-plane-maps-recover-iterated-dihedral-records.md) · [Checks](worklogs/verify_two_plane_record_recovery.py)
