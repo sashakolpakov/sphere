@@ -72,7 +72,10 @@ choice for (3). There is no further test on the orders. In particular
 we can start with any second Hamilton cycle and any bijection of
 the first cycle's edges to the second cycle's edges, choosing which
 end of each image is $p_i$. The [simultaneous parity test](choosing-the-two-names-at-each-hamilton-vertex.md)
-checks existence of a choice for (3) in quadratic time.
+checks existence of a choice for (3) in quadratic time. The
+[switch bound](two-spanning-trees-after-switching-the-four-return-action.md#rows-with-a-common-endpoint)
+gives at most $C^m m^{2k}$ passing classes if only $k$ rows
+have disjoint input and output edges.
 
 ### From first returns to the three tests
 
