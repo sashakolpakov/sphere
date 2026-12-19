@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Given the internal pairings on both sides of a cut of the fixed coefficient graph with $b$ crossing links, there are at most $(3t)^{2b}$ ways to complete $T$. On a balanced separator hierarchy the logarithmic count is $O(t+\sum_U e_U\log(2|U|))$ for families with a uniform bound on the sum. Here $e_U$ is the binary nullity on the letters crossing the children, tested on the words internal to $U$. [Proof](worklogs/recovering-a-crossing-pairing-from-the-two-children.md) · [Checks](worklogs/verify_return_cut_forest.py)
+
 **19 December 2026.** In the fixed-input comparison one can require all $\rho$-cycles to be triples. Retaining the original names, $B_t\le C^t\max_{0\le a<2t} B^{(3)}_{t+3a}$. The coefficient pair of the enlarged action is known from linear bitmaps before the unknown pairing is read. The resulting mother is $S_3*_{C_2} S_3$. [Construction](worklogs/cubic-splitting-on-a-fixed-free-hexagon-rotation.md) · [Checks](worklogs/verify_cubic_rotation_split.py)
 
 **19 December 2026.** One can impose strict Hall on the occurrence graph in both directions of the fixed-rotation comparison. Every nonempty proper set of $k$ triples must use at least $k+1$ letters. On a tight square the transpose rank forces $\langle VT,T\rho\rangle$ transitive. The cycles of $V\rho$ then give a retraction onto the group of that square, and erasing its letters preserves the coefficient equality. [Proof and linear record](worklogs/indecomposable-return-words-in-the-two-mothers.md) · [Checks](worklogs/verify_balanced_return_blocks.py)
