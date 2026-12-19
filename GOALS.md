@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Two independent permutation-map records recover every extension by the four-site construction, including disconnected histories. Arrow replacement lists restore both permutations at birth and align the new dihedral orbits at the old sources. From one fixed rooted seed there are at most $2^{6M+6R}$ outputs after adding $4R$ sites to reach degree $M$. [Decoder](worklogs/two-plane-maps-recover-iterated-dihedral-records.md) · [Checks](worklogs/verify_two_plane_record_recovery.py)
+
 **19 December 2026.** The sum of log cycle lengths pays for successive intersecting records, for arbitrary transitive matching hosts once their descriptions are given. Every split pays for its shorter offset. A gain from using the same sites repeatedly must therefore include operations with sufficiently large cumulative decreases in that sum, or a gain in the additional operations themselves. [Bound](worklogs/a-cycle-length-bound-for-intersecting-records.md) · [Exact checks](worklogs/verify_recording_cost.py)
 
 **19 December 2026.** A set connected using any of $A,AX,AY,AYX$ can be recorded by two successive families of orbit insertions using $8$ new sites per selected site. A single selected site recovers both families and the old action. Overlapping histories are readable without a factorial charge for chronological order. [Proof and counting inequality](worklogs/recovering-four-cycle-selections-from-the-last-site.md) · [Independent inverse](worklogs/verify_four_cycle_recording.py)
