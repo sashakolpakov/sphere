@@ -145,6 +145,28 @@ def decode(records, number_of_packets):
     return aligned
 
 
+def check_three_banks(k, rng):
+    def mul(*perms):
+        answer = tuple(range(len(perms[0])))
+        for perm in reversed(perms):
+            answer = product(perm, answer)
+        return answer
+
+    lam = tuple(range(1, k)) + (0,)
+    alpha, rho, psi, v = (tuple(rng.sample(range(k), k)) for _ in range(4))
+    f = mul(v, inverse(rho))
+    p = tuple(range(k)) + tuple(2 * k + x for x in lam) + tuple(range(k, 2 * k))
+    q = tuple(range(2 * k, 3 * k)) + inverse(psi) + tuple(k + x for x in psi)
+    t = tuple(k + x for x in rho) + alpha + tuple(2 * k + x for x in v)
+    w, h = mul(rho, v, inverse(psi)), mul(psi, alpha)
+    e = mul(inverse(alpha), inverse(rho), inverse(lam), inverse(v))
+    assert count(mul(p, q)) == count(psi) + count(mul(lam, psi))
+    assert count(mul(q, inverse(t), p, t)) == count(mul(inverse(f), lam)) + count(f)
+    assert count(mul(t, inverse(q))) == count(w) + count(h)
+    assert count(mul(inverse(t), inverse(p))) == count(e)
+    assert mul(w, h, e) == mul(rho, f, inverse(lam), inverse(rho), inverse(f))
+
+
 def main():
     rng = Random(840901)
     for r in (2, 3, 7, 16):
@@ -172,6 +194,9 @@ def main():
         sigma = tuple(sigma_dict.get(i, i) for i in range(len(beta)))
         clock = reps[:3] + others[:5] + reps[3:] + others[5:]
         verify_inverse(beta, reps, sigma, clock, rng)
+    for k in (2, 3, 9, 14):
+        for _ in range(8):
+            check_three_banks(k, rng)
     print(
         "Verified oriented block orders and private-cycle correspondence propagation."
     )
