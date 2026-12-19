@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** In the commuting equation with $J^2=(TU^{-1})^2=1$, a binary pass forces $\Sigma$ to preserve each component of $T,U$. On components of size greater than six it must be the identity. The nonidentity cases have size two or six, and the six-site case occurs under full normal generation. [Proof](worklogs/two-slot-blocks-with-an-involutive-coefficient-ratio.md) · [Checks](worklogs/verify_two_slot_ratio.py)
+
 **19 December 2026.** In every block system of a pass for $C_2*\mathbb Z*C_2$, both involutions have exactly $p\bmod2$ fixed blocks. For each block cycle take the gcd of the fibre cycle lengths. Within a return family the gcds are pairwise coprime. The largest abelian quotient of the block stabilizer killing the point stabilizer is cyclic and computable from these numbers. For odd $p$ its order is at most two. [Proof](worklogs/abelian-quotients-between-two-stabilizers-in-the-involution-mother.md) · [Checks](worklogs/verify_involution_stabilizers.py)
 
 **19 December 2026.** For the two-block action with arbitrary slot permutations $T$, the number of binary passes is at most $\exp(O(m))(2m)^{O(q)}$, where $q$ counts return cycles missing the distinguished slots. Without a bound on $q$, the remaining freedom over a transitive plane tuple is the commuting equation $T=\Sigma U J$, $[\Sigma,J]=1$ and a group difference test on just $m$ letters. [Proof](worklogs/permuting-all-slots-in-the-two-block-involution-action.md) · [Checks](worklogs/verify_permuting_all_slots.py)
