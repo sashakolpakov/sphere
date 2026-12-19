@@ -28,6 +28,8 @@ $$
                    f_{tz}=f_z,\qquad f_z f_{Pz}= f_{az} f_{Paz}.       \tag{1}
 $$
 
+There is a free quotient even before choosing a specific $P$. Set $e=P a P^{-1}$. Then $t,a,e$ are commuting involutions: $a,e$ are the images of $t,a$ under $P$, and $t,e$ have images $a,v$, which also commute. Assign an independent free generator to each $\langle t,a,e\rangle$ orbit, using it for every $f_z$ in that orbit. Equations (1) hold term by term on each side. Hence every such registration surjects onto a free group of rank at least $|Z|/8$. The same argument permits several numerical clocks and arbitrary phase permutations between them provided that the aggregate matches still have $PtP^{-1}=a$, $P^2aP^{-2}=v$, and $[t,a]=[a,v]=1$. It identifies which endpoint or word pattern a repair must change.
+
 ## Permuting the small orbits
 
 Set $H(i)=i+m/2$ and $e(i,s,\ell)=(H(i),s,1-\ell)$. Both triples $(t,a,e)$ and $(a,e,v)$ consist of commuting involutions and act freely as groups of order eight on $Z$. For the first triple the product $ae$ supplies the nonzero half-turn and $t$ an independent sign flip. For the second, $v$ supplies an independent sign flip. Each triple therefore has $m/2$ regular orbits. Choose any bijection between the two orbit sets and transport their three ordered generators by $P$:
