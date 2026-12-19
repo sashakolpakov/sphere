@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**18 December 2026.** The modular subgroup $P=\langle b,t\rangle$ alone can be required to have image $A_{12N}$ in the flag mother, with $p=b^{-1}t$ of maximum cycle length 47. On every width-24 one-vertex input a fixed substitution adds 30 regular copies, preserves the filled stabilizer and has at most 94 inverse classes. A word on two isolated 47-cycles and their $b$ conjugates yields a single three-cycle. [Proof](worklogs/full-alternating-image-already-in-the-modular-subgroup.md) · [Arrays and checks](worklogs/verify_alternating_flag_marker.py)
+
 **18 December 2026.** In the two-block permutation test, let $q$ count nonsingleton $X$ cycles (at least one by convention), $b$ the opposite cycles of size at least three and $l$ the first-return paths to the moving sites of length at least three. The binary test bounds the count by $K^n q!(\min(b,l)+q-1)!$. At $q=1$ and $\min(b,l)=0$ the full group test reduces to acyclicity. [Inverse](worklogs/recovering-a-permutation-from-first-returns-to-the-moving-sites.md) · [Checks](worklogs/verify_moving_site_return_decoder.py)
 
 **18 December 2026.** For a passing one-vertex coset action of $\Gamma=A_4*_{C_3}S_3$, the first possible order of $p=b^{-1}t$ on nontrivial blocks is five. Whenever that order occurs the finest such quotient is uniquely determined, on twelve blocks, with two possible maps to its named model. Its stabilizer gives the two words $s,sz^2sz^{-1}$. On the original action the $p$ lengths have gcd one. [Block argument](worklogs/the-first-nontrivial-block-period-in-the-flag-mother.md) · [Finite checks](worklogs/verify_small_period_flag_blocks.py)
