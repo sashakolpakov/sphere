@@ -309,7 +309,65 @@ def check_folds():
     return n, len(bad), leaves, after_good, after_all
 
 
+def reduced(word):
+    out = []
+    for x in word:
+        if out and out[-1] == -x:
+            out.pop()
+        else:
+            out.append(x)
+    return tuple(out)
+
+
+def check_sparse():
+    # A cycle of length eight contributes two private arrows, with all
+    # other arrows known. The input path reads a full cycle and then an
+    # extra pair of mutually inverse calls through a second permutation.
+    _, z, k, _ = joined_system(8)
+    cycle = tuple(range(1, 8)) + (0,)
+    extra = inverse(k)
+    word = [1] * 8 + [2, -2, k]
+    assert evaluate(word, {1: cycle, 2: extra}) == k
+    known = {i: cycle[i] for i in range(8) if i not in {0, 2}}
+    paths = []
+    for s in range(8):
+        private = []
+        x = s
+        for _ in range(8):
+            if x not in known:
+                private.append(x + 1)
+            x = cycle[x]
+        paths.append(reduced(private + [x + 9, -x - 9]))
+    rels = [
+        reduced(paths[s] + paths[k[s]] + tuple(backwards(paths[z[s]])))
+        for s in range(8)
+    ]
+    # The two path words do not commute, have rank two and both occur
+    # as relators. All eight relation words are nonempty.
+    assert set(paths) == {(1, 3), (3, 1)}
+    assert all(rels) and set(paths) <= set(rels)
+    # The reduced path at zero already includes both private letters.
+    # Supply only this starting name and its full ten query answers.
+    answers = tuple(range(1, 8)) + (0, extra[0], 0)
+    x = 0
+    for y in answers[:8]:
+        known[x] = y
+        x = y
+    known_extra = {x: answers[8]}
+    assert answers[9] == x
+    for s in range(8):
+        x = s
+        for _ in range(8):
+            x = known[x]
+        if s == 0:
+            y = known_extra[x]
+            x = next(i for i in known_extra if known_extra[i] == y)
+        # At other starts the masks skip the whole inverse pair.
+        assert k[x] == k[s]
+
+
 if __name__ == "__main__":
+    check_sparse()
     check_witnesses()
     check_decoder()
     n, bad, leaves, partial, full = check_folds()

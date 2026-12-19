@@ -7,13 +7,13 @@ $$
 $$
 All permutation products act rightmost first. Fix $b$ blocks of $d$ sheets and two permutations $Y,Z$ taking blocks to blocks, transitive together. Fix the permutation $\kappa$ induced by $K$ on blocks. On the arrow from block $i$ to $\kappa i$ let the transport of $K$ be a prescribed word $W_i$ in **arbitrary unknown permutations** $\pi_j\in S_d$ and their inverses, with arbitrary fixed coefficients in $S_d$. Each transport may use up to $\ell$ variable letters. The coefficients, words, number of unknowns, number of blocks and block actions may all vary with $d$.
 
-**Theorem.** Put $L=3\ell$. Suppose $d\ge8(L+1)9^L$. Let a nonempty stock of assignments satisfy the permutation equation in (1), and assume that at least one assignment has no nonzero rational character of the group in (1). Require the following local richness. For each block $i$ separately, on the variables appearing in $W_i,W_{\kappa i},W_{\zeta i}$, where $\zeta$ is the block action of $Z$, every prescription of at most $L9^L$ variable arrows in total must extend to a stock member. Prescriptions must be partial bijections for each variable.
+**Theorem.** Put $L=3\ell$. Suppose $d\ge8(L+1)9^L$. Let a nonempty stock of assignments satisfy the permutation equation in (1), and assume that at least one assignment has no nonzero rational character of the group in (1). Require the following local richness. For each block $i$ separately, on the variables appearing in $W_i,W_{\kappa i},W_{\zeta i}$, where $\zeta$ is the block action of $Z$, every prescription of at most $L$ variable arrows in total must extend to a stock member. Prescriptions must be partial bijections for each variable.
 
 Then the number of different $K$ obtained even on evaluating these words on **all assignments** is at most
 $$
                            d^{2(L+1)b9^L}.                          \tag{2}
 $$
-In particular this inventory is $\exp(o(bd))$ when $3\ell\le(1-\epsilon)\log_9 d$ for any fixed $\epsilon>0$ as $d\to\infty$. This holds uniformly in $b$. The local condition holds for independent arbitrary choices in $S_d$ or $A_d$, since two unused sheet images suffice for a parity adjustment. It also permits correlations between variables that do not occur in the same equation.
+In particular this inventory is $\exp(o(bd))$ when $3\ell\le(1-\epsilon)\log_9 d$ for any fixed $\epsilon>0$ as $d\to\infty$. This holds uniformly in $b$. In fact one only needs to extend the entries queried on one traversal of a numerical equation from one sheet, over arbitrary assignments of its variables. The local condition holds for independent arbitrary choices in $S_d$ or $A_d$, since two unused sheet images suffice for a parity adjustment. It also permits correlations between variables that do not occur in the same equation.
 
 This rules out a direct factorial gain by substituting arbitrary short signed products of free permutation parameters in the block transports of $K$. In particular even a stock of changed parameters which fails the group test almost everywhere has small image if the entire stock solves the numerical equation, has the stated local richness, and has one pass. No restriction on the coefficient group, orbit sizes of the individual parameters, or number of uses of a given variable across blocks is needed. The proof uses no Euler count. The estimate is for a fixed template, so varying the template must be counted separately. Thin stocks with correlated prescriptions on variables in one equation are outside the hypothesis.
 
@@ -21,13 +21,15 @@ This rules out a direct factorial gain by substituting arbitrary short signed pr
 
 Write paths in traversal order. Suppose a word of at most $L$ variable letters with arbitrary constants is always the identity on the stock, with the richness condition on its own variables. There is a prescribed pairing of all variable occurrences, independent of the assignment, obtainable by deleting successively adjacent inverse letters after changing some intervening constants to the identity. The total cost of the changed constants, measured by the sum of their support sizes at the moments they are changed, is at most $9^L-1$. Consecutive constants may always be multiplied for free. In particular for **any** assignment, at all but at most $9^L-1$ starting sheets, these paired letters traverse the same variable arrow in opposite directions after the intervening subpaths cancel.
 
-For the proof let $E$ be the cost paid so far and $m$ the current number of variable letters. At most $E$ sheets can be moved by the current word on any stock member, since each coefficient edit affects only the preimage of its support. We maintain $E+1\le9^{L-m}$. Suppose $m>0$. Call a gap between consecutive variable letters critical if they are opposite occurrences of the same variable, with no other variable between. Sort the support sizes of the intervening constants at these gaps as $s_1\le\cdots\le s_h$.
+First observe that the word is the identity on **all assignments**. Any single nonclosed traversal would query at most $L$ variable arrows in total, including those read backwards. Extend that prescription to a stock member, yielding the same nonclosure there.
+
+For the proof let $E$ be the cost paid so far and $m$ the current number of variable letters. At most $E$ sheets can be moved by the current word on any assignment, since each coefficient edit affects only the preimage of its support. We maintain $E+1\le9^{L-m}$. Suppose $m>0$. Call a gap between consecutive variable letters critical if they are opposite occurrences of the same variable, with no other variable between. Sort the support sizes of the intervening constants at these gaps as $s_1\le\cdots\le s_h$.
 
 There must be some $j$ with $s_j\le8j(E+1)$. Otherwise construct $E+1$ simultaneous nonclosed paths, as follows.
 
 * For each path choose the incoming and outgoing sheet at every constant, including the initial and final ones. At a constant $c$ the pair has the form $(u,cu)$. Choose the pairs at critical gaps first in the sorted order above, using moved points, then the other pairs, allowing fixed points. Each pair must avoid all sheets used by every earlier pair across the paths.
 * At a critical gap of rank $j$, fewer than $j(E+1)$ pairs have been used. Their union and its preimage under $c$ forbid fewer than $4j(E+1)$ choices of $u$. At the other gaps fewer than $4(m+1)(E+1)$ choices are forbidden. Hence the selections exist by the supposed strict inequalities and the hypothesis on $d$.
-* Now prescribe the variable moves joining successive pairs along each path. A collision of two domains or two images for the same variable would require a shared sheet across two pairs, or a fixed point inside a critical pair. Both are excluded. Equal sheet names in a noncritical pair can serve as an image and then a domain of the same variable, which is allowed. There are at most $m(E+1)\le L9^L$ prescriptions. By richness, some stock member realizes them together. The resulting $E+1$ starting sheets are distinct and each endpoint differs from its start, a contradiction.
+* Now prescribe the variable moves joining successive pairs along each path. A collision of two domains or two images for the same variable would require a shared sheet across two pairs, or a fixed point inside a critical pair. Both are excluded. Equal sheet names in a noncritical pair can serve as an image and then a domain of the same variable, which is allowed. There are at most $m(E+1)\le L9^L$ prescriptions. Complete these partial bijections arbitrarily. The resulting $E+1$ starting sheets are distinct and each endpoint differs from its start, a contradiction.
 
 Take such a $j$ and select at least $\lceil j/2\rceil$ disjoint adjacent pairs among the first $j$ critical gaps, by alternating on each consecutive run. Erase the intervening constants of the selected pairs and cancel them. At least $j$ variable letters disappear, and
 $$
@@ -78,3 +80,38 @@ There is also a fixed comparison output. In the tree coordinates set all nonroot
 [Checks of the cancellations, sheet folds and reconstruction](verify_short_parameter_words.py)
 
 The checker first tests the nonclosure witnesses and cancellation procedure. It then uses the [two passing eight-letter solutions](independent-solutions-of-one-connected-twisted-square.md) and a word that selects one or the other according to the two preimages of $\{0,1\}$ under a free parameter. Each excursion in this word is a conjugate of the transposition $(0\,1)$, so its formal pair is supplied directly. For degree eight the checker verifies every supported pair and reconstructs the output from the leaf coordinates. At degree 256, eight bad starts suffice to leave rank seven after good folds and rank 32 after completing all folds. These examples test the folding and reconstruction with explicit reductions. They do not invoke the much larger sufficient degree in the theorem.
+
+## Sparse stocks and the rank of the remaining relation words
+
+Here the stock can be arbitrary, with **no extension hypothesis**. We require the numerical equation on each assignment being counted. We allow even the rational rank condition to fail, at a measured cost. Fix the parameter words as before, with $n=bd$. This argument also works without transitivity of $Y,Z$.
+
+At one assignment give each arrow of each variable permutation a distinct free generator. Use the same generator wherever the same arrow occurs, with negative sign for a backwards traversal. Constants read the empty word. Let $w_s$ be the resulting word on the actual $K$ path from $s$. One may first supply a list of known arrows, recording them explicitly or by any other code, and let all these arrows also read the empty word. Define
+$$
+  H=\langle w_s:s\in[n]\rangle,\qquad
+  J=\langle w_s w_{Ks}w_{Zs}^{-1}:s\in[n]\rangle\ \le H
+$$
+as subgroups of the free group. Write $\delta$ for the rational corank of the matrix with rows $e_s+e_{Ks}-e_{Zs}$, and $g$ for the free rank of $J$.
+
+**Bound.** Suppose there are at most $2^C$ possibilities for the supplied data and $g+\delta\le M$ throughout the assignments being counted. Then
+$$
+               \#\{K\}\ \le\ 2^{C+(2\ell+1)n}\,d^{\ell M}.            \tag{5}
+$$
+For example $g$ is at most the number of lifted equations whose words do not freely cancel. One can also use a small subgroup rank when many lifted words remain. In the [sparse check](verify_short_parameter_words.py) all eight equations have nonempty reduced words, but the two $K$ words are $ab$ and $ba$, both also appearing among the relators. Thus $g=h=2$ in that example, and one queried path already supplies every letter. For fixed $\ell$ and $C=O(n)$ the bound is exponential whenever $M=O(n/\log(2d))$.
+
+To verify (5), let $h$ be the free rank of $H$. Send the basis vector $e_s$ of $\mathbb Q^n$ to $[w_s]$ in $H_{\rm ab}\otimes\mathbb Q$. This surjects, and the images of the numerical rows lie in the image of $J_{\rm ab}\otimes\mathbb Q$. Therefore
+$$
+                              h\le g+\delta .
+$$
+It matters here to abelianize $H$ itself. Its image in the abelianization of the ambient group might be smaller.
+
+In the Schreier graph of $H$ read the freely reduced $w_s$ from the basepoint. Their union $U$ is a connected finite graph of rank $h$. Indeed it contains the generating loops, and its loop group injects by reading edge labels since reduced paths read reduced words. This also proves the free rank interpretation by choosing a spanning tree. The same argument applies to $J$.
+
+Select a reduced $w_s$ whenever its path uses an edge outside the union already selected, starting with just the basepoint. Each selection increases the cycle rank. Otherwise the new edges would be a forest attached at single vertices of the old union, which a reduced based loop cannot enter and leave. Thus at most $h$ selected paths cover all the edges of $U$. In particular every generator appearing in **any** reduced $w_s$ appears on at least one of these paths.
+
+Mark the selected starting names by $n$ bits. In name order give the successive query answers on their original paths, at most $\ell M$ values in $[d]$. Executing those paths in order recovers every queried arrow, even when read backwards. Add these arrows to the known list. All $w_s$ now freely reduce to the identity, since erasure is a homomorphism and all letters of their old reduced words were erased. For each $K$ path mark the start and end of each outermost cancellation interval by two bit masks on its query positions. Skipping that whole interval has no effect on the actual sheet. The first and last traversals use the very same arrow in opposite directions. Every remaining query uses a known arrow, so the decoder can evaluate the output from its original start. This proves (5).
+
+### Consequence for tables
+
+A call in the [table model](latin-square-parameters-in-the-cubic-mother.md) travels from list $i$ of a record to list $j$. Give each record a central name by its port in list 1. For each list the map from port name to central name is a permutation. A call is one such arrow followed by the inverse of another. The free labels above then agree with the port-edge labels of that model. One may keep even the arrows from list 1 as labelled steps. Thus (5) applies with $2\ell$ in place of $\ell$, irrespective of the number of lists. It needs neither the uniqueness of records from pairs of ports nor any extension property.
+
+If two ports determine an allowed record, one can retain $d^{\ell M}$ in (5). Record only the final answer to each selected call, since its input and output determine both port edges. The two masks now have $2\ell$ positions each. In particular, once the table argument has supplied data leaving at most $ed$ nonreducing equations, the same conclusion applies with $\delta=0$ on rational rank alone. This last statement does not assume triviality of the whole group in (1).
