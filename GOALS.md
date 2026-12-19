@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** A swap splitting the $A,AYX$ cycles and merging the $AX,AY$ cycles preserves all four comparison tests. One integer projection gives the new abelianization. When the affected edges are bridges, a signed path gives the full stabilizer quotient. All cyclic orders occur, including infinite order. [Proof and simultaneous version](worklogs/diagonal-swaps-and-bridge-paths-in-the-four-return-mother.md) · [Checks](worklogs/verify_diagonal_bridge_paths.py)
+
 **19 December 2026.** Two independent permutation-map records recover every extension by the four-site construction, including disconnected histories. Arrow replacement lists restore both permutations at birth and align the new dihedral orbits at the old sources. From one fixed rooted seed there are at most $2^{6M+6R}$ outputs after adding $4R$ sites to reach degree $M$. [Decoder](worklogs/two-plane-maps-recover-iterated-dihedral-records.md) · [Checks](worklogs/verify_two_plane_record_recovery.py)
 
 **19 December 2026.** The sum of log cycle lengths pays for successive intersecting records, for arbitrary transitive matching hosts once their descriptions are given. Every split pays for its shorter offset. A gain from using the same sites repeatedly must therefore include operations with sufficiently large cumulative decreases in that sum, or a gain in the additional operations themselves. [Bound](worklogs/a-cycle-length-bound-for-intersecting-records.md) · [Exact checks](worklogs/verify_recording_cost.py)
