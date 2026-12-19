@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** One full cycle and three involutions with disjoint supports in the index-48 kernel carry the entire growth question. On $4g$ positions fix a full $P$ and count only matchings $X$ with $PX$ full. Two lists of $g$ pairs must be noncrossing in both orders and leave a trivial group of differences. The transfer from $N$ tetrahedra has $5N-1\le g\le6N$. [Proof](worklogs/two-full-orders-and-three-involutions-in-the-modular-mother.md) · [Signed checks](worklogs/verify_modular_two_orders.py)
+
 **19 December 2026.** Alternating quartic cores with one vertex colour and two edge types already carry the whole count. On $m$ vertices let $B_m$ count those for which the red, blue and combined circuit families normally generate the graph group. Then $S_N\le B_{6N}$ and $B_m\le48S_{4m}$. [Proof](worklogs/alternating-quartic-cores-in-the-modular-mother.md) · [Checks](worklogs/verify_alternating_quartic_cores.py)
 
 **19 December 2026.** A four-generator quotient over the 48 blocks gives a test using any conjugator $L$ for which $Y,LYL^{-1}$ are both prefixes of the same full cycle $P$. Take one letter per $LYL^{-1}$ cycle and positive products around $L$ and $LYP^{-1}$. This carries the one-vertex count with $3(N+1)$ to $5(N+1)$ names and no projection loss. [Reduction](worklogs/four-free-transports-in-the-modular-mother.md) · [Checks](worklogs/verify_four_modular_transports.py)
