@@ -17,7 +17,7 @@ from verify_pure_square_trees import (
 )
 
 
-def solve(rows):
+def construct(rows):
     m = len(rows[0])
     b, c = transports(rows)
     names = residues(rows)
@@ -83,7 +83,12 @@ def solve(rows):
         small.addRelation(row)
     small.simplify()
     assert small.countGenerators() == 0
-    return len(dd), sum(role == 24 for role, _ in ordinary), len(pairs)
+    return bb, yy, zz, sum(role == 24 for role, _ in ordinary), len(pairs)
+
+
+def solve(rows):
+    bb, _, _, moved, count = construct(rows)
+    return len(bb), moved, count
 
 
 if __name__ == "__main__":
