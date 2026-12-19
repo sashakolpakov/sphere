@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** In the flag mother a spanning tree on the $\langle b,t\rangle$ orbits gives an exponential count if its forced pairings meet at least one of the six $u$ pairs in every $A_4$ packet. The same holds with $O(N/\log(2+N))$ extra pairs and missed packets. A rank identity bounds the cost of all degree-two components left in the graph of $A_4$ packets, even when they contain arbitrarily many rows. [Proof](worklogs/incidence-rank-after-flag-disagreements.md) · [Checks](worklogs/verify_flag_disagreement_incidence.py)
+
 **19 December 2026.** For arbitrary index-$12N$ coset actions of the flag mother with free factor restrictions and zero binary defect, the logarithmic upper bound is now $(24696/146705)N\log(N+1)+O(N)$. This includes all unmarked spheres. The binary decoder requires at most $12n/61$ seeds on an invertible minor of order $n$. For a low-edge matching with two private isolated ends per contact, a five-row round can avoid all low rows at the distant degree-three column. [Proof and constants](worklogs/avoiding-low-rows-in-the-binary-return-decoder.md) · [Checks](worklogs/verify_two_entry_growth.py)
 
 **19 December 2026.** For the residual actions with $\langle R,C\rangle$ transitive, every subgroup $H\le C_{S_n}(R)$ satisfying $(Th^{-1}Ch)^2=1$ for every $h\in H$ has order at most $K^n$ if the identity alignment passes the binary test. This includes arbitrary systems of imprimitivity and needs rank only at one member. With $v$ orbits the bound becomes $(2K)^n v!$. [Four-crossing argument and subgroup bound](worklogs/subgroups-of-numerical-realignments-on-residual-flags.md) · [Checks](worklogs/verify_residual_realignments.py)
