@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** A four-generator quotient over the 48 blocks gives a test using any conjugator $L$ for which $Y,LYL^{-1}$ are both prefixes of the same full cycle $P$. Take one letter per $LYL^{-1}$ cycle and positive products around $L$ and $LYP^{-1}$. This carries the one-vertex count with $3(N+1)$ to $5(N+1)$ names and no projection loss. [Reduction](worklogs/four-free-transports-in-the-modular-mother.md) · [Checks](worklogs/verify_four_modular_transports.py)
+
 **19 December 2026.** In the modular mother take the index-48 kernel and use nine of its first returns as a free basis. After filling them the rank is $k=8d+1-\sum c(X_i)$. Every core of rank $k\ge2$ has a realization on at most $11(k-1)$ names preserving the full group. Unbounded log count per rank of distinct passing cores, taken over arbitrary degrees, is equivalent to the desired lower bound. [Proof](worklogs/the-rank-of-a-fibre-in-the-modular-mother.md) · [Bases](worklogs/verify_modular_free_bases.py) · [Signed words](worklogs/verify_modular_core.py)
 
 **19 December 2026.** Requiring every modular return to have length divisible by three still gives $S_N\le U^{(3)}_{2880N}$ without a marking factor. Over the $180$-block quotient, $29$ eliminations reduce the $60$ returns to the three quaternion words with multiplicities $6,2,4$ and $48$ identities. The latter identify the quotient intrinsically. [Proof](worklogs/the-1440-block-quotient-carries-the-unrestricted-count.md) · [Certificate](worklogs/verify_modular_1440.py)
