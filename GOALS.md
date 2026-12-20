@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** In the free mother with returns $p,q,K,p q^{-1},q^{-1}K,p q^{-1}K p^{-1}K^{-1}$, fix $H=p q^{-1}$ full and $p$ a prefix. Full binary rank forces $KpK^{-1}$ to be a prefix too. The exact remaining test has the two positive lists $K,q^{-1}K$ on $p$-cycle letters. Passing numbered inputs count at most $1152n S_{48n}$ and contain the unrestricted triple-partition reduction. [Proof and inverse](worklogs/two-positive-cycle-lists-on-one-conjugator-in-the-mother.md) · [Checks](worklogs/verify_two_positive_one_conjugator.py)
+
 **20 December 2026.** The mother $\langle T,K,J\mid T K^{-1} T^{-1} K=J^{-1}T J\rangle$ needs just the returns of its three generators. Index $n$ subgroup classes with trivial return quotient count at most $960 S_{40n}$, at arbitrary cycle type. For full $T$ the equations reduce to two roots of $Y^2=KYD$. A rank bound forces a tree on their common components. [Proof and inverse](worklogs/one-commutator-equal-to-a-conjugate-in-the-mother.md) · [Checks](worklogs/verify_one_commutator_conjugate.py)
 
 **20 December 2026.** Two paths in the free mother carry an arbitrary full cycle $f$ on $N+1$ names. Their only extra test compares the $u_i$ and $u_{S^{-1}i}u_i^{-1}u_{f^{-1}i}$ on a common noncrossing partition. Passing pairs count at most $96(2N+1) S_{12N}$. The two noncrossing matchings can also be chosen independently using extra slots. [Proof and inverse](worklogs/two-paths-and-a-triple-product-in-the-free-mother.md) · [Checks](worklogs/verify_two_path_triple_product.py)
