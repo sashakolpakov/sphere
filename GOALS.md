@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** Every numerical permutation $A$ is a marked state of a passing path in the free mother with at most $9n$ switches. For $b$ walks of $d$ jumps each at the same $A$, invariance of the attainable lists on the left and unit detection backwards give $\limsup \log S_N/N\ge\log b/(8dn)$. The initial path is paid for once, even for arbitrary $A$. [Construction and proof](worklogs/reusing-an-arbitrary-permutation-in-the-path-mother.md) · [Checks](worklogs/verify_reuse_arbitrary_permutation.py)
+
 **20 December 2026.** The five-block commutator action with $T$ of order five reduces to $F(U,M)$ with returns $UM,U^3M^2$. When every $UM$ cycle has length two the count is exponential via $K_{2,3}$. At length three every pass admits the 24-block action of $Q_8\rtimes C_3$. The triangle returns there include a prism comparison retaining the unrestricted problem. [Proof and counts](worklogs/order-five-imprimitive-commutator-and-prism-returns.md) · [Checks](worklogs/verify_imprimitive_prism_returns.py)
 
 **20 December 2026.** In the free mother with returns $p,q,K,p q^{-1},q^{-1}K,p q^{-1}K p^{-1}K^{-1}$, fix $H=p q^{-1}$ full and $p$ a prefix. Full binary rank forces $KpK^{-1}$ to be a prefix too. The exact remaining test has the two positive lists $K,q^{-1}K$ on $p$-cycle letters. Passing numbered inputs count at most $1152n S_{48n}$ and contain the unrestricted triple-partition reduction. [Proof and inverse](worklogs/two-positive-cycle-lists-on-one-conjugator-in-the-mother.md) · [Checks](worklogs/verify_two_positive_one_conjugator.py)
