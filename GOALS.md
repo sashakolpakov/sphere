@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** Arbitrary permutation paths with two prefix endpoints give a test in double cosets over every group. The additive rank deficit forces both pair equalities at every jump. A shortest transposition run between endpoints satisfying those equalities costs one jump when counting the retained data. At $k$ jumps the bound for passing numbered paths is $48M S_{2M}$ with $M=(4k+6)n$. [Path theorem](worklogs/double-cosets-along-permutation-paths-in-the-mother.md) · [Checks](worklogs/verify_double_coset_paths.py)
+
 **20 December 2026.** In the five-layer chain with $P_1=H^{-1}$ an exact rank deficit forces $B=P_2\preceq H^{-1}$ and $E=P_4H\preceq H$. For these two fixed prefixes only $P=P_3$ varies. With $C=PH$ the test is $V(CB)V(C)\cap V(P)V(PE)=V(P,CB)V(C,PE)$ over arbitrary groups, with four plane pairs. The number of passing numbered triples is at most $864n S_{36n}$. [Proof and inverse](worklogs/two-factorizations-in-the-five-layer-schreier-action.md) · [Checks](worklogs/verify_two_factorizations_five_layers.py)
 
 **20 December 2026.** An alternating wheel in the free mother leaves $C$ full, $D=P^{-2} C^{-1} P^3$ a prefix of $C$, and $w_iw_{Pi}w_{P^2 i}=w_{Di}w_{PDi}$. A two-block action gives five-letter positive words. More generally two powers give a count with polynomial loss at fixed word length, without requiring either permutation to be full. [Equations and count](worklogs/three-against-two-in-the-alternating-wheel.md) · [Checks](worklogs/verify_three_against_two.py)
