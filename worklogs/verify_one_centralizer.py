@@ -1,10 +1,11 @@
 """Lift a centralizer and plane pair and check the three-edge tree comparison."""
 
 from collections import Counter, defaultdict
-from itertools import pairwise
+from itertools import pairwise, product
 from random import Random
 
 from verify_commuting_banks import cycles, invert, rotate
+from verify_independent_lattice_words import tour
 
 
 def mul(*maps):
@@ -210,5 +211,106 @@ def samples():
     )
 
 
+def local_extra(extra):
+    # Number slots again after removing the pure T list.
+    base = ((3,), (1, 2, -1, -2), (1, 3, 2), (3, 1, 3, 2))
+    ends = defaultdict(list)
+    j = {}
+    for row in base:
+        start = len(j)
+        for letter in row:
+            h = len(j)
+            ends[letter].append(h)
+            ends[-letter].append(h + 1)
+            j[h] = h - 1
+            j[h + 1] = h + 2
+        j[start] = len(j) - 1
+        j[len(j) - 1] = start
+    orders = {}
+    for e, slots in ends.items():
+        seq = (0, 3, 2, 1) if abs(e) != 3 else (0, 3, 1, 2)
+        orders[e] = [slots[x] for x in seq][:: 1 if e > 0 else -1]
+    r = rotate(orders.values())
+    faces = list(cycles(mul(r, j)))
+    gap = (4, 6, 8, 2)
+    assert len(faces) == 8 and any(set(c) == set(gap) for c in faces)
+    assert all(r[j[a]] == b for a, b in pairwise(gap + gap[:1]))
+    adj = {
+        e: Counter(
+            f for f, targets in orders.items() for src in sources if j[src] in targets
+        )
+        for e, sources in orders.items()
+    }
+    ring = (1, 2, -1, -2, 3, -3)
+    assert all(adj[e][g] == 1 for e, g in pairwise(ring + ring[:1]))
+    assert [
+        a for a, b in zip(ring, ring[3:] + ring[:3], strict=True) if adj[a][b] == 2
+    ] == [1, -2]
+    add = defaultdict(list)
+    # The first lattice direction of tour is H, the second T.
+    code = {1: 2, 2: 1, -1: -2, -2: -1}
+    for _, (left, right) in sorted(extra.items()):
+        h = len(j)
+        j[h] = h + 1
+        j[h + 1] = h
+        add[code[left]].append(h)
+        add[code[right]].insert(0, h + 1)
+    for e, start in zip((2, -1, -2, 1), gap, strict=True):
+        pos = orders[e].index(start)
+        orders[e][pos:pos] = add[e]
+    r = rotate(orders.values())
+    assert len(list(cycles(mul(r, j)))) == len(j) // 2 - 4
+
+
+def slopes():
+    count = 0
+    for k, r, shift in ((1, 1, 0), (4, 1, 1), (4, 3, 0), (3, 5, 2)):
+        t = tuple(i - i % k + (i + 1) % k for i in range(k * r))
+        h = tuple(i + k if i + k < k * r else (i + shift) % k for i in range(k * r))
+        for p, q in product(range(-7, 8), repeat=2):
+            if not (p or q):
+                continue
+            slots = tour(h, t, 0, q, p)
+            if slots:
+                for row in slots:
+                    local_extra(row)
+                count += 1
+    print(count, "primitive lattice insertions passed.")
+
+
+def variable_powers():
+    # H=T^-2, V=T, U=1. Verify the signed word itself after the
+    # single cancellation at the cyclic join of the three-letter row.
+    for n in range(2, 19):
+        t = {i: (i + 1) % n for i in range(n)}
+        ti = invert(t)
+        h = mul(ti, ti)
+        assert all(h[t[t[i]]] == i for i in t)
+        for i, nxt in t.items():
+            word = [i + 1, -(ti[t[nxt]] + 1), -(ti[ti[t[nxt]]] + 1)]
+            assert word[0] == -word[-1] and word[1] == -(nxt + 1)
+    # W an involution, with a different exponent on each T cycle.
+    rng = Random(647)
+    for n in range(2, 21):
+        t = dict(enumerate(rng.sample(range(n), n)))
+        a, h = {}, {}
+        for row in cycles(t):
+            s = rng.randrange(-7, 8)
+            for pos, i in enumerate(row):
+                h[i] = row[(pos + s) % len(row)]
+                a[i] = row[(pos + s - 1) % len(row)]
+        w = {i: i for i in t}
+        order = rng.sample(range(n), n)
+        for i, j in zip(order[::2], order[1::2], strict=False):
+            w[i] = j
+            w[j] = i
+        v = mul(w, invert(t))
+        u = mul(h, w)
+        assert mul(u, v) == a
+        assert mul(w, a, w) == mul(v, a, invert(v))
+
+
 if __name__ == "__main__":
     samples()
+    slopes()
+    variable_powers()

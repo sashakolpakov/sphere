@@ -228,3 +228,83 @@ of these passes is at most $48 S_{52(2m+1)}$ with no further loss.
 For $H=1$ the pair $U=W,V$ satisfies (3). In (4), $x_i$ is
 conjugate to $x_{TW^2 i}$. Propagation from $x_0=1$ along
 $T,TW^2$ kills all labels since their product advances by two.
+
+## Independent primitive words in place of the pure return
+
+Keep the $V,U,UV$ returns. On each orbit of $T,H$ use one
+primitive vector $(p,q)$ of the stabilizer lattice
+$\{(p,q)\in\mathbb Z^2:T^pH^q i=i\}$, as in the
+[two commuting pairs](independent-lattice-words-on-the-two-commuting-pairs.md).
+The corresponding loop is read with every access path. Put
+$L=\sum(|p|+|q|)$ over the orbits. The number of actions up to
+simultaneous conjugacy admitting such words at cost $L$ with
+trivial quotient is at most
+$$
+                     48\cdot 2^{7d} S_{48d+4L}.                    \tag{6}
+$$
+
+Omit the first list $(T)$ from the direct construction and
+renumber from zero. Now the outgoing orders are $0,3,2,1$ at both
+$T,H$ and $0,3,1,2$ at $V$. There are eight local circuits, one
+of which is $(4,6,8,2)$ with types $H^+,T^-,H^-,T^+$.
+The gaps before these slots are the reversed gaps at the opposite
+ends, each between occurrences zero and one. This is precisely the
+cyclic pattern needed for the [primitive vector construction](independent-lattice-words-on-the-two-commuting-pairs.md#a-word-for-any-primitive-vector)
+with $H,T$ as the two directions. It inserts one walk at the
+stated cost on each orbit. The commuting squares transport its label
+to any starting site of that orbit by conjugation.
+
+In a reading of the signed walk system, mark the added walks among
+at most $5d$ walks. After their removal, the simple edges of the
+local graph, omitting all doubled edges, form the cycle
+$T^+,H^+,T^-,H^-,V^+,V^-$. The only doubled edge joining opposite
+positions is $T^+H^-$. Choosing its $T^+$ end and a cycle direction
+therefore recovers all names in at most four ways per site.
+This proves (6).
+
+For a transitive plane pair $U,V$ the same elimination as in (4)
+works. Retain the second equations there. Replace the pure products
+by the selected lattice words evaluated with $T$ labels $x_i$ and
+$H$ labels $y_{VTi}=x_i^{-1}$. Conversely triviality of this
+presentation before testing transitivity of the pair still forces
+that transitivity by the site-gradient argument above.
+
+### Variable powers and the cubic specialization
+
+One may choose a signed integer $s$ independently on each $T$ cycle
+and put $H=T^s$ on that cycle. Use $(-s,1)$ as the primitive vector.
+Write $W=VT$ and use $x[i,s]$ for the word on the $T$ path from $i$
+for $s$ steps, using inverse labels on backward steps. In particular
+$x[i,0]=1$. With the plane equality the whole test becomes
+$$
+            U=T^s W,\qquad V=WT^{-1},\qquad
+            x_i\, x[Wi,s_{Wi}]=1\quad\text{for every }i .         \tag{7}
+$$
+Indeed on each cycle the lattice equation requires that the
+$H$ arrow and the $T^s$ path have the same label. This then gives
+the commuting squares automatically. Reading $U$ gives (7).
+The additional cost $1+|s|$ is paid once per cycle.
+
+For $s=-2$ this recovers the [cubic
+mother](counting-cubic-extensions-with-several-coefficient-orbits.md)
+on a transitive coefficient pair. Set $K=T$, $Y=V$, $Z=U^{-1}$.
+Then $T^2=VTU^{-1}$, and (7) at $i=Zj$ reads
+$x_j x_{Kj}=x_{Zj}$. This change really allows full $T$ beyond
+the pure-return restriction. For example take $T$ full on $d>1$
+sites, $V=T$, $H=T^{-2}$, so $U=1$. The pair is plane and every
+$x_{Tj}$ dies by the displayed cubic equations.
+
+A way to parametrize a further case of (7) is to require $W^2=1$.
+Put $A=UV$ and $P=VAV^{-1}$. Then
+$$
+              A=T^{s-1},\qquad WAW=P .
+$$
+Conversely fix $A,V$, choose an involution $W$ exchanging $A,P$
+by conjugation, put $T=V^{-1}W$, and check that $A$ is a power of
+$T$ on each cycle of $T$. The corresponding choices of $s$ give
+back the specified $U=AV^{-1}$. These are exactly the possibilities.
+For example if $A$ is a fixed-point-free involution, $T$ must send
+every name halfway around its own even cycle after the indicated
+$s-1$ steps. The candidate $W$ pairs components of two known
+matchings and interchanges their edge types. Equation (7) remains
+a separate condition on these registrations.
