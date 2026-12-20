@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** The diagonal $f=d$ of the eight-return mother already contains all passing universal twisted squares. Given two prefixes of $R$, there is a single unknown permutation $D$. Two factorizations force an exact orbit sum and reduce the full stabilizer test to equalities of length-three words on $|B|+1-t$ letters. [Proof](worklogs/two-factorizations-on-the-diagonal-of-the-free-mother.md) · [Checks](worklogs/verify_diagonal_factorizations.py)
+
 **20 December 2026.** In the rank-five mother with $cba=fed=1$ as permutations, allow both triples to split into arbitrary orbits. After the rational character test passes, the full quotient is a free product of cyclic groups of orders $m_Ok_O/|O|$ on the commuting $fa,cd$ orbits, with $m_O,k_O$ their periods. The passing classes have an exponential bound. [Proof](worklogs/commuting-periods-and-forests-in-the-six-letter-mother.md) · [Checks](worklogs/verify_commuting_six_letter_forests.py)
 
 **20 December 2026.** For the four positive cycle lists the row choices making both the selected system and its transpose trivial are precisely the complements of spanning trees on the adjacent orbits, provided the complete system is trivial. This supplies primitive returns of linear total length. A separate three-conjugation construction uses two prefixes and gives a quotient on three permutations of cube one. [Four lists](worklogs/four-positive-lists-and-their-transpose-in-the-mother.md) · [Checks](worklogs/verify_four_positive_transpose.py) · [Three cubes](worklogs/two-prefixes-and-three-cubes-in-the-conjugation-mother.md) · [Checks](worklogs/verify_three_cube_prefixes.py)
