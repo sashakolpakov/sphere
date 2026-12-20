@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** In the involutive square a [binary rank bound](worklogs/parallel-turns-and-one-cycle-in-the-twisted-square.md) gives at most $\exp(O(n))(2v-2+d)!$ simultaneous conjugacy classes with $v=c(Z)$ and rank defect at most $d$. The proof first counts registrations on any subcubic fixed graph without a $K_4$ minor, using parallel edges and a reversible elimination. [Decoder checks](worklogs/verify_parallel_turns.py).
+
 **20 December 2026.** In the [nine-site imprimitive action](worklogs/independent-cyclic-orders-on-the-packets-of-a-nine-site-action.md), any permutation on $m$ visits supplies ordered packets and one free generator per undistinguished visit. A further permutation compares visits and consecutive differences simultaneously. Passing choices transfer to $S_{324m}$ at exponential marking cost. For consecutive runs both comparisons reduce to a prefix and a commutator, with $|u|+|V|=m-c(S)$ forced at full binary rank. [Permutation and group checks](worklogs/verify_packet_clock_and_steps.py).
 
 **20 December 2026.** In the [positive square](worklogs/moving-one-end-at-a-time-in-the-positive-square.md) fix a permutation $T$ and the paired slots on its cycles. Each remaining constraint on $Q$ is $Q^r(QT^{-1})^lQb=x$ and the row is the product of labels on that path. The [signed Klein cube](worklogs/signed-slot-equations-in-the-positive-klein-cube.md) also allows arbitrary row lengths under a three-residue test, with two elimination rules on the full group. [Path and signed matrix checks](worklogs/verify_moving_positive_ends.py) · [Elimination checks](worklogs/verify_signed_slots_klein_cube.py).
