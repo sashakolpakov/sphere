@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** Commuting the labelled full order with its power produces a second triple of permutations. Every extra orbit of the triple forces an independent additive solution after the last relation. In the transitive case the full group calculation uses potentials on the cycles of $Y^{-1}JZ$. [Proof](worklogs/dual-plane-coefficients-in-the-free-mother.md) · [Checks](worklogs/verify_dual_plane_coefficients.py)
+
 **20 December 2026.** The permutation test in the free mother has at most exponentially many inputs eliminated by setting one prefix at a time to one after free reduction. With any empty prefix and no fixed sites, free cancellation gives the same complete eliminations as literal substitution. [Reconstruction and full turns](worklogs/triangular-prefix-elimination-in-the-monotone-matching-mother.md) · [Checks](worklogs/verify_triangular_prefix_elimination.py)
 
 **20 December 2026.** When each run and each first-return path has one start, the unknown full cycle in the free mother satisfies $Y U^\ell Z=U^\ell J^{-1}U$. The three fixed coefficients satisfy one cycle count. A converse on two sites per run preserves the word equations for every offset. [Coefficient test and compression](worklogs/three-coefficients-and-a-full-order-in-the-free-mother.md) · [Checks](worklogs/verify_three_coefficients_free_mother.py)
