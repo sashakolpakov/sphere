@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** In the free mother the $m!$ parent sequences admit a second construction. One row is chronological and the other lists the children of each parent. Only the interval since the previous sibling, or since the parent on a first visit, enters the recursion. Products inherited from the earlier construction cancel. The endpoint permutation is the traversal of the ordered tree. [Proof and direct count](worklogs/child-lists-and-the-parent-interval-in-the-free-mother.md) · [Group and action checks](worklogs/verify_child_list_intervals.py)
+
 **20 December 2026.** One free product identity per distinct permutation suffices for arbitrarily many interleaved copies. For $k$ choices from $r$ permutations of width $m$, the walk price is at most the one-time setup plus $12m(k+r)+4R+B$. The changes $R$ and suffix variation $B$ are computed on one register per permutation and appear without a width multiplier. [Sharing proof](worklogs/sharing-free-products-over-arbitrarily-interleaved-permutations.md) · [Checks](worklogs/verify_shared_free_products.py)
 
 **20 December 2026.** All $m!$ sequences of parents $0\le k_j<j$ give distinct full cycles in two interleaved rows of the free mother. Both products agree for every choice, with a free basis on the active symbols. The direct count costs degree $8m+2+d$, where $d$ counts letters including one final closing word. Cutting the graph of adjacent letters reduces the price on specific inputs. An unbounded ratio of log count to price requires a family estimate. [Construction and count](worklogs/all-parent-choices-in-one-cycle-of-the-free-mother.md) · [Six-return actions and checks](worklogs/verify_all_parent_choices.py)
