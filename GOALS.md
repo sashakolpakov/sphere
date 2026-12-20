@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** One free product identity per distinct permutation suffices for arbitrarily many interleaved copies. For $k$ choices from $r$ permutations of width $m$, the walk price is at most the one-time setup plus $12m(k+r)+4R+B$. The changes $R$ and suffix variation $B$ are computed on one register per permutation and appear without a width multiplier. [Sharing proof](worklogs/sharing-free-products-over-arbitrarily-interleaved-permutations.md) · [Checks](worklogs/verify_shared_free_products.py)
+
 **20 December 2026.** All $m!$ sequences of parents $0\le k_j<j$ give distinct full cycles in two interleaved rows of the free mother. Both products agree for every choice, with a free basis on the active symbols. The direct count costs degree $8m+2+d$, where $d$ counts letters including one final closing word. Cutting the graph of adjacent letters reduces the price on specific inputs. An unbounded ratio of log count to price requires a family estimate. [Construction and count](worklogs/all-parent-choices-in-one-cycle-of-the-free-mother.md) · [Six-return actions and checks](worklogs/verify_all_parent_choices.py)
 
 **20 December 2026.** The one-letter test also gives an unrestricted transfer using two words per matched pair and their inverses at its other visit. When the product splits along a noncrossing partition, two incidence trees are forced by rank and normal generation. For a matching partition a bound in terms of the fixed sites of $CH$ follows. [Proof](worklogs/interleaving-inverse-pairs-and-two-incidence-trees.md) · [Verifier](worklogs/verify_interleaving_inverse_pairs.py)
