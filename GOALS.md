@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** Ordered rectangles with full binary rank on their corners give insertion witnesses. For the grid $N\mid ij$ in $\{0,\ldots,N\}^2$ with $N=2^d$, the $s=(d+2)N/2$ interior sites admit inventory plus prefix cost at most $45s/4+4N+1$. This prices one base grid. Additional choices have to change the occupied set or the order. [Rectangle test](worklogs/ordered-rectangle-corners-in-the-free-mother.md) · [Checks](worklogs/verify_ordered_rectangle_corners.py) · [Dyadic cost](worklogs/dyadic-rectangles-for-the-insertion-prefixes.md) · [Checks](worklogs/verify_dyadic_insertion_prefixes.py)
+
 **20 December 2026.** Four symbols per position suffice for the entire optimized permutation search. Count orders admitting rows $(a,x,0,b)$ or $(a,0,x,b)$ with invertible binary parity matrix on the nonzero symbols. The string of earlier rows to the left must reduce by adjacent equal erasures to $0,j$ whenever nonempty. Every such order gives a six-return action of degree at most $12n-4$ with at most exponential loss in counting. [Proof](worklogs/four-symbols-and-one-binary-matrix-for-the-permutation-search.md) · [Checks](worklogs/verify_four_symbol_matrix.py)
 
 **20 December 2026.** For one class of block boundaries with all interior gaps singletons, a reordering of completions has whole-word price at most $L+7n$. Each such order admits at most $C^{n+D}$ split schedules, even with no bound on block lengths. [Proof](worklogs/contiguous-blocks-and-the-order-of-completions.md) · [Checks](worklogs/verify_contiguous_block_completions.py)
