@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** Two paths in the free mother carry an arbitrary full cycle $f$ on $N+1$ names. Their only extra test compares the $u_i$ and $u_{S^{-1}i}u_i^{-1}u_{f^{-1}i}$ on a common noncrossing partition. Passing pairs count at most $96(2N+1) S_{12N}$. The two noncrossing matchings can also be chosen independently using extra slots. [Proof and inverse](worklogs/two-paths-and-a-triple-product-in-the-free-mother.md) · [Checks](worklogs/verify_two_path_triple_product.py)
+
 **20 December 2026.** Arbitrary permutation paths with two prefix endpoints give a test in double cosets over every group. The additive rank deficit forces both pair equalities at every jump. A shortest transposition run between endpoints satisfying those equalities costs one jump when counting the retained data. At $k$ jumps the bound for passing numbered paths is $48M S_{2M}$ with $M=(4k+6)n$. [Path theorem](worklogs/double-cosets-along-permutation-paths-in-the-mother.md) · [Checks](worklogs/verify_double_coset_paths.py)
 
 **20 December 2026.** In the five-layer chain with $P_1=H^{-1}$ an exact rank deficit forces $B=P_2\preceq H^{-1}$ and $E=P_4H\preceq H$. For these two fixed prefixes only $P=P_3$ varies. With $C=PH$ the test is $V(CB)V(C)\cap V(P)V(PE)=V(P,CB)V(C,PE)$ over arbitrary groups, with four plane pairs. The number of passing numbered triples is at most $864n S_{36n}$. [Proof and inverse](worklogs/two-factorizations-in-the-five-layer-schreier-action.md) · [Checks](worklogs/verify_two_factorizations_five_layers.py)
