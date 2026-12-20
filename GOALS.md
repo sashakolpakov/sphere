@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** For the paired equations at $R,P$, let $N$ count intersections between their cycles. The abelian order is the absolute determinant of the block matrix with rows $(0,N)$ and $(N^t,D)$, where $D_{JJ}=k_J-|J|/2$ for each $P$-cycle. Each integer $k_J$ is allowed. For odd cycles either nearest integer yields an exact group on two letters per $R$-cycle. On nine cosets the two uniform signs give abelian order three and a mixed choice kills the entire group. [Proof and example](worklogs/alternating-products-on-paired-coset-cycles.md) · [Integer choices](worklogs/letter-choices-in-the-square-relations.md) · [Independent first-visit test](worklogs/first-visits-on-the-two-coset-orders.md)
+
 **19 December 2026.** For a connected plane pair $R,PRP^{-1}$, require $x_c x_{RPc}=x_{Rc}x_{Pc}$ and one cyclic product of $x_c$ or $x_{Rc}$ per $P$-cycle. Every rooted choice presenting the trivial group transfers at linear cost. Paired whole turns give the exact square equations. [Derivation and inverse](worklogs/paired-activations-in-the-free-mother.md) · [Check](worklogs/verify_paired_activations.py) · [A recovery theorem for even blocks](worklogs/two-orders-on-even-blocks-of-cosets.md)
 
 **19 December 2026.** In $F(h,t)$ choose separate lengths per coset with $a_{hi}\ge a_i-1,\ b_{ti}\ge b_i-1$. The rotation check uses $t^{-1}h$ arrows and one link per row between its endpoints. With $w$ the sum of the minimum lengths on the cycles, all passing rooted choices are bounded by $K^{m+w}\sum_{j\le18m+w}S_{4j}$. The block cut is made wherever the first word in a block ends. [Proof](worklogs/monotone-endpoints-in-the-free-mother.md) · [Check](worklogs/verify_monotone_coset_words.py)
