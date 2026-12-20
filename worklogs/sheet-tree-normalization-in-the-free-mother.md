@@ -12,6 +12,71 @@ mother divided by the normal closure of the based first returns
 of the original words, with all access paths. No extra letter or
 sheet permutation occurs in this test.
 
+## Direct count for all ordinary actions
+
+Let $B$ be the number of transitive tuples with trivial ordinary
+group, up to simultaneous renaming and retaining a distinguished
+sheet. Then
+$$
+                         B\le 96mq\, S_{4mq}.                    \tag{0}
+$$
+There is no hypothesis on the actions of the $w_j$, their cycle
+counts or the connectedness of any set of starts.
+
+Use a bipartite graph whose left vertices are the sheets and whose
+right vertices are the individual directed generator arrows
+$x_i:i\to\alpha_x i$. Subdivide each arrow through its right
+vertex. Keep the two half-edges distinct even for a loop. Take as
+walks all cyclic first returns of the $w_j$, using the two half-edges
+in the corresponding direction at each letter. There are $2mq$
+occurrences. Each base occurrence of $x$ or its inverse uses every
+$x_i$ exactly once, since the prefix action and the inverse action
+are bijections.
+
+Order the occurrences on the source half-edge by the original
+source order at $x$, and those on the target half-edge by the
+reverse order. Use the same order at both ends of each half-edge.
+At each left vertex the local turn graph is precisely the base
+graph. At each right vertex it consists of two nodes joined by
+parallel links in opposite orders, again connected and plane.
+The tree-pinned group of the walks is the ordinary group. Indeed,
+contract the source half-edge at every new vertex, leaving the
+original directed arrows, then pin any sheet spanning tree. The
+[bipartite walk count](a-single-walk-group-in-the-three-layer-action.md)
+therefore applies.
+
+For readback choose the image of one specified base turn incidence
+on the root sheet among the $2mq$ incidences at the left vertices.
+Following rotations and turn reversals identifies the whole local
+graph with the base. Each incidence leads through its right vertex
+to the other end of the same letter occurrence at a left vertex.
+This names an incidence there, since its base occurrence is
+unchanged and its end is the opposite end of that letter.
+Transitivity propagates the identification through all sheets,
+recovering every generator arrow up to simultaneous renaming and
+retaining the root. The factor 48 from the walk count now proves (0).
+
+For example, take
+$$
+              x,\quad yxy^{-1}xy,
+   \qquad \alpha_x=(0\ 1),\quad \alpha_y=(0\ 2\ 1).
+$$
+Number the six occurrences from zero in displayed order. Use
+$(0,2,4)$ at the source of $x$ and $(1,5,3)$ at the source of $y$.
+The connected rotation has four nodes, six links and four circuits.
+Pin $x_0,y_0$. The $x$ returns kill all $x$ arrows. The second
+word acts as the identity. Its readings from 0 and 2 give
+$y_0 y_0^{-1} y_1=1$ and $y_2 y_1^{-1} y_0=1$, so the group
+is trivial. Yet the total available splits are only one, from
+the two-cycle of $x$. No two swaps can both split.
+
+The rest of this note treats a different question, when one
+wants the **prescribed connected lift** on the turns of the base
+with total transposition length $q-1$. The direct count (0) is
+stronger numerically. The split construction gives the actual
+prescribed permutations, and describes when the modified and
+ordinary group tests agree.
+
 ## A sufficient condition with no prescribed full cycle
 
 Choose at most one turn from each word. Require each chosen link

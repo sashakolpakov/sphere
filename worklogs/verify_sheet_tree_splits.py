@@ -5,7 +5,9 @@ from random import Random
 
 from verify_alternating_paired_products import back, literal, read
 from verify_positive_three_letter_return import inv, mul, orbits, perm, transitive
+from verify_single_group_walks import normalize as normalize_walk
 from verify_turn_sheet_permutations import based, invariants, lift
+from verify_uniform_eight_cycle import eliminate
 
 
 def trace(words, alpha, delta):
@@ -25,6 +27,73 @@ def trace(words, alpha, delta):
     assert sorted(step) == list(range(len(step)))
     cycles = list(orbits(tuple(step)))
     return after, cycles, label
+
+
+def direct(base, alpha):
+    # Subdivide the actual Schreier arrows. This uses no sheet changes.
+    words, orders = base
+    q = len(alpha[0])
+    n = len(alpha) * q
+    after, cycles, label = trace(words, alpha, {})
+    edges = [
+        (i, len(alpha[0]) + k * q + i) if not end else (j, len(alpha[0]) + k * q + i)
+        for k, h in enumerate(alpha)
+        for i, j in enumerate(h)
+        for end in range(2)
+    ]
+    rows = []
+    seen = {}
+    for c in cycles:
+        row = []
+        for d in c:
+            x = abs(label[d]) - 1
+            for end in (0, 1) if label[d] > 0 else (1, 0):
+                seen[2 * x + end, d // q] = len(seen)
+                row.append(2 * x + end)
+        rows.append(row)
+    rotations = []
+    for e in range(2 * n):
+        z = orders[e // (2 * q)]
+        rotations.append([seen[e, j] for j in (reversed(z) if e % 2 else z)])
+    t, left, right = normalize_walk(q + n, edges, rows, rotations)
+    # Pin first halves, orient the remaining halves from midpoint to target.
+    oriented = [
+        [(-1 if j % 2 == 0 else 1) * (e // 2 + 1) for j, e in enumerate(r) if e % 2]
+        for r in rows
+    ]
+    assert cyclic(oriented) == cyclic([[label[d] for d in c] for c in cycles])
+    # Decode from one left incidence. Only compare against alpha at the end.
+    turn, rotation = {}, {}
+    letters = [x for w in words for x in w]
+    for j, k in enumerate(after):
+        x, y = (j, int(letters[j] > 0)), (k, int(letters[k] < 0))
+        turn[x], turn[y] = y, x
+    for z in orders:
+        for a, b in zip(z, z[1:] + z[:1], strict=True):
+            rotation[a, 0] = b, 0
+            rotation[b, 1] = a, 1
+    start = (0, int(letters[0] < 0))
+    assigned = {seen[start[1], 0]: start}
+    queue = list(assigned)
+    decoded = {}
+    for i in queue:
+        j, end = assigned[i]
+        for k, v in (
+            (left[i], turn[j, end]),
+            (t[i], rotation[j, end]),
+            (right[i], (j, 1 - end)),
+        ):
+            if k not in assigned:
+                assigned[k] = v
+                queue.append(k)
+            assert assigned[k] == v
+    assert len(queue) == len(seen)
+    sites = {p: edges[e][0] for (e, _), p in seen.items()}
+    for i, (j, end) in assigned.items():
+        if not end:
+            key = (abs(letters[j]) - 1, sites[i])
+            assert decoded.setdefault(key, sites[right[i]]) == sites[right[i]]
+    assert all(decoded[k, i] == j for k, g in enumerate(alpha) for i, j in enumerate(g))
 
 
 def tree_ops(q, betas):
@@ -114,6 +183,7 @@ def check(base, alpha, ops, rng, exhaust=False):
     q = len(alpha[0])
     n = len(alpha) * q
     assert transitive(*alpha)
+    direct(base, alpha)
     changes = {}
     after, cycles, label = trace(words, alpha, changes)
     paths = []
@@ -161,6 +231,11 @@ def check(base, alpha, ops, rng, exhaust=False):
 
 
 def main():
+    exceptional = ([[1], [2, 1, -2, 1, 2]], [[0, 2, 4], [1, 5, 3]])
+    alpha = (perm(3, (0, 1)), perm(3, (0, 2, 1)))
+    direct(exceptional, alpha)
+    assert len(trace(exceptional[0], alpha, {})[1]) == 5
+    eliminate(based(alpha, exceptional[0]), 6)
     rng = Random(38492)
     chain = ([[1], [-1, 2], [-2]], [[0, 1], [2, 3]])
     comm = ([[1], [2], [1, 2, -1, -2]], [[0, 2, 4], [1, 5, 3]])
