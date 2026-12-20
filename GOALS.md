@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** A finite label group of order $h$ in the Klein mother multiplies degree by $h$. Recovering the quotient costs at most $\lfloor\log_2 h\rfloor$ automorphism choices. The 60-name example with six independent quotient circuits has trivial group. Three 84-name examples with eight circuits have perfect groups of order 120. [Transfer and inputs](worklogs/finite-label-groups-in-the-klein-mother.md) · [GAP and determinant checks](worklogs/verify_klein_finite_labels.py)
+
 **20 December 2026.** For $L^2=Q^3=Z,\ M^a=1$ with $a=4,6$, a passing $M$ preserving the $Z$-orbit partition forces a tree on the quotient. Mixing those orbits permits a full pass with four independent quotient circuits on 36 names. A determinant formula uses the projected circuits, and a separate nonabelian recursion recovers all labels from one representative per orbit and the coefficient cycles. [Proof and mixed action](worklogs/projected-circuits-for-central-returns-in-the-klein-mother.md) · [Exact checks](worklogs/verify_klein_central_circuits.py)
 
 **20 December 2026.** Eleven and thirteen square orbits of the Klein mother realize $T M^{-1} T M^j=(M F)^3$ for $j=3,5$ with $TF$ full and $|T|+|F|=m-1$. The cubic version realizes any prescribed noncrossing partial matching on $q$ names inside $4q+2$ sheets. The fifth power allows $L^2 M^6=Q^3$ with $LQ=TF$. [Matching construction](worklogs/a-noncrossing-matching-from-one-moving-return-in-the-klein-mother.md) · [Fifth power](worklogs/the-fifth-power-with-one-moving-return-in-the-klein-mother.md) · [Matching checks](worklogs/verify_noncrossing_klein_generator.py) · [Power checks](worklogs/verify_klein_fifth_power.py)
