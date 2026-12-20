@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** With the $S$ triples grouped singly or in pairs, a binary calculation bounds the count by $K^m(4g)!$ when the local forest permutations and the remaining permutations use $2g$ extra transpositions. Both remaining permutations may act on all indices. [Proof](worklogs/decoding-arbitrary-six-index-contacts.md) · [Checks](worklogs/verify_arbitrary_six_index_contacts.py)
+
 **20 December 2026.** In the four-block Klein action, any permutation of $k$ six-index extensions preserves the full label group. On arrows with $H j=S j$, the cycle test reduces to one noncrossing condition. Examples pass both original tests while replacing $X,H$ by either $XH$ or $HX$ loses $2k$ cycles. [Permutation formula](worklogs/permuting-six-index-extensions-in-the-klein-mother.md) · [Free substitutions and GAP](worklogs/verify_klein_six_index_extensions.py)
 
 **20 December 2026.** Signed cyclic words of arbitrary length can replace trees of triples in the Klein mother. Every cyclic shift gives a predecessor relation. A length $l$ word expands to $l-2$ triples, and the inverse needs a constant alphabet. At $m$ slots and $r$ words the order-three transfer uses $48(1+3(m-1-2r))$ tetrahedra. [Word conditions and proof](worklogs/signed-cyclic-words-by-contracting-triples-in-the-klein-mother.md) · [Free words and GAP](worklogs/verify_signed_klein_words.py)
