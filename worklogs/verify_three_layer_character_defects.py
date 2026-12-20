@@ -33,7 +33,7 @@ def rank(rows):
     return len(basis)
 
 
-def dimensions(a, A, b, B):
+def dimensions(a, A, b, B, p):
     n = len(a)
     ia, ib = inv(a), inv(b)
     g, h, r, s = [[i + n * j + 1 for i in range(n)] for j in range(4)]
@@ -55,6 +55,20 @@ def dimensions(a, A, b, B):
         )
     dim = 4 * n - rank(u)
 
+    # Test the specific three-block subspace (4) separately as well.
+    d = len(p)
+    for i, pi in enumerate(p):
+        u.extend(
+            [
+                [g[i], g[d + i]],
+                [g[i], g[2 * d + i]],
+                [h[i], -g[i], -g[pi]],
+                [h[d + i]],
+                [h[2 * d + i]],
+            ]
+        )
+    special = 4 * n - rank(u)
+
     # Independent computation using the actual mixed cycles. After setting
     # the second potential to zero, X is the difference of the two potentials.
     X = list(range(1, n + 1))
@@ -63,7 +77,7 @@ def dimensions(a, A, b, B):
         for orbit in parts(mul(q, m)):
             rows.append([x for i in orbit for x in (-X[i], X[m[i]])])
     direct = n - rank(rows) - len(pins) + 1
-    return dim, direct
+    return dim, direct, special
 
 
 def lattice_dimension(data, mode):
@@ -163,14 +177,18 @@ def check(p, e, f, j=None, rho=None, mode=0):
     assert cycles(mul(P, Q)) == cycles(e) + cycles(j) + cycles(mul(X, rho))
     s = cycles(P) + cycles(Q) + cycles(mul(P, Q))
     r = len(parts(P, Q))
-    u, direct = dimensions(a, A, b, B)
+    u, direct, special = dimensions(a, A, b, B, p)
     assert direct >= u - r + 1
     if s == 3 * d + 2 * r:
         assert direct == u - r + 1
     beta, g1, g2, l = defects(p, e, f)
+    D = mul(p, inv(e))
+    c = len(parts(D, t))
+    o = len(parts(D, e))
+    dj, dr = d - cycles(j), d - cycles(rho)
+    assert u >= special >= cycles(e) - o + g2 - dj - dr - cycles(H) + c
     if not original:
         b1 = lattice_dimension((a, A, b, B), mode)
-        dj, dr = d - cycles(j), d - cycles(rho)
         assert direct <= b1 and l - 1 <= dj + dr
         assert s >= 3 * d + 1 + r - b1
         assert cycles(e) + cycles(t) >= d + 1 + r - cycles(X) - dj - b1
@@ -181,7 +199,7 @@ def check(p, e, f, j=None, rho=None, mode=0):
     assert cycles(mul(P, Q)) == d + cycles(e) + cycles(f)
     assert cycles(P) + cycles(Q) + cycles(mul(P, Q)) == 3 * d + 2
     data = beta, g1, g2, cycles(f) - 1
-    assert u >= beta + g1 + g2 - data[-1], (p, e, f, data, u)
+    assert special >= beta + g1 + g2 - data[-1], (p, e, f, data, special)
     return data, u
 
 
