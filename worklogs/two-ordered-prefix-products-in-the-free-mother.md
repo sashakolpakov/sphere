@@ -141,3 +141,99 @@ This leaves every $(x_i,1)$ as well. Apply the
 with $g=d$ and $L=d+b$ to get (2).
 
 [Exact word substitutions and matching checks](verify_two_ordered_prefixes.py)
+
+## Arbitrary insertion order and independent powers
+
+The index order in (1) is optional. Take any total order $\prec$
+on the indices. Write products in that order and still use the
+same sets $i<j$ and $\sigma(i)<j$ to define $S_j$ and $R_j$.
+Let
+$$
+  G_j=T(\{i:i\prec j,\ i<j\}),\qquad
+  H_j=T(\{i:i\prec j,\ \sigma(i)<\sigma(j)\}).
+$$
+At every index take an independent integer $e_j$. Replace the
+two words charged at $j$ in (1) by
+$$
+             H_j T_j^{e_j}G_j^{-1},\qquad S_j R_{j+1}^{-1}.       \tag{6}
+$$
+The bound (2) holds even if the permutation may choose its best
+order, powers and free basis simultaneously.
+
+Indeed assign $C_{v_{\sigma(j)}}=H_j T_j H_j^{-1}$, and put
+$B_{v_{\sigma(j)}}=H_j T_j^{e_j}G_j^{-1}$. These give
+$Z_{v_{j+1}-1}=G_j T_j G_j^{-1}$. Apply the insertion proof to
+the $\sigma$ positions and separately to the numerical positions,
+inserting in $\prec$ order in both. This gives $\widehat R=R$ and
+$\widehat S=S$ as before. The $C$ words form a basis by triangular
+substitution in $\prec$ order. The matching still recovers the
+permutation irrespective of the auxiliary choices.
+
+Equivalently, write $F_j=T(\{i:i\prec j\})$ and
+$Y_j=F_j T_j^{-1} F_j^{-1}$. The two charged words are
+$$
+\begin{aligned}
+  &Y(\{i:i\prec j,\ \sigma(i)>\sigma(j)\})\,
+      Y_j^{-e_j}\,Y(\{i:i\prec j,\ i>j\})^{-1},\\
+  &Y(\{i:i\ge j\})\,Y(\{i:\sigma(i)>j\})^{-1},
+\end{aligned}
+$$
+all in $\prec$ order. This follows from the same complement rule
+as (5), applied at the insertion of $j$ and at the end. In the
+abelianization the first row has one signed entry at each earlier
+inversion neighbour of $j$, with a freely chosen diagonal. The
+second rows form an integral basis. Indeed their coefficient of
+$Y_i$ is
+$\mathbf1_{i+1>j}-\mathbf1_{\sigma(i)>j}$. These are the sums
+of incidence rows on upper intervals of the given directed path.
+They differ by a unitriangular row change from its incidence matrix
+with the row at 0 removed.
+
+## The contribution at a cut is set by its last crossing
+
+Think of index $i$ as the arrow $a=i+1\to b=\sigma(i)$.
+Insert arrows in $\prec$ order, keeping
+$$
+  P(k)=Y(\{i:i+1>k\}),\qquad Q(k)=Y(\{i:\sigma(i)>k\})
+$$
+over the inserted arrows only. A cut $k$ separates $\le k$ from
+$>k$. Before inserting $i$ the first word at that index is
+$Q(b)Y_i^{-e_i}P(a)^{-1}$. At the end the second word at $k$
+is $P(k)Q(k)^{-1}$.
+
+Choose $e_i=\operatorname{sign}(a-b)$ and independent free basis
+letters $z_i$. Make the following triangular substitution.
+$$
+ Y_i=\begin{cases}
+ P(a)^{-1}z_i Q(b)& a>b,\\
+ Q(b)^{-1}z_i P(a)& a<b .
+ \end{cases}
+$$
+It makes the first word $z_i^{-e_i}$. Every cut is crossed by at
+least one arrow because the arrows form a path through all vertices.
+Let $i$ be the **last** arrow crossing $k$. Then the second word
+at $k$ equals
+$$
+             P(k)P(a)^{-1}\,z_i^{e_i}\,Q(b)Q(k)^{-1},              \tag{7}
+$$
+evaluated just before inserting $i$. Indeed, crossing $k$ appends
+$Y_i$ on exactly one list. Every subsequent arrow appends the
+same word on both or neither, leaving the difference unchanged.
+
+The two differences in (7) can be calculated locally using
+noncommuting labels. At the insertion of each earlier arrow $s\to t$
+save $p_s=P(s)Y_{s-1}P(s)^{-1}$ and $q_t=Q(t)Y_{s-1}Q(t)^{-1}$
+with the then current products. For a missing endpoint use one.
+Then $P(k)=p_{k+1}\cdots p_d$ and $Q(k)=q_{k+1}\cdots q_{d-1}$
+by induction. Consequently for $a>b$ formula (7) is
+$$
+           (p_{k+1}\cdots p_{a-1})\,z_i\,(q_{b+1}\cdots q_k).
+$$
+For $a<b$ it is
+$$
+       (p_{a+1}\cdots p_k)^{-1}\,z_i^{-1}\,
+                         (q_{k+1}\cdots q_{b-1})^{-1}.
+$$
+Only earlier endpoints strictly inside this last interval enter
+these products. Their saved labels can themselves be long. One
+must still measure the freely reduced products in a common basis.
