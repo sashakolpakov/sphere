@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** All $(2m-1)!!$ endpoint matchings admit two word choices at each close. For arbitrary free labels $B_i,D_i$, binary independence of $[B_i]+[D_i]$ suffices for the group condition. Folding the paths in the Schreier graph preserves the length bound even for a proper subgroup. The price counts the labels and one reduced product per opening, with different factors for crossings and containments. [Construction and binary test](worklogs/all-matchings-with-two-choices-at-each-close.md) · [Checks including a proper subgroup](worklogs/verify_all_matching_states.py)
+
 **20 December 2026.** In the free mother the $m!$ parent sequences admit a second construction. One row is chronological and the other lists the children of each parent. Only the interval since the previous sibling, or since the parent on a first visit, enters the recursion. Products inherited from the earlier construction cancel. The endpoint permutation is the traversal of the ordered tree. [Proof and direct count](worklogs/child-lists-and-the-parent-interval-in-the-free-mother.md) · [Group and action checks](worklogs/verify_child_list_intervals.py)
 
 **20 December 2026.** One free product identity per distinct permutation suffices for arbitrarily many interleaved copies. For $k$ choices from $r$ permutations of width $m$, the walk price is at most the one-time setup plus $12m(k+r)+4R+B$. The changes $R$ and suffix variation $B$ are computed on one register per permutation and appear without a width multiplier. [Sharing proof](worklogs/sharing-free-products-over-arbitrarily-interleaved-permutations.md) · [Checks](worklogs/verify_shared_free_products.py)
