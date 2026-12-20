@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Fix two permutations $U,V$ with $c(U)+c(V)+c(UV)=m+2$ generating a transitive group. Vary $h$, with $t=hU^{-1}$ and $h^a t^{-b}=V$. The stabilizer test compares the words of lengths $a_i,b_i$ from each coset $i$ along $h,t$. The length cost is once per cycle. Maximizing the number of passing choices for one fixed pair captures both growth questions, already with $a=2,b=1$ in the universal direction. [Proof](worklogs/two-positive-words-from-the-same-coset.md) · [Three first returns](worklogs/three-first-returns-for-the-relative-power-words.md) · [Check](worklogs/verify_same_coset_words.py)
+
 **19 December 2026.** For $A=L$ the signed runs reduce to the two words $k^r h^s$ and $h^{1-s}k^{1-r}$ in the relative free mother. A cycle-sum matrix and a group quotient on differences give an exact determinant factorization when the orbit counts balance. A five-site action passes both smaller tests and fails the full one. If every $s$ is one modulo its cycle size, the whole count is exponential. [Two-word theorem](worklogs/two-power-words-in-the-relative-free-mother.md) · [Checks](worklogs/verify_relative_power_words.py) · [One-sided theorem](worklogs/one-sided-turns-in-the-signed-power-family.md)
 
 **19 December 2026.** Two plane permutation pairs with $ua=bv$ give four-letter rows $P_iP_{ai}^{-1}=P_{vi}P_{bvi}^{-1}$ and one pin. Every passing rooted tuple costs $16m+4$ with at most 96 readings. In the partial matching case the presentation reduces to one relation per alternating path. [Proof and recovery](worklogs/compact-signed-turns-for-two-planar-pairs.md) · [Checks](worklogs/verify_compact_signed_turns.py)
