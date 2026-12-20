@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** In $F(t,p,q)$, take the two lists $R_i,Y_i$ and $R_i,Y_{\sigma i}$, expand the symbols with a common $d$ occurrences in total and choose two noncrossing matchings. Impose the alternating signed words with $R_i=1$. If $K$ permutations on $n$ letters admit trivial presentations, then $S_{16n+2d}\ge K/(48(8n+d))$. A single rooted occurrence recovers both lists and the two matchings. [Proof](worklogs/signed-words-between-two-orders-with-neutral-letters.md) · [Checker](worklogs/verify_neutral_letter_orders.py)
+
 **19 December 2026.** An open chain in the walk mother accepts any $p$ permutations of $s$ symbols, including repeated entries across layers. The first four triangle lists cost $45ps$ occurrences and leave exactly $F_{s(p-1)}$. Two Latin rectangles can keep every cross-pair distinct. [Construction](worklogs/open-latin-fans-in-the-walk-mother.md) · [Checker](worklogs/verify_open_latin_fans.py)
 
 **19 December 2026.** The six-involution mother admits a presentation with one edge per pair circuit and one square per matching arrow. Agreement on eleven cube edges forces agreement on the twelfth, even with arrows chosen from different sites. This gives an exact group formula for cyclic joins, including complete bipartite incidence. Sparse comparison tables admit a separate reduction to transposition products and a bound from simultaneous switches. [Cyclic joins](worklogs/propagating-equalities-in-the-six-involution-mother.md) · [Transpositions](worklogs/transposition-factorizations-in-sparse-planar-comparisons.md) · [Switches](worklogs/simultaneous-switches-in-planar-comparison-tables.md)
