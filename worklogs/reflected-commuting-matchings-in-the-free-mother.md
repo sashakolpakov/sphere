@@ -211,3 +211,68 @@ the [universal matching test](an-involution-and-short-cycles-in-the-universal-tw
 with $s\le3n/2$.
 
 [Checks of the rotations, half rows, reflected gradients, primitive words and recovery](verify_reflected_commuting_matchings.py)
+
+## A free choice of the matching and a second plane test
+
+Allow **arbitrary cycle lengths of** $Q$ and any involution $V$.
+Use any pair $Q,\sigma$ generating a transitive group with
+$c(Q)+c(\sigma)+c(\sigma Q)=n+2$. Keep the definitions
+$K=\sigma^{-1}V\sigma$, $A=QV$, $B=QK$ without imposing commutation.
+Put $D=KA$, which need not be an involution. Impose just
+$$
+              \prod_{i\text{ around }C} x_i y_{Ai}=1
+                         \quad(C\text{ a cycle of }D).              \tag{6}
+$$
+With no slope walks the bound is $C^n S_{8n+8f}$ on successful
+classes, or on named choices for one fixed pair.
+
+Indeed $y_{Ai}$ finishes at $Y_{KAi}=Y_{Di}$ and the next token
+starts at $X_{Di}$. Thus the same central rotations work with
+exactly the same turns. More explicitly, expand the extra links as
+above. The ordinary polygons alternate $X_i,Y_i,X_{Q^{-1}i},
+Y_{Q^{-1}i},\ldots$ around each $Q$ cycle. Contract the
+$X_i,Y_i$ link first at every site. At this merged end the
+order is the link to $Y_{Qi}$, the incoming and outgoing extra
+links at $i$, then the link from $X_{Q^{-1}i}$. Contracting the
+remaining polygon and removing its adjacent loop puts the
+incoming-outgoing pairs in **reverse** $Q$ order. The outgoing
+return is $\sigma$, the incoming return is $Q^{-1}\sigma^{-1}$,
+so the assumed equality is exactly the required plane test.
+In the inverse the preceding token at $x_i$ still has directed
+name $V\sigma i$. Every count except the slope cost is unchanged.
+
+There is a convenient sufficient numerical condition for replacing
+(6) by the gradient test (4). Let $e$ count the joint $Q,V,K$
+orbits. Require
+$$
+                     c(Q)+f+c(D)=n+2e.                            \tag{7}
+$$
+Under (7) the group in (6) is exactly the group in (4), where one
+$p$ is pinned per joint $Q,V,K$ orbit. In particular the directed
+differences on paired arcs in (4) are equal with the **same** sign.
+
+For a direct proof first separate $x$ and $y$, keeping their own
+inverse and fixed-point rules. Use an auxiliary graph on $Q$ cycles.
+A $V$ pair gives one $X$ edge between the classes of its sites,
+and a $K$ pair gives one $Y$ edge in the same way. A fixed point
+of either matching gives its own additional leaf edge. The order
+at a class is $X_i,Y_{Qi},X_{Qi},Y_{Q^2i},\ldots$ through one full
+turn in the $Q$ order. The edge of type $X$ at $i$ leads
+to the class of $Vi$, then rotation gives $Y_{QVi}=Y_{Ai}$.
+Crossing that edge and rotating gives $X_{KAi}=X_{Di}$. A leaf
+uses two steps of its edge before continuing. Thus the circuits
+of the rotation are exactly (6) with the leaf detours. The vertex,
+edge and circuit counts are $c(Q)+2f,n+f,c(D)$, on $e$ components.
+Their plane equality is (7).
+
+On each plane component leave the labels on a spanning tree
+arbitrary and integrate them from the chosen pin, treating leaves
+as identity edges. In the resulting vertex coordinates tree edges
+carry the identity. The remaining edges form a tree on the circuits.
+Indeed they connect the circuits, since a cut of circuits supported
+on the original tree would give a nonempty even subgraph of that
+tree. Their number is one less than the circuit count by (7).
+Peeling the circuit tree in (6) makes each remaining edge label
+trivial in these coordinates. This proves exactly (3) in the
+auxiliary graph. Reinstating $y_i=x_{\sigma i}$ now gives (4),
+with the inverse obtained by integrating from the pins.

@@ -7,14 +7,14 @@ from verify_five_directed_returns import parts, plane
 from verify_independent_lattice_words import tour
 from verify_matching_windows import Diagram, reflected, step
 from verify_two_block_return_endomorphism import eliminate, reduce_word
-from verify_uniform_eight_cycle import inv, mul, transitive
+from verify_uniform_eight_cycle import cycles, inv, mul, perm, transitive
 
 
 def gradient_check(q, v, k, orbit):
     """Before equating outputs, test the group on a reflected orbit."""
-    a, b = mul(q, v), mul(q, k)
-    d = mul(v, b)
-    vertex = {i: min(i, q[i]) for i in orbit}
+    a = mul(q, v)
+    d = mul(k, a)
+    vertex = {i: min(c) for c in parts(q) for i in c if i in orbit}
     components = vertex.copy()
     names, rels, labels, values = count(1), [], [], []
     for r in (v, k):
@@ -34,13 +34,11 @@ def gradient_check(q, v, k, orbit):
         labels.append(x)
         values.append(val)
     assert len(set(components.values())) == 1
-    for i in orbit:
-        if i > d[i]:
+    for c in parts(d):
+        if c[0] not in orbit:
             continue
         for x, y in (labels, values):
-            word = x[i] + y[a[i]]
-            if i != d[i]:
-                word += x[d[i]] + y[k[i]]
+            word = [s for i in c for s in x[i] + y[a[i]]]
             if x is labels[0]:
                 rels.append(word)
             else:
@@ -48,17 +46,37 @@ def gradient_check(q, v, k, orbit):
     eliminate(rels, next(names) - 1)
 
 
+def auxiliary_rotation(q, v, k):
+    n = len(q)
+    r = [n + i for i in q] + list(range(n))
+    link = []
+    for j, g in [(0, v), (n, k)]:
+        for i, t in enumerate(g):
+            if i == t:
+                link.append(len(r))
+                r.append(len(r))
+            else:
+                link.append(j + t)
+    link.extend(i for i, t in enumerate(link.copy()) if t >= 2 * n)
+    r, link = tuple(r), tuple(link)
+    assert inv(link) == link
+    d = mul(k, q, v)
+    assert [[i for i in c if i < n] for c in parts(mul(r, link))] == parts(d)
+    return plane(r, link)
+
+
 class Reflected:
-    def __init__(self, q, v, sigma):
+    def __init__(self, q, v, sigma, *, arbitrary=False):
         n = len(v)
-        assert q == inv(q) and v == inv(v)
-        assert transitive(q, sigma) and plane(q, sigma)
+        assert (arbitrary or q == inv(q)) and v == inv(v)
+        assert transitive(q, sigma) and plane(inv(q), sigma)
         a = mul(q, v)
         k = mul(inv(sigma), v, sigma)
         b = mul(q, k)
-        assert mul(a, b) == mul(b, a)
-        d = mul(v, b)
-        assert d == mul(k, a) == inv(d)
+        d = mul(k, a)
+        if not arbitrary:
+            assert mul(a, b) == mul(b, a)
+            assert d == mul(v, b) == inv(d)
         self.q, self.v, self.sigma, self.a, self.b, self.d = q, v, sigma, a, b, d
         self.leaves = {i + 1 for i in range(n) if v[i] == i}
         self.symbol = [i + 1 if i <= v[i] else -1 - v[i] for i in range(n)]
@@ -67,16 +85,22 @@ class Reflected:
         self.ports = {}
         self.ids = count()
         self.rows = []
-        for i in range(n):
-            if i > d[i]:
-                continue
+        for c in parts(d):
             w = []
-            for j in [i] if i == d[i] else [i, d[i]]:
+            for j in c:
                 self.add(w, j, 1)
                 self.add(w, a[j], 2)
             self.rows.append(w)
         assert len(self.ports) == 4 * n
         self.paired = []
+        if arbitrary:
+            orbits = parts(q, v, k)
+            self.flat = cycles(q) + len(self.leaves) + cycles(d) == n + 2 * len(orbits)
+            assert self.flat == auxiliary_rotation(q, v, k)
+            if self.flat:
+                for orbit in orbits:
+                    gradient_check(q, v, k, orbit)
+            return
         for o in parts(a, b):
             if q[o[0]] in o:
                 gradient_check(q, v, k, o)
@@ -148,7 +172,7 @@ class Reflected:
             for x, _ in w:
                 if abs(x) not in self.leaves or x > 0:
                     marks.append(x)
-            assert len(marks) in (2, 4)
+            assert marks and len(marks) % 2 == 0
             for i in range(0, len(marks), 2):
                 x = marks[i - 1]
                 sigma[marks[i]] = x if x in self.leaves else -x
@@ -208,6 +232,37 @@ def main():
             z.slope(0, m * j, r * k)
             z.check()
             num += 1
+    for n in (7, 11, 23):
+        sigma = perm(n, tuple(range(n)))
+        v = perm(n, *[(i, i + 1) for i in range(0, n - 1, 2)])
+        z = Reflected(perm(n), v, sigma, arbitrary=True)
+        assert z.flat and cycles(z.d) == 1
+        z.check()
+        z = Reflected(
+            perm(n, (0, 1), (2, 3), (4, 5)),
+            perm(n, (1, 3), (2, 5), (4, 6)),
+            sigma,
+            arbitrary=True,
+        )
+        assert not z.flat
+        z.check()
+        # A long Q cycle and a non-involutive coefficient with c(sigma Q)
+        # different from c(sigma^{-1} Q). Test both sides of (7).
+        for pair, expect in [((0, 3), True), ((0, 1), False)]:
+            z = Reflected(sigma, perm(n, pair), perm(n, (0, 2, 1)), arbitrary=True)
+            assert z.flat == expect
+            z.check()
+        num += 4
+    q = perm(9, (0, 1, 2, 3), (4, 5, 6), (7, 8))
+    sigma = perm(9, (0, 4), (3, 7))
+    for v, good in [
+        (perm(9, (0, 4), (3, 7)), True),
+        (perm(9, (0, 5), (1, 7), (2, 8)), False),
+    ]:
+        z = Reflected(q, v, sigma, arbitrary=True)
+        assert z.flat == good
+        z.check()
+        num += 1
     print(
         f"{num} reflected and exchanged-orbit checks passed, including noncyclic grids."
     )
