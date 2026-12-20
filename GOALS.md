@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** The two folded orders allow any permutation of the interior positions. At $d=8(N+1)+1$ the converse needs at most six slots per interval, $l\le5d/2$ slots per list, and the forward cost drops to $40d+4l$. More generally the visits may be any two noncrossing partitions whose blocks correspond in reverse cyclic order. [Direct transfer](worklogs/direct-transfer-of-the-two-folded-orders.md) · [Checks](worklogs/verify_direct_folded_orders.py)
+
 **20 December 2026.** The full counting problem reduces to pairing the interior odd and even positions of a path. For each pairing take two folded orders, expand slots and choose two noncrossing matchings. There is one generator per position, one pin and an alternating word on each circuit. The converse at $d=16(N+1)+3$ needs at most $3d$ expanded slots on each list. [Both directions](worklogs/two-folded-orders-for-a-matching-of-odd-and-even-positions.md) · [Checks](worklogs/verify_folded_orders.py)
 
 **20 December 2026.** In the positive extension equation $KB^{-1}K\beta=AL$, use independent powers $K=P^k,L=P^{2k\pm1}$ on every cycle of $P$. All window products in the group equations together cost $O(m+\sum_O k_O)$ occurrences, charging $k_O$ only once per cycle. Three runs with common turns share the same prefix and suffix definitions. [Short equations](worklogs/three-coefficients-for-a-positive-extension-in-the-mother.md) · [Long runs](worklogs/long-runs-in-the-positive-extension-of-the-mother.md) · [First check](worklogs/verify_three_coefficient_extension.py) · [Second check](worklogs/verify_positive_extension_runs.py)
