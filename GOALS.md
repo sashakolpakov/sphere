@@ -2,6 +2,10 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** An alternating wheel in the free mother leaves $C$ full, $D=P^{-2} C^{-1} P^3$ a prefix of $C$, and $w_iw_{Pi}w_{P^2 i}=w_{Di}w_{PDi}$. A two-block action gives five-letter positive words. More generally two powers give a count with polynomial loss at fixed word length, without requiring either permutation to be full. [Equations and count](worklogs/three-against-two-in-the-alternating-wheel.md) · [Checks](worklogs/verify_three_against_two.py)
+
+**20 December 2026.** A chain of permutations gives one equality of group differences at each index between successive layers. A direct three-turn calculation also allows any fixed $Y,Z$ with $c(Y)+c(Z)+c(Y^{-1}Z)=m+2$ and variable $r^2=Y r^{-1}Z$. Each root with cubic group exactly $C_3$ contributes at size $36m$ up to polynomial loss. [Chain and direct transfer](worklogs/simultaneous-chain-returns-in-the-mother.md) · [Checks](worklogs/verify_simultaneous_chain.py)
+
 **20 December 2026.** Fix a directed plane map with $m$ trivalent vertices and one degree-$m$ vertex. Vary a single perfect matching of its $2m$ edges. Switch the paired heads and require $m+1$ face cycles. Give each pair one letter and impose only the $m$ signed cubic words at trivalent vertices. The maximum $P_m$ of the number with trivial group satisfies $P_m\le192m S_{8m}$ and $S_N\le C^N\max_{m\le18(2N+3)}P_m$. The same growth question survives on abstract cubic graphs. [Mother group and inverse](worklogs/paired-edge-heads-and-cubic-words-in-the-free-mother.md) · [Checks](worklogs/verify_paired_heads_cubic_words.py)
 
 **20 December 2026.** Three columns of the Schreier action leave four independent noncrossing permutations and one conjugator $p\alpha p^{-1}=\beta$. Each cycle of $p$ and $C^{-1}p$ supplies a choice of two relations. The rank test requires $c(\alpha)<c(p)+c(C^{-1}p)$. [Equations and proof](worklogs/three-columns-and-the-centralizer-equations.md) · [Checks](worklogs/verify_three_column_centralizer.py)
