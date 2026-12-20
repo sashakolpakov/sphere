@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** One fixed cycle $\tau=(1,\ldots,n)$ suffices in the free mother. For a surjection $F_{2n}\to F_n$ with images $A_i,G_i$ and $A_i$ normally generating, the kernel forces the only possible cyclic order in which $A_iG_iA_{\tau i}^{-1}G_i^{-1}$ multiply to one. Binary elimination reads that candidate. Counting successful orders with bounded word lengths captures unrestricted growth. One can also work in rank $n-1$ with conjugates of successive differences. [Proof and kernel count](worklogs/a-single-cycle-of-comparisons-in-the-free-mother.md) · [Checks](worklogs/verify_single_cycle_comparisons.py)
+
 **20 December 2026.** In the free mother $F(t,p,q)$ the unrestricted growth question reduces to counting permutations in one free product identity. Every nonempty conjugator is a different positive basis letter and the relators have cyclic length at most three. The number of factors is at most $12(N+1)$, and only a linear number of marking bits is needed. [Reduction in both directions](worklogs/one-basis-letter-per-conjugator-in-the-free-mother.md) · [Word and recovery checks](worklogs/verify_one_letter_conjugators.py)
 
 **20 December 2026.** Assigning one time in each bucket to each ancestor gives $(d!)^{2^d}$ recoverable matchings at $N=d2^d$ times. The price depends on changes of queue states and two successive path products. Permuting partners within each queue adds an explicit term to the price. [Counting and group test](worklogs/queues-on-boundaries-in-the-free-mother.md) · [Checks](worklogs/verify_queues_on_boundaries.py)
