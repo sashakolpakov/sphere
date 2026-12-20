@@ -197,8 +197,8 @@ $$
 In particular if (6) presents an infinite cyclic group, all $d_i$
 are its same generator since assigning every $d_i$ the value $1$
 in additive $\mathbb Z$ defines a surjection. The extra word then
-kills that generator. This sufficient condition is distinct from
-requiring that adjoining $d_i=1$ to (6) suffices. No implication
-from that latter test to (2) is used.
+kills that generator. In fact the [free-by-cyclic calculation](free-by-cyclic-groups-of-the-commuting-registers.md)
+shows this cyclic case requires $U=1$. It also writes the
+primitive relation explicitly on free generators for every $U$.
 
 [Checks of the rotations, lattice word and group identities](verify_commuting_tree_slope.py)

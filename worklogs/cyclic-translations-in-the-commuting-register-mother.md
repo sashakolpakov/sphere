@@ -124,6 +124,9 @@ a full cycle.
 
 ## A test when the unfilled group is cyclic
 
+The [two free bases](free-by-cyclic-groups-of-the-commuting-registers.md)
+give the stronger result that this case requires $U=1$.
+
 Write $R_g x=(x_{g i})_i$ and work on complex columns modulo
 the constants. If (1) itself is infinite cyclic then
 $$
