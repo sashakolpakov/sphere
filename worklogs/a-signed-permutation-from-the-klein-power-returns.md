@@ -176,6 +176,28 @@ total number of sites. If $a=0$, there are no zero columns. At
 length one a zero column occurs already for $R=D=V=(0\,1)$.
 The power condition there reads $v_0^r=v_0^{2s}$ and kills $v_0$.
 
+## Pruning repeated columns
+
+At fixed $R,D$ and $\delta=1$, choose just one $Y$ cycle pair per
+positive cycle of $O$. Mark their union by a bitmap. It has exactly
+$2rp$ sites and is closed under $V$ and $D$. Each exchanged pair of
+$R$ cycles meets it on both sides, by nonsingularity of the selected
+columns of $N$. Restrict $R$ by first return to the marked sites.
+It still commutes with the restricted $V$, and the signed incidence
+is now square unimodular. Recovering $V$ on these sites suffices.
+One arrow per exchanged pair extends to the whole pair by $RV=VR$,
+and each preserved $R$ cycle uses its unique half-turn. This is a
+recovery statement. No preservation of the nonabelian group by
+deletion is required.
+
+In particular there are at most $C^m p!$ choices for the original
+$V$ at fixed $p$ and an absolute $C$. Mark preserved cycles and
+choose one side of each remaining pair by a constant number of
+bits per cycle. Supply the bijection of the two sides and the shift
+of one marked site in each paired cycle. The product of the possible
+shift counts is at most $2^{rp}$ since their lengths on one side
+sum to at most $rp$. All other marks cost $O(m)$ bits.
+
 ## Two full passes with $p<q$ at the seventh power
 
 In both examples take $P=R D$ and $X=Y^2$. We give a full order
