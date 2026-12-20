@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** In a three-bank action, two fixed banks of $\Delta$ reduce all the data to a single row permutation. If the remaining generator has only triple returns, the rank test forces the two generators of a braid action to have identical cycle partitions and gives a tree after quotienting by the centre. [General equations and bound](worklogs/the-braid-equation-for-cyclic-triple-returns.md) · [Checks](worklogs/verify_cyclic_triple_braid.py)
+
 **20 December 2026.** A single matching now allows arbitrary nondecreasing interval starts, including repeated starts and jumps. On $m$ endpoints the total printed length is at most $14m+\min_i(i-s_i)$, with recovery of the signed order and all intervals. [Exact group and return tests](worklogs/monotone-intervals-on-one-matching-in-the-free-mother.md) · [Checks](worklogs/verify_monotone_matching_intervals.py)
 
 **20 December 2026.** Alternating layers of a matching give an explicit group test on the cycle partitions of the row permutations. The numerical identities hold for every permitted sequence and the test includes the primitive word. [Action and group calculation](worklogs/alternating-layer-orders-in-the-commuting-registers.md) · [Checks](worklogs/verify_alternating_register_layers.py)
