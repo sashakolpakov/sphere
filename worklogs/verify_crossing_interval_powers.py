@@ -1,6 +1,6 @@
 """Check interval powers, including coincident gaps and a nonlinear quotient."""
 
-from itertools import chain, permutations, product
+from itertools import chain, pairwise, permutations, product
 from random import Random
 
 from verify_two_block_free_identity import inverse
@@ -91,6 +91,9 @@ def check(pairs, signs, change):
         *(k[n + i] for i in range(1, 2 * q + 1))
     )
 
+    if change == 0:
+        check_abelian_recovery(pairs, signs, powers)
+
     # Now do the gap accounting directly, including simultaneous end/start.
     w = {i: [] for i in u}
     for i, j in pairs:
@@ -142,6 +145,52 @@ def check(pairs, signs, change):
     assert not any(map(read, rows.values()))
 
 
+def check_new_basis(times, signs):
+    q = len(times)
+    where = {t: i for i, t in enumerate(times, 1)}
+    p = {q: [2 * q]}
+    z = {i: ([q + i - 1] if i > 1 else []) for i in range(1, q + 1)}
+    left, high = {}, {}
+    for i, t in enumerate(times, 1):
+        left[i] = [-u for u in range(1, t) if where[u] < i]
+        high[i] = [-u for u in range(1, t) if where[u] > i]
+        p[i - 1] = left[i] + z[i]
+        p[q + i] = high[i] + [signs[i - 1] * t] + z[i]
+    for i, (r, s) in enumerate(pairwise(times), 1):
+        between = range(min(r, s) + 1, max(r, s))
+        a = [-t for t in between if where[t] < i]
+        b = [-t for t in between if where[t] > i + 1]
+        assert join(inverse(left[i]), left[i + 1]) == (
+            [-r] + a if r < s else inverse(a)
+        )
+        assert join(inverse(high[i]), high[i + 1]) == (b if r < s else inverse(b) + [s])
+    factors = [(h, join(inverse(p[h - 1]), p[h])) for h in range(1, 2 * q + 1)]
+    for t in range(1, q + 1):
+        i = where[t]
+        starts = {h: u for u, (h, _) in enumerate(factors) if h > 0}
+        l, r = starts[i], starts[q + i]
+        assert join(*(w for _, w in factors[:l])) == z[i]
+        current = join(*(w for _, w in factors[l : r + 1]))
+        power = current if signs[i - 1] == 1 else inverse(current)
+        assert power == join(inverse(z[i]), [t], z[i])
+        factors.insert(r + 1, (-i, inverse(power)))
+        factors.insert(l, (-i, power))
+
+
+def check_abelian_recovery(pairs, signs, powers):
+    n = 2 * len(pairs)
+    columns = {
+        i: [w.count(n + 6 + t) - w.count(-n - 6 - t) for t in range(1, n + 1)]
+        for i, w in powers.items()
+    }
+    for h, ((i, j), sign) in enumerate(zip(pairs, signs, strict=True)):
+        row = [sign * x for x in columns[i]]
+        for k, l in pairs[:h]:
+            slope = int(i < k < j) - int(i < l < j)
+            row = [x - slope * y for x, y in zip(row, columns[k], strict=True)]
+        assert row == [int(i <= t <= j) for t in range(1, n + 1)]
+
+
 def main():
     rng = Random(73451)
     for q in (2, 4, 6, 8):
@@ -154,6 +203,9 @@ def main():
                 if full(pairs):
                     break
             check(pairs, rng.choices((-1, 1), k=q), trial % 3)
+    for order in permutations(range(1, 5)):
+        for signs in product((-1, 1), repeat=4):
+            check_new_basis(order, signs)
     for pairs in permutations([(1, 3), (2, 4)]):
         for signs in product((-1, 1), repeat=2):
             check(pairs, signs, 0)

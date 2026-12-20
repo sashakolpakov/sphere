@@ -209,3 +209,113 @@ so the old action and designated position are known. The signed
 order inverse recovers $\pi$, hence the matching, proving (2).
 
 [Checks of the two orders, power insertions, quotient, degree and basis changes](verify_crossing_interval_powers.py)
+
+## Counting the signs and the relative times of crossing pairs
+
+In (2) one can replace $F$ by the number of distinct triples of
+
+* a matching,
+* the signs of the powers, and
+* an acyclic orientation of the crossing graph, from earlier to
+  later insertions.
+
+Here a triple must achieve the stated cost. Every acyclic
+orientation can be scheduled by a linear extension. Two schedules
+with the same orientation and signs give the same powers. Indeed
+incomparable insertions can be exchanged by adjacent swaps. Their
+intervals are disjoint or nested. For disjoint intervals the
+gap convention makes the operations independent. In a nested pair
+the inner operation preserves the entire product used by the
+outer one, whose insertions are exterior to the inner calculation.
+
+For recovery the signed orders recover the **kernel** of the map
+on the named symbols $W_i,x_i$ in (4) to the free group, by the
+[free subgroup calculation](free-subgroup-coordinates-for-the-two-orders-of-the-mother.md#counting).
+There the identification with the free subgroup only uses the
+rank assumption, so this applies before the index-two step.
+Since the $x_i$ are a basis, the kernel determines each $W_i$
+uniquely in that basis. Hence it gives the $k$ letters, the
+$y$ words and $w_i=y_{U^{-1}i}W_i y_{\lambda i}^{-1}$ for
+$i\ne0$. Scanning the openings in increasing **position** order,
+each possible preceding closing in the same gap is already known.
+Thus every $a_i$ is recovered.
+
+For an opening $i$ let $e_i$ be the indicator vector of
+$[i,\beta i]$ on the $b$ coordinates. Write $[a_i]$ for the
+exponent vector and $\epsilon_i$ for the power sign.
+Abelianization gives
+$$
+  e_i=\epsilon_i[a_i]-
+      \sum_{h\text{ earlier and crossing }i}\eta_{ih}[a_h],
+$$
+where $\eta_{ih}=1$ if the opening $h$ is inside the interval
+and $-1$ if the closing $\beta h$ is inside. Noncrossing pairs
+contribute zero. The $e_i$ are independent by their distinct first
+positions. Thus the $[a_i]$ are independent as well, and the unique
+coefficients above give all the claimed data.
+
+## A fixed matching and an exact price in new coordinates
+
+In particular take $\beta i=q+i$ for $1\le i\le q$.
+The permutation $T\beta$ is a shift by $q+1$ on $2q$ letters
+and is full for even $q$. All pairs cross, so the same matching
+alone gives $2^q q!$ distinct kernels **before imposing a length
+cutoff**. Let $r_i$ be the time of pair $i$, with times numbered
+from $1$ to $q$, and $j(t)$ the pair at time $t$.
+
+Use a free basis
+$$
+                    m_1,\ldots,m_q,\ z_2,\ldots,z_q,\ z_* ,
+                    \qquad z_1=1 .
+$$
+Define, in increasing order of $t$,
+$$
+  L_i=\prod_{t<r_i,\ j(t)<i}m_t^{-1},\qquad
+  H_i=\prod_{t<r_i,\ j(t)>i}m_t^{-1}.
+$$
+Set
+$$
+  p_{i-1}=L_i z_i,\qquad p_q=z_*,\qquad
+  p_{q+i}=H_i m_{r_i}^{\epsilon_i} z_i
+                     \quad(1\le i\le q).
+$$
+Then the exact price (1), in any common free coordinates, is
+$$
+       \sum_{h=1}^{2q}|p_{h-1}^{-1}p_h|
+              + \sum_{i=1}^q |z_i^{-1}m_{r_i} z_i|.            \tag{6}
+$$
+
+To prove this write $p_h$ initially for the original prefix
+$b_1\cdots b_h$ and $P_h$ for its current version, including
+a closing after $b_h$ but excluding an opening before $b_{h+1}$.
+At time $r_i$, just before the insertion, take
+$$
+        z_i=P_{i-1},\qquad
+        m_{r_i}=P_{i-1}a_i P_{i-1}^{-1}
+                =(P_{q+i}P_{i-1}^{-1})^{\epsilon_i}.
+$$
+This operation multiplies every $P_h$ with $i-1<h<q+i$
+on the left by $m_{r_i}$. The other prefixes stay fixed,
+including both ends. Thus undoing the earlier updates to these
+two prefixes gives precisely the displayed formulas for $p$.
+Conversely starting with those formulas and $b_h=p_{h-1}^{-1}p_h$
+recovers the chosen $z_i,m_{r_i}$ in chronological order. The
+middle original prefix is free and is never an endpoint.
+These inverse substitutions prove that this is a free basis,
+and give (6).
+
+In particular one may choose a basis only on the $m_t$ letters
+and leave the $z$ letters untouched. At each $1\le i<q$, take
+the times strictly between $r_i,r_{i+1}$ in increasing order.
+Form two products of $m_t^{-1}$ on these times, $A_i$ retaining
+$j(t)<i$ and $B_i$ retaining $j(t)>i+1$. In this choice of basis,
+(6) is at most a constant times
+$$
+              q+\sum_t |m_t|+\sum_{i<q}(|A_i|+|B_i|).         \tag{7}
+$$
+Indeed the common prefixes cancel in $L_i^{-1}L_{i+1}$ and
+$H_i^{-1}H_{i+1}$, leaving these products or their inverses
+with at most one additional endpoint factor in each. The two
+terms at the middle prefix cost $O(1+\sum_t |m_t|)$.
+Thus a family of $\exp(\Omega(q\log q))$ schedules admitting
+(6) or (7) of size $o(q\log q)$ would suffice.
