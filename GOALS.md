@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** With the two coefficient involutions fixed, three layers in the two-active-copy extension give $\exp(\Omega(m\log m))$ numerical actions even when both cubes are one. A braid relation gives the exact reflection and order-three permutations. The defect of their cycle count bounds the stabilizer character dimension from below, and the gcd of their product cycle lengths gives a cyclic quotient. [Proof](worklogs/a-braid-in-the-two-active-copies.md) · [Checks](worklogs/verify_braid_active_copies.py)
+
 **20 December 2026.** Two active copies in the antipodal extension reduce the permutation condition to $\tau^3=T v^{-1}T^2u^{-1}$. When $T^3=\tau^3=1$ the anti-invariant characters with zero cycle sums are given by functions constant on $u$ cycles with four lists of zero sums. In the separate path case the character test forces a plane pair. [Action and character calculations](worklogs/two-active-copies-in-the-antipodal-extension.md) · [Checks](worklogs/verify_two_active_copies.py)
 
 **20 December 2026.** Two matchings $M,N$ and one rotation $R$ on $l$ slots suffice. Require both rotation pairs to be transitive and plane. The alternating words use one generator per $R$ cycle with one pin. On a pass $RM,RN$ are plane on each joint orbit and a tree on these orbits discards every excess relation. The number $H_l$ of simultaneous conjugacy classes is at most $96 S_{4l}$. Conversely $S_N\le C^N\sum_{3n<l\le6n} H_l$ with $n=N+1$, even when all but one $R$ cycle have length three. [Equivalence and erasure](worklogs/two-plane-matchings-on-one-slot-rotation.md) · [Checks](worklogs/verify_two_plane_matchings.py)
