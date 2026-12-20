@@ -231,6 +231,13 @@ def check(base, alpha, ops, rng, exhaust=False):
 
 
 def main():
+    # Connect two singleton words, and also the two components consisting
+    # of the opposite ends of a single letter in a cancelling word.
+    direct(
+        ([[1], [2], [1, -1, 2, -2]], [[0, 2, 3], [1, 4, 5]]),
+        (perm(3, (0, 1)), perm(3, (1, 2))),
+    )
+    direct(([[1, -1], [1, -1, -1, 1]], [list(range(6))]), (perm(4, (0, 1, 2, 3)),))
     exceptional = ([[1], [2, 1, -2, 1, 2]], [[0, 2, 4], [1, 5, 3]])
     alpha = (perm(3, (0, 1)), perm(3, (0, 2, 1)))
     direct(exceptional, alpha)

@@ -56,7 +56,35 @@ Transitivity propagates the identification through all sheets,
 recovering every generator arrow up to simultaneous renaming and
 retaining the root. The factor 48 from the walk count now proves (0).
 
-For example, take
+The base graph in (0) may even have $h$ connected components,
+provided each is plane and every letter occurs. Replace $m$ in (0)
+by $m+4(h-1)$. To join two components, choose signed letters $u,v$
+whose initial ends are in those components. Add the word
+$$
+                            u u^{-1} v v^{-1}.
+$$
+At the initial end of $u$ insert its two new occurrences together
+in a gap. Put them in reverse order at its other end. Do the same
+for $v$. The new turns give a loop on each opposite end, with
+consecutive ports, and two parallel links between the chosen
+components, again with consecutive ports at each end. This is plane.
+Even if $v=u^{-1}$ one can insert the two bundles consecutively
+at one end and in reverse order at the other. Each new first
+return freely cancels, so the ordinary group is unchanged. Iterate.
+Since $h\le2s\le2m$, this costs at most a factor nine in length.
+
+Another variation permits a list of $a$ admissible local rotations
+of the connected base graph. At each sheet choose one giving a
+plane rotation. For every arrow the occurrence orders at its two
+ends must still be opposite under their base names. The construction
+then works unchanged, with an extra factor $a^q$ in the count.
+Record the chosen rotation type at each left vertex in the recovered
+bipartite graph before propagating names. No consistency across
+sheets of the rotations on unrelated ends is required.
+
+### An ordinary pass outside the split construction
+
+Take
 $$
               x,\quad yxy^{-1}xy,
    \qquad \alpha_x=(0\ 1),\quad \alpha_y=(0\ 2\ 1).
