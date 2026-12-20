@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** In the positive square test $C^2=YCZ$ one may take every cycle of $C$ to have length six. At fixed $C$ the count is modulo its full centralizer. In the Klein power equations, rational label rigidity forces three incidence trees, giving an exponential bound whenever $M^r$ commutes with $Q^q$. [Six-cycles](worklogs/only-six-cycles-in-the-positive-square-mother.md) · [Power quotients](worklogs/three-quotient-actions-for-commuting-klein-powers.md) · [Substitution checks](worklogs/verify_positive_six_cycles.py) · [Rank checks](worklogs/verify_three_klein_quotients.py)
+
 **20 December 2026.** One square in the Klein mother still suffices with $X$ cycles of lengths $1,3,6$ when the involution $D$ may have fixed points. Separately, a family on $(p+q-1)(2r+1)\pm1$ square orbits realizes $(T M^{-r})^p M^{(p+q)r\pm1}=(M^r F)^q$ for arbitrary $p,q\ge2$, $r\ge1$, with exact nonabelian substitutions. [Six-slot construction](worklogs/untwisting-six-slot-returns-in-the-klein-mother.md) · [Three powers](worklogs/arbitrary-three-powers-from-one-moving-klein-return.md) · [Six-slot checks](worklogs/verify_untwisting_six_slots.py) · [Power checks](worklogs/verify_arbitrary_klein_powers.py)
 
 **20 December 2026.** A finite label group of order $h$ in the Klein mother multiplies degree by $h$. Recovering the quotient costs at most $\lfloor\log_2 h\rfloor$ automorphism choices. The 60-name example with six independent quotient circuits has trivial group. Three 84-name examples with eight circuits have perfect groups of order 120. [Transfer and inputs](worklogs/finite-label-groups-in-the-klein-mother.md) · [GAP and determinant checks](worklogs/verify_klein_finite_labels.py)
