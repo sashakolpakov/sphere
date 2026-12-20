@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** The five-block commutator action with $T$ of order five reduces to $F(U,M)$ with returns $UM,U^3M^2$. When every $UM$ cycle has length two the count is exponential via $K_{2,3}$. At length three every pass admits the 24-block action of $Q_8\rtimes C_3$. The triangle returns there include a prism comparison retaining the unrestricted problem. [Proof and counts](worklogs/order-five-imprimitive-commutator-and-prism-returns.md) · [Checks](worklogs/verify_imprimitive_prism_returns.py)
+
 **20 December 2026.** In the free mother with returns $p,q,K,p q^{-1},q^{-1}K,p q^{-1}K p^{-1}K^{-1}$, fix $H=p q^{-1}$ full and $p$ a prefix. Full binary rank forces $KpK^{-1}$ to be a prefix too. The exact remaining test has the two positive lists $K,q^{-1}K$ on $p$-cycle letters. Passing numbered inputs count at most $1152n S_{48n}$ and contain the unrestricted triple-partition reduction. [Proof and inverse](worklogs/two-positive-cycle-lists-on-one-conjugator-in-the-mother.md) · [Checks](worklogs/verify_two_positive_one_conjugator.py)
 
 **20 December 2026.** The mother $\langle T,K,J\mid T K^{-1} T^{-1} K=J^{-1}T J\rangle$ needs just the returns of its three generators. Index $n$ subgroup classes with trivial return quotient count at most $960 S_{40n}$, at arbitrary cycle type. For full $T$ the equations reduce to two roots of $Y^2=KYD$. A rank bound forces a tree on their common components. [Proof and inverse](worklogs/one-commutator-equal-to-a-conjugate-in-the-mother.md) · [Checks](worklogs/verify_one_commutator_conjugate.py)
