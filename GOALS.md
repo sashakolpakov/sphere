@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** For an equal-defect jump with the two plane equalities, at most one output per input over every group already implies a bijection. This is equivalent to surjectivity on the two incidence free groups and to a shortest path preserving the defect. Thus the exponential jump count covers all such jumps. [Proof via the coset action](worklogs/unique-continuation-for-equal-defect-jumps-in-the-mother.md) · [Checks](worklogs/verify_unique_continuation_jump.py)
+
 **20 December 2026.** For a fixed state $A$ in the path mother, let $d(A,B)$ be the minimum number of simultaneous joins on any shortest transposition path to $B$. Among jumps satisfying the two necessary plane equalities, at most $C^n(2r-1)!!$ destinations have $d(A,B)\le r$. A two-queue decoder needs no schedule. A surjection on the free groups of the incidence graphs suffices at equal defect for $d=0$. [Proof](worklogs/coding-shortest-paths-of-constant-defect-in-the-mother.md) · [Checks](worklogs/verify_constant_defect_code.py)
 
 **20 December 2026.** In the six-return mother, choose a shortest factorization $S=\ell\theta\rho\gamma^{-1}$ of the station cycle and one conjugator $g\rho g^{-1}=\gamma$. The centre equations identify all letters on each $\rho$ cycle. One noncrossing matching gives the remaining signed words. This leaves $m!$ candidates with $m$ letters or $2^a a!$ candidates with $a+1$ letters on $2a+1$ stations, before the final word test. [Construction and inverse](worklogs/a-conjugator-between-two-factors-of-the-station-cycle.md) · [Checks](worklogs/verify_station_conjugator.py)
