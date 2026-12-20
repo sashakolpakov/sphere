@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** The permutation test in the free mother has at most exponentially many inputs eliminated by setting one prefix at a time to one after free reduction. With any empty prefix and no fixed sites, free cancellation gives the same complete eliminations as literal substitution. [Reconstruction and full turns](worklogs/triangular-prefix-elimination-in-the-monotone-matching-mother.md) · [Checks](worklogs/verify_triangular_prefix_elimination.py)
+
 **20 December 2026.** When each run and each first-return path has one start, the unknown full cycle in the free mother satisfies $Y U^\ell Z=U^\ell J^{-1}U$. The three fixed coefficients satisfy one cycle count. A converse on two sites per run preserves the word equations for every offset. [Coefficient test and compression](worklogs/three-coefficients-and-a-full-order-in-the-free-mother.md) · [Checks](worklogs/verify_three_coefficients_free_mother.py)
 
 **20 December 2026.** For the opposite order on two layers of the commuting action, the abelianization vanishes exactly when the matrix of intersections of the two row partitions is unimodular. The proof covers disconnected row actions and distinguishes the extra relation in the nonabelian quotient. [Proof](worklogs/opposite-layer-orders-in-the-commuting-registers.md) · [Checks](worklogs/verify_opposite_register_layers.py)
