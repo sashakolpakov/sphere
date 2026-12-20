@@ -187,3 +187,63 @@ Name the sites in order along $H$ and apply the two-registration
 count at $t=2$, giving (3).
 
 [Checks of the two registrations, orders and presentations](verify_paired_registration_wires.py)
+
+## Arbitrary signed pairings of the four ports
+
+One can drop the colours entirely. Match the $4n$ ports in any
+way, with a sign per wire. Use the same slot graph (2), joining
+tails to tails and heads to heads for a positive sign, crossing
+the two connections for a negative sign. Use the presentation
+$$
+        a_i=b_i c_i,\qquad
+        \text{value at one end of a wire}
+            =(\text{value at its other end})^{\text{sign}},
+                                                               \tag{4}
+$$
+with values $a_i,b_i,c_i,c_i$ at $A_i,B_i,C_i,D_i$ respectively.
+For connected plane inputs giving the trivial group, the count
+up to simultaneous renaming is at most
+$$
+                    6^n\cdot384d\, S_{16d},\qquad d=11n-3.
+$$
+
+Indeed the wire graph on indices is connected and four-regular,
+counting a loop twice. Orient an Euler tour and colour the two
+outgoing ports at each index red and the incoming ones blue.
+Use the same $\Pi$ as before. Choose $P$ separately at each
+index from the following table. The words in the last column use
+$u,v$ for the two cycles in displayed order and $w$ for the
+singleton. They are read on $X,Y,Z$ in order.
+
+| Red ports | $P$ | Words |
+| --- | --- | --- |
+| $A,B$ | $(0\,2\,4)(1\,5\,3\,6)$ | $uv,\ uvu,\ vwv$ |
+| $A,C$ | $(0\,2)(1\,5\,3\,4\,6)$ | $uv,\ uvv,\ vwv$ |
+| $A,D$ | $(0\,5)(1\,2\,7\,6\,4)$ | $uv,\ vvw,\ uvv$ |
+| $B,C$ | $(0\,5\,4\,3\,7)(1\,2)$ | $uv,\ vuu,\ uuw$ |
+| $B,D$ | $(0\,2\,6\,7\,3)(1\,5)$ | $uv,\ uwu,\ vuu$ |
+| $C,D$ | $(0\,5\,4\,7)(1\,2\,3)$ | $uv,\ vuv,\ uuw$ |
+
+In each row $P^{-1}\Pi P\Pi^{-1}=(0\,7)(1\,4)(2\,6)(3\,5)$,
+and the two red pairs join the three $P$ cycles. In the last
+column $uv=1$ reduces the longer word avoiding $w$ to $u=1$ or
+$v=1$, then the remaining word kills $w$. Thus both the shortest
+product proof and the group proof apply verbatim with (4).
+For readback give the table row per eight-slot orbit. Each such
+orbit has a unique fixed slot of $P$ whose number is specified by
+the row. Starting there, applying $P,\Pi$ recovers all eight numbers.
+This works independently of the cycle lengths since the two moves
+are distinguished. Each of the six local pairs is transitive, also
+seen from the red pairs since they belong to the commutator. The
+two tracks at each wire now recover the signed pairing.
+
+Another description places $C_i,D_i$ consecutively as two ends
+of one internal segment carrying $c_i$. With the wires these form
+paths between the $2n$ ends $A_i,B_i$ and possibly closed cycles.
+The binary argument again rules out any closed cycle on a pass.
+Thus (4) can use just one letter per path. Read its sign at one
+end as positive and propagate using the wire signs and equality at
+internal segments. Each $a_i=b_i c_i$ gives a signed triple, and
+each path letter occurs exactly twice among the $a,b$ positions
+counted together. There is no requirement that those two
+occurrences have distinct types.

@@ -8,6 +8,24 @@ from verify_batched_rotation_faces import UnionFind
 from verify_residue_complements import cycles, from_cycles, inv, length
 from verify_six_tree_batches import summary
 
+PORTS = ((0, 7), (1, 4), (2, 6), (3, 5))
+ROT = ((0, 1), (2, 4, 3), (5, 7, 6))
+LEFT = {
+    (0, 1): ((0, 2, 4), (1, 5, 3, 6), (7,)),
+    (0, 2): ((0, 2), (1, 5, 3, 4, 6), (7,)),
+    (0, 3): ((0, 5), (1, 2, 7, 6, 4), (3,)),
+    (1, 2): ((0, 5, 4, 3, 7), (1, 2), (6,)),
+    (1, 3): ((0, 2, 6, 7, 3), (1, 5), (4,)),
+    (2, 3): ((0, 5, 4, 7), (1, 2, 3), (6,)),
+}
+
+
+def types(wires):
+    return [
+        tuple(sorted(r[0] % 8 for r, _ in wires if r[0] // 8 == i))
+        for i in range(len(wires) // 2)
+    ]
+
 
 def paired(f, g, order, eps, delta):
     wires = []
@@ -28,9 +46,9 @@ def paired(f, g, order, eps, delta):
 def build(wires, rng):
     n = len(wires) // 2
     left, right, pi, sigma, pairs, tracks = [], [], [], [], [], []
-    for a in range(0, 8 * n, 8):
-        left.extend([(a, a + 2), (a + 1, a + 5, a + 3, a + 4, a + 6), (a + 7,)])
-        pi.extend([(a, a + 1), (a + 2, a + 4, a + 3), (a + 5, a + 7, a + 6)])
+    for i, kind in enumerate(types(wires)):
+        left.extend(tuple(8 * i + x for x in c) for c in LEFT[kind])
+        pi.extend(tuple(8 * i + x for x in c) for c in ROT)
     rot = from_cycles(pi)
     uf = UnionFind(n)
     d = 8 * n
@@ -68,7 +86,7 @@ def build(wires, rng):
     return (p, b, pi, s, r, t)
 
 
-def recover(p, b, pi, s, rng):
+def recover(p, b, pi, s, rng, marks):
     n = (len(p) + 3) // 11
     perm = tuple(rng.sample(range(len(p)), len(p)))
     p, b, pi, s = (many([inv(perm), x, perm]) for x in (p, b, pi, s))
@@ -76,16 +94,23 @@ def recover(p, b, pi, s, rng):
     assert len(roots) == n
     labels = {}
     relabel = {}
+    redslots = set()
     for i, z in enumerate(roots):
-        block = {7: z, 6: pi[z], 5: pi[pi[z]]}
-        block[1] = p[block[6]]
-        block[0] = pi[block[1]]
-        block[2] = p[block[0]]
-        block[4] = pi[block[2]]
-        block[3] = pi[block[4]]
+        # Original index is used only to look up its local mark and
+        # compare the answer after decoding.
+        relabel[i] = inv(perm)[z] // 8
+        kind = marks[relabel[i]]
+        model = LEFT[kind]
+        block = {model[2][0]: z}
+        for _ in range(8):
+            for old, new in [(from_cycles(model), p), (from_cycles(ROT), pi)]:
+                for u, v in list(block.items()):
+                    w = block.setdefault(old[u], new[v])
+                    assert w == new[v]
+        assert len(block) == 8
         for k, v in block.items():
             labels[v] = 8 * i + k
-        relabel[i] = inv(perm)[z] // 8
+        redslots.update(8 * i + x for j in kind for x in PORTS[j])
     uf = UnionFind(len(p))
     for i in range(len(p)):
         uf.join(i, b[i])
@@ -93,7 +118,7 @@ def recover(p, b, pi, s, rng):
     wires = {}
     for cyc in cycles(s):
         a, z = sorted(
-            (labels[i] for i in cyc if i in labels), key=lambda j: j % 8 in [1, 4, 3, 5]
+            (labels[i] for i in cyc if i in labels), key=lambda j: j not in redslots
         )
         wires.setdefault(uf.root(cyc[0]), []).append((a, z))
 
@@ -147,20 +172,49 @@ def check(f, g, order, eps, delta, rng):
     data = build(wires, rng)
     if data is None:
         return False
+    rows = [(i + 1, delta[i] * (g[i] + 1), -eps[i] * (f[i] + 1)) for i in range(n)]
+    return compare(wires, rng, data, n, rows)
+
+
+def compare(wires, rng, data, n, rows):
     p, b, pi, s, r, t = data
-    assert recover(p, b, pi, s, rng) == wires
+    assert recover(p, b, pi, s, rng, types(wires)) == wires
     regs = []
     for u, v in [(r, pi), (t, s)]:
         for cyc in cycles(u):
             for i in cyc[:-1]:
                 regs.append(tuple(x for x in (-i, u[i], -v[u[i]], v[i]) if x))
-    rows = [(i + 1, delta[i] * (g[i] + 1), -eps[i] * (f[i] + 1)) for i in range(n)]
     ans = summary(n, rows)
     assert summary(len(p) - 1, regs) == ans
     if ans == (0, (), 1):
         assert connectivity([pi, s])
         return length(pi) + length(many([inv(pi), s])) + length(s) == 2 * len(p) - 2
     return False
+
+
+def arbitrary(marks, rng):
+    red, blue = [], []
+    n = len(marks)
+    for i, kind in enumerate(marks):
+        for j, (x, y) in enumerate(PORTS):
+            (red if j in kind else blue).append((8 * i + x, 8 * i + y))
+    rng.shuffle(blue)
+    wires = sorted(
+        (r, b[:: rng.choice((1, -1))]) for r, b in zip(red, blue, strict=True)
+    )
+    data = build(wires, rng)
+    if data is None:
+        return
+    # Variables a,b,c per index, followed by one signed equality per wire.
+    rows = [(3 * i + 1, -(3 * i + 3), -(3 * i + 2)) for i in range(n)]
+
+    def val(pair):
+        j = min(pair)
+        return 3 * (j // 8) + min(j % 8, 2) + 1
+
+    for r, b in wires:
+        rows.append((val(r), -val(b) if b[0] < b[1] else val(b)))
+    compare(wires, rng, data, 3 * n, rows)
 
 
 def main():
@@ -180,6 +234,10 @@ def main():
             f, order = (rng.sample(range(n), n) for _ in range(2))
             eps, delta = (rng.choices((1, -1), k=n) for _ in range(2))
             check(f, rng.choices(range(n), k=n), order, eps, delta, rng)
+    for kind in LEFT:
+        arbitrary([kind], rng)
+    for _ in range(20):
+        arbitrary(rng.choices(list(LEFT), k=4), rng)
     print(
         "Paired wires agree on products, rotations, signed lists, Smith forms and S3 counts."
     )
