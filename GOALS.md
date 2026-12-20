@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** Every permutation in the consecutive-product construction can be expanded into a matching disjoint from its translate. Four slots per site preserve both numerical tests and the exact group. The matching equations give an integral identity between the signed crossing matrix and the exponent matrix. [Expansion, recovery and proof](worklogs/matching-expansion-of-the-commuting-registers.md) · [Checks](worklogs/verify_commuting_matching_expansion.py)
+
 **20 December 2026.** Before imposing the one primitive relation, the commuting-register group is exactly $F_{n-c(U)}\rtimes\mathbb Z$. Two trees give bases for its automorphism. After imposing the relation the group has a presentation on $n-c(U)$ letters with one interval equation per letter. [Proof and matching matrix](worklogs/free-by-cyclic-groups-of-the-commuting-registers.md) · [Checks](worklogs/verify_free_by_cyclic_registers.py)
 
 **20 December 2026.** One primitive relation in $\mathbb Z^2*\mathbb Z$ encodes all the equalities $P_k(i)=P_{k+1}(F i)$ between consecutive products on a cyclic order. The test uses one full permutation $F$ and one offset $k$. It costs $36n+8k+4$ tetrahedra, also for $k$ growing with $n$. [Transfer, rotations and recovery](worklogs/commuting-permutations-and-signed-packets-in-the-braid-mother.md) · [Why the difference of the commuting generators must act as a full cycle](worklogs/cyclic-translations-in-the-commuting-register-mother.md) · [Rotation checks](worklogs/verify_commuting_tree_slope.py) · [Algebra checks](worklogs/verify_cyclic_commuting_translations.py)
