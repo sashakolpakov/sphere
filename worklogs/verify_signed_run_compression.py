@@ -128,11 +128,15 @@ def check(f, g, A, r, s):
     m = len(f)
     I = range(m)
     L = mul(f, g)
-    assert L == tuple((i + 1) % m for i in I)
     F = tuple(advance(f, i, s[i] + 1) for i in I)
     G = tuple(advance(g, i, r[i] + 1) for i in I)
     B = mul(F, g, inv(A), inv(g), G)
-    assert all(cycles(t) + cycles(mul(inv(t), L)) == m + 1 for t in [A, B])
+    if cycles(L) > 1:
+        assert L == A
+        assert cycles(L) + cycles(B) + cycles(mul(L, inv(B))) == m + 2
+        assert len(list(orbits(L, B))) == 1
+    else:
+        assert all(cycles(t) + cycles(mul(inv(t), L)) == m + 1 for t in [A, B])
     record = Record(m)
     holes = defaultdict(list)
     for i in I:

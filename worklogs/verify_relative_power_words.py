@@ -47,7 +47,7 @@ def check(h, k, s, r):
     Z, W = power(k, r), power(k, [1 - j for j in r])
     B, N = mul(Z, X), mul(Y, W)
     L = mul(N, B)
-    if cycles(L) != 1 or cycles(B) + cycles(N) != n + 1:
+    if len(list(orbits(B, N))) != 1 or cycles(L) + cycles(B) + cycles(N) != n + 2:
         return False
     g = mul(inv(X), k, X)
     assert L == mul(h, g)
@@ -55,7 +55,7 @@ def check(h, k, s, r):
     U, V = list(orbits(X, Z)), list(orbits(Y, W))
     columns = [(part, a[part[0]]) for p, a in [(h, s), (k, r)] for part in orbits(p)]
     q = len(columns)
-    assert sum(map(cycles, (X, Y, Z, W))) <= n - 1 + 2 * (len(U) + len(V))
+    assert sum(map(cycles, (X, Y, Z, W))) <= n - 2 + cycles(L) + 2 * (len(U) + len(V))
 
     D = []
     for i in I:
@@ -123,6 +123,13 @@ def check(h, k, s, r):
                     row = exponents(seq, n)
                     reduced.append([row[i] for i in I if i not in pinned])
                 first = False
+    for cycle in list(orbits(L))[1:]:
+        seq = []
+        for i in cycle:
+            assert W[B[i]] == k[X[i]]
+            seq.extend([X[i] + 1, -k[X[i]] - 1])
+        row = exponents(seq, n)
+        reduced.append([row[i] for i in I if i not in pinned])
     if len(M) > q:
         assert det(D) == 0
     if len(M) == q:
