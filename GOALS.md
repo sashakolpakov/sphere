@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Two plane permutation pairs with $ua=bv$ give four-letter rows $P_iP_{ai}^{-1}=P_{vi}P_{bvi}^{-1}$ and one pin. Every passing rooted tuple costs $16m+4$ with at most 96 readings. In the partial matching case the presentation reduces to one relation per alternating path. [Proof and recovery](worklogs/compact-signed-turns-for-two-planar-pairs.md) · [Checks](worklogs/verify_compact_signed_turns.py)
+
 **19 December 2026.** For the signed runs one may charge each length once per cycle. Let $h=\sum_{J\text{ of }g}r_J+\sum_{K\text{ of }f}s_K$ on $m$ names. All passing choices, including both length assignments, count at most $C^{m+h}\sum_{j\le24m+h} S_{4j}$. Prefix and suffix substitutions keep the port orders and the full group, allowing even several complete turns on long cycles at linear cost. [Proof](worklogs/charging-the-two-signed-runs-once-per-cycle.md) · [Checks](worklogs/verify_signed_run_compression.py)
 
 **19 December 2026.** In $F(t,p,q)$ take $fg=L$ full, $A,B$ prefixes of $L$, and test $f^{s+1}g A^{-1}g^r=B$ with signed words of lengths $r,s$. The lengths may vary on the cycles of $g,f$ respectively. With $d$ total occurrences and lengths at least two, all passing $(A,B,f)$ for the prescribed lengths count at most $96d\,S_{4d}$. The fourth and third powers cost $20m$ at degree $m$. [Variable powers](worklogs/variable-powers-in-two-signed-runs-of-the-free-mother.md) · [Fourth and third powers](worklogs/signed-fourth-and-third-powers-in-the-mother.md) · [Checks](worklogs/verify_variable_signed_runs.py)
