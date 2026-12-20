@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** Two Klein squares give a reversible fourth-power and seventh-power test. Even the two-copy action satisfying $S^4T=B S^3$ contains the full growth question. In the sector with trivial numerical seventh power, signed cycle intersections give the rational rank and, for a square incidence matrix, the exact abelianization order. [Proof](worklogs/two-squares-and-the-fourth-and-seventh-powers-in-the-klein-mother.md) · [Checks](worklogs/verify_two_square_powers.py)
+
 **20 December 2026.** In the half-turn test, after prescribing any subset of pairings, let $r$ be the binary rank of the remaining crossing columns. There are at most $C^k(2r)!$ completions. The same estimate works on rows, with a sharper cost from the edge counts inside specified vertex sets. [Proof](worklogs/conditionally-registering-columns-of-two-matchings.md) · [Checks](worklogs/verify_conditional_matching_columns.py)
 
 **20 December 2026.** The imprimitive action of $(C_2\times C_2)*\mathbb Z$ on four blocks already carries the unrestricted growth question. The prescribed images of $a,h$ alone generate $S_m^4\rtimes A_4$ for even $m$ in the construction. Distinct completions on the same four blocks have distinct normal cores, and at most 48 survive per unmarked output. [Full image and transfer](worklogs/one-square-and-a-full-wreath-image-in-the-klein-mother.md) · [Checks](worklogs/verify_one_square_full_wreath.py)
