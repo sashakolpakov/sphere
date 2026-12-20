@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** The full counting problem reduces to pairing the interior odd and even positions of a path. For each pairing take two folded orders, expand slots and choose two noncrossing matchings. There is one generator per position, one pin and an alternating word on each circuit. The converse at $d=16(N+1)+3$ needs at most $3d$ expanded slots on each list. [Both directions](worklogs/two-folded-orders-for-a-matching-of-odd-and-even-positions.md) · [Checks](worklogs/verify_folded_orders.py)
+
 **20 December 2026.** In the positive extension equation $KB^{-1}K\beta=AL$, use independent powers $K=P^k,L=P^{2k\pm1}$ on every cycle of $P$. All window products in the group equations together cost $O(m+\sum_O k_O)$ occurrences, charging $k_O$ only once per cycle. Three runs with common turns share the same prefix and suffix definitions. [Short equations](worklogs/three-coefficients-for-a-positive-extension-in-the-mother.md) · [Long runs](worklogs/long-runs-in-the-positive-extension-of-the-mother.md) · [First check](worklogs/verify_three_coefficient_extension.py) · [Second check](worklogs/verify_positive_extension_runs.py)
 
 **20 December 2026.** For general $p$ in the commuting mother the quotient by every loop in either commuting pair has explicit generators on names and $p^2$ cycles. With $E=R=1$ in the three-block construction, one can choose between a pin and a product independently on each $p,q,H$ cycle. A threefold substitution indexed by a shortest permutation path preserves the whole group even when no two pins meet in the new action. [Proof](worklogs/cycle-choices-and-triples-in-the-commuting-mother.md) · [Checks](worklogs/verify_cycle_choices_three_blocks.py)
