@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** The three plane pairs of the Klein action can be registered together. With $s$ initial component correspondences, repeated square and rotation deductions allow at most $C^k s!$ inputs. An explicit family requires linearly many initial marks in each single rotation yet only two when all three are used. [Proof and family](worklogs/three-simultaneous-registrations-of-two-noncrossing-matchings.md) · [Checks](worklogs/verify_three_simultaneous_registrations.py)
+
 **20 December 2026.** On the two fixed matchings the remaining cycle test is equivalent to a binary matrix equality once the word matrix is nonsingular. The same alternating form computes the exact deficit over every field and gives independent differences on each subset of quartets. [Rank formula and update rule](worklogs/the-crossing-form-of-two-matchings-in-the-free-mother.md) · [Checks](worklogs/verify_crossing_form_two_matchings.py)
 
 **20 December 2026.** A single half-turn $V=U^{b/2}$ suffices for both growth directions of the free mother. On the active $4k$ sheets fix two noncrossing matchings on complementary supports. Their $2^k k!$ signed pairings face one cycle count and a group test in which each right side is the ordered list of crossings. A determinant expansion recovers the two matchings from every balanced Klein square action. [Counting inequalities, power and inverse](worklogs/the-half-turn-and-two-noncrossing-matchings-in-the-free-mother.md) · [Checks](worklogs/verify_half_turn_two_matchings.py)
