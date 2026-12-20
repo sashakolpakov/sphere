@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** At $c(PH)=r+1$ the path presentation has an explicit inverse on the cycles of $PH$ whenever the source rotation is connected. A finite group of order $d$ passes after a regular coset lift at cost $(16r+4)d$. The red star allows nonbijective functions in the cubic equation, with ordered preimages. [Inverse and degree](worklogs/arbitrary-paired-noncrossing-chords-in-the-mother.md#exact-inverse-and-finite-groups) · [Ordered preimages](worklogs/ordered-fibers-in-the-cubic-equation.md)
+
 **19 December 2026.** Arbitrary noncrossing red and blue chord systems on one circle now suffice, including arbitrary orientations and crossings between colours. An unrestricted matching passing the cycle and red path tests gives a sphere with $16r+4$ tetrahedra, independently of the total path lengths. [Signed mother proof](worklogs/arbitrary-paired-noncrossing-chords-in-the-mother.md) · [Successive identifications in the conjugator test](worklogs/reading-conjugators-by-successive-face-identifications.md)
 
 **19 December 2026.** One unrestricted bijection of $r$ red positions to $r$ blue positions suffices in the commutator mother. Its two tests are a cycle count on $4r$ marks and $r$ equations assigning each letter a path in a fixed tree. Only the endpoints are recorded, even when the paths have quadratic total length. Every passing balanced positive system admits this representation. [Proof and checks](worklogs/paired-insertions-in-a-tree-of-the-commutator-mother.md)

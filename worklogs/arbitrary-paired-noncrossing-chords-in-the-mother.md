@@ -147,3 +147,66 @@ first mark among $4r$ sites numbers the full order and recovers
 every matched pair. This proves (2).
 
 [Checks of both orders, group identities and the signed transfer](verify_arbitrary_paired_chords.py)
+
+## Exact inverse and finite groups
+
+In fact the group in (3) with the pin is **isomorphic** to
+the red path group whenever $c(D)=r+1$ and $\langle D,M\rangle$
+is transitive. This requires no rank condition.
+
+Given any solution in the red group put
+$$
+      a_{p_i}=a_{q_i}=z_i,\qquad a_{u_i}=a_{w_i}=z_i^{-1}.
+$$
+An $M$ edge ending at $t$ carries label $a_t$, so opposite
+directions give inverse labels. The product around each $M D$
+cycle is one. Indeed write $l_t$ for the red running value
+**after** mark $t$. Then
+$$
+                         l_{M D t}=l_t a_{M D t}.
+$$
+For a red $H t$ this is the usual update. For a blue $H t$,
+the involution $M P$ takes it to the opposite blue end, and
+the equation uses $z_i=L_{w_i}^{-1}L_{q_i}$ or its inverse.
+
+The graph of $D$-cycles and $M$ edges is connected and plane
+as above. Integrate the labels on a spanning tree from the
+pinned vertex. After this substitution the tree labels are
+one. The remaining edges form a tree on the $M D$ circuits.
+For connectivity, any nontrivial cut of these circuits would
+give a nonempty even subgraph on the first tree. Indeed at
+each vertex the circuit sides change an even number of times
+in the rotation, and the full circuit adjacency is connected
+by transitivity. The edge count now gives a tree. Taking leaves,
+the identity products force the remaining labels to one in
+the new coordinates. This proves that the uniquely determined
+values at the original vertices obey $h_t=h_{M t}a_t$ on every
+edge. They satisfy (3) and recover precisely the original $z_i$.
+Conversely the $z_i$ from (3) recover all $h_t$ by this same
+tree propagation. These are inverse substitutions.
+
+If the red group is finite of order $d$, both rotations are
+connected by the additive argument above, since $I-C$ still
+has full rational rank. Write $B_{r,d}$ for the corresponding
+maximum with $c(D)=r+1$. Then
+$$
+               B_{r,d}\ \le\ 2^{O(rd)} S_{(16r+4)d}.            \tag{4}
+$$
+Use the free mother on the $h$ letters with words (3) and the
+pin. Take the regular action of the presented group. Each
+word acts identically on the sheets, and its based returns
+with all access paths generate the kernel of the presentation
+map. This kernel is the stabilizer. Hence the
+[direct ordinary construction](sheet-tree-normalization-in-the-free-mother.md#direct-count-for-all-ordinary-actions)
+passes in degree $d$.
+
+For recovery allow the initial 48 choices of the signed walk
+transfer. After subdivision each left site carries a copy of
+the base turn graph, with its turns and rotations. Mark the
+same distinguished incidence in each copy in at most
+$(8r+2)^d$ ways. Identify the copies by propagating these
+incidences through turns and rotations. The opposite ends of
+each occurrence are paired through a right site, so passing
+to the common names recovers every base pairing. The inverse
+for (2) now applies. This proves (4) even though the base words
+themselves vary.

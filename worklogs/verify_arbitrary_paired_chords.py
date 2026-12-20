@@ -77,6 +77,28 @@ def check(red, blue, full=False):
             b = [read([y[q], back[y[p]]]) for p, w, u, q in pairs]
             assert literal(raw, z)
             assert literal([w[:-1][::-1] + [w[-1]] for w in dual], b)
+    if transitive(D, M) and len(faces) == r + 1:
+        assert invariants(r, raw) == invariants(r + 1, rows)
+        if r <= 4:
+            for z in product(range(6), repeat=r):
+                if not literal(raw, z):
+                    continue
+                labels = [None] * n
+                for (p, w, u, q), a in zip(pairs, z, strict=True):
+                    labels[p] = labels[q] = a
+                    labels[u] = labels[w] = back[a]
+                assert all(read(labels[i] for i in c) == 0 for c in orbits(mul(M, D)))
+                values = {1: 0}
+                queue = [1]
+                for j in queue:
+                    for i in faces[j - 1]:
+                        k = letter[M[i]]
+                        v = read((values[j], labels[M[i]]))
+                        if k not in values:
+                            values[k] = v
+                            queue.append(k)
+                        assert values[k] == v
+                assert literal(rows, [values[i + 1] for i in range(len(faces))])
     if det(matrix(raw)) == 0:
         return
     assert transitive(D, M) and transitive(D, N)
@@ -109,6 +131,7 @@ def check(red, blue, full=False):
 def main():
     rng = Random(77211)
     check([(0, 1)], [(2, 3)], True)
+    check([(0, 2)], [(1, 3)], True)
     for r in range(1, 10):
         for _ in range(18):
             sites = range(4 * r)
