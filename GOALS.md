@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** The one-letter test also gives an unrestricted transfer using two words per matched pair and their inverses at its other visit. When the product splits along a noncrossing partition, two incidence trees are forced by rank and normal generation. For a matching partition a bound in terms of the fixed sites of $CH$ follows. [Proof](worklogs/interleaving-inverse-pairs-and-two-incidence-trees.md) · [Verifier](worklogs/verify_interleaving_inverse_pairs.py)
+
 **20 December 2026.** One fixed cycle $\tau=(1,\ldots,n)$ suffices in the free mother. For a surjection $F_{2n}\to F_n$ with images $A_i,G_i$ and $A_i$ normally generating, the kernel forces the only possible cyclic order in which $A_iG_iA_{\tau i}^{-1}G_i^{-1}$ multiply to one. Binary elimination reads that candidate. Counting successful orders with bounded word lengths captures unrestricted growth. One can also work in rank $n-1$ with conjugates of successive differences. [Proof and kernel count](worklogs/a-single-cycle-of-comparisons-in-the-free-mother.md) · [Checks](worklogs/verify_single_cycle_comparisons.py)
 
 **20 December 2026.** In the free mother $F(t,p,q)$ the unrestricted growth question reduces to counting permutations in one free product identity. Every nonempty conjugator is a different positive basis letter and the relators have cyclic length at most three. The number of factors is at most $12(N+1)$, and only a linear number of marking bits is needed. [Reduction in both directions](worklogs/one-basis-letter-per-conjugator-in-the-free-mother.md) · [Word and recovery checks](worklogs/verify_one_letter_conjugators.py)
