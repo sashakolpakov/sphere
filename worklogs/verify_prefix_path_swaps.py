@@ -16,7 +16,7 @@ def follow(pairs, bits, h):
         r += 1
         assert u[l - 1] == u[l] and u[r - 1] == u[r]
         for a in [0, 1]:
-            d = mul(inverse(u[r]), ([inverse(w), [], w])[b - a + 1], u[l])
+            d = mul(inverse(u[r]), (inverse(w) if b < a else w) * abs(b - a), u[l])
             nbr[l - a].append((r - a, d))
             nbr[r - a].append((l - a, inverse(d)))
         for t in range(l, r):
