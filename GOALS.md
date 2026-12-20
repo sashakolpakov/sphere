@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** In the mother use two full cycles $S,\pi$ and independently chosen activation orders. The selected $S_A\pi_A$ cycles read $y_i^{-1}y_{\pi_A i}$ at each active name. A four-name insertion can address an inactive gap at additional selected length $4+k+2h$, where $k$ counts steps of the current product and $h$ counts later selected uses across the gap. [Transfer and insertion](worklogs/inserting-four-names-in-two-orders-of-the-mother.md) · [Checks](worklogs/verify_inserting_four_names.py)
+
 **20 December 2026.** In the two insertion orders on $m$ chords, use any selected cycles on the active endpoints, with no charge for inactive sites and no restriction on the number of final cycles. Two noncrossing systems of turns realize these exact words with the matching recoverable at size $4(2m+L)$ for total active length $L$. Allowing arbitrary numbers of slots on the two sides reduces back to two ordinary noncrossing matchings. [Signed word proof](worklogs/two-noncrossing-turn-systems-on-the-chord-ends.md) · [Checks](worklogs/verify_two_chord_turn_systems.py)
 
 **20 December 2026.** Every perfect matching of $2m$ names has a lift commuting with the reflection of two copies, with a full successor and a trivial return quotient. At each step exchange two successors and erase the two positions. The transfer charges only the active letters of retained products, at size $4(36m+L)$. The $(2m-1)!!$ stock has a triangular elimination for every input. Its general length estimate here is quadratic. [Proof and cost](worklogs/active-letters-only-on-a-reflected-matching-in-the-mother.md) · [Checks](worklogs/verify_active_reflected_matching.py)
