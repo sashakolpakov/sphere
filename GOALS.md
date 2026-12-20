@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** In the five-layer chain with $P_1=H^{-1}$ an exact rank deficit forces $B=P_2\preceq H^{-1}$ and $E=P_4H\preceq H$. For these two fixed prefixes only $P=P_3$ varies. With $C=PH$ the test is $V(CB)V(C)\cap V(P)V(PE)=V(P,CB)V(C,PE)$ over arbitrary groups, with four plane pairs. The number of passing numbered triples is at most $864n S_{36n}$. [Proof and inverse](worklogs/two-factorizations-in-the-five-layer-schreier-action.md) · [Checks](worklogs/verify_two_factorizations_five_layers.py)
+
 **20 December 2026.** An alternating wheel in the free mother leaves $C$ full, $D=P^{-2} C^{-1} P^3$ a prefix of $C$, and $w_iw_{Pi}w_{P^2 i}=w_{Di}w_{PDi}$. A two-block action gives five-letter positive words. More generally two powers give a count with polynomial loss at fixed word length, without requiring either permutation to be full. [Equations and count](worklogs/three-against-two-in-the-alternating-wheel.md) · [Checks](worklogs/verify_three_against_two.py)
 
 **20 December 2026.** A chain of permutations gives one equality of group differences at each index between successive layers. A direct three-turn calculation also allows any fixed $Y,Z$ with $c(Y)+c(Z)+c(Y^{-1}Z)=m+2$ and variable $r^2=Y r^{-1}Z$. Each root with cubic group exactly $C_3$ contributes at size $36m$ up to polynomial loss. [Chain and direct transfer](worklogs/simultaneous-chain-returns-in-the-mother.md) · [Checks](worklogs/verify_simultaneous_chain.py)
