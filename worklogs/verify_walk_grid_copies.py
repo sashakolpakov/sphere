@@ -124,6 +124,7 @@ def check(m, n, a, b, rng):
         ends[x, v] = order[::-1]
         assert set(order) == set(links[x, v])
 
+    gap_bounds = {}
     for v, polygon in primary.items():
         steps = {}
         gaps = {}
@@ -144,6 +145,7 @@ def check(m, n, a, b, rng):
             assert plus + minus == bridge
             # The first slot after the exposed gap names its R J face.
             gaps[x] = (x, minus[0] if minus else start)
+            gap_bounds[v, x] = (plus[-1] if plus else o[3], gaps[x][1])
             for t, y in turns.items():
                 steps[y, t] = (x, cyc[t])
 
@@ -159,6 +161,19 @@ def check(m, n, a, b, rng):
         central = orbit(steps, gaps[polygon[0]])
         trace = [x for x, t in central if (x, t) == gaps[x]]
         assert trace in (polygon, [polygon[0]] + polygon[:0:-1])
+
+    # A common insertion needs the very same gap in reverse order.
+    usable = 0
+    for (v, x), bounds in gap_bounds.items():
+        if v[0]:
+            continue
+        both = bounds == gap_bounds[x, v][::-1]
+        row_outer = v[2] == (0 if v[3] else a - 1)
+        col_outer = x[2] == (b - 1 if x[3] else 0)
+        assert both == (row_outer and col_outer)
+        assert both == (len(ends[v, x]) == 4)
+        usable += both
+    assert usable == 4 * m * n
 
     # Independent checks of residual rank and label lifting.
     ids = {e: i for i, e in enumerate(e for e in ends if not e[0][0])}

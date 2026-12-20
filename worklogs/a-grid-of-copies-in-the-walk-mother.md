@@ -4,9 +4,12 @@ Take two finite sets $I,J$ of sizes $m,n\ge 2$. Choose one cyclic
 order $\rho_i$ of $J$ for each row $i$ and one cyclic order $\tau_j$
 of $I$ for each column $j$. Choose positive duplication factors $a,b$.
 
-The construction below exposes $2a$ charts per row and $2b$ per
+The construction below uses $2a$ charts per row and $2b$ per
 column. Each chart has a common face incident to every opposite
 signed copy, in the prescribed expanded order or its reverse.
+**Both ends of an edge have compatible central gaps only for the
+four sign choices on the outer copies described below.** The interior
+copies do not give additional independent charts for arbitrary pivots.
 Before further walks the pinned group is exactly that of the complete
 bipartite graph on $I,J$, free of rank $(m-1)(n-1)$. Every further
 walk reads on that graph simply by forgetting copies and signs.
@@ -114,12 +117,42 @@ If one set of turns is absent, take the gap up to the bounding
 primary turn. These gaps all lie on one face in primary order up
 to reversal. Indeed every insertion used only a pair of neighbours,
 possibly with parallel turns. This leaves all the indicated gaps
-on the central face. In particular one can prescribe additional
-walks using these gaps alone. Assign actual signed copies at their
-vertices, keep opposite orders of the new slots at opposite ends
-of each actual edge, and check noncrossing of the additional turns
-in the indicated face at each chart. This suffices even if several
-walks project to the same edge or word.
+on the central face.
+
+## Simultaneous use of the gaps
+
+An occurrence must use the same gap between the same two old
+occurrences, reversed at the other end. A central gap at each
+of the two vertices separately does not guarantee this. Exactly
+the following edges permit simultaneous use of the second-side
+central faces, for every $(i,j)$.
+$$
+       \{ A_{(i,a)}^+, A_{(i,1)}^- \}
+                  \times
+       \{ B_{(j,1)}^+, B_{(j,b)}^- \}.                            \tag{4}
+$$
+Here is the full check.
+
+* With two bridge turns, the central gap at $A$ lies between
+  $H_+$ and $H_-$. At $B$ that interval lies inside the digon
+  of the two parallel turns.
+* With one bridge turn, it is a column bridge. At $A_r^+$ and
+  the minus column it goes to the successor in both polygons.
+  At $A_r^+$ and the plus column it goes to the predecessor in
+  both. Replacing $A_r^+$ by the participating negative row
+  reverses both directions. Thus the two central gaps are either
+  both after or both before this turn in their local cyclic orders,
+  and they do not correspond under reversal.
+* With zero bridge turns the entire second-side intervals correspond.
+  The row rule is absent exactly at the two row copies of (4).
+  There the column rule is absent exactly at the two listed
+  column copies.
+
+Consequently to prescribe further walks using only the second-side
+central faces, use (4), opposite orders of the new slots at opposite
+edge ends and noncrossing turns in the indicated gaps at each chart.
+For further walks using other gaps the full local rotation test
+still applies.
 
 ## Exact quotient
 
@@ -180,4 +213,5 @@ two expanded orders. Thus the original orders and further walks
 are recovered up to renaming $I,J$. Any further data to be counted
 must of course also be readable. The [checker](verify_walk_grid_copies.py)
 tests the rotation and gap assertions, the bridge intersections,
-the pinned binary rank, and a nonabelian assignment.
+the simultaneous gap condition (4), the pinned binary rank, and a
+nonabelian assignment.
