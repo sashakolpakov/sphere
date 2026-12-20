@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** A connected plane lift of the signed turn graph gives a free mother on letters and extra generators at the turns. With $q$ sheets and $m$ base occurrences, at most $96mq$ named passing assignments give one unmarked output at size $4mq$. A full cycle and a chain of $s$ letters give exactly $\binom{(s+1)q}{q-1}/q$ assignments. [Stabilizer test and inverse](worklogs/sheet-permutations-at-the-turns-of-a-free-mother.md) · [Checks](worklogs/verify_turn_sheet_permutations.py)
+
 **19 December 2026.** For a prescribed transitive list $B_s$ whose successive differences have total transposition length $2n-2$, a full cycle $\tau$ gives simultaneous tests on the cycles of $\tau B_s$. The powers on those cycles now cost the sum of the ordinary Euclidean quotients in addition to the sites. [Registration and group calculation](worklogs/sparse-registrations-on-two-coset-banks.md) · [Two-contact power construction](worklogs/primitive-rational-slopes-on-coset-cycles.md)
 
 **19 December 2026.** Direct four-letter words for the paired relations in the free mother permit one two-letter test per chosen cycle, of any length. Eliminating the unused singleton letters leaves two aligned lists per surviving word. Their offsets recover all deleted cosets. For the two independent clock orders this leaves $O(n)$ words and $O(n)$ letters in the alphabet, with $O(n)$ bits to read the orders. The total number of occurrences still matters. [Calculation and inverse](worklogs/direct-four-letter-walks-for-paired-coset-cycles.md) · [Check](worklogs/verify_direct_paired_walks.py)
