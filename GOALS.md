@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** Two ordered lists of blocks with one noncrossing matching give a direct sufficient test. The signed products can be read either by block or along the paths. The latter give explicit permutation equations and a test for lifts to wreath products. Separately, two chains in the cubic action leave just one permutation equation, and odd widths have one generator per block. [Block model](worklogs/two-block-orders-and-a-noncrossing-matching.md) · [Path and lift equations](worklogs/reading-the-two-block-presentations-along-the-paths.md) · [Two chains](worklogs/two-independent-chains-in-the-ordered-cubic-equation.md)
+
 **19 December 2026.** For repeated copies of a paired circle with arbitrary transports on each chord, successful transports have noncrossing orbits. On each orbit the exact count is the number of rooted ordinary actions of a free mother with one specified word acting as a full cycle. [Formula and proof](worklogs/repeating-a-paired-circle-in-the-free-mother.md)
 
 **19 December 2026.** At $c(PH)=r+1$ the path presentation has an explicit inverse on the cycles of $PH$ whenever the source rotation is connected. A finite group of order $d$ passes after a regular coset lift at cost $(16r+4)d$. The red star allows nonbijective functions in the cubic equation, with ordered preimages. [Inverse and degree](worklogs/arbitrary-paired-noncrossing-chords-in-the-mother.md#exact-inverse-and-finite-groups) · [Ordered preimages](worklogs/ordered-fibers-in-the-cubic-equation.md)
