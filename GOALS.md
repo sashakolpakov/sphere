@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** Alternating layers of a matching give an explicit group test on the cycle partitions of the row permutations. The numerical identities hold for every permitted sequence and the test includes the primitive word. [Action and group calculation](worklogs/alternating-layer-orders-in-the-commuting-registers.md) · [Checks](worklogs/verify_alternating_register_layers.py)
+
 **20 December 2026.** Every permutation in the consecutive-product construction can be expanded into a matching disjoint from its translate. Four slots per site preserve both numerical tests and the exact group. The matching equations give an integral identity between the signed crossing matrix and the exponent matrix. [Expansion, recovery and proof](worklogs/matching-expansion-of-the-commuting-registers.md) · [Checks](worklogs/verify_commuting_matching_expansion.py)
 
 **20 December 2026.** Before imposing the one primitive relation, the commuting-register group is exactly $F_{n-c(U)}\rtimes\mathbb Z$. Two trees give bases for its automorphism. After imposing the relation the group has a presentation on $n-c(U)$ letters with one interval equation per letter. [Proof and matching matrix](worklogs/free-by-cyclic-groups-of-the-commuting-registers.md) · [Checks](worklogs/verify_free_by_cyclic_registers.py)
