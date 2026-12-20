@@ -35,9 +35,8 @@ def cyc(p):
 
 
 def plane(a, b):
-    return (
-        len(cyc(a)) + len(cyc(b)) + len(cyc(mul(a, inv(b)))) == len(a) + 2
-        and len(list(orbits([a, b]))) == 1
+    return len(cyc(a)) + len(cyc(b)) + len(cyc(mul(a, inv(b)))) == len(a) + 2 * len(
+        list(orbits([a, b]))
     )
 
 
@@ -54,23 +53,30 @@ def prod(seq):
 
 def forward(P, z):
     m = len(z)
-    F = []
-    for i, p in enumerate(P):
+    F = [[None] * m for _ in P]
+    queue = [(len(P) - 1, 0, one)]
+    for i, k, value in queue:
+        if F[i][k] is not None:
+            continue
+        p = P[i]
         q = P[(i + 1) % len(P)]
-        f = {0: one}
-        queue = [0]
-        for x in queue:
+        f = {k: value}
+        todo = [k]
+        for x in todo:
             for y in (p[x], q[x]):
                 t = mul(f[x], z[x])
                 if y not in f:
-                    queue.append(y)
+                    todo.append(y)
                     f[y] = t
                 assert f[y] == t
-        F.append([f[x] for x in range(m)])
+        for x in todo:
+            F[i][x] = f[x]
+            for j in ((i + 1) % len(P), (i - 1) % len(P)):
+                queue.append((j, x, f[x]))
+    assert all(None not in row for row in F)
     A = [[mul(F[i - 1][x], inv(f[x])) for x in range(m)] for i, f in enumerate(F)]
     assert all(
-        a[0] == one and all(a[x] == a[p[x]] for x in range(m))
-        for a, p in zip(A, P, strict=True)
+        all(a[x] == a[p[x]] for x in range(m)) for a, p in zip(A, P, strict=True)
     )
     assert all(prod(col) == one for col in zip(*A, strict=True))
     return A, F[-1]
@@ -119,8 +125,9 @@ def test(P, walks=False):
     c = len(rows)
     s = rank([sum(1 << x for x in t) for t in rows])
     r = len(O)
-    g = c - m - L + r
-    b = c - L + 1 - s
+    h = sum(len(list(orbits([P[i - 1], P[i]]))) for i in range(L))
+    g = c - m - h + r
+    b = c - h + 1 - s
     assert b >= g >= 0
     if g:
         return (1, 0, 0)
@@ -150,7 +157,7 @@ def checks():
             P = [rng.choice(pool)]
             for _ in range(2 + k % 5):
                 P.append(rng.choice(choices[P[-1]]))
-            if P[0] in choices[P[-1]]:
+            if P[0] in choices[P[-1]] and len(list(orbits(P))) == 1:
                 yield test(P, m < 5)
         T = tuple(range(1, m)) + (0,)
         yield test([T] * 4, True)

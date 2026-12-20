@@ -143,3 +143,82 @@ inversions only, giving (1) for the presented groups themselves.
 The [checker](verify_plane_pair_cycle.py) tests the dimension formulas
 and the two-way calculation, including noncommuting labels and
 disconnected difference actions.
+
+## Splitting the stations
+
+The same reduction works for arbitrary jointly transitive
+$P_0,\ldots,P_{L-1}$. At station $i$ use a separate vertex for every
+orbit of $P_i,P_{i+1}$. Write $o_i$ for the number of these vertices
+and $h=\sum o_i$. A $P_i$ cycle joins its containing vertices, and
+all sites still give closed walks. Connectivity follows from joint
+transitivity. The correct local equality is now
+$$
+                c(P_i)+c(P_{i+1})+c(D_i)=m+2o_i .
+$$
+In particular one must count the station orbits in the group rank.
+
+Under these local equalities the conclusions above hold with
+$g=c-m-h+r$ and $b(G)=c-h+1-s$. Indeed the second Euler calculation
+uses exactly the same arrows and words. In (1) one now normalizes
+the $f_i$ separately on each station orbit. More explicitly, on
+the positive-word side require $f_i(o)=1$ for one vertex of the
+station graph containing a chosen site $o$. Use arbitrary left
+factors on the other vertex potentials to normalize the station
+tree. This is unique, since on traversing a tree edge the factor
+at its far end is determined. In the reverse direction choose the
+station through $o$ to be of type $L-1$, and take $u_{L-1}(x)=1$
+for all $x$, as before. The same $r-1$ independent choices of $t$
+produce the normalized potentials. The recovery bound in (2) also
+holds. Naming and orienting just one walk determines all the station
+types along it, and propagation across shared edges determines
+them on every walk. Indeed the walk adjacency graph is connected
+since sharing a cycle of any $P_i$ gives adjacency.
+
+There is also a test from the other direction. Drop the local
+equalities and let $2g_i$ be the slack at station $i$. Define
+$$
+  g_D=\tfrac12\sum_i (m-c(D_i))-m+r
+              = c-m-h+r+\sum_i g_i .
+$$
+Both $g_D$ and all $g_i$ are nonnegative. The matrix identities
+still give
+$$
+               b(G)+\sum_i g_i=b(Z)-(r-1)+g_D.
+$$
+Thus $g_D=0$ and $b(Z)=0$ imply $r=1$, all the local tests and
+$b(G)=0$. It follows that $g_D=0$ and $Z=1$ suffice for the full
+transfer. In particular for three permutations $p,Up,Vp$ the
+difference test is exactly the plane test on $U,V$ with their
+individual joint orbits. When that pair is transitive this gives
+the [three positive cycle systems](three-positive-cycle-systems-from-complementary-packet-transports.md)
+directly as a presentation on station edges.
+
+## Removing a full permutation
+
+Return to transitive consecutive pairs. On a binary pass of $G$,
+**every** pair $P_i,P_j$ with distinct indices is transitive.
+Otherwise take the indicator of one of its joint orbits and use
+it on both sets of station letters, with all other labels zero.
+Every site sum vanishes and the labels are nonconstant on the
+parallel arrows between two stations. Thus this assignment cannot
+come from vertex potentials.
+
+In particular for $L\ge4$ one may remove a full-cycle layer $P_i$
+on a pass. Contract its sole edge to get exactly the presentation
+on the shorter list. The new neighbours $A=P_{i-1}$ and $B=P_{i+1}$
+are transitive together. Both lie on transposition geodesics from
+the identity to $P_i$, by the plane equalities. Writing
+$|D|=m-c(D)$, we have
+$$
+             |BA^{-1}|\le |BP_i^{-1}|+|P_i A^{-1}|
+                       =c(A)+c(B)-2 .
+$$
+The reverse inequality follows from transitivity, giving the new
+plane condition. Even if all $m$ sites are named, only exponentially
+many choices of the lost full cycle are possible with $A,B$ fixed.
+Record a starting site and the two noncrossing permutations in
+the resulting numerical full order. This uses at most
+$m\,\mathrm{Cat}(m)^2$ choices. A simultaneous intertwiner to the
+named pair is unique once the starting site is fixed by transitivity.
+Thus inserting such layers cannot produce unbounded logarithmic
+rate by itself.
