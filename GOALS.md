@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** In $F(t,p,q)$ we may insert matches in any auxiliary order. Each new pair has one free-group equation involving the gaps and just the earlier endpoints between its ends. Binary rank suffices, and the charge after all insertions uses only active words and consecutive differences. Active lengths at most three suffice up to constant factors. [Proof and transfer to the mother](worklogs/short-active-words-and-exact-gap-equations-in-the-mother.md) · [Order and rank checks](worklogs/verify_exact_gap_equations.py)
+
 **20 December 2026.** All $(2m-1)!!$ endpoint matchings admit two word choices at each close. For arbitrary free labels $B_i,D_i$, binary independence of $[B_i]+[D_i]$ suffices for the group condition. Folding the paths in the Schreier graph preserves the length bound even for a proper subgroup. The price counts the labels and one reduced product per opening, with different factors for crossings and containments. [Construction and binary test](worklogs/all-matchings-with-two-choices-at-each-close.md) · [Checks including a proper subgroup](worklogs/verify_all_matching_states.py)
 
 **20 December 2026.** In the free mother the $m!$ parent sequences admit a second construction. One row is chronological and the other lists the children of each parent. Only the interval since the previous sibling, or since the parent on a first visit, enters the recursion. Products inherited from the earlier construction cancel. The endpoint permutation is the traversal of the ordered tree. [Proof and direct count](worklogs/child-lists-and-the-parent-interval-in-the-free-mother.md) · [Group and action checks](worklogs/verify_child_list_intervals.py)
