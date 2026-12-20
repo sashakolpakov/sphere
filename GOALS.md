@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** In the two-order test the two matchings can send different turns to a second noncrossing system. Moving a turn adds two names and changes the registration by swapping successors at its two cuts. The simultaneous formula uses $4(m+l+4e)$ tetrahedra for $e$ moves, regardless of cut distances. [Exact group calculation](worklogs/swapping-successors-when-moving-turns-in-the-mother.md) · [Checks](worklogs/verify_swapping_successors_for_turns.py)
+
 **20 December 2026.** In the mother use two full cycles $S,\pi$ and independently chosen activation orders. The selected $S_A\pi_A$ cycles read $y_i^{-1}y_{\pi_A i}$ at each active name. A four-name insertion can address an inactive gap at additional selected length $4+k+2h$, where $k$ counts steps of the current product and $h$ counts later selected uses across the gap. [Transfer and insertion](worklogs/inserting-four-names-in-two-orders-of-the-mother.md) · [Checks](worklogs/verify_inserting_four_names.py)
 
 **20 December 2026.** In the two insertion orders on $m$ chords, use any selected cycles on the active endpoints, with no charge for inactive sites and no restriction on the number of final cycles. Two noncrossing systems of turns realize these exact words with the matching recoverable at size $4(2m+L)$ for total active length $L$. Allowing arbitrary numbers of slots on the two sides reduces back to two ordinary noncrossing matchings. [Signed word proof](worklogs/two-noncrossing-turn-systems-on-the-chord-ends.md) · [Checks](worklogs/verify_two_chord_turn_systems.py)
