@@ -1,8 +1,9 @@
 """Check plane straight-circuit parity and the recovery of a quarter turn."""
 
 from collections import Counter
+from random import Random
 
-from verify_extra_permutation_two_strand import components
+from verify_extra_permutation_two_strand import components, reduce_letters, test
 from verify_residue_complements import from_cycles, inv, mul
 from verify_six_tree_batches import cc, transitive
 
@@ -77,8 +78,60 @@ def cycle_or_fold(b, fold):
     check(tuple(p), tuple(i ^ 1 for i in range(4 * b)))
 
 
+def fixed_sites(n, rng):
+    indices = rng.sample(range(n), n)
+    seed = [2 * i + rng.randrange(2) for i in indices]
+    e = tuple(i ^ 1 for i in range(2 * n))
+    a = from_cycles(
+        [(i, j, e[i], e[j]) for i, j in zip(seed[::2], seed[1::2], strict=True)]
+    )
+    assert mul(a, a) == e
+    d = len(e)
+    names = tuple(range(d))
+    f = tuple(i if i in (0, d - 1) else i + (1 if i % 2 else -1) for i in names)
+    s = tuple(d + i for i in a) + tuple(2 * d + i for i in inv(a)) + names
+    p = tuple(2 * d + i for i in f) + names + tuple(d + i for i in names)
+    m = e + tuple(d + i for i in e) + tuple(2 * d + i for i in names)
+    turn = mul(p, s)
+    assert mul(turn, turn) == m
+    assert mul(s, m, s, m, s, m) == mul(s, s, s) == tuple(range(3 * d))
+    assert cc(p) == cc(mul(p, m)) == n + 1 and cc(m) == 4 * n
+    u = [0] * d
+    for k, row in enumerate(components(a), 1):
+        i = min(row)
+        for _ in range(2):
+            u[i] = k
+            u[a[i]] = -k
+            i = e[i]
+    assert all(u) and len(set(map(abs, u))) == n // 2
+    val = u + u + [0] * d + [0] * d + u + u
+    for count in (0, n, n // 2):
+        selected = set(rng.sample(range(n), count))
+        c = tuple(e[i] if i // 2 in selected else i for i in names)
+        ec = mul(e, c)
+        g = (
+            ec
+            + tuple(d + i for i in mul(a, ec, inv(a)))
+            + tuple(2 * d + i for i in names)
+        )
+        t = mul(inv(p), s, g)
+        q = mul(s, s, t, s)
+        assert q == tuple(2 * d + i for i in mul(f, ec)) + e + tuple(d + i for i in c)
+        assert mul(g, inv(p), q) == names + tuple(
+            d + i for i in mul(a, c, inv(a))
+        ) + tuple(2 * d + i for i in c)
+        passed, rows = test(s, t, g)
+        assert passed
+        for row in rows:
+            evaluated = [val[abs(x) - 1] * (1 if x > 0 else -1) for x in row]
+            assert not reduce_letters(k for k in evaluated if k)
+
+
 def main():
-    for b in range(3, 35):
+    rng = Random(4923)
+    for n in (2, 4, 6, 10, 20, 40):
+        fixed_sites(n, rng)
+    for b in (*range(3, 15), 25, 34):
         cycle_or_fold(b, False)
         cycle_or_fold(b, True)
     # Opposite axes at each block instead follow one directed triangle.
@@ -102,7 +155,7 @@ def main():
     for root in (d, inv(d)):
         check(mul(root, inv(s)), mul(root, root), root)
     print(
-        "Verified straight circuits, the doubled paths and cycles, and root recovery."
+        "Verified straight circuits, the doubled paths and cycles, root recovery and the free quotient."
     )
 
 

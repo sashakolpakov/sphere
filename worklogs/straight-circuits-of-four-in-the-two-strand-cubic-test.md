@@ -121,4 +121,69 @@ choose the root on the fixed block in two ways. The return
 from the paired block is forced by $D^2=M$. In total at most
 $8+24=32<12^2$ choices suffice.
 
-[Checks of the parity rule, incidence graph and recovery](verify_straight_circuits_of_four.py)
+## Fixed sites admit a factorial numerical family
+
+Here is why fixed sites matter. Let $n$ be positive and even.
+Use $2n$ slots in order, with $E=(0\,1)(2\,3)\cdots$ and $F$
+pairing $1,2$ then $3,4$ and so on up to $2n-3,2n-2$, fixing
+the first and last slots. On the $n$ pairs of $E$ choose an
+arbitrary perfect matching. On each matched pair of pairs let
+$A$ be one of the two four-cycles squaring to the two given
+transpositions, so $A^2=E$.
+
+Use three lists $U_i,Z_i,V_i$ of these slots. Define
+$$
+\begin{array}{lll}
+ M U_i=U_{E i},& M Z_i=Z_{E i}, & M V_i=V_i,\\
+ S U_i=Z_{A i},& S Z_i=V_{A^{-1} i},& S V_i=U_i,\\
+ p U_i=V_{F i},& p Z_i=U_i,& p V_i=Z_i .
+\end{array}
+$$
+Both $S$ and $SM$ cube to one, using $EA=AE$.
+On $U,Z,V$ respectively the maps of $D=pS$ are $A,A^{-1},F$,
+so $D^2=M$. Both $p,pM$ have $n+1$ cycles, as the returns
+on $U$ are $F$. With $c(M)=4n$ this gives plane equality.
+The action is transitive by the $E,F$ path. Even keeping $p,M$
+fixed there are at least $(n-1)!!/(6n)$ simultaneous classes of
+these triples, since $S$ recovers $A$ and a commuting renaming
+is determined by one image.
+
+One can even turn off matched pairs of incidences. In the
+two-list test keep $S,p$, replace $g=M$ by a submatching as
+follows and set $T=p^{-1}Sg$. On any chosen set of $E$ pairs
+$i,Ei$, remove the transposition on $U_i,U_{Ei}$ and that on
+$Z_{Ai},Z_{AEi}$. Let $C$ be the product of the chosen
+transpositions of $E$ on slot indices. Then on $U,Z,V$,
+$g$ acts by $EC,\ AEC A^{-1},\ 1$. With $q=S^{-1}TS$ one gets
+$$
+       q U_i=V_{FEC i},\qquad q Z_i=U_{E i},\qquad
+       q V_i=Z_{C i}.
+$$
+In fact the first formula uses $A^{-1} (AEC A^{-1}) A=EC$,
+and the last uses $A^2 EC=C$.
+Thus $q^3$ on $U$ is $EC F EC$ and $c(q)=n+1$.
+On $U,Z,V$ the product $g p^{-1}q$ acts by $1,\ A C A^{-1},\ C$.
+Its transposition length exactly balances the increase of $c(g)$
+over $c(M)$. Connectivity persists since $p^{-1}q$ acts by $E$
+on $Z$. This proves (1) of the two-list test.
+
+## The residual group under all those changes
+
+For the two families in (3) of that test choose arbitrary group
+values $u_i$ with $u_{A i}=u_i^{-1}$, so $u_{E i}=u_i$. Set
+$$
+\begin{array}{lll}
+ a_{U_i}=u_i,& a_{Z_i}=u_i,& a_{V_i}=1,\\
+ b_{U_i}=1,& b_{Z_i}=u_i,& b_{V_i}=u_i .
+\end{array}
+$$
+The first rows hold by the formula for $S$. For the second rows
+$g$ leaves each $a$ value unchanged. The map $T$ sends
+$U_i$ to $V_{AEC i}$, $Z_i$ into the $U$ list, and $V_i$
+to $Z_i$. Thus the three values of $b_j b_{Tj}^{-1}$ are
+$u_i,u_i,1$ in order. Taking one free letter per $A$ cycle gives
+a free quotient of rank $n/2$. In particular the numerical
+matching choices survive the rotations but these changes never
+give a group pass.
+
+[Checks of the parity rule, root recovery and fixed-site family](verify_straight_circuits_of_four.py)
