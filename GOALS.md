@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** Fixing the marker and letter permutations in the free mother leaves one unknown full cycle on the ends of equal-start runs. Its stabilizer quotient has one generator per run after a rank test. Two orbit partitions form a tree, and a free quotient forces the marked gaps to connect each set of incident edges. [First returns, group and counting equivalence](worklogs/recovering-the-order-from-run-ends-in-the-free-mother.md) · [Checks](worklogs/verify_order_on_run_ends.py)
+
 **20 December 2026.** Cutting the monotone matching at its starts and changes gives a forest. A first return on those cuts replaces the matching by an arbitrary permutation, and every such permutation test lifts by paths after deleting fixed positions. The two substitutions preserve the noncommutative group. [Reduction and reverse construction](worklogs/forests-of-intervals-in-the-monotone-matching-mother.md) · [Checks](worklogs/verify_monotone_interval_forests.py)
 
 **20 December 2026.** In the triple construction, fixing only one bank of $\Delta$ gives a single cubic equation with a second permutation as parameter. The residual word system has a common-kernel test, ruling out nontrivial roots for a reflection parameter. [Equations and reflection case](worklogs/a-cubic-action-for-one-fixed-bank-of-triples.md) · [Checks](worklogs/verify_one_fixed_triple_bank.py)
