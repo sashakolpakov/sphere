@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** Assigning one time in each bucket to each ancestor gives $(d!)^{2^d}$ recoverable matchings at $N=d2^d$ times. The price depends on changes of queue states and two successive path products. Permuting partners within each queue adds an explicit term to the price. [Counting and group test](worklogs/queues-on-boundaries-in-the-free-mother.md) · [Checks](worklogs/verify_queues_on_boundaries.py)
+
 **20 December 2026.** For changes along a preferred path, two ordered sublists of its exchanged suffix suffice. A second price allows cancellation between products. The adjacency graph in the two-list calculation acquires at most three edges per change, and a maximum weight forest gives a simultaneous choice of bases. [Formulas](worklogs/two-products-on-the-current-path-in-the-free-mother.md) · [Free words and six returns](worklogs/verify_two_products_current_path.py)
 
 **20 December 2026.** With the $S$ triples grouped singly or in pairs, a binary calculation bounds the count by $K^m(4g)!$ when the local forest permutations and the remaining permutations use $2g$ extra transpositions. Both remaining permutations may act on all indices. [Proof](worklogs/decoding-arbitrary-six-index-contacts.md) · [Checks](worklogs/verify_arbitrary_six_index_contacts.py)
