@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** For a fixed pair of noncrossing matchings on two lists, let a permutation identify $n$ triples of consecutive slots, with at most $3n$ neutral slots in total. The only test is triviality of the resulting signed words. Maximizing the number $K_n$ of passing permutations over the fixed templates gives $S_N\le C^N K_{N+1}$. For connected templates, sufficient in this bound, each passing permutation has cost $12n$ with at most $288n$ readings per output. [Two-way theorem](worklogs/three-occurrences-per-variable-in-the-free-mother.md) · [Word check](worklogs/verify_three_occurrence_transfer.py)
+
 **19 December 2026.** In $F(t,p,q)$, take the two lists $R_i,Y_i$ and $R_i,Y_{\sigma i}$, expand the symbols with a common $d$ occurrences in total and choose two noncrossing matchings. Impose the alternating signed words with $R_i=1$. If $K$ permutations on $n$ letters admit trivial presentations, then $S_{16n+2d}\ge K/(48(8n+d))$. A single rooted occurrence recovers both lists and the two matchings. [Proof](worklogs/signed-words-between-two-orders-with-neutral-letters.md) · [Checker](worklogs/verify_neutral_letter_orders.py)
 
 **19 December 2026.** An open chain in the walk mother accepts any $p$ permutations of $s$ symbols, including repeated entries across layers. The first four triangle lists cost $45ps$ occurrences and leave exactly $F_{s(p-1)}$. Two Latin rectangles can keep every cross-pair distinct. [Construction](worklogs/open-latin-fans-in-the-walk-mother.md) · [Checker](worklogs/verify_open_latin_fans.py)
