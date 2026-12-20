@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** For changes along a preferred path, two ordered sublists of its exchanged suffix suffice. A second price allows cancellation between products. The adjacency graph in the two-list calculation acquires at most three edges per change, and a maximum weight forest gives a simultaneous choice of bases. [Formulas](worklogs/two-products-on-the-current-path-in-the-free-mother.md) · [Free words and six returns](worklogs/verify_two_products_current_path.py)
+
 **20 December 2026.** With the $S$ triples grouped singly or in pairs, a binary calculation bounds the count by $K^m(4g)!$ when the local forest permutations and the remaining permutations use $2g$ extra transpositions. Both remaining permutations may act on all indices. [Proof](worklogs/decoding-arbitrary-six-index-contacts.md) · [Checks](worklogs/verify_arbitrary_six_index_contacts.py)
 
 **20 December 2026.** In the four-block Klein action, any permutation of $k$ six-index extensions preserves the full label group. On arrows with $H j=S j$, the cycle test reduces to one noncrossing condition. Examples pass both original tests while replacing $X,H$ by either $XH$ or $HX$ loses $2k$ cycles. [Permutation formula](worklogs/permuting-six-index-extensions-in-the-klein-mother.md) · [Free substitutions and GAP](worklogs/verify_klein_six_index_extensions.py)
