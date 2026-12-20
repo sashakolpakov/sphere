@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** At fixed sites of $VUV$ in the braid mother, arbitrary switches that pass the binary test have exponentially many choices when $W$ has one return cycle. For several cycles the cycle space of a changed incidence graph injects into their coordinate space. [Rank proof and counting argument](worklogs/the-rank-of-a-switched-forest-in-the-braid-mother.md) · [Checks](worklogs/verify_switched_forest_rank.py)
+
 **20 December 2026.** In the two-block mother one can leave an entire cycle identification open. Lists of records carrying arbitrary free differences close with a suffix of at most $\ell!$ records for fixed cycle length $\ell$. [Construction and recovery](worklogs/free-differences-through-an-open-cycle-in-the-braid-mother.md) · [HNN presentation and bounds on unrestricted cycle matching](worklogs/cycle-identifications-in-the-two-block-braid-mother.md) · [Checks](worklogs/verify_braid_cycle_identifications.py)
 
 **20 December 2026.** For a full $K=VU$, changing a square root of $(VUV)^2$ has an exact binary rank formula. The first returns of $U,V^{-1}$ on the fixed sites of $VUV$ have an incidence forest. [Proof and longer switches](worklogs/switching-square-roots-of-the-braid-word.md) · [Checks](worklogs/verify_switching_braid_roots.py). Two arbitrary permutations $p,q$ also give a separate lower test using $x_{pi}x_{ci}x_{qi}=x_i$ and a finite cyclic quotient. [Transfer](worklogs/two-banks-of-signed-squares-in-the-free-mother.md) · [Checks](worklogs/verify_two_banks_of_signed_squares.py)
