@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** For the signed runs one may charge each length once per cycle. Let $h=\sum_{J\text{ of }g}r_J+\sum_{K\text{ of }f}s_K$ on $m$ names. All passing choices, including both length assignments, count at most $C^{m+h}\sum_{j\le24m+h} S_{4j}$. Prefix and suffix substitutions keep the port orders and the full group, allowing even several complete turns on long cycles at linear cost. [Proof](worklogs/charging-the-two-signed-runs-once-per-cycle.md) · [Checks](worklogs/verify_signed_run_compression.py)
+
 **19 December 2026.** In $F(t,p,q)$ take $fg=L$ full, $A,B$ prefixes of $L$, and test $f^{s+1}g A^{-1}g^r=B$ with signed words of lengths $r,s$. The lengths may vary on the cycles of $g,f$ respectively. With $d$ total occurrences and lengths at least two, all passing $(A,B,f)$ for the prescribed lengths count at most $96d\,S_{4d}$. The fourth and third powers cost $20m$ at degree $m$. [Variable powers](worklogs/variable-powers-in-two-signed-runs-of-the-free-mother.md) · [Fourth and third powers](worklogs/signed-fourth-and-third-powers-in-the-mother.md) · [Checks](worklogs/verify_variable_signed_runs.py)
 
 **19 December 2026.** In the positive three-letter action with $H^3=1$, a return group $C_3$ forces one or two fixed names, exactly $a-1$ distinct cyclic triple words for $a=c(A)$ and at most two copies of each. Two integral calculations on the orbit sets give permutations with the same cycles on triples. Keeping one copy per word costs at most $\binom{n}{3a-2}$ in the count for fixed $A,C$. [Proof](worklogs/two-permutation-tests-on-order-three-cosets.md) · [Checks](worklogs/verify_order_three_responses.py)
