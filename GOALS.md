@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** The imprimitive action of $(C_2\times C_2)*\mathbb Z$ on four blocks already carries the unrestricted growth question. The prescribed images of $a,h$ alone generate $S_m^4\rtimes A_4$ for even $m$ in the construction. Distinct completions on the same four blocks have distinct normal cores, and at most 48 survive per unmarked output. [Full image and transfer](worklogs/one-square-and-a-full-wreath-image-in-the-klein-mother.md) · [Checks](worklogs/verify_one_square_full_wreath.py)
+
 **20 December 2026.** In the mother $(C_2\times C_2)*\mathbb Z$, balanced passing actions descend through every block system with free Klein action on the blocks. Two fixed lifted pairs leave centralizer equations over $S_m$ and a labelled group test. Forgetting the blocks costs at most $48(4km)^2$. With one moving return on the common rotation the equations become a word map over a shortest factorization of a full cycle. [Descent, transfer and coefficient orbits](worklogs/imprimitive-registrations-in-the-klein-square-mother.md) · [Checks](worklogs/verify_imprimitive_klein_registrations.py)
 
 **20 December 2026.** The three plane pairs of the Klein action can be registered together. With $s$ initial component correspondences, repeated square and rotation deductions allow at most $C^k s!$ inputs. An explicit family requires linearly many initial marks in each single rotation yet only two when all three are used. [Proof and family](worklogs/three-simultaneous-registrations-of-two-noncrossing-matchings.md) · [Checks](worklogs/verify_three_simultaneous_registrations.py)
