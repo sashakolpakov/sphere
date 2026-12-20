@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** Four symbols per position suffice for the entire optimized permutation search. Count orders admitting rows $(a,x,0,b)$ or $(a,0,x,b)$ with invertible binary parity matrix on the nonzero symbols. The string of earlier rows to the left must reduce by adjacent equal erasures to $0,j$ whenever nonempty. Every such order gives a six-return action of degree at most $12n-4$ with at most exponential loss in counting. [Proof](worklogs/four-symbols-and-one-binary-matrix-for-the-permutation-search.md) · [Checks](worklogs/verify_four_symbol_matrix.py)
+
 **20 December 2026.** For one class of block boundaries with all interior gaps singletons, a reordering of completions has whole-word price at most $L+7n$. Each such order admits at most $C^{n+D}$ split schedules, even with no bound on block lengths. [Proof](worklogs/contiguous-blocks-and-the-order-of-completions.md) · [Checks](worklogs/verify_contiguous_block_completions.py)
 
 **20 December 2026.** The minimum free basis price in the live matching and direct crossing tests equals a minimum over partial parenthesis matchings. The global graph on slots must be bipartite, and the binary matrix counting slots of each block in each component must have full row rank. These conditions suffice by folding innermost pairs first. At the minimum the matrix is square. [Exact criterion](worklogs/binary-rank-and-parentheses-for-free-basis-prices-in-the-mother.md) · [Fold and rank checks](worklogs/verify_binary_cancellation_prices.py)
