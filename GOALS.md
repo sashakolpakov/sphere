@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** For $A=L$ the signed runs reduce to the two words $k^r h^s$ and $h^{1-s}k^{1-r}$ in the relative free mother. A cycle-sum matrix and a group quotient on differences give an exact determinant factorization when the orbit counts balance. A five-site action passes both smaller tests and fails the full one. If every $s$ is one modulo its cycle size, the whole count is exponential. [Two-word theorem](worklogs/two-power-words-in-the-relative-free-mother.md) · [Checks](worklogs/verify_relative_power_words.py) · [One-sided theorem](worklogs/one-sided-turns-in-the-signed-power-family.md)
+
 **19 December 2026.** Two plane permutation pairs with $ua=bv$ give four-letter rows $P_iP_{ai}^{-1}=P_{vi}P_{bvi}^{-1}$ and one pin. Every passing rooted tuple costs $16m+4$ with at most 96 readings. In the partial matching case the presentation reduces to one relation per alternating path. [Proof and recovery](worklogs/compact-signed-turns-for-two-planar-pairs.md) · [Checks](worklogs/verify_compact_signed_turns.py)
 
 **19 December 2026.** For the signed runs one may charge each length once per cycle. Let $h=\sum_{J\text{ of }g}r_J+\sum_{K\text{ of }f}s_K$ on $m$ names. All passing choices, including both length assignments, count at most $C^{m+h}\sum_{j\le24m+h} S_{4j}$. Prefix and suffix substitutions keep the port orders and the full group, allowing even several complete turns on long cycles at linear cost. [Proof](worklogs/charging-the-two-signed-runs-once-per-cycle.md) · [Checks](worklogs/verify_signed_run_compression.py)
