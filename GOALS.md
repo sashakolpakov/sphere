@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** For a prescribed transitive list $B_s$ whose successive differences have total transposition length $2n-2$, a full cycle $\tau$ gives simultaneous tests on the cycles of $\tau B_s$. The powers on those cycles now cost the sum of the ordinary Euclidean quotients in addition to the sites. [Registration and group calculation](worklogs/sparse-registrations-on-two-coset-banks.md) · [Two-contact power construction](worklogs/primitive-rational-slopes-on-coset-cycles.md)
+
 **19 December 2026.** Direct four-letter words for the paired relations in the free mother permit one two-letter test per chosen cycle, of any length. Eliminating the unused singleton letters leaves two aligned lists per surviving word. Their offsets recover all deleted cosets. For the two independent clock orders this leaves $O(n)$ words and $O(n)$ letters in the alphabet, with $O(n)$ bits to read the orders. The total number of occurrences still matters. [Calculation and inverse](worklogs/direct-four-letter-walks-for-paired-coset-cycles.md) · [Check](worklogs/verify_direct_paired_walks.py)
 
 **19 December 2026.** Oppositely directed clocks retain two independent interleavings. The group is a free product of cyclic groups with orders controlled by the sums of the chosen offsets. Single-index steps give $(n-1)!^2$ rooted passes on $2n^2$ sites. Independently the power equation on each cycle permits any coprime coefficients, including a zero product coefficient. [Clock construction](worklogs/two-independent-orders-on-opposite-clocks.md) · [Primitive coefficients](worklogs/primitive-rational-slopes-on-coset-cycles.md) · [Parallel copies](worklogs/parallel-expansion-of-an-even-coset-cycle.md)

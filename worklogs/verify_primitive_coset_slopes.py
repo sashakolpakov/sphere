@@ -27,66 +27,73 @@ def word(r, x, cycle, a, b):
     w = W(r, x, cycle[0])
     c = read(x[i] for i in cycle)
     assert table[w][c] == table[c][w]
-    return table[power(w, a)][power(c, b)]
+    # Every S3 element has order dividing six.
+    return table[power(w, a % 6)][power(c, b % 6)]
 
 
-def operations(l, a, b):
+def operations(a, b):
     assert gcd(a, b) == 1
-    if l % 2:
-        yield "insert", -1
-        a += b
-        l += 1
-    u = a - l // 2 * b
-    v = b
+    yield "local", 1
+    u, v = a, b
     if not v:
         yield "double", 1
-        yield "finish", l // 2 - 1
+        yield "finish", 0
         return
     while abs(v) > 1:
         sign = 1 if u * v > 0 else -1
         if abs(u) > abs(v):
-            if sign == 1:
-                yield "insert", 1
-                l += 2
-            yield "insert", -1
-            yield "insert", -1
-            l += 2
+            yield "local", 2 + sign
             u -= sign * v
         else:
             yield "double", sign
             v -= sign * u
-    yield "finish", l // 2 + u * v
+    yield "finish", 1 + u * v
 
 
 def charge(l, a, b):
-    length = l
     cost = l
-    for op, j in operations(l, a, b):
-        if op == "insert":
-            length += 2 if j == 1 else 1
-            cost += 4 if j == 1 else 2
+    for op, j in operations(a, b):
+        if op == "local":
+            cost += 4 + abs(j)
         elif op == "double":
-            cost += length + abs(length // 2 + j)
+            cost += 2 + abs(1 + j)
         else:
             cost += abs(j)
-    assert cost <= 20 * (abs(a) + l * max(1, abs(b)))
+    # Sum the quotients independently of the unit-change implementation.
+    u, v = abs(a), abs(b)
+    count = 0
+    while v:
+        count += u // v
+        u, v = v, u % v
+    assert cost <= 10 * (l + count)
     return cost
 
 
-def insert(r, p, path, states, shifts, sign):
+def local(r, p, path, states, shifts, k):
     n = len(r)
-    a, b, s = n, n + 1, n + (2 if sign == 1 else 1)
+    e, f, g, s = range(n, n + 4)
     i = path[0]
     for x in states:
         w = W(r, x, i)
-        x.extend([0, w, power(w, 2)] if sign == 1 else [back[w], 0])
-    # New row (s a b) or (a s), and a new P-fixed contact s.
-    r = r + ((b, s, a) if sign == 1 else (s, a))
-    p = list(p) + ([b, i, s] if sign == 1 else [i, s])
-    p[path[-1]] = a
-    path = path + ([a, b] if sign == 1 else [a])
-    shifts[s] = int(sign == 1)
-    return r, tuple(p), path
+        c = read(x[j] for j in path)
+        a, b = table[power(w, -k)][back[c]], table[power(w, 1 - k)][back[c]]
+        # Solve the two new squares and the integer word directly.
+        candidates = []
+        for j, z in product(range(6), repeat=2):
+            if (
+                table[j][z] == table[z][j]
+                and table[w][j] == z
+                and read([power(w, k), c, j]) == 0
+            ):
+                candidates.append((j, z))
+        assert candidates == [(a, b)]
+        x.extend([a, b, w, 0])
+    r = r + (f, e, s, g)
+    p = list(p) + [i, g, f, s]
+    p[path[-1]] = e
+    shifts[i] = k
+    shifts[s] = 0
+    return r, tuple(p), [f, g]
 
 
 def double(r, p, path, states, shifts, sign):
@@ -131,11 +138,11 @@ def verify(R, states, a, b):
     assert plane(r, p)
     before = [word(R, x, path, a, b) == 0 for x in states]
     shifts = {}
-    for op, j in operations(n, a, b):
+    for op, j in operations(a, b):
         if op == "finish":
             shifts[path[0]] = j
             break
-        action = insert if op == "insert" else double
+        action = local if op == "local" else double
         r, p, path = action(r, p, path, states, shifts, j)
         assert plane(r, p)
         assert all(squares(r, p, x) for x in states)
@@ -167,6 +174,11 @@ def main():
             sample = rng.sample(models, min(10, len(models)))
             verify(R, [list(x) for x in sample], a, b)
     assert seen
+    a, b = 1, 1
+    for _ in range(95):
+        a, b = a + b, a
+    assert b > 10**19
+    verify((0,), [[i] for i in range(6)], a, b)
     for _ in range(500):
         a, b = rng.randint(-500, 500), rng.randint(-100, 100)
         g = gcd(a, b)
