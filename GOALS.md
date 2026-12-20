@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** A single matching now allows arbitrary nondecreasing interval starts, including repeated starts and jumps. On $m$ endpoints the total printed length is at most $14m+\min_i(i-s_i)$, with recovery of the signed order and all intervals. [Exact group and return tests](worklogs/monotone-intervals-on-one-matching-in-the-free-mother.md) · [Checks](worklogs/verify_monotone_matching_intervals.py)
+
 **20 December 2026.** Alternating layers of a matching give an explicit group test on the cycle partitions of the row permutations. The numerical identities hold for every permitted sequence and the test includes the primitive word. [Action and group calculation](worklogs/alternating-layer-orders-in-the-commuting-registers.md) · [Checks](worklogs/verify_alternating_register_layers.py)
 
 **20 December 2026.** Every permutation in the consecutive-product construction can be expanded into a matching disjoint from its translate. Four slots per site preserve both numerical tests and the exact group. The matching equations give an integral identity between the signed crossing matrix and the exponent matrix. [Expansion, recovery and proof](worklogs/matching-expansion-of-the-commuting-registers.md) · [Checks](worklogs/verify_commuting_matching_expansion.py)
