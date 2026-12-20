@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** With $d=c(Y^{-1}JZ)$ the labelled power reduces to $d-1$ generators and $d-1$ equations. Two incidence matrices give a simultaneous tree test, and successive identifications can certify the whole group. At maximum $d=2(b-c(Y))+1$ the test becomes products around two permutations, including the final power relation. [Graph presentation](worklogs/two-graphs-for-the-labelled-power-in-the-free-mother.md) · [Maximum case](worklogs/maximum-cycle-defect-in-the-free-mother.md) · [Graph checks](worklogs/verify_two_graphs_labelled_power.py) · [Product checks](worklogs/verify_maximum_cycle_defect.py)
+
 **20 December 2026.** Commuting the labelled full order with its power produces a second triple of permutations. Every extra orbit of the triple forces an independent additive solution after the last relation. In the transitive case the full group calculation uses potentials on the cycles of $Y^{-1}JZ$. [Proof](worklogs/dual-plane-coefficients-in-the-free-mother.md) · [Checks](worklogs/verify_dual_plane_coefficients.py)
 
 **20 December 2026.** The permutation test in the free mother has at most exponentially many inputs eliminated by setting one prefix at a time to one after free reduction. With any empty prefix and no fixed sites, free cancellation gives the same complete eliminations as literal substitution. [Reconstruction and full turns](worklogs/triangular-prefix-elimination-in-the-monotone-matching-mother.md) · [Checks](worklogs/verify_triangular_prefix_elimination.py)
