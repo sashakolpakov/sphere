@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** The dihedral construction gives $\exp(\Omega(n^2\log n))$ inequivalent inputs of cost $O(n^2)$ passing all six Hamilton tests. The group test is still required. Additional turns allow two systems of supplementary relations in each odd layer. [Construction](worklogs/dihedral-tables-with-six-hamilton-families.md) · [Supplementary turns](worklogs/three-reflected-turns-in-a-dihedral-face.md) · [Fixed offsets in binary tables](worklogs/fixed-offsets-in-the-klein-mother.md)
+
 **19 December 2026.** For two intercalate partitions of the same binary addition table, the two Klein factors act regularly on their tiles. The three alternating return families give a single group test. With $m$ cells and $s$ circuits the exact label space has dimension $s-m/2-1$ on every pass. The weighted count on sparse tables retains the unrestricted growth question. [Proof and weights](worklogs/binary-addition-tables-in-the-klein-mother.md) · [Checks](worklogs/verify_binary_tile_actions.py)
 
 **19 December 2026.** A three-block action of $\langle h,L,U\mid LhL^{-1}=UhU^{-1}\rangle$ removes the second group test from the square construction. Each square costs eight tetrahedra by the direct four-colour count. Arbitrary closed walks with compatible plane rotations cost four tetrahedra per occurrence after subdivision. [Single group proof](worklogs/a-single-walk-group-in-the-three-layer-action.md) · [Checks](worklogs/verify_single_group_walks.py)
