@@ -190,9 +190,10 @@ class Words:
 
     def recover(self, s):
         definition = {v: [v] for v in self.y}
-        for a, b, c in self.defs:
-            v = -c[0]
-            definition[v] = definition[a[0]] + definition[b[0]]
+        for *inputs, output in self.defs:
+            definition[-output[0]] = [
+                letter for a in inputs for letter in definition[a[0]]
+            ]
         pred = {v[2][0]: -v[0][0] for v in self.extra}
         lengths = {}
         for i in self.ids:

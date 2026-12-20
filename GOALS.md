@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** The monotone matching test is universal when every gap cycle is retained. Triviality of the word group forces connectivity, and even unit intervals contain the full cubic clock. For arbitrary monotone starts the cycle condition becomes $A(M^{-1}-M^{-\top})A=A$ over the binary field when the group is trivial. [Proof, transfer and rank identity](worklogs/multiple-gap-cycles-in-the-monotone-matching-mother.md) · [Signed rotation and recovery checks](worklogs/verify_multiple_gap_cycles.py)
+
 **20 December 2026.** The odd-layer recurrence uses a single row permutation even for long returns. When all returns close after one visit per layer, the central quotient of $B^2=Q^p$ gives a tree and a unique lift for fixed central shift, yielding $8^m$ choices on $m$ rows for any odd period $p$. [Reduction and proof](worklogs/torus-relations-for-odd-layers-in-the-commuting-registers.md) · [Checks](worklogs/verify_odd_layer_torus.py)
 
 **20 December 2026.** In a three-bank action, two fixed banks of $\Delta$ reduce all the data to a single row permutation. If the remaining generator has only triple returns, the rank test forces the two generators of a braid action to have identical cycle partitions and gives a tree after quotienting by the centre. [General equations and bound](worklogs/the-braid-equation-for-cyclic-triple-returns.md) · [Checks](worklogs/verify_cyclic_triple_braid.py)
