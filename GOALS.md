@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** Time words of length at most two give at most $C^b$ orders at total value length $b$, even assuming only binary independence of the time words. Contracting signed ends handles cancellations across singletons. Two Cartesian trees then register the two orders. The complementary construction permits inserting a decreasing block with no increase in temporal variation, with a formula for the other two costs across repeated batches. [Length-two proof](worklogs/length-two-and-two-cartesian-trees.md) · [Checks](worklogs/verify_two_cartesian_trees.py) · [Batch formula](worklogs/resetting-a-path-by-decreasing-batches-in-the-free-mother.md) · [Checks](worklogs/verify_decreasing_batch_resets.py)
+
 **20 December 2026.** The optimized permutation test reduces to orders $(r+1,a_1,r+2,a_2,\ldots,2r,a_r)$ with all crossing words of length at most two except isolated time words of length three, each repeated intact as one value word. The exact prefix formula and right-to-left splitting use at most $3b$ pairs for insertion price $b$. [Proof](worklogs/isolated-three-letter-words-in-the-permutation-test.md) · [Basis folds and direct checks](worklogs/verify_isolated_three_letter_words.py)
 
 **20 December 2026.** For arbitrary measuring bases in the shuffle test, rank on the letters first used on a branch bounds the number of orders by $K^{n+b}\min(a^e,e!)$ with $e$ the total rank deficit and $a$ the height. Pairing occurrences in earlier slots can remove this deficit. Full rank is always possible when the cost of specifying the pairs is added. [Proof](worklogs/fresh-support-and-relays-in-the-two-gap-decoder.md) · [Decoder checks](worklogs/verify_fresh_support_relays.py)
