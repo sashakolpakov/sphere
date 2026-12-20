@@ -121,7 +121,7 @@ def transfer(circle, active, x):
         and max(len(mul(inverse(u), v)) for u, v in pairwise(x)) <= 6
     ):
         assert max(map(len, s)) <= 12 and sum(map(len, s)) <= 30 * m
-    return ends
+    return ends, s
 
 
 def main():
@@ -135,7 +135,7 @@ def main():
         circle = [next(left) if i in positions else -next(right) for i in range(2 * n)]
         x = [[] if i > 0 else [-i] for i in circle]
         x = [mul(inverse(x[0]), y) for y in x]
-        ends = transfer(circle, a, x)
+        ends, _ = transfer(circle, a, x)
         rng.shuffle(ends)
         h = [[i + 1] for i in range(len(ends))]
         powers = rng.choices([-3, -2, -1, 0, 1, 2, 3], k=len(ends))
