@@ -91,7 +91,44 @@ def check(order, mode, rng):
             assert k == (("R", j), s) and result == read(word)
 
 
+def check_chain(b):
+    # Name each loop by the two port numbers it exchanges.
+    from verify_two_block_orders import connect, cycles, successor
+
+    link = {}
+    blocks = []
+    for j in range(b):
+        connect(link, (j, 0), (j, 3))
+        connect(link, (j, 6), (j, 7))
+    for side, start, width in ((0, 0, 3), (1, 3, 5)):
+        for j in range(b) if not side else reversed(range(b)):
+            k = j + (1 if (j - side) % 2 == 0 else -1)
+            if not 0 <= k < b:
+                k = j
+            connect(link, (j, start + 1), (k, start + 2))
+            row = [(j, start + r) for r in range(width)]
+            if k != j:
+                cut = (1 if k < j else 0) if not side else (3 if k < j else 1)
+                row = row[cut:] + row[:cut]
+            blocks.append(row)
+    order = [t for row in blocks for t in row]
+    assert nc(order, link)
+    r = {a: b for row in blocks for a, b in successor(row).items()}
+    marks = [row[0] for row in blocks]
+    d = {a: r[link[a]] for a in order}
+    circuit = next(row for row in cycles(d) if marks[0] in row)
+    visit = [u for u in circuit if u in set(marks)]
+    assert successor(visit) == successor(marks[::-1])
+    for t in order:
+        assert d[t][1] == d[(0, t[1])][1]
+    for side in [0, 1]:
+        if len({u for j, u in marks if (u >= 3) == side}) == 1:
+            assert len({u for j, u in marks if (u >= 3) != side}) == b
+
+
 def main():
+    for b in [1, 2, 3, 4, 5, 12, 51, 100]:
+        check_chain(b)
     rng = Random(180252)
     for m in (2, 4, 6):
         keys = list(range(1, m + 1))
@@ -99,7 +136,7 @@ def main():
         check(keys[::-1], 1, rng)
         check(rng.sample(keys, m), 2, rng)
     print(
-        "Verified reversed path products and arbitrary sheet transports with noncommuting labels."
+        "Verified moving cuts, reversed path products and arbitrary sheet transports with noncommuting labels."
     )
 
 

@@ -106,3 +106,177 @@ group trivial by projecting the lifted relators to the underlying
 path words.
 
 [Word order, inverse and lifted path checks](verify_two_block_path_products.py)
+
+## What a lift preserving the ordered slots can do
+
+In the preceding lift suppose the entire blocks of copies occur
+in two lists as in the original test, with all positions kept in
+order **inside** each block. The order of blocks on either side
+is arbitrary. Then every passing lift is a disjoint union of
+degree-one copies as a system of matching links, block positions
+and registrations. In particular at fixed lifted orders and
+fixed matching links there is **at most one** passing choice of
+the transports $\pi_i$.
+
+Here are the two points in the proof.
+
+First, form a graph $Q$ with one vertex per $E$ block and one
+per $L,I,R$ block. Edges are the given matching links alone.
+Write $E(i),I(i)$ for the respective vertices of block $i$.
+For a passing base these two vertices lie in the same connected
+component. Indeed let $a$ be any function on the components with
+values in any group. In (1) put
+$$
+                           y_i=a_{E(i)}^{-1}a_{I(i)} .
+$$
+Along a path the matching links keep $a$ unchanged and the
+registered steps telescope. The endpoints are on the same
+vertex. Thus these values solve (1), proving the assertion.
+In particular each component meets both lists. A passing lift
+forces a passing base as above.
+
+Second, let $J$ exchange the ends of each matching link, and $R$
+rotate the positions in each block in their given order. Mark
+the first position of every block. In any connected component
+the marked positions are on one cycle of $R J$, in reverse
+circular order. To prove this restrict the circle to that
+component and write $H$ for its cyclic successor. If the component
+has $v$ blocks and $e$ links, $H J$ has $e+1$ cycles by noncrossing.
+We have $H J=C R J$ where $C$ rotates the $v$ marked positions in
+circular order and fixes every other position. On the other hand
+$c(R J)\le e+2-v$ by transitivity and the cycle inequality.
+Hence multiplication by $C$ increases the cycle count by the
+maximum $v-1$. All its marked positions must lie on a single
+$R J$ cycle, since a transposition of any two of them can be
+the first factor applied. The first return of $R J$ to the
+marked positions must be $C^{-1}$, since the first return after
+multiplication by $C$ has $v$ cycles. This gives the claimed
+reverse order.
+
+Apply this calculation upstairs. The marked positions are
+exactly the preimages of the marked positions below, and both
+$R,J$ commute with projection. A connected component over a
+connected base component has a constant positive number $b$
+of copies per vertex, by path lifting. Its marked order is
+therefore $b$ repetitions of the base marked order. Around the
+base order the list type changes exactly twice, because both
+lists are present and each is consecutive. The lifted order
+also has exactly two changes. Thus $2b=2$, giving $b=1$.
+
+Choose sheet names constant on these degree-one components.
+All matching links now preserve sheet. At each $L,I,R$ block the
+same name is used at both endpoints. The argument following (1)
+forces identity on every registered step in these names. This
+also proves uniqueness in the original names. The proof depends
+on preserving the marked first positions, in addition to the
+cyclic orders of the ports.
+
+## The action when the starting positions may move
+
+There is a stronger description in terms of a free mother. Keep
+only the graph covering on the **given matching links**. The
+registration is tested separately. For each connected base
+component take a spanning tree and use its lifts to name the
+copies. Each edge outside the tree gives one free generator, whose
+permutation records the sheet change on its oriented link. In this
+paragraph even the port rotations can vary, provided the lifted
+links give a noncrossing matching of whole blocks in two lists.
+Assume the component meets both lists. In a connected lift of
+degree $b$ the generators have the following form.
+
+1. Every generator for a link between **different** vertices acts
+   trivially.
+2. There is a common order of the $b$ copies in which each
+   generator for a loop acts by a product of disjoint adjacent
+   transpositions. Every consecutive pair occurs for some loop.
+
+To see this, a simple cycle with at least three vertices in the
+lift must follow their circular order, up to reversal. Indeed an
+edge with cycle vertices strictly on both sides would be crossed
+on the remaining path between its ends. This uses only that the
+endpoints on **different** blocks cannot alternate. For a simple
+cycle below take an orbit of size $a$ of the cycle permutation.
+Its lift is a simple cycle of $a$ times the original length,
+including for loops and cycles of length two. If both lists occur
+and $a>1$, at least $2a$ changes of list would occur around that
+cycle, which is impossible.
+
+For a cycle entirely in one list, choose a path in the base from
+a vertex $v$ on the cycle to the other list, touching the cycle
+only at $v$. In a lifted cycle of length at least three, the
+other list lies in just one gap between consecutive vertices.
+Every copy of $v$ on the cycle must be an endpoint of this gap.
+Otherwise the edge across the gap would be crossed by the lift of
+the chosen path. Thus $a\le2$, and at $a=2$ the two copies would
+be consecutive on the cycle, impossible for a cycle of base
+length at least two. This also excludes $a>2$ for loops. Applying
+this to the cycles determined by the spanning tree proves the
+first claim and the involution condition for the second.
+
+After removing all loops of the base and their lifts, there are
+$b$ disjoint connected copies, each meeting both lists. Disjoint
+connected sets cannot have alternating vertices in the circular
+order. For a direct proof, if endpoints of two paths alternate,
+one edge of the first path changes sides relative to the endpoints
+of the second, and then some edge of the second crosses it.
+Consequently each copy occupies one interval in each restricted
+list, in opposite orders on the two sides. A loop changing sheets
+cannot skip a copy, since the skipped copy connects the two
+lists and would cross the link. Connectedness now gives the last
+assertion.
+
+### A bound with just one fixed first position
+
+Restore the assumption that the cyclic orders at vertices lift.
+Allow the cut in each individual lifted block to move. Suppose
+just **one** vertex $v$ of the base component has the same first
+position in every copy. For each vertex $w$ in the opposite list,
+the first positions of its $b$ copies project to $b$ distinct
+positions at $w$.
+
+Indeed the cycle of $R J$ upstairs containing all the first
+positions projects to a cycle downstairs traversed $b$ times.
+It contains all $b$ preimages of the fixed position at $v$, so
+it can traverse neither fewer nor more periods. All first
+positions of opposite type lie in a single interval between
+successive visits to this position, by the two-list order.
+This interval projects injectively, as claimed. The argument
+works for a single visit as well.
+
+In particular, fix the two lifted lists, all given links, the
+projection and the pairing of base vertices $E(i),I(i)$. Require
+registrations between copies of the prescribed vertex pairs,
+using the actual linear slot numbers upstairs. There is no need
+for the registered slots themselves to project consistently.
+If each lifted component has such a fixed vertex, the number
+of passing registrations is at most $\exp(3N')$, where $N'$
+counts all registered slots on one side upstairs.
+
+The telescoping assignment applied upstairs requires every
+registered pair to stay in a component. Hence each component
+of degree $b$ allows at most $b!$ choices per base pair there.
+The opposite vertex of the pair has degree at most $d_i+2$,
+so $b\le d_i+2$ and $\log(b!)\le b(d_i+2)\le3bd_i$.
+Sum over pairs and components.
+
+### An unbounded orbit with moving cuts
+
+Here the loop permutations give a simple way to make the orbit
+as large as desired with constant degrees. Use two vertices of
+degrees three and five linked by one edge $c$. At the first
+vertex put one loop with ports $a,a'$, and at the second two
+loops with ports $f,f'$ and $g,g'$. Use cyclic orders
+$(c,a,a')$ and $(c,f,f',g,g')$. Order the copies by $1,\ldots,b$
+in the first list and in reverse in the second. The first loop
+acts by $(1\,2)(3\,4)\cdots$, the second by $(2\,3)(4\,5)\cdots$,
+and the last fixes all copies. Omit incomplete pairs.
+
+For a transposed pair in the first list use $(c,a,a')$ at the
+earlier copy and $(a,a',c)$ at the later one. In the second list
+use $(g,g',c,f,f')$ at the earlier copy and $(f,f',g,g',c)$
+at the later one. Use the displayed base orders at fixed copies.
+Each swap gives nested links at the common boundary. The $c$
+links are nested by reversal of the lists. This realizes the
+transitive action for every $b$. This is a statement about the
+given matching alone. The extra registration still has to satisfy
+the path and group tests.
