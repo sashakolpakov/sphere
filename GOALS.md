@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** In $F(t,p,q)$ fix a connected plane pair $a,b$ and put $h=ba^{-1}$. Among $U$ with $aU,bU$ connected plane, the test $W(U;s_{ai}s_i^{-1})=1\Rightarrow s=1$ on based variables constant on $h$ cycles is equivalent to unique continuation on the reachable lists of one fixed initial step. The maximum count controls the unrestricted problem in both directions at linear cost. A single eight-name jump has arbitrarily many outputs off those lists over finite groups. [Proof](worklogs/unique-continuation-on-reachable-lists-in-the-mother.md) · [Checks](worklogs/verify_reachable_lists.py)
+
 **20 December 2026.** For an equal-defect jump with the two plane equalities, at most one output per input over every group already implies a bijection. This is equivalent to surjectivity on the two incidence free groups and to a shortest path preserving the defect. Thus the exponential jump count covers all such jumps. [Proof via the coset action](worklogs/unique-continuation-for-equal-defect-jumps-in-the-mother.md) · [Checks](worklogs/verify_unique_continuation_jump.py)
 
 **20 December 2026.** For a fixed state $A$ in the path mother, let $d(A,B)$ be the minimum number of simultaneous joins on any shortest transposition path to $B$. Among jumps satisfying the two necessary plane equalities, at most $C^n(2r-1)!!$ destinations have $d(A,B)\le r$. A two-queue decoder needs no schedule. A surjection on the free groups of the incidence graphs suffices at equal defect for $d=0$. [Proof](worklogs/coding-shortest-paths-of-constant-defect-in-the-mother.md) · [Checks](worklogs/verify_constant_defect_code.py)
