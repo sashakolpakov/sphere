@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** Every pair of consecutive powers $X^sP=DPD\,X^{s-1}$ with $DXD=X^{-1}$ and $s\ge2$ uses $\lceil s/2\rceil$ square orbits in the Klein mother. For $m>6$ names per block the loss is at most 48 times the order of the common centralizer of $F,P$. In the sector $X^{2s-1}=1$, an inverse matrix gives a signed permutation. Its positive cycles index a unimodular basis of the incidence columns and its negative cycles account for the zero columns. [All powers](worklogs/all-consecutive-powers-in-the-klein-mother.md) · [Signed permutation](worklogs/a-signed-permutation-from-the-klein-power-returns.md) · [Power checks](worklogs/verify_klein_power_chain.py) · [Matrix checks](worklogs/verify_signed_klein_response.py)
+
 **20 December 2026.** Two Klein squares give a reversible fourth-power and seventh-power test. Even the two-copy action satisfying $S^4T=B S^3$ contains the full growth question. In the sector with trivial numerical seventh power, signed cycle intersections give the rational rank and, for a square incidence matrix, the exact abelianization order. [Proof](worklogs/two-squares-and-the-fourth-and-seventh-powers-in-the-klein-mother.md) · [Checks](worklogs/verify_two_square_powers.py)
 
 **20 December 2026.** In the half-turn test, after prescribing any subset of pairings, let $r$ be the binary rank of the remaining crossing columns. There are at most $C^k(2r)!$ completions. The same estimate works on rows, with a sharper cost from the edge counts inside specified vertex sets. [Proof](worklogs/conditionally-registering-columns-of-two-matchings.md) · [Checks](worklogs/verify_conditional_matching_columns.py)
