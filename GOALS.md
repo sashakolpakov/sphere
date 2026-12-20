@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** One square in the Klein mother still suffices with $X$ cycles of lengths $1,3,6$ when the involution $D$ may have fixed points. Separately, a family on $(p+q-1)(2r+1)\pm1$ square orbits realizes $(T M^{-r})^p M^{(p+q)r\pm1}=(M^r F)^q$ for arbitrary $p,q\ge2$, $r\ge1$, with exact nonabelian substitutions. [Six-slot construction](worklogs/untwisting-six-slot-returns-in-the-klein-mother.md) · [Three powers](worklogs/arbitrary-three-powers-from-one-moving-klein-return.md) · [Six-slot checks](worklogs/verify_untwisting_six_slots.py) · [Power checks](worklogs/verify_arbitrary_klein_powers.py)
+
 **20 December 2026.** A finite label group of order $h$ in the Klein mother multiplies degree by $h$. Recovering the quotient costs at most $\lfloor\log_2 h\rfloor$ automorphism choices. The 60-name example with six independent quotient circuits has trivial group. Three 84-name examples with eight circuits have perfect groups of order 120. [Transfer and inputs](worklogs/finite-label-groups-in-the-klein-mother.md) · [GAP and determinant checks](worklogs/verify_klein_finite_labels.py)
 
 **20 December 2026.** For $L^2=Q^3=Z,\ M^a=1$ with $a=4,6$, a passing $M$ preserving the $Z$-orbit partition forces a tree on the quotient. Mixing those orbits permits a full pass with four independent quotient circuits on 36 names. A determinant formula uses the projected circuits, and a separate nonabelian recursion recovers all labels from one representative per orbit and the coefficient cycles. [Proof and mixed action](worklogs/projected-circuits-for-central-returns-in-the-klein-mother.md) · [Exact checks](worklogs/verify_klein_central_circuits.py)
