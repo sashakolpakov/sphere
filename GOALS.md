@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** For the opposite order on two layers of the commuting action, the abelianization vanishes exactly when the matrix of intersections of the two row partitions is unimodular. The proof covers disconnected row actions and distinguishes the extra relation in the nonabelian quotient. [Proof](worklogs/opposite-layer-orders-in-the-commuting-registers.md) · [Checks](worklogs/verify_opposite_register_layers.py)
+
 **20 December 2026.** Fixing the marker and letter permutations in the free mother leaves one unknown full cycle on the ends of equal-start runs. Its stabilizer quotient has one generator per run after a rank test. Two orbit partitions form a tree, and a free quotient forces the marked gaps to connect each set of incident edges. [First returns, group and counting equivalence](worklogs/recovering-the-order-from-run-ends-in-the-free-mother.md) · [Checks](worklogs/verify_order_on_run_ends.py)
 
 **20 December 2026.** Cutting the monotone matching at its starts and changes gives a forest. A first return on those cuts replaces the matching by an arbitrary permutation, and every such permutation test lifts by paths after deleting fixed positions. The two substitutions preserve the noncommutative group. [Reduction and reverse construction](worklogs/forests-of-intervals-in-the-monotone-matching-mother.md) · [Checks](worklogs/verify_monotone_interval_forests.py)
