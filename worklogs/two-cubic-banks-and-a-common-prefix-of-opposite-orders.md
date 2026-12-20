@@ -1,7 +1,7 @@
 # Two cubic banks and a common prefix of opposite orders
 
 Use the [braid word in the free mother](matching-cycles-of-the-braid-word-in-the-free-mother.md).
-This gives a sufficient lower test on three permutations $G,H,P$
+Consider three permutations $G,H,P$
 of $q$ names. Both $G^3=1$ and $H^3=1$, with fixed points allowed.
 Use rightmost-first permutations and count all cycles in $c$.
 Require
@@ -24,10 +24,12 @@ $$
                          D_q\le 864q\, S_{36q}\qquad(q\ge2).
                                                                     \tag{3}
 $$
-Below, (1) becomes automatic by using a common prefix of two
-orders. A determinant formula for (2) also shows why both
-permutations cannot act freely in this test. These reductions
-do not prove unbounded growth of $D_q^{1/q}$.
+The common-prefix construction below makes (1) automatic while
+permitting arbitrary orders on the unique matching of a tree.
+The [order-three theorem](order-three-in-the-product-of-the-braid-generators.md)
+now gives $D_q\le C^q$ for an absolute $C$, and in fact excludes
+the common-prefix case for $q>1$. The stronger numerical
+restrictions and the full group calculation are given here.
 
 ## The imprimitive action and its matching
 
@@ -96,6 +98,34 @@ of the plus bank since $T$ exchanges banks and $K$ preserves
 them in a transitive action. The identification of the minus
 bank is then given by $T$, and $K,T^2$ recover $G,H,P$ up to
 simultaneous renaming. This proves (3).
+
+## Restriction from the integral permutation
+
+For the $2q$-site matrix $M$ of the
+[order-three theorem](order-three-in-the-product-of-the-braid-generators.md),
+$|\det M|=3$ by the elimination above. Its image over the
+integers consists exactly of vectors whose entries on the two
+banks have equal sums modulo three. Indeed $M$ has two positive
+terms on the input bank and one negative on the other in each
+column, and this condition has index three. Hence every column
+of $EL$ in that theorem lies in the image. Its integral
+hypotheses hold.
+
+In fact the permutation $\alpha$ there exchanges the two banks
+of cycle indicators. For input of one cycle on the plus bank,
+$Mx=E L a$ gives $2s_+-s_-=3$, $2s_- -s_+=0$ for the two sums
+of coordinates of $x$. Thus $s_+=2,s_-=1$, and subtracting $2a$
+from the cycle sums puts the response on the minus bank. The
+other direction is the same. By that theorem $\alpha$ is an
+involution, and the determinant identity $3=d^2 3^b$ gives one
+pair of singleton cycles. Consequently
+$$
+           c(G)=c(H)=c(P)=(q+2)/3,
+$$
+where $2c(P)=c(K)$ follows from $W=T^2=(P,P)$. Each of $G,H$
+has exactly one fixed site. The exponential bound follows since
+$K,T$ recover the two banks up to exchange. The common-prefix
+case below would require $c(P)=(q+1)/2$, hence $q=1$.
 
 ## Opposite orders on one subset
 
