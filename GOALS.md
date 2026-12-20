@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** For one class of block boundaries with all interior gaps singletons, a reordering of completions has whole-word price at most $L+7n$. Each such order admits at most $C^{n+D}$ split schedules, even with no bound on block lengths. [Proof](worklogs/contiguous-blocks-and-the-order-of-completions.md) · [Checks](worklogs/verify_contiguous_block_completions.py)
+
 **20 December 2026.** The minimum free basis price in the live matching and direct crossing tests equals a minimum over partial parenthesis matchings. The global graph on slots must be bipartite, and the binary matrix counting slots of each block in each component must have full row rank. These conditions suffice by folding innermost pairs first. At the minimum the matrix is square. [Exact criterion](worklogs/binary-rank-and-parentheses-for-free-basis-prices-in-the-mother.md) · [Fold and rank checks](worklogs/verify_binary_cancellation_prices.py)
 
 **20 December 2026.** A path with its gaps partitioned into $n+1-c$ classes reduces the generation test to $c$ differences of prefixes in $F_c$. A single signed middle letter or blank at each position suffices. Taking one nonsingleton class and requiring zero breaks still captures the optimized permutation search up to exponential loss. The repeated-site test now allows independent repositioning after every visit. [Path quotient](worklogs/one-middle-letter-and-a-partition-of-the-schreier-path.md) · [Fold tests](worklogs/verify_middle_letter_path.py) · [Independent moves](worklogs/independent-moves-at-a-repeatedly-selected-site-in-the-free-mother.md) · [Checks](worklogs/verify_independent_site_moves.py)
