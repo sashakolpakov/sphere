@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** In the free mother fix $tp=SL$ and $tq=SW$. Only a square root $s^2=LW$ exchanging the two sets varies, in a coset with $\prod j^{m_j}m_j!$ choices. Five first returns eliminate everything except one signed letter per $s$ cycle. Read just the $Ss$ cycle words, with no prescribed cycle count. For $b$ passing roots on $n$ sites, $b\le 48n\,2^{c(s)}S_{2n}$, and the converse growth reduction needs only $4$-cycles of $s$. [Schreier calculation and rank](worklogs/square-roots-and-one-return-in-the-free-mother.md) · [Checks](worklogs/verify_square_roots_one_return.py)
+
 **20 December 2026.** In the two-order test the two matchings can send different turns to a second noncrossing system. Moving a turn adds two names and changes the registration by swapping successors at its two cuts. The simultaneous formula uses $4(m+l+4e)$ tetrahedra for $e$ moves, regardless of cut distances. [Exact group calculation](worklogs/swapping-successors-when-moving-turns-in-the-mother.md) · [Checks](worklogs/verify_swapping_successors_for_turns.py)
 
 **20 December 2026.** In the mother use two full cycles $S,\pi$ and independently chosen activation orders. The selected $S_A\pi_A$ cycles read $y_i^{-1}y_{\pi_A i}$ at each active name. A four-name insertion can address an inactive gap at additional selected length $4+k+2h$, where $k$ counts steps of the current product and $h$ counts later selected uses across the gap. [Transfer and insertion](worklogs/inserting-four-names-in-two-orders-of-the-mother.md) · [Checks](worklogs/verify_inserting_four_names.py)
