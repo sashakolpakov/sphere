@@ -191,7 +191,30 @@ def verify(t, rng):
     return sum(weight.values()) - failed, failed
 
 
+def triple(length):
+    k = (length + 3) // 2
+    low = [k - 1, *range(k - 1)]
+    high = [*range(k + 1, 2 * k), k]
+    t = [v for pair in zip(low, high, strict=True) for v in pair] + [2 * k]
+    a, b = 1, 2
+    c = list(range(3, 3 + length + 1))
+    crossed = [[a, b, c[0]], *([-i, j] for i, j in pairwise(c)), [-c[-1], -b]]
+    z = crossed[::-1] + [[b, a]]
+    words = coordinates(t, z, iter([[]] * len(z)))[0]
+    assert words[k - 1] == [a]
+    rec_b = mul(z[-1], inverse(words[k - 1]))
+    assert rec_b == [b]
+    rec_c = inverse(mul(z[0], rec_b))
+    assert rec_c == [c[-1]]
+    for w, i in zip(z[1:-2], reversed(c[:-1]), strict=True):
+        rec_c = mul(rec_c, inverse(w))
+        assert rec_c == [i]
+    assert z[-2][:2] == z[-1][::-1]
+
+
 def main():
+    for length in (1, 3, 17, 99):
+        triple(length)
     mixed = [[1, -2], [3, -4], [4], [-3, 2], [-1, 5]]
     assert mul(*mixed) == [5]
     lifted = differences(mixed)

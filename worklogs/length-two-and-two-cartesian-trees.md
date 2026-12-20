@@ -215,4 +215,44 @@ edges, a bounded choice by the degree bound. Traversing the
 components now identifies every position. The two directed paths
 recover $t$ exactly, proving the theorem.
 
+## Where a three-letter word can skip steps
+
+For words of arbitrary length, link the touching signed ends
+at **every** internal junction of each word. Contract the links,
+retaining the measuring edges. If those edges form a forest, the
+same proof works unchanged. In fact, even if they contain circuits,
+it suffices that the resulting endpoint differences for the
+steps have independent binary columns. Each word telescopes along
+its sequence of linked ends, and the length bound on the images
+of the $q_k$ still only uses the two ends of each measuring edge.
+For a basis on the entire measuring alphabet the two conditions
+are equivalent by invertibility of the original binary matrix.
+
+A single three-letter step can create a circuit in this graph
+and cancel across arbitrarily many complete steps. Fix odd
+$l\ge1$ and take the following list in crossing product order,
+with one further step outside this product:
+$$
+  a b c_0,\quad
+  c_0^{-1}c_1,\quad c_1^{-1}c_2,\quad\ldots,\quad
+  c_{l-1}^{-1}c_l,\quad c_l^{-1} b^{-1}
+       \qquad\qquad\text{outside step } b a .
+$$
+The displayed list has $l+2$ factors. Take the first
+$l+3$ permutation entries alternately below
+and above a threshold, with ranks $k,k+1$ at the ends, where
+$k=(l+3)/2$. Use ranks $1,\ldots,l+3$ there, and put the
+largest rank $l+4$ last. Assign the listed factors in reverse
+to the first $l+2$ time steps. The remaining time step uses $ba$.
+
+These words are a free basis. The crossing product recovers $a$.
+Then the outside step recovers $b$,
+the final crossed factor recovers $c_l$, and the differences
+recover the other $c_i$ in descending order.
+The paired $b,b^{-1}$ enclose all $l$ middle factors together
+with $c_0,c_l^{-1}$. In the contracted graph $a,b$ form a
+two-edge circuit by the internal junctions $ab$ and $ba$.
+This example exhibits a local
+cancellation mechanism only. It gives no count of orders.
+
 [Checks of the seams, complementary trees and both drawings](verify_two_cartesian_trees.py)
