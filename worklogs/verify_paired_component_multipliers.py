@@ -161,7 +161,7 @@ def solve(group, data, first, second, extra):
 def main():
     group = Symmetric(5)
     traits = [False, False]
-    for q in (1, 3, 5):
+    for q in (1, 2, 3, 4, 5):
         choices = [(0, 0)]
         if q > 1:
             good = [i for i in range(120) if not group.power(i, q)]

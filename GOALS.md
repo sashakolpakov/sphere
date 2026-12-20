@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** With $q$ projected words on a connected graph of cycle rank $\beta$, full rational rank suffices for the paired group to be $G*G*F_{q-\beta}$. A spanning tree on the components of the corner graph selects $q-\beta$ redundant words in $G$. [Calculation and checks](worklogs/component-multipliers-for-paired-activations.md)
+
 **19 December 2026.** A spanning tree of sheets allows several word splits in the free mother. For transitive input, each join instead contributes at least one to a lower bound on the abelian rank. The paired free product also holds for connected systems of components. A tree on interval endpoints gives $(k!)$ query orders without any fixed sites in either permutation. [Sheet normalizations](worklogs/sheet-tree-normalization-in-the-free-mother.md) · [Components](worklogs/component-multipliers-for-paired-activations.md) · [Interval trees](worklogs/a-tree-on-the-gaps-of-static-intervals.md)
 
 **19 December 2026.** The independent slot orders at each symbol give a group $G$ whose paired presentation is $G*G$ under the full binary rank hypothesis. A different construction accepts arbitrary static intervals and reads their order from one coset. One supplied letter determines all pairings even after literal subword substitutions, so those substitutions alone cost $\Omega(n\log n)$ on the factorial family. [Free product](worklogs/asynchronous-activations-on-opposite-banks.md) · [Static intervals](worklogs/static-intervals-in-the-paired-coset-mother.md) · [Pairing bound](worklogs/which-pairings-survive-substitutions-in-the-static-coset-lists.md)

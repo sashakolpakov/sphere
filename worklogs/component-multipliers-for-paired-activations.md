@@ -27,7 +27,7 @@ Each word is a closed walk in $Q$, oriented with a positive
 traversal from the $C$ side to the $A$ side. Write $q=c(S)$ and
 $\beta=n-v+1$. Assume the signed incidence matrix $M$, with
 one row per non-tree symbol and one column per word, has rank
-$\beta$ modulo two.
+$\beta$ over the rationals. In particular full binary rank suffices.
 
 **Theorem.** Add the two reset slots per symbol, using
 $$
@@ -110,10 +110,14 @@ from $A$ to $C$ in $S$ order. Every edge is used twice.
 Write $o$ for the number of components of $T$, and $o'$ for the
 number in the graph on the walks joining the two uses of each
 edge. We have $o\le o'$ since all walks sharing an edge lie in
-the same component and all edges are used. Give bits constant on
-the components of the walk graph. The difference of the two walk
-bits per $S$-cycle lies in $\ker M$, by summing around each cyclic
-list. If all differences vanish, the bit is constant at each
+the same component and all edges are used. Give arbitrary rational
+values constant on the components of the walk graph. The after
+value minus the before value per $S$-cycle lies in $\ker M$.
+Indeed at a symbol sum the successive changes in values around its
+cyclic list. A positive slot contributes that difference and a
+negative slot contributes its negative because the chronology
+runs backward there. The sum vanishes by agreement on shared
+corners. If all differences vanish, the value is constant at each
 symbol, then in each $A$ and $C$ component by following the slots
 of a word. Connectivity of $Q$ makes it constant everywhere.
 Thus $o'\le q-\beta+1$.
@@ -191,7 +195,7 @@ previous calculation.
 
 Join the components of $T$ by one edge per word of (1), between
 the components of its before and after walks. This graph is
-connected by the same constant-bit argument. Omit the words of
+connected by the same constant-value argument. Omit the words of
 any spanning tree of this graph. The remaining $\beta$ words
 imply all the others in (1), even over nonabelian groups.
 Indeed, at a leaf component all walks but one have trivial
@@ -226,7 +230,7 @@ gain a pendant edge and a loop at its new endpoint. In each split
 graph that loop is parallel to the new reset edge. Use the tree of
 new symbols $r'$ instead of $U$. Each old symbol $r$ is identified
 with its new copy by the added word, preserving (1), its balance
-and its binary rank. The protected parallel edges are never
+and its full rank. The protected parallel edges are never
 exchanged, so all the required switches are available.
 
 The inverse costs a finite mark per slot for roles and types.
@@ -254,11 +258,11 @@ cyclically and can be cut into $O_r,\operatorname{rev} I_r$.
 This works also for a single occurrence.
 
 The added words identify all copies, and one copy replaces the
-old tree symbol when needed. Balance and full binary rank are
+old tree symbol when needed. Balance and full rational rank are
 preserved by these unit eliminations. The number of positions
 remains linear in the original total walk length. Marking the
 two-letter additions restores the inputs by contraction. In
 particular the free product theorem applies to arbitrary
-bipartite walks with full binary rank.
+bipartite walks with full rational rank.
 
 [Direct checks of the multipliers, corners and comparisons](verify_paired_component_multipliers.py)
