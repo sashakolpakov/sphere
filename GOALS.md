@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** In the four-block Klein action, any permutation of $k$ six-index extensions preserves the full label group. On arrows with $H j=S j$, the cycle test reduces to one noncrossing condition. Examples pass both original tests while replacing $X,H$ by either $XH$ or $HX$ loses $2k$ cycles. [Permutation formula](worklogs/permuting-six-index-extensions-in-the-klein-mother.md) · [Free substitutions and GAP](worklogs/verify_klein_six_index_extensions.py)
+
 **20 December 2026.** Signed cyclic words of arbitrary length can replace trees of triples in the Klein mother. Every cyclic shift gives a predecessor relation. A length $l$ word expands to $l-2$ triples, and the inverse needs a constant alphabet. At $m$ slots and $r$ words the order-three transfer uses $48(1+3(m-1-2r))$ tetrahedra. [Word conditions and proof](worklogs/signed-cyclic-words-by-contracting-triples-in-the-klein-mother.md) · [Free words and GAP](worklogs/verify_signed_klein_words.py)
 
 **20 December 2026.** For $W^3=1$ in the positive cube equation, a label group of order three forces exactly $c(C)-1$ distinct oriented lists of three $C$ cycles. Each occurs once or twice, with no reversal on three distinct cycles. The proof compares an integral isometry with one over the Eisenstein integers. A four-block instance reduces to one label per index. [Ordered lists and block equations](worklogs/oriented-triple-registrations-in-the-positive-klein-cube.md) · [Exact checks](worklogs/verify_oriented_klein_triples.py)
