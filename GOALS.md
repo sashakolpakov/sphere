@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** In $F(U,V)$ with $W=UVU(VUV)^{-1}$ the full counting problem reduces to matching equal-length cycles between two fixed transitive tables. One group letter per $W$ cycle suffices. Independent switches give $2^r$ passing matches on two fixed tables of size $11r$. [Proof](worklogs/matching-cycles-of-the-braid-word-in-the-free-mother.md) · [Checks](worklogs/verify_braid_cycle_matching.py). In the eight-return mother, [two four-generator actions](worklogs/two-four-generator-actions-in-the-eight-return-mother.md) share a free subgroup of rank three. [Two simultaneous spanning trees](worklogs/two-matching-trees-in-the-eight-return-mother.md) show that $a=b$ involutive with $c$ full still carries the entire growth question.
+
 **20 December 2026.** The sector $cba=fe=1$ with $d$ full is universal even with both incidence trees, $f$ involutive and $a$ cycles of length at most three. Split a signed cyclic occurrence list into constant-sign runs, then choose a common tree by Cauchy–Binet. The resulting positive chart and the action both preserve the full word group. [Proof](worklogs/positive-word-charts-in-the-six-letter-mother.md) · [Checks](worklogs/verify_positive_word_charts.py)
 
 **20 December 2026.** The diagonal $f=d$ of the eight-return mother already contains all passing universal twisted squares. Given two prefixes of $R$, there is a single unknown permutation $D$. Two factorizations force an exact orbit sum and reduce the full stabilizer test to equalities of length-three words on $|B|+1-t$ letters. [Proof](worklogs/two-factorizations-on-the-diagonal-of-the-free-mother.md) · [Checks](worklogs/verify_diagonal_factorizations.py)
