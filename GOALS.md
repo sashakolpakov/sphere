@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** For a connected plane pair $R,PRP^{-1}$, require $x_c x_{RPc}=x_{Rc}x_{Pc}$ and one cyclic product of $x_c$ or $x_{Rc}$ per $P$-cycle. Every rooted choice presenting the trivial group transfers at linear cost. Paired whole turns give the exact square equations. [Derivation and inverse](worklogs/paired-activations-in-the-free-mother.md) · [Check](worklogs/verify_paired_activations.py) · [A recovery theorem for even blocks](worklogs/two-orders-on-even-blocks-of-cosets.md)
+
 **19 December 2026.** In $F(h,t)$ choose separate lengths per coset with $a_{hi}\ge a_i-1,\ b_{ti}\ge b_i-1$. The rotation check uses $t^{-1}h$ arrows and one link per row between its endpoints. With $w$ the sum of the minimum lengths on the cycles, all passing rooted choices are bounded by $K^{m+w}\sum_{j\le18m+w}S_{4j}$. The block cut is made wherever the first word in a block ends. [Proof](worklogs/monotone-endpoints-in-the-free-mother.md) · [Check](worklogs/verify_monotone_coset_words.py)
 
 **19 December 2026.** Fix two permutations $U,V$ with $c(U)+c(V)+c(UV)=m+2$ generating a transitive group. Vary $h$, with $t=hU^{-1}$ and $h^a t^{-b}=V$. The stabilizer test compares the words of lengths $a_i,b_i$ from each coset $i$ along $h,t$. The length cost is once per cycle. Maximizing the number of passing choices for one fixed pair captures both growth questions, already with $a=2,b=1$ in the universal direction. [Proof](worklogs/two-positive-words-from-the-same-coset.md) · [Three first returns](worklogs/three-first-returns-for-the-relative-power-words.md) · [Check](worklogs/verify_same_coset_words.py)
