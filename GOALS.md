@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** The sector $cba=fe=1$ with $d$ full is universal even with both incidence trees, $f$ involutive and $a$ cycles of length at most three. Split a signed cyclic occurrence list into constant-sign runs, then choose a common tree by Cauchy–Binet. The resulting positive chart and the action both preserve the full word group. [Proof](worklogs/positive-word-charts-in-the-six-letter-mother.md) · [Checks](worklogs/verify_positive_word_charts.py)
+
 **20 December 2026.** The diagonal $f=d$ of the eight-return mother already contains all passing universal twisted squares. Given two prefixes of $R$, there is a single unknown permutation $D$. Two factorizations force an exact orbit sum and reduce the full stabilizer test to equalities of length-three words on $|B|+1-t$ letters. [Proof](worklogs/two-factorizations-on-the-diagonal-of-the-free-mother.md) · [Checks](worklogs/verify_diagonal_factorizations.py)
 
 **20 December 2026.** In the rank-five mother with $cba=fed=1$ as permutations, allow both triples to split into arbitrary orbits. After the rational character test passes, the full quotient is a free product of cyclic groups of orders $m_Ok_O/|O|$ on the commuting $fa,cd$ orbits, with $m_O,k_O$ their periods. The passing classes have an exponential bound. [Proof](worklogs/commuting-periods-and-forests-in-the-six-letter-mother.md) · [Checks](worklogs/verify_commuting_six_letter_forests.py)
