@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**19 December 2026.** The independent slot orders at each symbol give a group $G$ whose paired presentation is $G*G$ under the full binary rank hypothesis. A different construction accepts arbitrary static intervals and reads their order from one coset. One supplied letter determines all pairings even after literal subword substitutions, so those substitutions alone cost $\Omega(n\log n)$ on the factorial family. [Free product](worklogs/asynchronous-activations-on-opposite-banks.md) · [Static intervals](worklogs/static-intervals-in-the-paired-coset-mother.md) · [Pairing bound](worklogs/which-pairings-survive-substitutions-in-the-static-coset-lists.md)
+
 **19 December 2026.** A connected plane lift of the signed turn graph gives a free mother on letters and extra generators at the turns. With $q$ sheets and $m$ base occurrences, at most $96mq$ named passing assignments give one unmarked output at size $4mq$. A full cycle and a chain of $s$ letters give exactly $\binom{(s+1)q}{q-1}/q$ assignments. [Stabilizer test and inverse](worklogs/sheet-permutations-at-the-turns-of-a-free-mother.md) · [Checks](worklogs/verify_turn_sheet_permutations.py)
 
 **19 December 2026.** For a prescribed transitive list $B_s$ whose successive differences have total transposition length $2n-2$, a full cycle $\tau$ gives simultaneous tests on the cycles of $\tau B_s$. The powers on those cycles now cost the sum of the ordinary Euclidean quotients in addition to the sites. [Registration and group calculation](worklogs/sparse-registrations-on-two-coset-banks.md) · [Two-contact power construction](worklogs/primitive-rational-slopes-on-coset-cycles.md)
