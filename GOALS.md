@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** With [palindromic returns at arbitrary depth](worklogs/palindromic-returns-at-arbitrary-depth-in-the-free-mother.md), rational rank forces the root permutation to be a power of the full cycle $S$. The commutator expansion is a minimal product, and the last transition is a forest choice. At depth two the remaining words run on the cycles of $pS^{-r}$ and $p^3 S^{r-1}$. The group always maps onto $C_{2h}$ at depth $h$ under the rank hypothesis. [Free-word and rank checks](worklogs/verify_palindromic_returns.py).
+
 **21 December 2026.** The [generating subset bound](worklogs/changing-the-order-on-a-generating-subset-of-the-matching.md) permits a different order for every class of pairs and charges only a set generating by component closure. A [separator argument](worklogs/sparse-restrictions-of-orders-in-the-mother.md) bounds the order on $s$ fixed sites by $\exp(O(s\log(2n/s)))$ choices. A [signed rank formula](worklogs/the-signed-interlacement-form-in-the-two-order-mother.md) computes half the full interlacement rank as a drop in the number of joint orbits. [Closure checks](worklogs/verify_ordered_generating_sets.py) and [rank checks](worklogs/verify_mixed_interlacement.py).
 
 **21 December 2026.** In the [four-return mother](worklogs/a-simultaneous-prefix-for-the-four-return-mother.md) the binary square rank gives a prefix $B\le A$ for which $XB,YB$ are both full cycles. The same splitting works at every corner. With $C=A^{-1}B$, both $B,C$ are noncrossing in both orders. One may fix $B,C,XB$ and count $YB$, with just $k=|C|\le m/2$ generators and $k$ relators in the group test on $2m$ cosets. [Word checks](worklogs/verify_simultaneous_prefix.py).
