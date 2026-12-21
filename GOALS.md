@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [Two noncrossing lists on parallel paths](worklogs/two-functional-diagrams-on-parallel-paths-in-the-free-mother.md) in $F_3$ realize $z_{fi}=z_i z_{ti}$ for a permutation $t$ and an arbitrary function $f$, permitting a pinned target. They characterize the witnesses even with unbounded repetitions. The only unknown after giving both lists is a bijection of their nonempty target blocks. The cost is at most $4n$ cosets. [Checks](worklogs/verify_functional_diagrams.py).
+
 **21 December 2026.** [Pricing both factors of a tight prefix](worklogs/pricing-both-halves-of-a-tight-cut-in-the-free-mother.md) in $F_3$ saves one site per surplus pair component in each factor. Deleting $k$ transpositions with tight complement, retaining all vertices and a connected first pair, gives total degree at most $n-k$ across the two factors. The inverse costs $O(k\log(en/k))$ bits. [Prefix and group checks](worklogs/verify_pricing_tight_cuts.py).
 
 **21 December 2026.** In the [universal twisted square](worklogs/order-three-solutions-of-the-universal-twisted-square.md) $D^2=YDZ$, trivial integral abelianization and $D^3=1$ imply $c(Y^{-1}Z)\le c(D)$ with arbitrary coefficients. For a connected plane pair $Y,Z$ equality follows, forcing $Z,D$ connected plane as well. This gives **an exponential count summed over all coefficient pairs** in this sector. The same integral signed permutation counts the even cycles of $ZD$ over the rationals and all its cycles modulo two. [Checks including strict inequality off the plane case](worklogs/verify_order_three_twisted_square.py).
