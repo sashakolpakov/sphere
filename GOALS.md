@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** The [rank-three subgroup of the free mother](worklogs/a-rank-three-subgroup-in-the-two-generator-mother.md) removes the full-cycle condition in the seven-site test. For $F=F(t,v)$ fix $L=\langle v,t^{-1}v^{-1}t^2,t^{-3}vt^3\rangle$. On $P\backslash F$ write $A=T^{-1}V^{-1}T^2$, $H=V^{-1}A$. Count index-$d$ classes with $P=\langle P\cap gLg^{-1}:g\in F\rangle$ and $c(V)+c(H)=d+|P\backslash F/L|$. Their number is at most $2304 S_{72d}$. The $L$ actions cost exponentially many choices, leaving one conjugator per extension. [Checks](worklogs/verify_rank_three_subgroup.py).
+
 **21 December 2026.** [Seven-site lifts in the free mother](worklogs/seven-site-lifts-and-pins-in-the-free-mother.md) allow the successor $T$ to have several cycles. In right actions put $H=V^{-1}T^{-1}V^{-1}T^2$. One can pin $k=d-1-|V|-|H|$ letters at a cost of one extra sheet each. The prescribed arrows of $V$ close into a permutation $J$, and $V^{-2}T V^{-1}J$ must be full. Equation (2) there transfers counts up to simultaneous renaming. [Checks](worklogs/verify_seven_site_lifts.py).
 
 **21 December 2026.** The [two reflections for involutive $X$](worklogs/two-reflections-in-the-equal-binary-products.md) give an exponential upper bound in the equal products test across all cycle counts of the involution. Under the numerical equality the two additive tests modulo two and three are sufficient for the full stabilizer quotient. There must be a fixed site. [Checks](worklogs/verify_cubic_reflections.py).
