@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** A [fixed integral form for the universal matching action](worklogs/an-integral-form-and-a-flow-bound-in-the-flag-mother.md) represents each matching by an integer matrix $W_B$ with $W_B^t K W_B=2I$. At exponential cost one may require every pairwise difference to retain rank above $c n/\log^2(2n)$ over every field after any $C n$ entry changes, for arbitrary fixed $C,c$. The proof uses the invertible reference matrix to count the components needing an initial image. [Checks](worklogs/verify_matching_form.py).
+
 **21 December 2026.** [First returns in the commutator mother](worklogs/first-returns-at-fixed-sites-in-the-commutator-mother.md) remove fixed sites of both $L$ and $D$ after connecting the two banks, at exponential cost. The remaining cycle counts satisfy $c(D)=c(L)+2h$. The exponential bound for a single cycle of $L$ extends to any number of fixed sites and one nontrivial cycle, with $D$ unrestricted. [Checks](worklogs/verify_common_runs.py).
 
 **21 December 2026.** In the [commutator mother](worklogs/generation-and-folding-in-the-commutator-mother.md), generation on one side and normal generation on the other make the comparison bijective over every group. For an involution $D$, join the cycles of $L=v^{-1}p$ at $i,iv$ for every fixed site $i$ of $D$. If $s$ components remain, affine actions give at most $C^m(s-1)!$ choices at fixed $p,v$. Every basis of the walk exponent columns taking fixed columns first gives $s-1$ pairs sufficient to recover the rest at exponential cost. Longer cycles add $\sum_Z (|Z|-2)_+$ to the factorial argument. [Word and pivot checks](worklogs/verify_generation_folds.py).
