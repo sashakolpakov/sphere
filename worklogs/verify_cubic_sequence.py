@@ -7,15 +7,17 @@ from verify_signed_dual_pair import count
 from verify_simultaneous_forest import orbits
 
 
-def rank5(rows):
+def rank5(rows, modulus=5):
     pivots = {}
     for r in rows:
         for k, x in enumerate(r):
-            if x % 5:
+            if x % modulus:
                 if k in pivots:
-                    r[:] = [(a - x * b) % 5 for a, b in zip(r, pivots[k], strict=True)]
+                    r[:] = [
+                        (a - x * b) % modulus for a, b in zip(r, pivots[k], strict=True)
+                    ]
                 else:
-                    pivots[k] = [a * pow(x, -1, 5) % 5 for a in r]
+                    pivots[k] = [a * pow(x, -1, modulus) % modulus for a in r]
                     break
     return len(pivots)
 
@@ -44,6 +46,9 @@ def verify(g, pi, u, w):
             row[u[pi[pi[i]]]] += 1
             assert labels[u[pi[pi[i]]]] == labels[pi[pi[i]]]
         rows.append(row)
+    nullity = n - rank5([row[:] for row in rows], 3)
+    assert 2 * nullity >= 2 * (o - e - 1) >= count(pi) + delta - 1
+    assert (nullity == 0) == (n == 1)
     if rank5(rows) != n:
         return 0
     assert o == count(pi) == 1 + 2 * e + delta
@@ -77,7 +82,7 @@ def check():
                 if prefix(w, g) and prefix(u, w):
                     active |= verify(g, pi, u, w)
     assert active == 3
-    print("Verified cubic rank, component equality and both kinds of joins.")
+    print("Verified the mod-three obstruction, cubic rank and both kinds of joins.")
 
 
 if __name__ == "__main__":

@@ -84,3 +84,24 @@ so there are at most $n$ choices of names.
 
 [Checks](verify_cubic_sequence.py) verify the cycle identities and
 both types of joins with a rank test in characteristic five.
+
+## The original pin actually forces a single site
+
+Over $\mathbb F_3$, assign a value to each of the $o$ orbits of
+$\langle U,\pi^3\rangle$. Every nonsplit cycle of $\pi$ now
+annihilates its three-term rows automatically. A split cycle
+requires at most one linear equation. With $p$ pins replacing
+products this leaves nullity at least $o-e-p$. The same cycle
+inequality as before gives
+$$
+ \operatorname{nullity}_{\mathbb F_3}
+       \ \ge\ o-e-p\ \ge\ \frac{c(\pi)+1+\delta}{2}-p .
+$$
+For $p=1$ and $\pi(0)=0$ a pass forces $c(\pi)=1$ and
+$\delta=0$. A full cycle fixing $0$ has length one. Conversely
+the singleton passes. In particular the bound from rational rank
+alone misses an obstruction even in the first nontrivial degree.
+
+The [distributed-pin count](three-step-products-with-arbitrarily-distributed-pins.md)
+allows the removal of the fixed-point requirement and pins in both
+interior positions.
