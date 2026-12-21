@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [One exchange of two images](worklogs/a-single-transposition-in-the-height-two-action-of-the-free-mother.md) drops the return quotient from a group surjecting onto $C_{4d}$ to exactly $C_4$ at infinitely many degrees $24d$ in the free mother. The proof changes the two first-return lists at a single fixed point and eliminates every generator but one. [Free word checks](worklogs/verify_arm_reversal.py).
+
 **21 December 2026.** A [cyclic quotient of the five-return group](worklogs/a-cyclic-quotient-for-the-commutator-returns-in-the-free-mother.md) controls all depths and all permutations preserving the roles in the palindromic action. If its order is at most $L$, each block of the resulting cyclic action contains at most $L$ names. The number of kernels obtained by the finite-quotient construction is exponential in their index even with varying group orders. [Residue checks](worklogs/verify_commutator_residues.py).
 
 **21 December 2026.** In the [five-return action of the free mother](worklogs/four-cycle-equalities-for-the-five-returns-in-the-free-mother.md) the rank defect dominates four cycle defects and the number of edges outside a forest on the shared cycles. The action retains the unrestricted growth question. After two orbit alignments only one simultaneous conjugator is needed, giving a bound $C^n k!\,l!$ with $k,l$ the two specified excess edge counts. [Schreier and group checks](worklogs/verify_five_return_defects.py).
