@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** For [independent reversals in the free mother](worklogs/orientation-choices-at-arbitrary-depth-in-the-free-mother.md), let $t$ be the dimension of additive characters of the return quotient. Even allowing internal vertices to mix between levels of the same parity, the commutator of the root permutation with the root cycle has transposition length at most $2t$. Finite abelianization forces a rotation. A minimum product then gives a square presentation by omitting one relation per orbit. [Free-word and integral checks](worklogs/verify_orientation_choices.py).
+
 **21 December 2026.** [Anchoring newly joined classes in the commutator mother](worklogs/anchoring-the-coset-classes-of-the-commutator-mother.md) improves the fixed-pair count for arbitrary $D$ on two transitive banks to $\log(1+\#D)=O(n\log\log(4n)+\sqrt{n(\ell+1)}\log(2n))$. In particular $\ell\le n/\log^2(2n)$ gives $\exp(O(n\log\log(4n)))$. The decoder needs just one image per large class when it first forms. [Round trips](worklogs/verify_anchored_classes.py).
 
 **21 December 2026.** The [orbit partition bound](worklogs/cycle-orders-from-rooted-subgroups-in-the-commutator-mother.md#arbitrarily-many-joint-orbits) extends to any number of joint orbits by first matching the stars on a spanning tree. For two transitive banks the [paired switch bound](worklogs/paired-switches-on-the-two-contours-of-the-commutator-mother.md) is exponential if $\ell$ plus the number of $D$ cycles of size at least four is $O(n/\log(2n))$, even with arbitrarily many triples and arbitrarily long exceptional cycles. [Switch checks](worklogs/verify_contour_switches.py).
