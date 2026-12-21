@@ -2,6 +2,10 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** In the flag mother [all ordered pairs can have connected disagreement sets](worklogs/connected-disagreements-in-the-flag-mother.md) among $\exp(\Omega(n\log n))$ inequivalent imprimitive registrations with all plane equalities and opposite returns of length two. The group is $F_{n/4-1}$. Allowing arbitrary repairs with binary rank, at most $K^n b!$ matchings remain when only $b$ cycles on one side meet nonbridges. Here $b\le2$ under any repair preserving that cycle profile. [Checks](worklogs/verify_connected_disagreements.py).
+
+**21 December 2026.** In the free mother [two alternating actions registering one matching](worklogs/two-alternating-actions-registering-one-matching.md) must be trivial under binary rank when $k\ge15$ and the degree is below $\binom k2$. The actions need not commute. The proof also bounds arbitrary subsets with aligned labels. [Action checks](worklogs/verify_independent_symmetry.py).
+
 **21 December 2026.** In the Nielsen mother, [two unequal runs per row](worklogs/two-unequal-positive-runs-in-the-nielsen-mother.md) reduce the lower bound to a single full order, two noncrossing permutations and a conjugator passing a positive word test. Length-one runs are allowed with linear total recovery cost. [Column checks](worklogs/verify_positive_shear.py). In the involution mother [exterior products](worklogs/exterior-products-of-alternating-circuits-in-the-involution-mother.md) give $|\mathcal B|\le n2^m K$ for arbitrary $Z$, with $K$ the largest number of readings in any one row and $m$ the number of transpositions of $Y$. [Reading checks](worklogs/verify_exterior_reading.py).
 
 **21 December 2026.** For a connected strict matching in the free mother the least number of double merges is [the minimum size of a set hitting every simultaneously bridgeless subset in the two dual graphs](worklogs/hitting-simultaneously-bridgeless-sets-in-a-strict-matching.md). This gives strict passes with $h=m/5$ for arbitrarily large $m$ and proves sharpness of a refined tree-count bound. [Hitting set checks](worklogs/verify_stopping_h.py).
