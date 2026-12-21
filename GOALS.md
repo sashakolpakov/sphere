@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** For $v=s^{-1}$ the [one-list criterion](worklogs/one-positive-list-for-inverse-commuting-registers.md) also tests $U/N(U)=1$ or $C_2$ using just the positive words around $s$ on the $H$ cycles, with tree pins and odd words squared. Under the necessary cycle equality for $r,H$, the order of the abelianization is $2^b|\det A_0|^2$ for $b$ odd cycles and the reduced incidence matrix, with infinite order for singular or nonsquare matrices. [Integral and nonabelian checks](worklogs/verify_inverse_registers.py).
+
 **21 December 2026.** In the [commuting mother with $v=s^{-1}$ on cosets](worklogs/one-conjugator-and-two-positive-words-in-the-commuting-mother.md), $U=N(U)$ is exactly a test on half the names. Fix a transitive tuple $h,p,K,L$ with $h^{-1}K=p^{-1}L$ and total transposition length $2d-2$. Vary one conjugator $Ap=hA$. One generator per $h$ cycle with the positive products around $A,AK^{-1}$ must present the trivial group. The original quotient is the free product of two copies of this presentation. Fixing the four permutations costs only exponentially many choices. [Checks](worklogs/verify_one_conjugator_words.py).
 
 **21 December 2026.** For the [commuting mother near $h=1$](worklogs/treating-h-as-a-permutation-in-the-commuting-mother.md), $|h|\le k$ in transposition length gives at most $C^m(3k)!$ classes with finite abelianization. On any block system on which $h$ acts trivially, finiteness of the original return quotient forces the even cycles of the induced $sr$ to connect the joint orbits of $r,H$ in a tree and leaves at most one odd cycle. [Checks](worklogs/verify_h_permutation.py).
