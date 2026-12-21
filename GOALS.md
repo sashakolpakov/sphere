@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** The [cut-space packing criterion](worklogs/cut-space-distance-in-the-four-return-mother.md) removes the choice of common order from the binary rank distance. Fix $U,D$ in the four-return mother. For a varying involution $R$, take the binary cut space of the graph of the $D$ pairs on the cycles of $RU^{-1}$. Requiring pairwise distances greater than $\lfloor m/\log(2m)\rfloor$ costs at most an exponential factor on $2m$ cosets. [Checks](worklogs/verify_odd_incidence.py).
+
 **21 December 2026.** The [odd form estimate](worklogs/matchings-isotropic-for-an-odd-form-in-the-mother.md) gives at most $C^n(2d)!$ matchings within binary rank distance $d$ of any fixed mixed matrix. A second exponential bound allows a correction of unrestricted rank, even an unknown permutation matrix, when a factorization has only linearly many coordinate changes along the matched pairs. [Odd forms, pivots and colour checks](worklogs/verify_odd_isotropic.py).
 
 **21 December 2026.** With [palindromic returns at arbitrary depth](worklogs/palindromic-returns-at-arbitrary-depth-in-the-free-mother.md), rational rank forces the root permutation to be a power of the full cycle $S$. The commutator expansion is a minimal product, and the last transition is a forest choice. At depth two the remaining words run on the cycles of $pS^{-r}$ and $p^3 S^{r-1}$. The group always maps onto $C_{2h}$ at depth $h$ under the rank hypothesis. [Free-word and rank checks](worklogs/verify_palindromic_returns.py).
