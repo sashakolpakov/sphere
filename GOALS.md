@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** In the [block lifts of equal binary products](worklogs/block-returns-and-local-equations-for-equal-binary-products.md) every block quotient passes, and for blocks of size $d$ the return lengths satisfy $e_X+e_{XY^{-1}}=d-1$. For $\bar X=1$ with arbitrary seam, write $D_i=X_iT_i$, $T_{i+1}=D_iX_iD_i^{-1}$. The joins between the global orbits must form a tree. The remaining linear test is an isomorphism onto the direct sum of the local equation spaces, also over the integers. [Checks](worklogs/verify_binary_block_returns.py).
+
 **21 December 2026.** [Equal binary products](worklogs/equal-binary-products-for-two-images-of-a-full-cycle.md) in the free mother work for all $m\ge3$. For $D$ full and $Y=D^2X^{-1}D^{-1}$, count the permutations $X$ with $c(X)+c(XY^{-1})=m+1$ for which $z_i z_{Di}=z_{Xi}=z_{Yi}$ forces every letter to be one. The count is at most $576m S_{576m+96}$. [Reversible substitutions and coset checks](worklogs/verify_equal_binary_products.py).
 
 **21 December 2026.** The [change of cycles in the free mother](worklogs/removing-the-power-relation-in-a-two-block-action.md) replaces $x^{3m}=1$ by exponents $1,-1$ at the same index. For $S$ full and $\gcd(m,3t+1)=1$, take $a=S^t\pi$, $b=\pi^{-1}S^{t+1}\pi^{-1}$. Count permutations with $c(a)+c(b)=m+1$ for which $x_i$ constant on $b$ cycles and $x_{\pi i}x_i$ constant on $a$ cycles force all $x_i$ equal in every group. This count is at most $576m S_{576m+96}$. [Checks](worklogs/verify_shifted_binary_products.py).
