@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [Pinning targets in the order-three twisted square](worklogs/pinned-targets-in-the-order-three-square.md) still gives an exponential count if $O(n/\log(2n))$ even cycles of $ZD$ are cut entirely into even-sized paths. There is no limit on pins in odd cycles. The integral isometry includes one coordinate per path and each odd-sized path uses an additional cycle coordinate. [Checks](worklogs/verify_order_three_pinned_targets.py).
+
 **21 December 2026.** [One direct edge and $n$ parallel paths of length three](worklogs/a-universal-parallel-path-test-and-the-cubed-permutation.md) in the free mother retain the unrestricted growth question. Even $t,f$ both permutations in $z_i z_{ti}=z_{fi}$ suffice. In that case $t^3=1$ gives an exponential bound for all passing inputs, allowing all cut orders, disconnected coefficients and trivial abelianization in place of the full group test. [Checks](worklogs/verify_universal_parallel_paths.py).
 
 **21 December 2026.** The [optimal cost of a tight cut](worklogs/pricing-both-halves-of-a-tight-cut-in-the-free-mother.md#the-exact-optimized-cost-and-the-dual-graph) with nontrivial factors is $n+c(C)-r_1-r_2$ using the two dual graphic ranks on the fixed sites of the factors. A tight split of the cycles into two sets each containing a nontrivial cycle always costs at most $n$. [Checks of all retained supersets on the examples](worklogs/verify_pricing_tight_cuts.py).
