@@ -5,10 +5,10 @@ from random import Random
 
 from verify_positive_tree_branch_extension import (
     cycles,
-    inverse,
-    product,
     cyclic_word,
+    inverse,
     invert_word,
+    product,
 )
 
 
