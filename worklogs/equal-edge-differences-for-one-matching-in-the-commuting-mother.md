@@ -33,7 +33,7 @@ Let $E_t$ be the maximum number of passing $D$ for one fixed
 coloured $(R,C)$. Then
 $$
  \begin{aligned}
- E_t &\le 1152(4t)\,54^{48t} S_{10368t},\\
+ E_t &\le 48(4t) S_{8t},\\
  S_N &\le C_0^N\max\bigl(\{1\}\cup\{E_t:1\le t\le 288N\}\bigr)
  \end{aligned}                                                 \tag{2}
 $$
@@ -81,9 +81,24 @@ $$
 $$
 For the dart construction the only equations come from blue
 darts and are exactly (1). Trivial $y$ is equivalent to
-componentwise constant $f$. This proves the first bound of (2)
-by the conjugator count, since at most $4t$ namings identify
-two choices on a fixed connected $(R,C)$.
+componentwise constant $f$. The conjugator count by itself gives
+$E_t\le1152(4t)54^{48t} S_{10368t}$.
+
+## Return to the Klein mother
+
+For connected $(R,D)$ this recovers the existing
+[Klein square test](two-commuting-involutions-and-one-long-cycle-for-every-sphere.md#from-the-permutation-to-squares)
+in the mother $V_4*\mathbb Z$. Its generators act as $C,D,R$.
+Indeed (1) is the square relation on the orbit
+$i,Ci,CDi,Di$ after cyclically permuting the word or inverting
+it. One can pin any one vertex by common right multiplication.
+The forward transfer from that test needs only the two connected
+cycle equalities and the group condition. Its size is $8t$.
+At most $4t$ namings identify two choices on fixed $(R,C)$,
+since one dart image forces all others. This proves the sharper
+first bound of (2). The comparison here thus gives a direct way
+from the inverse commuting actions to Klein actions, retaining
+the edge matching and eliminating every fixed site.
 
 ## Splitting each site into two darts
 
