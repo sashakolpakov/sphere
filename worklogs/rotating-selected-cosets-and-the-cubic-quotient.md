@@ -191,3 +191,57 @@ arbitrary permutations across these cycles, with no restriction
 to matchings. [Checks](verify_rotating_cosets.py) compare the
 first returns, the lifted equations as free words, and the rank
 and orbit inequalities modulo three.
+
+## Exchanging the two readings
+
+The exponential bound also holds when $\mu=1$ and
+$\alpha^3=\lambda^2$. Here is an involution on the selected
+data. Put
+$$
+ \lambda_*=\lambda^{-1},\qquad
+ \alpha_*=\lambda^{-1}\alpha,\qquad \sigma_*=\sigma^{-1}.
+$$
+Since $\alpha$ acts by rotations, $\alpha_*^3=\lambda_*$.
+For any group label $f$ put $g_i=f_{\lambda i}$. Then the two
+readings $x_i=f_i f_{\alpha i}^{-1}$,
+$y_i=f_{\lambda i} f_{\alpha i}^{-1}$ exchange places exactly.
+Indeed
+$$
+           g_i g_{\alpha_*i}^{-1}=y_i,\qquad
+           g_{\lambda_* i} g_{\alpha_* i}^{-1}=x_i.
+$$
+So $x_{\sigma^{-1}i}=y_i$ becomes
+$y_{\sigma_*^{-1}i}=x_i$. Adding the same input mean to
+both sides in each local pair also commutes with this exchange.
+In particular solutions of the starred three-step equations
+with common means on each input lift to the original equations.
+The lifting map is injective on selected data since $y$ is
+a permutation of the original selected values $x$.
+
+For the cycle calculation set $X=\lambda\sigma$,
+$Y=\alpha\sigma^{-1}\alpha^{-1}$ without assuming the cubic
+identity. The first returns of $P',L'$ are $Y,Y^{-1}X$.
+We have
+$$
+                X_*=\lambda^{-1}X^{-1}\lambda,\qquad
+                Y_*=\lambda^{-1}Y^{-1}\lambda.
+$$
+Thus $\nu(Y)+\nu(Y^{-1}X)$ is unchanged, as are the orbits
+of $\lambda,\sigma$ and the original incidence tree of the
+inputs with those orbits. This is all the cubic count uses
+besides the ternary lifting. It gives one cycle of
+$b_*=\lambda^{-1}\alpha\sigma^{-1}$ per orbit and an
+exponential count. Applying the exchange again recovers the
+original data.
+
+For example on thirteen sites with successor $T$ take
+$$
+\begin{aligned}
+ a&=(9,1,4,0,11,12,5,3,6,2,8,7,10),\\
+ P&=(0,2,1,3,4,5,6,8,7,9,10,11,12),\\
+ D&=(5,2,3,4,1,0,6,8,7,10,9,12,11).
+\end{aligned}
+$$
+On $5,6,8,10,12$ in this order $\lambda$ advances one step
+and $\alpha=\lambda^{-1}$. This satisfies the second cubic
+condition, with site $1$ available as a pin.

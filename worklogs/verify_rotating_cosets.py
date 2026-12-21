@@ -33,7 +33,10 @@ def verify(parts, selected, seen):
     if count(mu) < n:
         seen.add("nontrivial-mu")
         return
-    assert mul(alpha, alpha, alpha) == lam
+    dual = mul(alpha, alpha, alpha) != lam
+    star = mul(inv(lam), alpha)
+    if dual:
+        assert mul(star, star, star) == inv(lam)
     # Use formal letters to integrate differences around each input's T cycle.
     f = [()] * size
     potential = [(i + 1,) for i in range(n)]
@@ -48,6 +51,11 @@ def verify(parts, selected, seen):
     x = [free(f[i], reverse(f[c[i]])) for i in range(size)]
     z = [free(potential[i], reverse(potential[alpha[i]])) for i in range(n)]
     assert [x[i] for i in selected] == z
+    other = [free(potential[lam[i]], reverse(potential[alpha[i]])) for i in range(n)]
+    g = [potential[i] for i in lam]
+    for j in range(n):
+        assert free(g[j], reverse(g[star[j]])) == other[j]
+        assert free(g[inv(lam)[j]], reverse(g[star[j]])) == z[j]
     for s in permutations(range(n)):
         sig = list(range(size))
         for i, j in enumerate(s):
@@ -63,7 +71,13 @@ def verify(parts, selected, seen):
         b = mul(alpha, s)
         y = mul(alpha, inv(b))
         assert first(pp, selected) == y
-        assert first(mul(inv(dd), tt), selected) == mul(b, alpha, b)
+        clock = mul(lam, s)
+        assert first(mul(inv(dd), tt), selected) == mul(inv(y), clock)
+        if dual:
+            b = mul(star, inv(s))
+            assert mul(star, inv(b)) == mul(inv(lam), inv(y), lam)
+            y = mul(star, inv(b))
+            assert mul(y, b, y, b, b) == mul(inv(lam), inv(clock), lam)
         rows = []
         for i in range(size):
             row = [0] * size
@@ -75,7 +89,14 @@ def verify(parts, selected, seen):
             word = free(x[i], x[aa[i]], reverse(x[c[tt[i]]]), reverse(x[tt[i]]))
             if i in selected:
                 j = selected.index(i)
-                assert word == free(z[j], z[b[j]], z[alpha[b[j]]])
+                assert word == free(z[j], reverse(other[s[j]]))
+                if dual:
+                    k = s[j]
+                    assert reverse(word) == free(
+                        other[k], other[b[k]], other[star[b[k]]]
+                    )
+                else:
+                    assert word == free(z[j], z[b[j]], z[alpha[b[j]]])
             else:
                 assert not word
         m = count(t)
@@ -101,6 +122,13 @@ def main():
     pair = ((0, 1), (1, 0), (1, 0))
     seen = set()
     verify([pair], (0, 1), seen)
+    backward = (
+        (9, 1, 4, 0, 11, 12, 5, 3, 6, 2, 8, 7, 10),
+        (0, 2, 1, 3, 4, 5, 6, 8, 7, 9, 10, 11, 12),
+        (5, 2, 3, 4, 1, 0, 6, 8, 7, 10, 9, 12, 11),
+    )
+    verify([backward], (5, 6, 8, 10, 12), seen)
+    verify([backward, point], (5, 6, 8, 10, 12, 13), seen)
     for parts in [[base], [base, point]]:
         for extra in [(), (0,)]:
             verify(
