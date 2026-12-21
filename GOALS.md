@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** The [commutator mother with powers chosen on individual cycles](worklogs/powers-on-each-cycle-of-the-commutator-mother.md) has returns $B,T^e B^{-1},[T,B]$. The cost charges $e$ once per $T$ cycle. At every fixed $e$ even the single full $T$ case retains the unrestricted count. The exponent sum forces $e$ blocks and reduces the word test to adjacent comparisons of $e$ permutations on the smaller set. [Rotation and group checks](worklogs/verify_commutator_powers.py).
+
 **21 December 2026.** [One exchange of two images](worklogs/a-single-transposition-in-the-height-two-action-of-the-free-mother.md) drops the return quotient from a group surjecting onto $C_{4d}$ to exactly $C_4$ at infinitely many degrees $24d$ in the free mother. The proof changes the two first-return lists at a single fixed point and eliminates every generator but one. [Free word checks](worklogs/verify_arm_reversal.py).
 
 **21 December 2026.** A [cyclic quotient of the five-return group](worklogs/a-cyclic-quotient-for-the-commutator-returns-in-the-free-mother.md) controls all depths and all permutations preserving the roles in the palindromic action. If its order is at most $L$, each block of the resulting cyclic action contains at most $L$ names. The number of kernels obtained by the finite-quotient construction is exponential in their index even with varying group orders. [Residue checks](worklogs/verify_commutator_residues.py).
