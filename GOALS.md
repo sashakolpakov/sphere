@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** In the [four-return mother](worklogs/a-simultaneous-prefix-for-the-four-return-mother.md) the binary square rank gives a prefix $B\le A$ for which $XB,YB$ are both full cycles. The same splitting works at every corner. With $C=A^{-1}B$, both $B,C$ are noncrossing in both orders. One may fix $B,C,XB$ and count $YB$, with just $k=|C|\le m/2$ generators and $k$ relators in the group test on $2m$ cosets. [Word checks](worklogs/verify_simultaneous_prefix.py).
+
 **21 December 2026.** [Interlacement in a common order](worklogs/interlacement-of-a-spanning-tree-in-a-common-order-of-the-mother.md) gives an exponential upper bound whenever one can repeatedly take a fixed fraction of the remaining edges of a spanning tree with binary interlacement rank $O(k/\log(2k))$ on the $k$ edges taken. This includes boundedly many noncrossing classes. The estimate uses either tree, without requiring its complement to span. [Word and rank checks](worklogs/verify_common_order_ranks.py).
 
 **21 December 2026.** [Two orders of one red and blue matching](worklogs/two-orders-of-one-red-and-blue-matching-in-the-free-mother.md) give the reverse reduction for the quaternion action with three factors per list. One cyclic order varies. A noncrossing selection lemma also handles arbitrary cycles in place of the matching. For two surjective linear maps on the sum-zero space of a cycle $R$ with ranks adding to $|R|$, there is a prefix $X\le R$ such that the two maps are isomorphisms on the difference spaces of $X$ and $X^{-1}R$ respectively. [Checks](worklogs/verify_two_orders_one_matching.py).
