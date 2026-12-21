@@ -173,3 +173,65 @@ the count. This proves (4).
 
 [Checks](verify_flag_three_strips.py) compare the permutations,
 the group equations and the cube calculation.
+
+## The square and the two cycle counts
+
+There is a second restriction, independent of the tests over fields.
+Write $W=S^{-1}L$ and let $j(W)$ count its odd cycles. The numerical
+conditions imply
+$$
+ \begin{aligned}
+ 2e&=m+2-c(S)-c(L)-c(W)\ge0,\\
+ 4e+j(W)-1&\le |p^2|+|p^4|.
+ \end{aligned}                                                   \tag{8}
+$$
+Consequently the count for $|p^2|\le t$ is at most
+$\exp(O(m))m^{O(t)}$. Here the square acts on the signed sites,
+while (4) uses the cube on unordered pairs.
+
+Indeed $S^{-1}LSL=(fL)^2$ is full since $m$ is odd. This proves
+transitivity of $S,L$ and recovers $f$ by raising the product to
+the power $(m+1)/2$ and multiplying by $L$. It also recovers
+$p=fS^{-1}$. Thus an anonymous rotation pair $S,L$ suffices since
+the $f,L$ path fixes the naming. The [count by rotation defect](two-involutions-in-the-four-permutation-test.md)
+is $\exp(O(m))m^{O(e)}$.
+
+For the defect use the two expressions
+$$
+          R=W p^2 W p^{-4},\qquad
+          c(R)=m+2-2c(S)=2c(W)-1+4e.
+$$
+The first follows from $W=fpL$ and $pL=Lp$. But
+$c(W^2)=2c(W)-j(W)$, and the first expression makes the distance
+from $W^2$ at most $|p^2|+|p^4|$. This proves (8) since a
+transposition changes cycle count by one. In particular an involution
+$p$ forces $S,L$ plane and exactly one odd cycle of $W$.
+
+A further count records the effect of the signs themselves. Set
+$m=2n+1$, $h=n+1-d$, and let $r$ count cycles of $\bar p$ whose
+lift is one cycle of twice the length. Write $t$ for the number of
+remaining cycles of $\bar p$, counted without lifting. Then
+$$
+             h=r+2(\beta+g_0),\qquad
+             \#\{p\text{ at fixed }h,r\}\le
+                      \exp(O(m))m^{O(h-r)}.                       \tag{9}
+$$
+Here $g_0$ is the total rotation defect of $f,p$, and $\beta$ is
+the cycle rank of a connected graph on their joint orbits.
+
+To see this, $L$ acts on the $1+r+2t$ cycles of $p$. It fixes
+its singleton at the path end, acts by the half-turn on each of
+the $r$ doubled cycles, and exchanges the remaining cycles in $t$
+pairs. Use the exchanged pairs as graph edges. They connect all
+$o$ joint orbits since $f,L$ alone are transitive. Thus
+$\beta=t+1-o$. Substituting in
+$2g_0=m+2o-c(f)-c(p)-c(S)$ proves the identity.
+
+Give the $f,p$ components in rooted spanning tree traversal order
+by the same rotation count. Mark the $p$ cycles of the various kinds,
+including the parent cycle of every nonroot orbit. Process child
+cycles in canonical order within an anonymous representative, attaching
+the next component from the traversal list. Match the $2\beta$ marked
+nontree cycles directly. Rotational offsets for all matched cycles
+cost only linear bits by the sum of their lengths. This recovers
+$L$ and costs $O(m)+O((g_0+\beta)\log(2m))$ bits as claimed.

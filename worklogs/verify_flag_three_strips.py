@@ -68,6 +68,24 @@ def cube_check(p, f, L, full_rank):
     assert count(mul(f, d0, f, d0)) == 2 * v + 1
     d = mul(inv(p3), L)
     r = mul(f, inv(d), f, d)
+    s = mul(inv(p), f)
+    w = mul(inv(s), L)
+    assert mul(inv(s), L, s, L) == mul(f, L, f, L)
+    p2 = mul(p, p)
+    p4 = mul(p2, p2)
+    assert r == mul(w, p2, w, inv(p4))
+    twice = m + 2 - count(s) - count(L) - count(w)
+    assert twice >= 0 and twice % 2 == 0
+    assert 2 * twice + sum(len(z) % 2 for z in cycles(w)) - 1 <= 2 * m - count(
+        p2
+    ) - count(p4)
+    red = sum(L[z[0]] in z for z in cycles(p) if len(z) > 1)
+    blue = count(bar) - red
+    o = len(parts(f, p))
+    beta = blue + 1 - o
+    gg = m + 2 * o - count(f) - count(p) - count(s)
+    assert gg >= 0 and beta >= 0 and count(p) == 1 + red + 2 * blue
+    assert m // 2 + 1 - count(s) == red + 2 * beta + gg
     assert abs(count(r) - (2 * v + 1)) <= 4 * u + 12 * a
     keep = [i for i in range(m) if i not in omit]
 
