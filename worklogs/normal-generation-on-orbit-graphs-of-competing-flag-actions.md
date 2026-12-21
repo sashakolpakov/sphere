@@ -245,3 +245,9 @@ constant increments by row type, yet changes under comparison.
 It gives a nonzero ternary solution of (1). This is an explicit
 reason that full binary rank cannot replace the pass in the
 normal generation statement.
+
+Conversely [proper orbit subgroups](proper-orbit-subgroups-of-passing-flag-comparisons.md)
+give a pair passing the full group test with a nonregular
+three-sheeted projection and a second pair whose projected
+walk subgroup has infinite index. Thus normal generation here
+cannot be strengthened to surjectivity of free groups.
