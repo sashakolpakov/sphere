@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** Before insertion the two [forests for the six-crossing equations](worklogs/independent-forests-for-the-six-crossing-equations.md) can be selected independently. They give common cyclic orders on both banks and preserve the two-round bound. The [omitted-incidence identity](worklogs/cross-label-components-and-the-omitted-incidences.md) computes the obstruction for the standard cross-label graph at full binary rank. [Forest checks](worklogs/verify_independent_crossing_forests.py) · [Rank checks](worklogs/verify_cross_label_components.py).
+
 **20 December 2026.** The [second round of six-crossing joins](worklogs/transporting-internal-arrows-after-the-first-six-crossing-joins.md) costs linear space even for unbounded components. The bound is $\exp(O(n))q_2!$ for the component count after using first-round block equality in place of cycle equality. [Local-name and matching replay](worklogs/verify_second_crossing_joins.py).
 
 **20 December 2026.** For the transitive cubic square $K^2=YKZ$ with $c(Y)+c(Z)+h=n+2$, $h=c(Y^{-1}Z)$, and full return rank over any field, [matching two transitive permutation pairs](worklogs/two-permutation-pairs-and-the-six-crossing-equations.md) gives $\exp(O(n))\lfloor(4h+1)/5\rfloor!$ named roots per fixed pair. The six crossings further give $\exp(O(n))q!$ where $q$ is the number of components after two disjoint adjacent cancellations. This second estimate allows arbitrary cycle lengths. [Reconstruction checks](worklogs/verify_six_crossing_equations.py).
