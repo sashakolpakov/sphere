@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** A [cyclic quotient of the five-return group](worklogs/a-cyclic-quotient-for-the-commutator-returns-in-the-free-mother.md) controls all depths and all permutations preserving the roles in the palindromic action. If its order is at most $L$, each block of the resulting cyclic action contains at most $L$ names. The number of kernels obtained by the finite-quotient construction is exponential in their index even with varying group orders. [Residue checks](worklogs/verify_commutator_residues.py).
+
 **21 December 2026.** In the [five-return action of the free mother](worklogs/four-cycle-equalities-for-the-five-returns-in-the-free-mother.md) the rank defect dominates four cycle defects and the number of edges outside a forest on the shared cycles. The action retains the unrestricted growth question. After two orbit alignments only one simultaneous conjugator is needed, giving a bound $C^n k!\,l!$ with $k,l$ the two specified excess edge counts. [Schreier and group checks](worklogs/verify_five_return_defects.py).
 
 **21 December 2026.** The [cut-space packing criterion](worklogs/cut-space-distance-in-the-four-return-mother.md) removes the choice of common order from the binary rank distance. Fix $U,D$ in the four-return mother. For a varying involution $R$, take the binary cut space of the graph of the $D$ pairs on the cycles of $RU^{-1}$. Requiring pairwise distances greater than $\lfloor m/\log(2m)\rfloor$ costs at most an exponential factor on $2m$ cosets. [Checks](worklogs/verify_odd_incidence.py).
