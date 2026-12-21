@@ -15,7 +15,9 @@ def projection_onto(p, v, d):
         return [sum(1 << i for i in row) for row in cycles(t)]
 
     x = rows(p) + rows(v)
-    return rank(x + rows(d)) - rank(x) == len(cycles(d)) - 1
+    return rank(x + rows(d)) - rank(x) == len(cycles(d)) + 1 - len(orb(p, d)) - len(
+        orb(v, d)
+    )
 
 
 def components(p, v, d, selected):
@@ -41,12 +43,84 @@ def shore_isos(t, fixed_stars, s, u, root, pairs):
             yield a, images
 
 
+def gamma_forest(p, v, d, selected):
+    names = [
+        {i: (side, j) for j, row in enumerate(orb(t, d)) for i in row}
+        for side, t in enumerate((p, v))
+    ]
+    parent = {i: i for side in names for i in side.values()}
+
+    def leader(i):
+        while parent[i] != i:
+            i = parent[i]
+        return i
+
+    forest = []
+    for row in cycles(d):
+        if row[0] in selected:
+            a, b = [leader(ns[row[0]]) for ns in names]
+            if a != b:
+                forest.append(set(row))
+                parent[a] = b
+    return len(parent) - len(forest), forest
+
+
+def install_tree(tree, a, b, u, w, s, t):
+    # Order the rooted forest by numbered child stars in anonymous coordinates.
+    anon = (a, b)
+    ds = (u, w)
+    comp = [
+        {i: (j, r) for r, row in enumerate(orb(z, y)) for i in row}
+        for j, (z, y) in enumerate(((s, u), (t, w)))
+    ]
+    nbr = {}
+    records = {}
+    for label in tree:
+        ends = [
+            next(z for z in cycles(ds[j]) if anon[j][z[0]] in label) for j in (0, 1)
+        ]
+        for j in (0, 1):
+            here = comp[j][ends[j][0]]
+            other = comp[1 - j][ends[1 - j][0]]
+            shift = next(
+                h
+                for h, i in enumerate(ends[1 - j])
+                if anon[1 - j][i] == anon[j][ends[j][0]]
+            )
+            nbr.setdefault(here, []).append((ends[j], other))
+            records[here, other] = (ends[1 - j], shift)
+
+    def encode(root, parent):
+        children = sorted((z, y) for z, y in nbr.get(root, []) if y != parent)
+        return (
+            records[parent, root] if parent is not None else None,
+            [z for z, _ in children],
+            [encode(y, root) for _, y in children],
+        )
+
+    installed = {}
+
+    def decode(record, side):
+        _, z, children = record
+        for source, child in zip(z, children, strict=True):
+            target, h = child[0]
+            for i, r in zip(source, target[h:] + target[:h], strict=True):
+                lft, rgt = (i, r) if side == 0 else (r, i)
+                installed[lft] = rgt
+            decode(child, 1 - side)
+
+    decode(encode((0, 0), None), 0)
+    assert len(installed) == sum(map(len, tree))
+    assert all(a[i] == b[r] for i, r in installed.items())
+    return installed
+
+
 def verify(p, v, d, rng, root=None):
     n = len(d)
     rows = cycles(d)
     for flags in product((False, True), repeat=len(rows)):
         selected = {i for yes, row in zip(flags, rows) if yes for i in row}
-        assert components(p, v, d, selected) == (1 if selected else 2)
+        assert components(p, v, d, selected) == gamma_forest(p, v, d, selected)[0]
     a, b = [tuple(rng.sample(range(n), n)) for _ in range(2)]
 
     if root is not None:
@@ -56,8 +130,12 @@ def verify(p, v, d, rng, root=None):
         return mul(inv(a), t, a)
 
     s, t, u, w = anon(p, a), anon(v, b), anon(d, a), anon(d, b)
-    installed = {}
-    selected = set()
+    ncomponents, tree = gamma_forest(p, v, d, set(range(n)))
+    assert ncomponents == 1
+    if len(tree) == 1:
+        tree = []
+    installed = install_tree(tree, a, b, u, w, s, t)
+    selected = {i for z in tree for i in z}
     largest = 1
     for j in range((n - 1).bit_length(), -1, -1):
         k = 1 << j
@@ -133,6 +211,16 @@ def main():
                 continue
             if projection_onto(p, v, d):
                 stats.append(verify(p, v, d, rng))
+    multi = 0
+    for n in range(2, 8):
+        for _ in range(60):
+            p, v, d = [tuple(rng.sample(range(n), n)) for _ in range(3)]
+            if len(orb(p, v)) != 1 or len(orb(p, d)) + len(orb(v, d)) <= 2:
+                continue
+            if projection_onto(p, v, d):
+                stats.append(verify(p, v, d, rng))
+                multi += 1
+    print(multi, "with more than two target vertices")
     # The first shore has two equivalent arms even with the centre rooted.
     n = 9
     p = from_cycles([(0, 3), (1, 6), (2,), (4,), (5,), (7,), (8,)])

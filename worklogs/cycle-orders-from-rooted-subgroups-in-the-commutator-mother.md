@@ -81,3 +81,31 @@ conditions, successive alignments with independent anonymous names
 and final recovery. The group argument also works on examples
 without the initial plane equalities when the anonymous charts
 are supplied.
+
+## Arbitrarily many joint orbits
+
+The same exponential bound holds without either separate transitivity
+assumption. Require each chart plane on each of its components, $X$
+connected, and surjectivity on circulations onto the usual $\Gamma$
+whose vertices are now the joint orbits of $(p,D)$ and $(v,D)$.
+Indeed $\Gamma$ is known in fixed coordinates by the given partition.
+Choose a deterministic spanning tree $T$ of it in these coordinates.
+For every $S$ containing $T$, the all-dart structure is connected.
+The same descent of potentials applies, since vanishing on all tree
+edges equates all vertex potentials of $\Gamma$.
+
+Supply the anonymous charts along the tree. Use one root vertex and
+its shore, then give the rooted ordered tree shape and the connected
+plane chart at each vertex in tree order. Mark the star used by the
+parent edge, if any, and the set of stars used by child edges. The
+order of the children is chosen by the encoder to be the order of
+their marked stars in a deterministic traversal of the supplied
+local chart. These masks cost $O(n)$ in total. Give one offset per
+tree edge to pair its two stars. Thus the tree matching is known
+anonymously, and the same matching in fixed coordinates uses site
+identity on the deterministic tree labels. There is no charge for
+a bijection between the two lists of tree vertices.
+
+Start the descending bands with $S=T$, supplying one rooted dart
+image. All remaining arguments are unchanged. This extension uses
+the same fixed $p,v$ and field hypothesis and yields the same bound.
