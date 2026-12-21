@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** The [second round of six-crossing joins](worklogs/transporting-internal-arrows-after-the-first-six-crossing-joins.md) costs linear space even for unbounded components. The bound is $\exp(O(n))q_2!$ for the component count after using first-round block equality in place of cycle equality. [Local-name and matching replay](worklogs/verify_second_crossing_joins.py).
+
 **20 December 2026.** For the transitive cubic square $K^2=YKZ$ with $c(Y)+c(Z)+h=n+2$, $h=c(Y^{-1}Z)$, and full return rank over any field, [matching two transitive permutation pairs](worklogs/two-permutation-pairs-and-the-six-crossing-equations.md) gives $\exp(O(n))\lfloor(4h+1)/5\rfloor!$ named roots per fixed pair. The six crossings further give $\exp(O(n))q!$ where $q$ is the number of components after two disjoint adjacent cancellations. This second estimate allows arbitrary cycle lengths. [Reconstruction checks](worklogs/verify_six_crossing_equations.py).
 
 **20 December 2026.** In the cubic mother with $\langle Y,Z\rangle=\mathfrak S_n$, $Y^2=1$, $n\ge4$, [the cube determines the extension](worklogs/the-cube-determines-the-symmetric-cubic-extension.md). The record $P=KZ^2K^{-1}$ determines $K$ uniquely via the two Schreier generators $YZ,Z^2$. In the universal symmetric action, all but at most eleven moved points of $P$ lie in oriented triples. The component count bounds the logarithm by $(199/104)k\log(1+k)+O(n)$ for $k$ triples and root periods at most 26. [Checks](worklogs/verify_cubic_extension_cube.py).
