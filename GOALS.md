@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [A second step after a degree-six disclosure](worklogs/a-second-paid-step-after-a-degree-six-disclosure.md) improves the unrestricted estimate to $S_N\le H_N\le C^N N^{31N/200}$. At degree six a sparse set of poles bounds the distances needed for the corner relations. The Euler defect of the raw rotation then controls how often a six-way identification can fail to give a further reduction or a degree of at least seven. [Rotation and pivot checks](worklogs/verify_degree_six_packet_round.py).
+
 **21 December 2026.** [Quotienting by the turn sum in each row](worklogs/quotienting-by-the-turn-sum-in-each-flag-row.md) gives $S_N\le H_N\le C^N N^{39N/250}$. The quotient keeps two differences per row. Its kernel is described by packet constants and assignments on the modified circuits. At maximum degree five the resulting rank comparison gives $3d-T\le N-j$ in the notation below. [Five-field checks](worklogs/verify_packet_turn_quotient.py).
 
 **21 December 2026.** [Counting the slots of independent flag packet relations](worklogs/counting-the-slots-of-independent-flag-packet-relations.md) gives $S_N\le H_N\le C^N N^{116N/715}$ at the original index. In $\Gamma=A_4*_{C_3}S_3$, [two walks](worklogs/identifying-signed-classes-by-two-walks-in-the-flag-mother.md) reduce the three-letter returns to a linear hypergraph. At maximum degree five a minimal dependence of corner triangles uses at most twelve poles, so independent packet relations suffice to span the corner triangles individually. [Walk replay](worklogs/verify_two_walk_classes.py), [packet slots](worklogs/verify_packet_slots.py) and [signed dependencies](worklogs/verify_packet_corner_circuits.py).
