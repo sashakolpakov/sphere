@@ -235,3 +235,54 @@ the next component from the traversal list. Match the $2\beta$ marked
 nontree cycles directly. Rotational offsets for all matched cycles
 cost only linear bits by the sum of their lengths. This recovers
 $L$ and costs $O(m)+O((g_0+\beta)\log(2m))$ bits as claimed.
+
+## Passing to the square on unordered pairs
+
+In fact there is a bound using **only the action on unordered pairs**.
+For $W,e,j$ as in (8),
+$$
+       \boxed{2e+j(W)-1\ \le\ 4|\bar p^2|+|p^4|
+                              \ \le\ 8|\bar p^2|.}               \tag{10}
+$$
+Thus there are at most $\exp(O(m))m^{O(t)}$ numerical candidates with
+$|\bar p^2|\le t$, including arbitrary signs on all fixed pairs of
+$\bar p^2$. In particular even when $p$ has many four-cycles, an
+involution on the pairs forces a plane pair $S,L$.
+
+Set $Z=p^{-2}$. Choose a product $V$ of a subset of the
+transpositions of $L$ with $|ZV|=2|\bar p^2|=:a$. At each pair
+choose the flip so $ZV$ preserves an ordering of the two slots on
+passing to the next pair. This gives two copies of the action on
+pairs. The distance from $Z$ to $V$ is $a$, as is that from
+$Z^{-1}$ to $V$, so $|p^4|\le2a$.
+
+First $WZ=f p^{-1}L=fW^{-1}f$ has exactly as many cycles as $W$.
+Second, replacing $p^2$ by $V$ and $p^{-4}$ by the identity in
+$R=W p^2 W p^{-4}$ costs at most $a+|p^4|$ transpositions and
+leaves a conjugate of $W^2V$. It follows that
+$$
+ \begin{aligned}
+  c(WV)-c(W)&\le a,\\
+  4e+j(W)-1&\le c(W^2V)-c(W^2)+a+|p^4|.
+ \end{aligned}
+$$
+
+For any rotation $P$ put $r_P=c(P)-o(P,V)$, the graphic rank
+of the selected pairs on its cycles. Write $g_P$ for the rotation
+defect of $P,V$. The cycle count gives
+$$
+                  c(PV)-c(P)=|V|-2r_P-2g_P .
+$$
+The cycles of $W^2$ refine those of $W$, so $r_{W^2}\ge r_W$ by
+projecting edge incidences. Also $g_W\le e$ since the rotation
+pair $W,L$ has defect $e$ and $V$ deletes edges. Directly, on
+adding an edge between components the defect is unchanged,
+and within a component it stays equal or increases by one.
+Consequently
+$$
+ c(W^2V)-c(W^2)
+     \le c(WV)-c(W)+2g_W\le a+2e.
+$$
+Combining the inequalities proves (10). For $\bar p^2=1$ equality
+forces $j(W)=1$, $g_W=g_{W^2}=0$ and
+$r_W=r_{W^2}=|V|/2$.

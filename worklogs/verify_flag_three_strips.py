@@ -79,6 +79,23 @@ def cube_check(p, f, L, full_rank):
     assert 2 * twice + sum(len(z) % 2 for z in cycles(w)) - 1 <= 2 * m - count(
         p2
     ) - count(p4)
+    mask = list(range(m))
+    z = inv(p2)
+    for i, j in pair:
+        if z[i] > z[j]:
+            mask[i], mask[j] = j, i
+    dist = 2 * (len(pair) - count(mul(bar, bar)))
+    assert m - count(mul(z, mask)) == dist
+    assert count(mul(w, z)) == count(w)
+    assert m - count(p4) <= 2 * dist
+    w2 = mul(w, w)
+    rank1 = count(w) - len(parts(w, mask))
+    rank2 = count(w2) - len(parts(w2, mask))
+    assert rank1 <= rank2
+    assert count(mul(w2, mask)) - count(w2) <= dist + twice
+    assert twice + sum(len(t) % 2 for t in cycles(w)) - 1 <= 2 * dist + m - count(p4)
+    if not dist:
+        assert twice == 0 and rank1 == rank2 and 2 * rank1 == m - count(mask)
     red = sum(L[z[0]] in z for z in cycles(p) if len(z) > 1)
     blue = count(bar) - red
     o = len(parts(f, p))
