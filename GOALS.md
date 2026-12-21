@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** The [generating subset bound](worklogs/changing-the-order-on-a-generating-subset-of-the-matching.md) permits a different order for every class of pairs and charges only a set generating by component closure. A [separator argument](worklogs/sparse-restrictions-of-orders-in-the-mother.md) bounds the order on $s$ fixed sites by $\exp(O(s\log(2n/s)))$ choices. A [signed rank formula](worklogs/the-signed-interlacement-form-in-the-two-order-mother.md) computes half the full interlacement rank as a drop in the number of joint orbits. [Closure checks](worklogs/verify_ordered_generating_sets.py) and [rank checks](worklogs/verify_mixed_interlacement.py).
+
 **21 December 2026.** In the [four-return mother](worklogs/a-simultaneous-prefix-for-the-four-return-mother.md) the binary square rank gives a prefix $B\le A$ for which $XB,YB$ are both full cycles. The same splitting works at every corner. With $C=A^{-1}B$, both $B,C$ are noncrossing in both orders. One may fix $B,C,XB$ and count $YB$, with just $k=|C|\le m/2$ generators and $k$ relators in the group test on $2m$ cosets. [Word checks](worklogs/verify_simultaneous_prefix.py).
 
 **21 December 2026.** [Interlacement in a common order](worklogs/interlacement-of-a-spanning-tree-in-a-common-order-of-the-mother.md) gives an exponential upper bound whenever one can repeatedly take a fixed fraction of the remaining edges of a spanning tree with binary interlacement rank $O(k/\log(2k))$ on the $k$ edges taken. This includes boundedly many noncrossing classes. The estimate uses either tree, without requiring its complement to span. [Word and rank checks](worklogs/verify_common_order_ranks.py).
