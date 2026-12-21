@@ -40,8 +40,10 @@ one additional site before subtracting the component savings.
 
 ## Deleting transpositions
 
-Suppose $C$ has a collection of $k$ transpositions and let $S$ be
-their $2k$ sites. Let $C_0$ equal $C$ except that these pairs become
+Select a **nonempty proper subset of the cycles of $C$** consisting
+of $k$ transpositions. Require that the complementary set also
+contains at least one nontrivial cycle. Let $S$ be the $2k$ selected
+sites. Let $C_0$ equal $C$ except that these pairs become
 singletons. Test
 $$
                        o(A,C_0)+o(B,C_0)=k+2.                   \tag{2}
@@ -194,6 +196,88 @@ A direct version of (4) replaces the first term by
 $\log(1+T_{n-3k})+2k H_{2k}$. This count allows arbitrary nontrivial
 layers inside either factor. The proof gives no saving where there
 is no useful tight cut.
+
+
+## The exact optimized cost and the dual graph
+
+The optimal retained sets in (1) have an explicit description.
+Use $D=A^{-1}B$, $f=c(D)=c(C)$ and $\lambda_j=|W_j|$ in
+transposition length. Assume for this formula that neither factor
+is the identity. In the full pair $P_j,Q_j$ draw the bipartite
+incidence graph on its cycle vertices. Let $G_j$ consist just of
+the moving edges of $W_j$ in this graph, with cycle rank $\beta_j$.
+A loop in a graph contributes one to its cycle rank. The plane dual
+has vertices indexed by $P_j^{-1}Q_j$ cycles. Let $r_j$ be the
+graphic rank in this dual of the edges **fixed** by $W_j$.
+Then the minimum over retained sets is
+$$
+ \min L=\sum_j(\lambda_j+1+\beta_j)=n+f-r_1-r_2.                 \tag{5}
+$$
+
+To see this, the calculation $e=m+v-1$ applied on each component
+above gives
+$$
+ |S_j|-\delta_j=\lambda_j+c(P^{-1}Q)
+$$
+on the retained set. The last cycle count is the number of faces
+there. For a plane graph with $q$ nonempty components and cycle
+rank $\beta$ it equals $q+\beta$. One can attain $\beta_j+1$.
+Contract all components of $G_j$ temporarily, and use a tree of
+the full connected graph after contraction to connect them. Adding
+the corresponding edges to $G_j$ does not increase its cycle rank.
+No retained superset can have smaller cycle rank, proving the first
+equality.
+
+The indicator vectors of the dual vertices, differenced across the
+edges, give precisely the binary circulation space of the full
+graph. In detail, for $E=P_j^{-1}Q_j$ the dual edge at $i$
+has endpoints $[i]_E,[P_j^{-1}i]_E$, since
+$[P_j^{-1}i]_E=[Q_j^{-1}i]_E$. Differences of a potential
+at these endpoints sum to zero on every cycle of either bank.
+The dual graph is connected by joint transitivity, and the plane
+equality makes the dimensions equal. Requiring this circulation
+to vanish on the fixed edges imposes exactly $r_j$ conditions.
+Thus $\beta_j=f-1-r_j$, proving (5).
+
+Take now a **nonempty proper set of the cycles of $C$**, assigning
+those cycles to one factor and all other cycles to the other.
+Require that **each side contain at least one nontrivial cycle**
+and that the corresponding cut be tight. In particular the two
+permutations have disjoint supports. If $m_j$ is the number of
+assigned cycles, counting singletons, then
+$$
+ r_1\ge m_2,\qquad r_2\ge m_1,\qquad
+ \min L=n-(r_1-m_2)-(r_2-m_1).                                 \tag{6}
+$$
+This always costs at most the original size. Every excess unit
+of either rank gives a saving of one.
+
+Indeed write $d_i=e_{[i]_D}-e_{[A^{-1}i]_D}$ over $\mathbb F_2$.
+The vectors $\mu_Z=\sum_{i\in Z}d_i$ indexed by $C$ cycles $Z$
+have precisely one dependence, their total sum. A potential
+annihilating all of them gives a circulation on $A,B$ also summing
+to zero around $C$. Hence the circulation vanishes by the positive
+rank test, and the potential is constant. There are $f$ vectors
+and the rank is $f-1$. The fixed edges of $W_1$ include every
+cycle assigned to $W_2$. For the second dual graph, transport its
+face names to $D$ cycles by $\tau$, since its difference is
+$\tau^{-1}D\tau$. Its edge vector at $i$ becomes
+$e_{[\tau i]_D}-e_{[A^{-1}i]_D}$. On each cycle assigned to $W_1$
+the sum is still $\mu_Z$. Those edges are fixed by $W_2$.
+Independence on every proper subset proves (6).
+
+For the deletion of $k$ transpositions assume again that these
+are a nonempty proper collection and that some nontrivial cycle
+of $C$ remains. Then in the notation of (3) the dual rank
+$r_1\ge 2k-d-q+1$. The rank of the $2k$ selected dual edges
+is exactly $2k-d-q+1$ by subtracting the cycle rank of the incidence
+graph on their complement from the original cycle rank. Original
+singletons of $C$ can add further fixed edges. Consequently
+$$
+                       \min L\le n-k+d+q-1.                     \tag{7}
+$$
+Here $q$ need not be one. All bounds use only the original
+merger counts, the cut test and the dual incidences.
 
 
 [Checks](verify_pricing_tight_cuts.py) compare both positive systems

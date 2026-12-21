@@ -84,6 +84,27 @@ def factor(a, b, w, s, stats):
     return total
 
 
+def dual_cost(a, b, w, sites):
+    n = len(a)
+    d = mul(inv(a), b)
+    z = {i: k for k, row in enumerate(cycles(d)) for i in row}
+    ranks = list(range(c(d)))
+    fixed = [i for i in range(n) if i not in sites]
+    for i in fixed:
+        u, v = ranks[z[i]], ranks[z[inv(a)[i]]]
+        ranks = [u if x == v else x for x in ranks]
+    rank = c(d) - len(set(ranks))
+    optimal = n
+    for bits in range(1 << len(fixed)):
+        r = sites + [i for k, i in enumerate(fixed) if bits >> k & 1]
+        p, q, h = (keep(t, r) for t in (a, b, w))
+        cost = len(r) - o(p, h) - o(q, h) + 2 * o(p, q)
+        assert cost == n - c(w) + c(mul(inv(p), q))
+        optimal = min(optimal, cost)
+    assert optimal == n - c(w) + c(d) - rank
+    return rank, optimal
+
+
 def verify(a, b, w, t, stats):
     n = len(a)
     assert prefix(t, inv(w))
@@ -94,6 +115,17 @@ def verify(a, b, w, t, stats):
     for (p, q, v), sites in zip(pieces, s, strict=True):
         factor(p, q, v, sites, stats)
     stats["cuts"] += 1
+    if not all(s):
+        return
+    (r1, l1), (r2, l2) = [
+        dual_cost(*piece, r) for piece, r in zip(pieces, s, strict=True)
+    ]
+    assert l1 + l2 == n + c(w) - r1 - r2
+    if set(s[0]).isdisjoint(s[1]):
+        assert r1 >= sum(row[0] not in s[0] for row in cycles(w))
+        assert r2 >= sum(row[0] not in s[1] for row in cycles(w))
+        assert l1 + l2 <= n
+        stats["disjoint cuts"] += 1
     if all(len(z) <= 2 for z in cycles(pieces[1][2])) and set(s[0]).isdisjoint(s[1]):
         k = len(s[1]) // 2
         if not k:
@@ -104,6 +136,8 @@ def verify(a, b, w, t, stats):
         j = o(keep(a, r), keep(b, r))
         h = factor(*pieces[0], r, stats)
         assert h + 2 * k == n - k + d + 2 * (j - 1)
+        assert r1 >= 2 * k - d - j + 1
+        assert l1 + l2 <= n - k + d + j - 1
         if j == 1 and not d:
             stats["full savings"] += 1
 
