@@ -6,7 +6,7 @@ from itertools import product
 
 def local_weights():
     # At an isolated high incidence, b=0 means uncharged, otherwise
-    # b counts foreign high incidences on its three-owner-count contact.
+    # b counts foreign high incidences on a contact of a q=3 edge.
     cases = 0
     for isolated in range(5):
         for active in range(5 - isolated):
@@ -84,7 +84,33 @@ def stretch():
     print("maximum prefix deficit", Fraction(max(deficits), 3))
 
 
+def two_root_balance(k):
+    alpha = 3 - Fraction(2, k)
+    c = 4 + 4 / alpha
+    theta = Fraction(16 * k - 8, 83 * k - 42)
+    assert c / (5 * c + 1) == theta
+    for length in range(1, k + 1):
+        assert 3 * length - 2 >= alpha * length - (alpha - 1)
+        if length == k:
+            assert 3 * length - 2 == alpha * length
+    # Count surviving births after m additional four-contact choices.
+    for m in range(2, k):
+        assert 4 * m - 1 - (m - 2) >= 7 > 2 * 2
+    # Check the thresholds in D and r for the ordinary intervals.
+    for d, r in ((3, 0), (2, 1), (1, 3), (0, 5)):
+        assert (3 * alpha - 1) * d + 3 * r + int(d == 0) >= 5 * alpha + 1
+    # Short cases (D,r)=(0,4),(1,1),(1,2).
+    for p, s in ((4, 15), (2, 5), (3, 10)):
+        assert s <= c * (p - 1)
+    assert 4 + 2 * alpha < 4 * alpha
+    assert 3 * alpha - 2 * (alpha - 1) > 3
+    return theta
+
+
 if __name__ == "__main__":
     print("local high profiles", local_weights())
     edge_budget()
     stretch()
+    for k in (6, 7, 12, 100, 1000):
+        print("K", k, "theta", two_root_balance(k))
+    assert Fraction(16, 83) * Fraction(29, 34) == Fraction(232, 1411)
