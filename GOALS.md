@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** The [odd form estimate](worklogs/matchings-isotropic-for-an-odd-form-in-the-mother.md) gives at most $C^n(2d)!$ matchings within binary rank distance $d$ of any fixed mixed matrix. A second exponential bound allows a correction of unrestricted rank, even an unknown permutation matrix, when a factorization has only linearly many coordinate changes along the matched pairs. [Odd forms, pivots and colour checks](worklogs/verify_odd_isotropic.py).
+
 **21 December 2026.** With [palindromic returns at arbitrary depth](worklogs/palindromic-returns-at-arbitrary-depth-in-the-free-mother.md), rational rank forces the root permutation to be a power of the full cycle $S$. The commutator expansion is a minimal product, and the last transition is a forest choice. At depth two the remaining words run on the cycles of $pS^{-r}$ and $p^3 S^{r-1}$. The group always maps onto $C_{2h}$ at depth $h$ under the rank hypothesis. [Free-word and rank checks](worklogs/verify_palindromic_returns.py).
 
 **21 December 2026.** The [generating subset bound](worklogs/changing-the-order-on-a-generating-subset-of-the-matching.md) permits a different order for every class of pairs and charges only a set generating by component closure. A [separator argument](worklogs/sparse-restrictions-of-orders-in-the-mother.md) bounds the order on $s$ fixed sites by $\exp(O(s\log(2n/s)))$ choices. A [signed rank formula](worklogs/the-signed-interlacement-form-in-the-two-order-mother.md) computes half the full interlacement rank as a drop in the number of joint orbits. [Closure checks](worklogs/verify_ordered_generating_sets.py) and [rank checks](worklogs/verify_mixed_interlacement.py).
