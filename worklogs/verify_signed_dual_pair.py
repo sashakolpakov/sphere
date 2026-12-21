@@ -120,3 +120,153 @@ if __name__ == "__main__":
                         verify(f, d, n, j)
                     extra += 1
     print("Verified 30 order-two examples and", extra, "small signed pairings.")
+
+
+def components(*p):
+    loc = set(range(len(p[0])))
+    while loc:
+        todo = [min(loc)]
+        seen = set()
+        while todo:
+            i = todo.pop()
+            if i in seen:
+                continue
+            seen.add(i)
+            todo.extend(q[i] for q in p)
+        yield seen
+        loc -= seen
+
+
+def signed_words(n):
+    rows = []
+    for i in range(len(n)):
+        if i < n[i]:
+            rows.append((i, n[i]))
+    return rows
+
+
+def rank(rows, prime):
+    pivots = {}
+    for row in rows:
+        for i in range(len(row)):
+            x = row[i] % prime
+            if x == 0:
+                continue
+            if i not in pivots:
+                pivots[i] = [(y * pow(x, -1, prime)) % prime for y in row]
+                break
+            row = [(u - x * v) % prime for u, v in zip(row, pivots[i])]
+    return len(pivots)
+
+
+def tree_test(v, edges, walks):
+    vert = list(range(len(v)))
+
+    def merge(c, a, b):
+        x, y = c[a], c[b]
+        if x == y:
+            return False
+        for i, z in enumerate(c):
+            if z == y:
+                c[i] = x
+        return True
+
+    rest = []
+    for a, b, w, z in edges:
+        if not merge(vert, v[a], v[b]):
+            rest.append((walks[w], walks[z]))
+    faces = list(range(len(walks)))
+    assert all(merge(faces, i, j) for i, j in rest)
+    assert len({faces[i] for i in walks}) == len({vert[i] for i in v})
+
+
+def dual(f, d, n, rng):
+    m = len(f)
+    g = mul(f, inv(d))
+    nn = mul(d, n, inv(d))
+    k = mul(n, g, nn)
+    assert mul(k, d) == mul(n, f, n)
+    assert count(g) == count(k)
+    e = count(g) - m // 2 - 1
+    orbits = list(components(g, n, nn))
+    o = len(orbits)
+    assert o >= e + 1
+    # Matrices in the original, t-only and a-only coordinates.
+    x = cycle_names(d)
+    y = cycle_names(f)
+    v = cycle_names(k)
+    w = cycle_names(g)
+    M = []
+    A = []
+    for i, j in signed_words(n):
+        row = [0] * (2 * m)
+        for t in (i, j):
+            row[x[t]] += 1
+            row[m + y[t]] += 1
+        M.append(row)
+        row = [0] * m
+        for t in (i, d[j]):
+            row[v[t]] += 1
+        for t in (j, d[i]):
+            row[v[t]] -= 1
+        A.append(row)
+    T = [[0] * m for _ in range(m)]
+    for i in range(m):
+        for t, b in [(i, -1), (inv(d)[i], 1)]:
+            T[w[i]][min(t, n[t])] += b if t < n[t] else -b
+    for p in (2, 3, 101):
+        assert count(f) + count(d) - 1 - rank(M, p) == m // 2 - rank(T, p)
+        assert rank(T, p) <= count(g) - o
+        if o == e + 1:
+            assert rank(T, p) == rank(A, p)
+    tree_test(y, [(i, g[i], i, m + i) for i in range(m)], w + tuple(m + j for j in x))
+    if o != e + 1:
+        return False
+    tree_test(v, [(i, j, i, j) for perm in (n, nn) for i, j in signed_words(perm)], w)
+    # Independently colour along all three rotations, including small components.
+    col = {}
+    for block in orbits:
+        todo = [(min(block), 0)]
+        while todo:
+            i, z = todo.pop()
+            if i in col:
+                assert col[i] == z
+                continue
+            col[i] = z
+            todo.extend(((g[i], z), (n[i], 1 - z), (nn[i], 1 - z)))
+    assert all(col[k[i]] == col[i] for i in range(m))
+    # Noncommuting potentials on K cycles always give closed G walks.
+    choices = list(permutations(range(4)))
+    vals = [rng.choice(choices) for i in range(m)]
+    a = [vals[i] for i in v]
+    t = [mul(a[n[i]], inv(a[i])) for i in range(m)]
+    q = [mul(a[nn[i]], inv(a[i])) for i in range(m)]
+    for i in range(m):
+        assert (q[d[i]] == t[i]) == (
+            mul(inv(a[i]), a[d[i]]) == mul(inv(a[n[i]]), a[d[n[i]]])
+        )
+        assert mul(q[i], inv(t[i])) == mul(a[n[g[i]]], inv(a[n[i]]))
+    return True
+
+
+if __name__ == "__main__":
+    rng = Random(123)
+    totals = [0, 0]
+    for m in (2, 4):
+        n = tuple(i ^ 1 for i in range(m))
+        for f in permutations(range(m)):
+            for d in permutations(range(m)):
+                if plane(f, d) and plane(f, mul(n, d, n)):
+                    totals[dual(f, d, n, rng)] += 1
+    for r in range(1, 21):
+        assert dual(*pairing_family(r), rng)
+    for m in range(6, 24, 2):
+        # Cyclic examples with many joint orbits and arbitrary genus defect.
+        f = tuple((i + 1) % m for i in range(m))
+        d = tuple(range(m))
+        n = tuple(i ^ 1 for i in range(m))
+        totals[dual(f, d, n, rng)] += 1
+        d = tuple((i + 1) % m for i in range(m))
+        n = tuple((i + m // 2) % m for i in range(m))
+        totals[dual(f, d, n, rng)] += 1
+    print("Dual checks: strict inequality and equality", totals)

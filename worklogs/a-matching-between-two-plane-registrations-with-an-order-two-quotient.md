@@ -45,3 +45,61 @@ with E denoting invariant functions, must consist of constants. In fact every me
 On m=2r sites indexed 0,...,2r-1 use F the successor, N the half-turn and D the single indicated cycle (0,r,r+1,...,2r-1), fixing every other site. Both D and N D N are interval cycles in F, giving the two plane equalities. Pin the x value on the indicated D cycle. The N pair (0,r) now gives y²=1 and each remaining pair forces the corresponding singleton x to be one. Hence the group is precisely the cyclic group of order two. These are checks of the criterion, with only one example per size.
 
 [Checks](verify_signed_dual_pair.py) compare the two lifted relators with the pinned products after the join, test the rotation and recovery identities on all small pairs with a standard matching, and check the example through sixty sites.
+
+## The dual test for arbitrary G
+
+Set m=2r and define
+
+    G=F D⁻¹,   N′=D N D⁻¹,   K=N G N′,
+    o=number of joint orbits of G,N,N′.
+
+These are also the joint orbits of K,N,N′. The two plane conditions give
+
+    cG=cK=r+1+e,   e=r+1-cF-cD,
+
+since K D=N F N. In particular (K⁻¹,D) is transitive plane. The signed test (*) is equivalent to the following test.
+
+1. Require o=e+1.
+2. Use one a letter per K cycle, with one a pinned to one per joint orbit of G,N,N′. Require the presentation
+
+       a_i⁻¹ a_{D i}=a_{N i}⁻¹ a_{D N i}       (one per N pair)          (1)
+
+   to give the cyclic group of order two.
+
+There are r letters left in (1), and r relations. Moreover at any pass the sites admit two colours, unchanged by G and exchanged by N and N′. There are exactly two choices per joint orbit. The equivalence and the colours need neither connectedness of the joint action nor any involution hypothesis on G.
+
+### From the products to walks around G
+
+Write d_i=t_{D⁻¹ i} and h_i=d_i t_i⁻¹. Given (*) with t_i=y_i x_i, the edge labels satisfy
+
+    t_{N i}=t_i⁻¹,    d_{N′i}=d_i⁻¹,    h_i=y_{G i} y_i⁻¹.
+
+Thus the product of the h labels along each G cycle is one, taken last on the left. Conversely one can use arbitrary t with these inverse and product constraints, where d is still the stated translate. To prove this, form the graph on F cycles, with an edge at each i directed from the class of i to that of G i, carrying left multiplier h_i. This graph is connected by transitivity of G,F. Besides the G walks, there are reverse walks using the edges backwards in D order. Indeed the end of the backwards traversal of i has the same F class as G D i, and the reverse label h_i⁻¹=t_i t_{D⁻¹ i}⁻¹ makes each such product telescope.
+
+Integrate on a spanning tree starting with y at the pinned x site j set to t_j. The unused edges are a tree on the G and D walks, with an edge for each shared index. In fact the whole graph on the walks is connected since G,D generate transitively. A nonempty cut supported on the first tree would be even at every vertex there, as it is the binary sum of closed walks on one side. This is impossible. The count of unused edges is m-cF+1=cG+cD−1, proving the tree claim. At each leaf walk all but one edge multiplier is already integrated correctly. Its product forces the remaining one. This works also with loops and repeated vertices. We obtain every y uniquely. Then x_i=y_i⁻¹ t_i is D-constant since y_{D⁻¹ i}=y_{G i}, and x_j=1 as required.
+
+Thus the entire presentation is on r independent t generators with signs supplied by N, imposing only the cG walk products of h. We will also use the tree argument just given for graphs whose two opposing uses of an edge can belong to the same walk. In that case the corresponding edge of the graph on walks is a loop. Such edges still cancel in the cut argument and none belongs to the remaining tree.
+
+### Why every joint orbit has the equality
+
+Over the rationals every joint orbit contributes a row dependency of the cG products. The sum over all indices of that orbit of the linear terms d_i−t_i vanishes identically, since each of the two lists separately cancels on its own matching. These dependencies have disjoint supports on the rows, hence are independent. Finite abelianization of (*) forces rank r, so o≤cG−r=e+1.
+
+For the other inequality, take the graph with vertices K cycles and, for each N pair, an edge from the class of i to the class of N i, with forward label t_i. Likewise each N′ pair gives an edge from the class of i to that of N′ i with label d_i. Here one freely chooses the forward endpoint in each pair. For a G walk at i, take the steps
+
+    N i → i → N′ i.
+
+These have product d_i t_i⁻¹. The last vertex equals the class of N G i because K N′ i=N G i. Thus the steps concatenate along G into closed walks. Every edge occurs exactly twice, once each way. The graph has exactly the o components above. Its graph on walks has vertices G cycles and edges joining the walks at each N pair and each N′ pair, so is connected on each of those same joint orbits. Apply the cut argument of the preceding paragraph. Upon removing a spanning tree in each vertex component, the remaining edges connect the walks on each orbit. Thus
+
+    2r−cK+o ≥ cG−o,     giving o≥e+1.
+
+At a pass equality holds, so these remaining edges form a tree on the walks in each orbit separately.
+
+### Integration, colours and converse
+
+Assume now o=e+1. For any solution in the t generators, multiply along the vertex trees with one a pinned per joint orbit. The leaf argument applies to the G products and gives uniquely
+
+    t_i=a_{N i} a_i⁻¹,      d_i=a_{N′ i} a_i⁻¹.
+
+The condition d_{D i}=t_i then reads a_{D N i} a_{D i}⁻¹=a_{N i} a_i⁻¹, precisely (1). Conversely given (1) these formulas satisfy d_{D i}=t_i and the inverse constraints. Each G product telescopes using the equality of K classes at N′ i and N G i. The constructions use products and inverses in the indicated orders and are inverse substitutions over arbitrary groups. Thus equality of o and e+1 is sufficient for isomorphism of the two presented groups.
+
+Take the particular solution in the order-two group with every t and every d nontrivial. Integration supplies binary values a constant on K and changing on both matchings. They are also unchanged on G since G=N K N′. Conversely any such colouring is constant on K and the two choices of starting colour on each orbit exhaust the possibilities by connectedness. This proves colour existence already from o=e+1. It includes orbits with only two sites and parallel edges.
