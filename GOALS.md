@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [Dependent matching choices](worklogs/relative-products-with-correlated-choices-in-the-mother.md) give $H(P,Q\mid P^{-1}Q,PQ^{-1})\le I(P;Q)+O(n\log(2+I(P;Q)/n))$. The coefficient of mutual information is sharp. This bounds product collisions among arbitrary subsets of solutions of $BYB=ZBZ^{-1}$. [Posterior and potential checks](worklogs/verify_correlated_pair_products.py).
+
 **21 December 2026.** [Entropy of two relative permutations](worklogs/entropy-of-two-relative-permutations-in-the-universal-mother.md) proves $H(P,Q\mid P^{-1}Q,PQ^{-1})=O(n)$ for independent permutations of arbitrary laws. Thus in the universal involution chart a family of $b$ passing matchings yields between $2^{-O(n)}b^2$ and $b^2$ different products. Each product defines an explicit simultaneous conjugation test. [Alternating-cycle decoder and conjugation checks](worklogs/verify_relative_permutation_entropy.py).
 
 **21 December 2026.** [Corner traces in the flag mother](worklogs/trace-loss-from-the-four-corners-of-a-virtual-packet.md) give $S_N\le H_N\le C^N N^{3551N/25000}$. The coefficient $0.14204$ is below $1/7$. A polynomial with bounded propagation approximates the corner rank. Between different four-row packets its nonzero entries can match at most three corners. The resulting loss in the trace gives six simultaneous inequalities for the disclosure count. [Exact arithmetic checks](worklogs/verify_virtual_packet_trace.py).
