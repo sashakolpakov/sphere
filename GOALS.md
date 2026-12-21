@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** A [repeated comparison in the commutator mother](worklogs/repeating-a-comparison-at-an-arbitrary-permutation-in-the-commutator-mother.md) permits an arbitrary transitive pair $p,v$ with unrestricted cycle defect. Two paths of transpositions put that pair in a passing action. An insertion may be repeated independently when one list generates the comparison group and the other normally generates it. The maximum number of such choices at a fixed pair retains the full growth question. [Checks](worklogs/verify_commutator_comparison.py).
+
 **21 December 2026.** The [commutator mother with powers chosen on individual cycles](worklogs/powers-on-each-cycle-of-the-commutator-mother.md) has returns $B,T^e B^{-1},[T,B]$. The cost charges $e$ once per $T$ cycle. At every fixed $e$ even the single full $T$ case retains the unrestricted count. The exponent sum forces $e$ blocks and reduces the word test to adjacent comparisons of $e$ permutations on the smaller set. [Rotation and group checks](worklogs/verify_commutator_powers.py).
 
 **21 December 2026.** [One exchange of two images](worklogs/a-single-transposition-in-the-height-two-action-of-the-free-mother.md) drops the return quotient from a group surjecting onto $C_{4d}$ to exactly $C_4$ at infinitely many degrees $24d$ in the free mother. The proof changes the two first-return lists at a single fixed point and eliminates every generator but one. [Free word checks](worklogs/verify_arm_reversal.py).
