@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [A spanning forest for all orders of the third permutation](worklogs/a-spanning-forest-for-all-orders-of-the-third-permutation.md) gives at most $16^n$ named choices of $C$ for fixed transitive $A,B$ and fixed cycle partition of $C$. Thus the number of nonempty partitions alone determines the natural symmetric sum up to an exponential factor. The proof also covers coarser partitions and charges the cycle rank of the graph on exceptional images when lists of predicted heads are given. [Rank and recovery checks](worklogs/verify_simultaneous_forest.py).
+
 **21 December 2026.** [Fusing the generators and rows of a twisted square](worklogs/fusing-generators-and-rows-of-a-twisted-square-on-five-blocks.md) gives a lower-bound test using an imprimitive permutation action on five blocks. At $m$ sites the number of named passing quadruples is at most $8 S_{10m+1}$. A common prefix $J$ can remove a free abelian quotient of the original square. The ten-site example verifies triviality of the entire new presentation by substitutions. [Lift and word checks](worklogs/verify_ramified_square.py).
 
 **21 December 2026.** [Exposing a fourth packet name](worklogs/exposing-a-fourth-packet-name-from-three-permutation-images.md) bounds the number of competing actions by the number of ways to complete triples of reference names. A uniform maximum $k$ gives $N^3 k^{N-1}$ per fixed frame record, even when individual change orbits are unbounded. The same proof allows unequal frequencies and simultaneous constraints on the three remaining images. [Traversal check](worklogs/verify_fourth_packet.py).
