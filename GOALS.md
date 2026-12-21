@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** In the [five-return action of the free mother](worklogs/four-cycle-equalities-for-the-five-returns-in-the-free-mother.md) the rank defect dominates four cycle defects and the number of edges outside a forest on the shared cycles. The action retains the unrestricted growth question. After two orbit alignments only one simultaneous conjugator is needed, giving a bound $C^n k!\,l!$ with $k,l$ the two specified excess edge counts. [Schreier and group checks](worklogs/verify_five_return_defects.py).
+
 **21 December 2026.** The [cut-space packing criterion](worklogs/cut-space-distance-in-the-four-return-mother.md) removes the choice of common order from the binary rank distance. Fix $U,D$ in the four-return mother. For a varying involution $R$, take the binary cut space of the graph of the $D$ pairs on the cycles of $RU^{-1}$. Requiring pairwise distances greater than $\lfloor m/\log(2m)\rfloor$ costs at most an exponential factor on $2m$ cosets. [Checks](worklogs/verify_odd_incidence.py).
 
 **21 December 2026.** The [odd form estimate](worklogs/matchings-isotropic-for-an-odd-form-in-the-mother.md) gives at most $C^n(2d)!$ matchings within binary rank distance $d$ of any fixed mixed matrix. A second exponential bound allows a correction of unrestricted rank, even an unknown permutation matrix, when a factorization has only linearly many coordinate changes along the matched pairs. [Odd forms, pivots and colour checks](worklogs/verify_odd_isotropic.py).
