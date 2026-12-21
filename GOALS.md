@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [A fixed mask with factorially many registrations](worklogs/factorial-registrations-with-fixed-pins-in-the-order-three-square.md) gives $m!$ order-three roots on $12m$ cosets, with one transitive plane coefficient pair, one common prefix order and $m$ erased targets. All masked groups are trivial. The original group is exactly free of rank $m$ for every registration, so the ordinary transfer does not apply. [Checks](worklogs/verify_factorial_order_three_pins.py).
+
 **21 December 2026.** [Overlapping factors](worklogs/linear-excess-at-simple-outputs-of-the-free-mother.md) in the six returns of $F_3$ can cost $46t+2$ on $45t+1$ names after optimizing both retained sets, even with all twelve output incidences simple. The excess for full support is the number of shared edges less the number of shared vertices plus the two component counts. [Checks](worklogs/verify_shared_cost.py).
 
 **21 December 2026.** [Cross-pairing at a tight prefix](worklogs/cross-pairing-the-factors-at-a-tight-prefix.md) in $F_3$ turns $m$ compatible pairs with distinct types on each side into at least $m^2/8^k$ contracted passes on $k+1$ to $2k$ sites. Here $k=c(U)+c(V)-2$ on the common pair. Only the transposition lengths enter, even on an arbitrarily large host. For any distribution of compatible pairs the log bound is the sum of the two marginal type entropies minus $k\log 8$. [Checks](worklogs/verify_cross_pairing_tight_factors.py).
