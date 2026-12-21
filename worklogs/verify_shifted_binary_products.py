@@ -11,8 +11,8 @@ from verify_one_conjugator_words import positive
 from verify_residue_complements import cycles, inv, length, mul
 
 
-def schedule(m, t):
-    h = 3 * t + 1
+def schedule(m, t, second):
+    h = 2 * t + second
     b = (-t * pow(h, -1, m)) % m
     if 2 * b >= m:
         b -= m
@@ -26,7 +26,7 @@ def schedule(m, t):
     for k in steps:
         assert i not in out
         out[i] = k
-        i = (i + (t if k == 1 else 2 * t + 1)) % m
+        i = (i + (t if k == 1 else t + second)) % m
     assert i == 0
     while len(out) < m:
         new = {}
@@ -35,14 +35,16 @@ def schedule(m, t):
                 continue
             if (i + t) % m in out:
                 new[i] = 1
-            elif (i + 2 * t + 1) % m in out:
+            elif (i + t + second) % m in out:
                 new[i] = 2
         assert new
         out.update(new)
     return out
 
 
-def rotations(m, t):
+def rotations(m, t, second=None):
+    if second is None:
+        second = t + 1
     # X_i and Y_i carry the respective triples (A,V,B).
     rho = perm([list(range(3 * i, 3 * i + 3)) for i in range(2 * m)])
 
@@ -55,13 +57,13 @@ def rotations(m, t):
     lam = perm(
         [[x(i), y(i) + 2] for i in range(m)]
         + [[y(i) + 1, x(i + t) + 2] for i in range(m)]
-        + [[x(i) + 1, y(i + t + 1)] for i in range(m)]
+        + [[x(i) + 1, y(i + second)] for i in range(m)]
     )
     c = mul(inv(rho), lam)
-    steps = schedule(m, t)
+    steps = schedule(m, t, second)
     triples = []
     for i, k in steps.items():
-        d = x(i + t) + 1 if k == 1 else x(i + 2 * t + 1) + 2
+        d = x(i + t) + 1 if k == 1 else x(i + t + second) + 2
         triples.append([x(i), y(i) + 1, d])
     free = set(range(6 * m)) - {i for triple in triples for i in triple}
     alpha = perm(triples + [[i] for i in free])
@@ -74,16 +76,20 @@ def rotations(m, t):
     return j, w
 
 
-def group_rows(pi, t):
+def group_rows(pi, t, second=None):
+    if second is None:
+        second = t + 1
     m = len(pi)
     a = tuple((j + t) % m for j in pi)
-    b = tuple(inv(pi)[(j + t + 1) % m] for j in inv(pi))
+    b = tuple(inv(pi)[(j + second) % m] for j in inv(pi))
     rows = [[i + 1, -b[i] - 1] for i in range(m)]
     rows.extend([pi[i] + 1, i + 1, -a[i] - 1, -pi[a[i]] - 1] for i in range(m))
     return len(cycles(a)) + len(cycles(b)) == m + 1, rows
 
 
-def output(pi, t):
+def output(pi, t, second=None):
+    if second is None:
+        second = t + 1
     m = len(pi)
     n = 2 * m
     p = tuple(i + m for i in pi) + inv(pi)
@@ -91,7 +97,7 @@ def output(pi, t):
     for i in range(m):
         T[2 * i] = 2 * i
         T[2 * (m + i) + 1] = 2 * (m + pi[i])
-        T[2 * (m + (i + t + 1) % m)] = 2 * (m + pi[i]) + 1
+        T[2 * (m + (i + second) % m)] = 2 * (m + pi[i]) + 1
         T[2 * ((i + t) % m) + 1] = 2 * inv(pi)[i] + 1
     H, s = data(p, [False] * n, T)
     hub = [
@@ -99,7 +105,7 @@ def output(pi, t):
         for i in range(n)
         for q in (8 * n + 4 + 4 * i, 4 * n + 4 + 4 * p[i], 8 * n + 6 + 4 * i)
     ]
-    j, w = rotations(m, t)
+    j, w = rotations(m, t, second)
     h = list(H)
     for i, k in enumerate(inv(j)):
         h[hub[i]] = hub[k]

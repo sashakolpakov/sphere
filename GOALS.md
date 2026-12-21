@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [Equal binary products](worklogs/equal-binary-products-for-two-images-of-a-full-cycle.md) in the free mother work for all $m\ge3$. For $D$ full and $Y=D^2X^{-1}D^{-1}$, count the permutations $X$ with $c(X)+c(XY^{-1})=m+1$ for which $z_i z_{Di}=z_{Xi}=z_{Yi}$ forces every letter to be one. The count is at most $576m S_{576m+96}$. [Reversible substitutions and coset checks](worklogs/verify_equal_binary_products.py).
+
 **21 December 2026.** The [change of cycles in the free mother](worklogs/removing-the-power-relation-in-a-two-block-action.md) replaces $x^{3m}=1$ by exponents $1,-1$ at the same index. For $S$ full and $\gcd(m,3t+1)=1$, take $a=S^t\pi$, $b=\pi^{-1}S^{t+1}\pi^{-1}$. Count permutations with $c(a)+c(b)=m+1$ for which $x_i$ constant on $b$ cycles and $x_{\pi i}x_i$ constant on $a$ cycles force all $x_i$ equal in every group. This count is at most $576m S_{576m+96}$. [Checks](worklogs/verify_shifted_binary_products.py).
 
 **21 December 2026.** In $F(u,v)$ the [binary products on two blocks](worklogs/binary-products-on-cosets-of-the-free-mother.md) give distinct subgroup conjugacy classes with no marks. For [one matching](worklogs/one-perfect-matching-in-the-binary-product-test.md) on $2m$ indices the binary rank forces the auxiliary conjugator to be shortest and eliminates it completely. With $q$ closed paths and $\ell$ alternating cycles one needs $q+\ell=m+1$ and just $m$ binary products and a final product presenting the trivial group. The passing count for fixed data satisfies $B_m\le576 S_{576m+96}$. [Cosets](worklogs/verify_binary_hubs.py) and [conjugators](worklogs/verify_binary_matching.py).
