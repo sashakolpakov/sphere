@@ -172,4 +172,4 @@ tests to the contracted plane and $S_3$ word tests on compatible
 and incompatible products through four sites. They include
 products with overlapping moving sets.
 
-[Checks of the change of reference and positive words over $S_3$](verify_reversing_tight_prefix.py).
+The [signed determinant bound](cross-pairing-the-factors-at-a-tight-prefix.md) gives a lower estimate from even one list of prescribed compatible pairs, after removing all unused sites.
