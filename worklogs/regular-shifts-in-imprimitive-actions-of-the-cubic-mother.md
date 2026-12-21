@@ -277,11 +277,12 @@ Let $H\le G$ be its loop image at a fixed vertex. The graph is
 connected since collapsing the first two kinds of edges gives
 the base fold graph. Write $G^+$ for the subgroup of even total
 free-letter parity. We have $H\le G^+$ by the two vertex types.
-For **every** extension the action of $H$ is transitive, as it
-contains a conjugate of the full return on the first list.
-Hence the graph lifted to the copies is connected too.
+For the passing extension the lifted graph is connected because
+it folds to two vertices, one per type, and folds cannot join
+different components. Hence $H$ is transitive on copies. This
+also follows from the full return on the first list.
 
-Its loop image at the distinguished copy is $H\cap J$.
+The lifted loop image at the distinguished copy is $H\cap J$.
 Schreier rewriting as above and collapsing the first two kinds
 of edges gives exactly the lifted transport graph. The first two
 kinds contribute no letters. A vertical edge contributes the
@@ -301,9 +302,14 @@ exactly two vertices at closure by the
 For the passing extension the equality holds. By transitivity
 of $H$ on the copies it implies $H=G^+$. In fact every element
 of $G^+$ can be followed by an element of $H$ to return the
-distinguished copy to itself. Thus the equality of intersections
-holds for every extension, even though $J$ varies. Complete
-folding follows for each. By the complete fold test, (2) now
+distinguished copy to itself. Now $H$ contains $\Delta$, so it
+acts transitively for every extension. Thus the lifted graph
+is connected and the equality of intersections holds for every
+extension, even though $J$ varies. Complete folding follows
+for each. In fact this proves a stronger dichotomy. At regular
+shifts, **one** completely folded lift implies complete folding
+for every choice, regardless of the pass condition. The argument
+only used connectivity and the loop image at that lift. By the complete fold test, (2) now
 suffices, and the
 [shortest factorization count](shortening-complete-folds-and-counting-their-imprimitive-lifts.md#one-shift-gives-a-closed-formula)
 gives (1).
