@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [Seven-site lifts in the free mother](worklogs/seven-site-lifts-and-pins-in-the-free-mother.md) allow the successor $T$ to have several cycles. In right actions put $H=V^{-1}T^{-1}V^{-1}T^2$. One can pin $k=d-1-|V|-|H|$ letters at a cost of one extra sheet each. The prescribed arrows of $V$ close into a permutation $J$, and $V^{-2}T V^{-1}J$ must be full. Equation (2) there transfers counts up to simultaneous renaming. [Checks](worklogs/verify_seven_site_lifts.py).
+
 **21 December 2026.** The [two reflections for involutive $X$](worklogs/two-reflections-in-the-equal-binary-products.md) give an exponential upper bound in the equal products test across all cycle counts of the involution. Under the numerical equality the two additive tests modulo two and three are sufficient for the full stabilizer quotient. There must be a fixed site. [Checks](worklogs/verify_cubic_reflections.py).
 
 **21 December 2026.** [Integral circulations in the free mother](worklogs/mark-counts-in-coset-cycles-of-the-free-mother.md) give an exponential upper bound for a single cycle on all run sites, with arbitrary run lengths. Each closed interval in this cycle between neighbours in a run must contain exactly one mark when there are at least two marks. For arbitrary $X$, the errors on the $H$ cycle basis are an integral basis of the circulations on $X$ cycles, giving simultaneous congruences on the orders. [Checks](worklogs/verify_run_mark_counts.py).
