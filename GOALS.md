@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** In the [commuting mother](worklogs/counting-the-commuting-mother-by-cycles-missing-fixed-cosets.md) put $H=vrs$, $h=vs^{-1}$ and let $b(P)$ count the $P$ cycles missing every fixed point of $h$. At degree $m$, actions with finite return quotient and $\min(c(r)+b(H),c(H)+b(r))\le B+1$ number at most $C^m B!$ up to conjugacy. With $r$ full one has $c(H)\ge c(h)$, and $b(H)=0$ gives a unique action in odd degree and none in even degree. [Return-word and reconstruction checks](worklogs/verify_commuting_missed_cycles.py).
+
 **21 December 2026.** On an invariant set of [selected cosets](worklogs/rotating-selected-cosets-and-the-cubic-quotient.md) where $a$ stays within each $L=D^{-1}T$ cycle, $a$ acts by rotations of the first return of $L$. If the cube of this action equals that return and the selected $P$ cycles are distinct, the ternary test forces just one cycle of $a\sigma$ per orbit of $\langle a,\sigma\rangle$ on the selections. This gives an exponential count for joins from a fixed finite list, including arbitrary permutations of the five moving sites of the nine-sheet input. [Checks](worklogs/verify_rotating_cosets.py).
 
 **21 December 2026.** [Joins at arbitrary fixed cosets](worklogs/joins-at-arbitrary-fixed-cosets-of-the-four-block-action.md) have an exponential bound for any fixed finite list of input actions in the flag mother. Two conjugate orders on three sites force disjoint supports of the first returns of $P$ and $D^{-1}T$. Rational rank then forces every mixed cycle to be even, with all visits to the second set in a single parity class. [Checks](worklogs/verify_fixed_coset_joins.py).
