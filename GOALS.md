@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**20 December 2026.** In the flag mother every rationally full-rank return matrix admits a [selection of two occurrences per generator](worklogs/two-occurrences-per-generator-in-the-flag-mother.md) of full rank. Orient the selected graph on first returns with at most one outgoing edge per vertex. A free refinement then requires only a function on the tree edges and an order comparison on cycles. The one-round estimate is exponential when the omitted occurrences have bounded entropy after pooling returns absent from the selection. [Checks](worklogs/verify_two_occurrence_folding.py).
+
 **20 December 2026.** In $\Gamma=A_4*_{C_3}S_3$, the [order-free reconstruction](worklogs/forward-queues-in-the-flag-mother.md) proves $\log\#\{[H]:d_k(H)\le h\}\le ((232N+1227h)/1411)\log(N+1)+O(N)$ at index $12N$, uniformly in the field. In particular $\log S_N\le\log H_N\le(232/1411)N\log(N+1)+O(N)$. The [two-root rule](worklogs/growing-four-contact-edges-from-two-roots.md) can protect a logarithmic number of choices. Each site records just the visits while it is active. [Replay checks](worklogs/verify_forward_star_queues.py) · [Arithmetic](worklogs/verify_forward_queue_bound.py) · [Local choices](worklogs/verify_four_contact_blocks.py).
 
 **20 December 2026.** The [signed return argument over arbitrary fields](worklogs/protected-pivots-over-arbitrary-fields.md) gives $\log\#\{[H]: d_k(H)\le h\}\le ((319N+1685h)/1938)\log(N+1)+O(N)$ in the flag mother. This gives the same leading coefficient and linear remainder for rational homology spheres as for spheres. [Signed checks](worklogs/verify_protected_signed_pivots.py).
