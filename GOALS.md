@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [Two-site insertions in the free mother](worklogs/two-site-insertions-in-the-four-returns-of-the-free-mother.md) preserve the full four-return group. At most $2^{6r}\binom{2m+6r}{2r}^2$ distinct outputs follow from $r$ such insertions on a fixed $m$-site pair. Every pass meets at least $|E|+3$ return cycles across the four systems on every nonempty subset $E$. The proof identifies when a permanent join on the old sites needs a compensating split. [Checks](worklogs/verify_f2_two_site.py).
+
 **21 December 2026.** [Two ternary orders in the free mother](worklogs/two-ternary-orders-for-the-four-returns-of-the-free-mother.md) reduce the growth question to the maximum on one bit-labelled ternary tree per size. Its two leaf orders fix $U,V$ in the positive word test on $\pi,T\pi,U\pi,V\pi$, with $T$ and $VU^{-1}$ full cycles. A bit reversal adds a rank-at-most-two term to the binary crossing form. With minority bit count $s$ on a fixed tree there are at most $C^r(2r)^s$ passing permutations of $r$ letters. [Signed word checks](worklogs/verify_ternary_orders.py).
 
 **21 December 2026.** [Recovering the opposite pole trees](worklogs/visible-links-in-complete-folds-of-the-cubic-mother.md) bounds unpinned complete two-vertex folds with $k+1$ returns exponentially when every generator occurs at most six times. [Checks](worklogs/verify_visible_fold_chains.py). In the [one-matching mother](worklogs/double-links-in-the-four-arm-return-charts.md) an independent rotation argument gives an exponential bound when every orbit of the two order-three generators $u,sus$ has size at most nine. Rank-flag inputs have size twelve there.
