@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [First returns in the commutator mother](worklogs/first-returns-at-fixed-sites-in-the-commutator-mother.md) remove fixed sites of both $L$ and $D$ after connecting the two banks, at exponential cost. The remaining cycle counts satisfy $c(D)=c(L)+2h$. The exponential bound for a single cycle of $L$ extends to any number of fixed sites and one nontrivial cycle, with $D$ unrestricted. [Checks](worklogs/verify_common_runs.py).
+
 **21 December 2026.** In the [commutator mother](worklogs/generation-and-folding-in-the-commutator-mother.md), generation on one side and normal generation on the other make the comparison bijective over every group. For an involution $D$, join the cycles of $L=v^{-1}p$ at $i,iv$ for every fixed site $i$ of $D$. If $s$ components remain, affine actions give at most $C^m(s-1)!$ choices at fixed $p,v$. Every basis of the walk exponent columns taking fixed columns first gives $s-1$ pairs sufficient to recover the rest at exponential cost. Longer cycles add $\sum_Z (|Z|-2)_+$ to the factorial argument. [Word and pivot checks](worklogs/verify_generation_folds.py).
 
 **21 December 2026.** A [repeated comparison in the commutator mother](worklogs/repeating-a-comparison-at-an-arbitrary-permutation-in-the-commutator-mother.md) permits an arbitrary transitive pair $p,v$ with unrestricted cycle defect. Two paths of transpositions put that pair in a passing action. An insertion may be repeated independently when one list generates the comparison group and the other normally generates it. The maximum number of such choices at a fixed pair retains the full growth question. [Checks](worklogs/verify_commutator_comparison.py).
