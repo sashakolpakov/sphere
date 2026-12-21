@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [Overlapping factors](worklogs/linear-excess-at-simple-outputs-of-the-free-mother.md) in the six returns of $F_3$ can cost $46t+2$ on $45t+1$ names after optimizing both retained sets, even with all twelve output incidences simple. The excess for full support is the number of shared edges less the number of shared vertices plus the two component counts. [Checks](worklogs/verify_shared_cost.py).
+
 **21 December 2026.** [Cross-pairing at a tight prefix](worklogs/cross-pairing-the-factors-at-a-tight-prefix.md) in $F_3$ turns $m$ compatible pairs with distinct types on each side into at least $m^2/8^k$ contracted passes on $k+1$ to $2k$ sites. Here $k=c(U)+c(V)-2$ on the common pair. Only the transposition lengths enter, even on an arbitrarily large host. For any distribution of compatible pairs the log bound is the sum of the two marginal type entropies minus $k\log 8$. [Checks](worklogs/verify_cross_pairing_tight_factors.py).
 
 **21 December 2026.** [Reversing the tight cut](worklogs/multiplying-two-factors-at-a-tight-prefix-in-the-free-mother.md) gives a product construction in $F_3$. Two passing systems over a common pair can be combined exactly when two incidence graphs of their orbit partitions are trees. At fixed compatible partitions, $a,b$ possible factors give at least $ab/(n4^n)$ simultaneous classes, including overlapping supports. [Checks](worklogs/verify_reversing_tight_prefix.py).
