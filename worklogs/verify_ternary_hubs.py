@@ -1,5 +1,5 @@
 """Check the cut forest, its signed words and plane tests.
-From the repo, run PYTHONPATH=worklogs python3 -B /tmp/verify_ternary_hubs.py.
+From the repo, run python3 -B worklogs/verify_ternary_hubs.py.
 """
 
 from collections import Counter
