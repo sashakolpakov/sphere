@@ -85,7 +85,7 @@ def example(d):
     for _ in range(3000):
         left = end(rng, d, False)
         right = end(rng, d, d == 2)
-        n = 128
+        n = 224
         strip = [{(i + j) % n + 27 for j in range(3)} for i in range(n)]
         offset = n + 27
         right = [{x + offset for x in col} for col in right]
@@ -115,7 +115,7 @@ def example(d):
         label, u, ban = priorities(c)
         assert label == "A" + str(d) and u == 0 and j not in ban
         reach = set(c[u])
-        for _ in range(8):
+        for _ in range(51):
             reach.update(set().union(*(c[h] for x in reach for h in rows[x])))
         assert not reach & c[j]
         after = clear(a, u, j)
