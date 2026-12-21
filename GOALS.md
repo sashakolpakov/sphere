@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** In the free mother a [chain of tight prefixes with jump lengths $m_j$](worklogs/jumps-between-tight-prefixes-in-the-free-mother.md) costs $O(n+\sum_j m_j\log m_j)$ bits. Thus bounded jumps suffice even with linearly many double merges. The distinction persists with the full group test. [A 12-name permutation action](worklogs/forcing-double-merges-in-every-order-of-the-four-arrows.md) encodes every contracted pass with $h\ge n/24$ in all 24 arrow orders while adding only bounded jumps. A cyclic starting action gives a strict separation. [Layer](worklogs/verify_tight_blocks.py) and [return word](worklogs/verify_forced_double_merges.py) checks.
+
 **21 December 2026.** For the universal restriction to short alternating paths [one commutator reading suffices](worklogs/one-commutator-reading-on-alternating-paths.md). At any path reference $D$ two distinct roots with the same reading $(DYB)^2$ disagree at every name. The fibre has size at most the shortest path length, at most 155 in this restriction. Thus the largest row counts the passing family up to a constant, and one prescribed image gives literal injectivity. [Support and rotation checks](worklogs/verify_one_reading.py).
 
 **21 December 2026.** [Two adaptive commutator readings](worklogs/two-commutator-readings-in-the-universal-mother.md) suffice in the universal mother. If the shortest and longest $Z$-cycles have lengths $p,q$, then $|\mathcal B|\le n^{2p}K^{q-1}$. Consecutive shifts of the reference matching meet every $Z$-cycle in every joint orbit. This gives $k_n\le b_n\le n^6 k_n^2$ for the universal count, improving the sixth power below. [Orbit and reading checks](worklogs/verify_two_readings.py).
