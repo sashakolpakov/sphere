@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [Two uses of one freely varying sheet permutation suffice](worklogs/short-permutation-words-and-unrestricted-sheet-permutations.md) for the entire growth question in the flag mother. With $t$ copies of $p\in S_d$ and $n=td$, the reduction allows every $p$ to pass and $t=o(\log d)$, at a large increase in size. A swap of two paths proves an exponential bound under binary rank for bounded-length formulas with bounded reuse, and $\exp(O(n\log\log n))$ for arbitrary reuse when the numerical equations hold universally. For diagonal conjugations only $O(t^8)$ packets can mix. [Word and join checks](worklogs/verify_sheet_words.py).
+
 **21 December 2026.** In the flag mother [all ordered pairs can have connected disagreement sets](worklogs/connected-disagreements-in-the-flag-mother.md) among $\exp(\Omega(n\log n))$ inequivalent imprimitive registrations with all plane equalities and opposite returns of length two. The group is $F_{n/4-1}$. Allowing arbitrary repairs with binary rank, at most $K^n b!$ matchings remain when only $b$ cycles on one side meet nonbridges. Here $b\le2$ under any repair preserving that cycle profile. [Checks](worklogs/verify_connected_disagreements.py).
 
 **21 December 2026.** In the free mother [two alternating actions registering one matching](worklogs/two-alternating-actions-registering-one-matching.md) must be trivial under binary rank when $k\ge15$ and the degree is below $\binom k2$. The actions need not commute. The proof also bounds arbitrary subsets with aligned labels. [Action checks](worklogs/verify_independent_symmetry.py).
