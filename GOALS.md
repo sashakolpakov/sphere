@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** In the universal involution action [two coupled squares](worklogs/two-coupled-squares-for-products-in-the-involution-chart.md) give the exact pair test for $R=CB$ and $L=BYC$. Either projection retains twice the log count up to $O(n)$. The family has exponential size if even a positive fraction of its pairs have $|\operatorname{supp}(L^2)|=O(n/\log n)$. A [fixed symmetric matrix](worklogs/a-fixed-symmetric-pencil-in-the-involution-chart.md) compresses to the Gram matrix of the signed presentation. [Coupled checks](worklogs/verify_mixed_products.py) and [matrix checks](worklogs/verify_matching_gram.py).
+
 **21 December 2026.** [Dependent matching choices](worklogs/relative-products-with-correlated-choices-in-the-mother.md) give $H(P,Q\mid P^{-1}Q,PQ^{-1})\le I(P;Q)+O(n\log(2+I(P;Q)/n))$. The coefficient of mutual information is sharp. This bounds product collisions among arbitrary subsets of solutions of $BYB=ZBZ^{-1}$. [Posterior and potential checks](worklogs/verify_correlated_pair_products.py).
 
 **21 December 2026.** [Entropy of two relative permutations](worklogs/entropy-of-two-relative-permutations-in-the-universal-mother.md) proves $H(P,Q\mid P^{-1}Q,PQ^{-1})=O(n)$ for independent permutations of arbitrary laws. Thus in the universal involution chart a family of $b$ passing matchings yields between $2^{-O(n)}b^2$ and $b^2$ different products. Each product defines an explicit simultaneous conjugation test. [Alternating-cycle decoder and conjugation checks](worklogs/verify_relative_permutation_entropy.py).
