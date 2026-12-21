@@ -1,7 +1,8 @@
 """Test one mixed-square reading on arbitrary references in the matching chart."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import permutations, product
+from math import comb, prod
 
 from verify_short_commutator import commutes, inv, mul, orbit, parts, read
 
@@ -12,6 +13,37 @@ def supp(p):
 
 def defect(y, m):
     return mul(inv(m), y, m, y)
+
+
+def paired_record(y, z, x, anchor, fibre, cycles):
+
+    c = Counter(map(len, cycles))
+    t = Counter(
+        len(o) for o in cycles if y[o[0]] not in o and o[0] < min(orbit(x, y[o[0]]))
+    )
+    choices = prod(
+        comb(c[j], 2 * n) * prod(range(1, 2 * n, 2)) * j**n for j, n in t.items()
+    )
+    assert 0 < len(fibre) <= choices
+    records = set()
+    for b in fibre:
+        m = mul(b, anchor)
+        v = mul(inv(m), y, m)
+        assert mul(v, x, v) == inv(x)
+        assert v == mul(anchor, z, m, inv(z), anchor, y)
+        record = []
+        for o in cycles:
+            if v[o[0]] in o:
+                continue
+            target = orbit(x, v[o[0]])
+            if min(target) < o[0]:
+                continue
+            record.append((o[0], v[o[0]]))
+            for k, i in enumerate(o):
+                assert v[i] == target[-k] and v[target[-k]] == i
+        assert len(record) == sum(t.values())
+        records.add(tuple(record))
+    assert len(records) == len(fibre)
 
 
 def verify(y, z, d, family):
@@ -28,6 +60,7 @@ def verify(y, z, d, family):
         images = {tuple(b[o[0]] for o in remainder) + (b[0],) for b in fibre}
         assert len(images) == len(fibre)
         if remainder:
+            paired_record(y, z, x, fibre[0], fibre, cycles)
             images = {tuple(b[o[0]] for o in remainder) for b in fibre}
             assert len(images) == len(fibre)
             continue

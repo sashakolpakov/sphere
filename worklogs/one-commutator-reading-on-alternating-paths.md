@@ -67,6 +67,46 @@ agreement forces equality. This gives at most $n^{2t+1}$ roots
 per reading, at most $n^{2t}$ for $t>0$ as the extra agreement
 can then be dropped.
 
+### Counting only the exchanged cycles
+
+For a sharper estimate let $c_j$ count the length-$j$ cycles of $x$,
+and let $t_j$ count the pairs of these cycles exchanged by $Y$.
+Thus $\sum_j t_j=t$. If $t>0$ then the size of each fibre is at most
+$$
+ \prod_j\binom{c_j}{2t_j}(2t_j-1)!!\,j^{t_j}
+                    \ \le\ 2^{O(n)} t!,                       \tag{2}
+$$
+using $(-1)!!=1$. In particular unpaired path cycles do not have
+to supply rotations once there is a cyclic component.
+
+In the same notation as above, for $C_i$ in one fibre put
+$$
+ V_i=U_i Y=M_i^{-1}Y M_i .
+$$
+Each $V_i$ inverts $x$ since $M_i$ commutes with $x$. Its action on
+the cycles of $x$ has exactly $t_j$ exchanges of length $j$, by
+conjugacy under a permutation commuting with $x$. Record only the
+exchanged cycles of $V_i$, their pairing and the image of one name
+for each pair. There are $j$ possible images within the other cycle.
+This specifies $V_i$ on both cycles by inversion and involutivity.
+
+Suppose two records agree and write $N=C_i C_k=M_i M_k^{-1}$.
+The permutation
+$$
+            U_N=M_k V_i V_k M_k^{-1}
+$$
+fixes every point of the cyclic components of $Y,D$. Indeed $V_i V_k$
+is the identity on their common exchanged cycles, which $M_k$
+takes precisely to the cycles exchanged by $Y$. Thus at each such
+point $a$ we have $N Y a=Y N a$. In particular $a$ and $Ya$ are
+both fixed by $N$ or both moved. On each path the support of $N$
+is already $Y$-invariant since $N$ commutes with $x$. As in (1),
+$N$ must be the identity or fixed-point-free. The latter is
+impossible because $U_N$ has a fixed point when $t>0$.
+This proves the first bound. For the second use
+$(2t_j-1)!!\le 2^{t_j} t_j!$, $\prod_j t_j!\le t!$ and
+$\sum_j j c_j=n$.
+
 ## The count in the universal family
 
 For a nonempty family of passing roots counted in the short-path
