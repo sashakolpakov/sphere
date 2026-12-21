@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [Pricing both factors of a tight prefix](worklogs/pricing-both-halves-of-a-tight-cut-in-the-free-mother.md) in $F_3$ saves one site per surplus pair component in each factor. Deleting $k$ transpositions with tight complement, retaining all vertices and a connected first pair, gives total degree at most $n-k$ across the two factors. The inverse costs $O(k\log(en/k))$ bits. [Prefix and group checks](worklogs/verify_pricing_tight_cuts.py).
+
 **21 December 2026.** In the [universal twisted square](worklogs/order-three-solutions-of-the-universal-twisted-square.md) $D^2=YDZ$, trivial integral abelianization and $D^3=1$ imply $c(Y^{-1}Z)\le c(D)$ with arbitrary coefficients. For a connected plane pair $Y,Z$ equality follows, forcing $Z,D$ connected plane as well. This gives **an exponential count summed over all coefficient pairs** in this sector. The same integral signed permutation counts the even cycles of $ZD$ over the rationals and all its cycles modulo two. [Checks including strict inequality off the plane case](worklogs/verify_order_three_twisted_square.py).
 
 **21 December 2026.** [Positive words of variable length](worklogs/variable-positive-windows-in-the-four-return-mother.md) in the four-return mother give a lower-bound test for every fixed finite order $d$ of the return quotient. One full permutation $T$ and any $H$ with lengths $b_i$ constant on its cycles require the single prefix $HT^{-1}H^{b-1}\le T$. The transfer costs $24d\sum_i b_i$. In the involutive case with half turns, rational characters force the paired alternating circuits to join the components in a tree. [Checks](worklogs/verify_positive_periodic_hubs.py).
