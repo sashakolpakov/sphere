@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** In the [commutator mother with local label names](worklogs/local-names-for-the-return-quotient-of-the-commutator-mother.md), fix $p,v$ and count passing $D$ after reducing to two transitive banks. For arbitrary cycle lengths of $D$, $\ell=c(v^{-1}p)=o(n)$ gives $\exp(o(n\log n))$ choices. For $\ell\le n^{1-\epsilon}$ the bound is $\exp(O(n\sqrt{\log n}))$. The proof uses free generators of the return quotient, affine actions and [weighted cuts of permutation charts](worklogs/weighted-cuts-in-permutation-charts.md). [Decoder checks](worklogs/verify_local_return_names.py).
+
 **21 December 2026.** A [fixed integral form for the universal matching action](worklogs/an-integral-form-and-a-flow-bound-in-the-flag-mother.md) represents each matching by an integer matrix $W_B$ with $W_B^t K W_B=2I$. At exponential cost one may require every pairwise difference to retain rank above $c n/\log^2(2n)$ over every field after any $C n$ entry changes, for arbitrary fixed $C,c$. The proof uses the invertible reference matrix to count the components needing an initial image. [Checks](worklogs/verify_matching_form.py).
 
 **21 December 2026.** [First returns in the commutator mother](worklogs/first-returns-at-fixed-sites-in-the-commutator-mother.md) remove fixed sites of both $L$ and $D$ after connecting the two banks, at exponential cost. The remaining cycle counts satisfy $c(D)=c(L)+2h$. The exponential bound for a single cycle of $L$ extends to any number of fixed sites and one nontrivial cycle, with $D$ unrestricted. [Checks](worklogs/verify_common_runs.py).
