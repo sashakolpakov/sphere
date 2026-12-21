@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** For any $\mathcal X\subseteq S_n$ with at most $K$ commutators $[x,y]$ for each fixed $x\in\mathcal X$, [successive orbit actions](worklogs/commutator-counts-on-successive-orbits-of-the-mother.md) give $|\mathcal X|\le 2^{O(n)}K^{2\log^* n}$. On the universal matching family use $\mathcal X=Y\mathcal B$, so these commutators are exactly $(BYC)^2$. The estimate applies without any support bound. [Checks of cycle selection and centralizer restrictions](worklogs/verify_commutator_orbit_bound.py).
+
 **21 December 2026.** In the universal involution action [two coupled squares](worklogs/two-coupled-squares-for-products-in-the-involution-chart.md) give the exact pair test for $R=CB$ and $L=BYC$. Either projection retains twice the log count up to $O(n)$. The family has exponential size if even a positive fraction of its pairs have $|\operatorname{supp}(L^2)|=O(n/\log n)$. A [fixed symmetric matrix](worklogs/a-fixed-symmetric-pencil-in-the-involution-chart.md) compresses to the Gram matrix of the signed presentation. [Coupled checks](worklogs/verify_mixed_products.py) and [matrix checks](worklogs/verify_matching_gram.py).
 
 **21 December 2026.** [Dependent matching choices](worklogs/relative-products-with-correlated-choices-in-the-mother.md) give $H(P,Q\mid P^{-1}Q,PQ^{-1})\le I(P;Q)+O(n\log(2+I(P;Q)/n))$. The coefficient of mutual information is sharp. This bounds product collisions among arbitrary subsets of solutions of $BYB=ZBZ^{-1}$. [Posterior and potential checks](worklogs/verify_correlated_pair_products.py).
