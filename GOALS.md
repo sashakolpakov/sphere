@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Short coefficient cycles across the two-edge cut](worklogs/short-cut-cycles.md). In the two-copy action the fixed generator may have type $1\,2^n\,3\,4^{n-1}$, so order dividing twelve suffices. A binary determinant chooses a tree and alternating the residual endpoints prevents successive omissions. With a fixed coset inserted at the join the same separation works without any padding. [Checks](worklogs/verify_short_cut_cycles.py).
+
 **22 December 2026.** [Every cubic star match can cross one two-edge cut](worklogs/two-cut-doubling.md). This restriction still suffices for both growth bounds. A transversal tree supplies the second copy, and switching two images creates exactly two exceptional arrows. Tree cancellation preserves the entire group and the extension can be read back with either subgroup fixed. [Checks](worklogs/verify_two_cut_doubling.py).
 
 **22 December 2026.** [Large cuts in the matching of cubic stars](worklogs/cubic-matching-cuts.md). Even in the pinned action every matched pair can cross a two-edge cut of the fixed cubic graph. The total distance can be quadratic. The two-cycles recover the entire matching in this family with at most two bits. [Checks](worklogs/verify_cut_failure.py).
