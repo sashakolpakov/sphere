@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** In the matching problem for $F_3$ one can [fix a tree, two exceptional names and the entire list of free words](worklogs/one-bijection-between-a-tree-and-its-complement-in-the-free-mother.md). Only a bijection $f$ varies. A cycle inequality and the group with equations $z_t=w_{f(t)}^{-1}$ give an equivalent growth test. For any exceptional pair there are an odd number of trees meeting each other pair once. Uniqueness is equivalent to acyclic substitutions, in which case only the permutation inequality remains. [Checks](worklogs/verify_tree_return_bijection.py).
+
 **21 December 2026.** On the [signed crossing tree](worklogs/integral-index-from-the-signed-crossing-tree.md) a unit flow determined by the parity of chord ends gives the order of the whole abelianization. At total $m+3$ only one reduced determinant of the signed quotient is needed when the two sides are equal. Unequal sides force infinite order. [Smith form checks including an order-three witness](worklogs/verify_integral_crossing_tree.py).
 
 **21 December 2026.** The four-involution comparison still suffices when [the unknown matching commutes with the tree matching](worklogs/commuting-with-the-tree-matching-suffices.md) and they agree precisely off the leaves. For a general tree the [binary Laplacian of its quotient by $CM$ circuits](worklogs/counting-by-the-quotient-of-the-crossing-tree.md) tests full binary rank. At a fixed partition at most $2^{m-1}\operatorname{Cat}_m$ matchings pass, and at a fixed coarsening with rank loss $k$ at most $K^m k!$ pass. [Word checks](worklogs/verify_commuting_tree_chart.py) · [Rank checks](worklogs/verify_crossing_tree_quotient.py).
