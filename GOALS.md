@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Odd cycles in the positive mother](worklogs/odd-positive-windows-and-a-square-root-in-the-mother.md) give a lower-bound test with $J=DL$, $D^2=ML^{-1}$, $cL+cM+c(D^2)=d+2$. Triviality forces an integral orthogonal map to permute the $J$ cycles. Its cycle count equals $cD$, and its even cycles count exactly the paired cycles of $D^2$, in pairs. The cost is $30\sum_i(|[i]_J|+2)$. [Checks](worklogs/verify_odd_positive_windows.py).
+
 **22 December 2026.** [Two directed trees on commutator orbits](worklogs/stabilizing-positive-cycle-words-in-the-middle-coefficient.md) remove the common clock hypothesis. Take $cp=cq=g$, $d=pq^{-1}p^{-1}q$, $cd=m+2-2g$ and $\langle p,d\rangle$ transitive. When the positive group is trivial, simultaneous conjugacy classes at fixed $m,g$ number at most $C^m S_{576(2M+1)}$ with $M=m+4(cd-1)$. A cut rank inequality characterizes when $M=m$ already works without adding sites. [Checks](worklogs/verify_stabilized_positive_cycle_words.py).
 
 **22 December 2026.** A [positive presentation on two permutations](worklogs/positive-cycle-words-by-padding-the-middle-coefficient.md) has one generator per $\pi$ cycle and one positive word per $Q$ cycle. Require $c\pi=cQ$, both $\pi,Q^{-1}\pi Q$ prefixes of the same fixed full cycle $V$, and $V\pi^{-1}Q$ full. Adding $m+1$ fixed sites gives a middle-coefficient presentation exactly $C_2*G$ for the positive group $G$. Thus the count of labelled passes with $G=1$ is at most $C^m S_{576(2m+1)}$. [Checks](worklogs/verify_padded_positive_cycle_words.py).

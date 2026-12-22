@@ -15,9 +15,11 @@ $$
 These are the transitivity and cycle conditions
 of the [positive presentation test](positive-presentations-and-binary-planar-rotations.md),
 now allowing arbitrary valencies. Assume also that the $g$ by $g$
-matrix of intersection sizes of $p$ and $q$ cycles has full binary
-rank. This is necessary if $G=1$ by abelianization.
+matrix of intersection sizes of $p$ and $q$ cycles has full rank
+over some field. This is necessary if $G=1$ by abelianization.
 
+This improves the [earlier common cycle construction](padding-positive-rotations-to-a-common-full-cycle.md)
+from $m+6cd-4$ to $m+4cd-4$ sites, using the other product convention.
 Put $f=cd$. On $M=m+4(f-1)$ names there
 are permutations $P,Q$ with $cP=cQ$ giving the **same group** and
 a full cycle $V$ satisfying
@@ -38,7 +40,7 @@ $M=5m$ uniformly by carrying out both operations below at all sites.
 ## Two ranks on the cycles of the commutator
 
 Call the $d$ cycles faces. The pair $q,d$ is transitive too. In
-fact if a binary function $f$ is invariant under $q,d$, then
+fact if a function $f$ over that field is invariant under $q,d$, then
 $f(pi)=f(pq^{-1}i)$ since $d(q^{-1}pi)=pq^{-1}i$. So the
 differences $f(pi)-f(i)$ are constant on $q$ cycles and sum
 to zero on $p$ cycles. The rank assumption forces zero differences.
