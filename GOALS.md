@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [Binary gradients and dihedral pieces](worklogs/binary-gradients-and-dihedral-pieces-in-the-flag-mother.md) give at most $C^m m^{2(e+\beta)}$ conjugacy classes for the involutive conjugation test with arbitrary local words. Here $e$ is the cycle rank of the coefficient incidence graph and $\beta$ the binary nullity. At zero excess and nullity this proves an exponential bound including mixed submatchings. The larger test contains the unrestricted twisted square and transfers to $48 S_{240m}$. [Checks](worklogs/verify_dihedral_conjugator.py).
+
 **21 December 2026.** [A universal line of six pairs](worklogs/a-universal-line-of-six-pairs-in-the-masked-square.md) reduces both growth questions to one permutation fixing a prescribed transversal. With fixed transitive plane $A,F$ of common type $2^{3n}3^{4n}$, one requires $B=\pi A^{-1}\pi^{-1}$, $BAB^{-1}=F$, and the trivial positive group of $B$ cycles on $A$ letters. Every mark meets a letter and a relator of equal degree. All deleted targets in the associated square are fixed by the involutive coefficient and meet the prefix test. [Checks](worklogs/verify_universal_six_pair_line.py).
 
 **21 December 2026.** [Four positive lists in the free mother](worklogs/four-positive-lists-and-the-extra-period-on-each-alternating-polygon.md) give a free group of rank $o(VU^{-1},W)-1$ for contracted passes. In general the remaining factor is the triangle group modulo the ordered products on closed walks in the opposite incidence graph. [Checks over $S_3$](worklogs/verify_four_cycle_words.py).
