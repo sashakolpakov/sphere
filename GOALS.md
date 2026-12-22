@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Every cubic star match can cross one two-edge cut](worklogs/two-cut-doubling.md). This restriction still suffices for both growth bounds. A transversal tree supplies the second copy, and switching two images creates exactly two exceptional arrows. Tree cancellation preserves the entire group and the extension can be read back with either subgroup fixed. [Checks](worklogs/verify_two_cut_doubling.py).
+
 **22 December 2026.** [Large cuts in the matching of cubic stars](worklogs/cubic-matching-cuts.md). Even in the pinned action every matched pair can cross a two-edge cut of the fixed cubic graph. The total distance can be quadratic. The two-cycles recover the entire matching in this family with at most two bits. [Checks](worklogs/verify_cut_failure.py).
 
 **22 December 2026.** [One doubled matching at two fixed cubic actions](worklogs/a-doubled-matching-between-two-fixed-cubic-actions.md). In $\mathbb Z*C_3$ now fix the action of $\langle b,aba^{-1}\rangle$. One perfect matching $\pi$ on $2q$ indices determines the extension. For fixed $F$ on $4q$ slots require $c(F(\pi\oplus\pi))=q+1$ and one fixed list of product comparisons on these cycles. A single exchange between the two copies in $F$ suffices for the unrestricted upper bound. Arbitrary mixing with the fixed tests works for the lower bound. [Checks](worklogs/verify_doubled_cubic_matching.py).
