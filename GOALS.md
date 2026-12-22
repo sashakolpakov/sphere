@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** In the free mother $F(u,v)$, [splitting arbitrary return words](worklogs/arbitrary-length-returns-in-the-free-mother.md) gives $T_n\le C^n\lfloor n/8\rfloor!$ at coset index $n$ for the positive-return test, with the same bound for cycle-length powers. On each strong component of a nonsingular return basis the factorial argument can be reduced to one fifth of the sum of the internal lengths in excess of two. Only the counts of new poles on old turns need to be recorded. [Checks](worklogs/verify_long_return_splitting.py).
+
 **21 December 2026.** [Two types of ternary crossings](worklogs/ternary-returns-in-the-folded-commutator-action.md) improve the bound for all pinned matchings to $C^m\lfloor(m+1)/10\rfloor!$. The commutator reversal and the conjugator between the two rotations together require exactly $(m+1)/2$ pairs. Their three-visit rows have full binary rank by the pin. [Checks](worklogs/verify_folded_ternaries.py).
 
 **21 December 2026.** In the flag mother at the original index $12N$, choose any nonsingular basis of the binary return rows after the tree. Match rows to columns by a determinant term and direct the dependencies using actual occurrences. If $r_D$ counts rows with three visits internal to a strong component $D$, [localizing the ternary bound](worklogs/localizing-the-ternary-bound-in-the-flag-mother.md) gives $C^N\prod_D\lfloor r_D/5\rfloor!$, minimizing the product separately per action before taking the maximum. The same estimate applies to the universal $C_4*C_6$ family. [Decoder checks](worklogs/verify_localized_returns.py).
