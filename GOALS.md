@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** In the pinned cubic comparison, with $b$ the cycle rank of the $u,w$ incidence graph and $f$ the number of fixed points counted across the two lists, [characteristic three forces $|P|\ge b+f-2$](worklogs/the-square-determinant-at-the-cubic-cycle-rank.md). At $|P|=b$ the absolute exponent determinant is $3^{f-2}$ times the square of the determinant of differences along $P$ on integral flows. A pass there requires one fixed site in each list and an integral flow isomorphism. [Checks](worklogs/verify_cubic_flow_square.py).
+
 **22 December 2026.** The opposite range of the arbitrary-order pinned comparison is controlled by [the common cycles and directed paths of $u^3,w^3$](worklogs/counting-the-common-cycles-and-paths-of-two-cubes.md). For $q=k-1-r$ and $d$ sites of disagreement the count is at most $K^k\min\{(k-1-p-q)!,(d+\min(p,q))!\}$. This gives an exponential estimate also when $p+q=O(k/\log(2k))$. [Checks](worklogs/verify_common_cube_paths.py).
 
 **22 December 2026.** [Three permutations recover the conjugator](worklogs/the-three-permutations-determining-the-cubic-conjugator.md). For the pinned construction the maximum-length case has at most $k^2 4^{3k}$ solutions. The proof also gives a lower-bound comparison for arbitrary generator orders and an upper bound $K^k(r-p)!$ for its two prefix lengths $p,r$. In the cubic case the count at length $p$ is at most $K^k\min\{p!,(k-1-2p)!\}$. [Checks](worklogs/verify_three_permutation_recovery.py).
