@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** For the twisted cube with the coefficient cycle equality and $h^4=1$, [the group is $C_2$ exactly when $Zh$ is one odd cycle](worklogs/a-tree-of-coefficient-returns-for-imprimitive-twisted-cubes.md#exact-noncommutative-test-on-the-blocks). The proof eliminates the original words on a tree. More generally if $h^4$ preserves each of $b$ blocks of size $f$, the induced action determines a rooted tree of height $L$. At fixed coefficients the [lift count](worklogs/a-tree-of-coefficient-returns-for-imprimitive-twisted-cubes.md) is at most $C^{bf} f^{16(f-1)(L+1)}\lfloor f/2\rfloor!$. Thus $(L+1)\log(2f)=O(b)$ gives an exponential count even if $h^4$ moves sites in the blocks. [Checks](worklogs/verify_cube_block_tree.py).
+
 **22 December 2026.** In a [binary pairing problem with at most four visits to each column](worklogs/four-visit-rank.md), the factorial argument drops from $2d/5$ to $(2/5-1/120000)d$ for $d$ columns. This sharpens the modular $7/10$ to $7/10-1/240000$. The proof counts supports of unit expansions in the remaining basis after paying only for steps that remove enough triples. [Checks](worklogs/verify_four_visit_rank.py).
 
 **22 December 2026.** In the [twisted cube](worklogs/uniqueness-for-fourth-powers-in-the-twisted-cube.md), $h^4=1$ and abelianization of order two force $D=ZY^{-1}$ to be one odd cycle and $h=Z^{-1}D^{(m+1)/2}$. This uses no coefficient cycle hypothesis. For $b$ even and $o$ odd cycles of $Zh$, every nonzero determinant has magnitude at least $2^o(b+1)$ by retaining the alternating vectors of the even cycles. [Checks](worklogs/verify_twisted_cube_fourth_power.py).
