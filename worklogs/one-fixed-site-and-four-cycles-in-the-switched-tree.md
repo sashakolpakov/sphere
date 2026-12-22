@@ -121,3 +121,60 @@ four and all $B$ cycles have length eight, at $d=96N+1$. Then $t,q$
 have bounded cycle lengths as well.
 
 [Construction, readback and word checks](verify_switched_four_cycles.py)
+
+## Every cycle can have length four
+
+There is also a version with **two full moves**, $p$ a perfect matching
+and $r$ consisting entirely of four-cycles. At a distinguished site $f$
+require
+$$
+                         qf=f,\qquad S r^{-1} f=f.
+$$
+In the test (1) keep $x_{ri}=x_i^{-1}$ everywhere and pin $x_f=1$
+instead of the singleton. Maximizing at fixed $q,q',f$ gives the same
+bounds (2) on replacing $24N+1$ by $24N+4$.
+
+To see the forward bound, at the initial endpoint drop the probe
+for $a_f$ and use a probe for $b_f$ in its place. Put its positive end
+right before $b_f$ and its negative end right after $B_f$. In the probe
+order these two new ends are adjacent. Indeed $B_f$ ends the packet
+immediately preceding the $f$ packet, whose initial probe has been
+removed. The probe order is therefore noncrossing. In the mixed order
+the new probe gives the same pin digon as for an $a$ letter, since
+the positive probe is followed by $b_f$ and $B_f$ by its negative.
+Eliminating this digon restores the original occurrence in all other
+products, exactly as for the other probes. Use the ordinary full final
+probe set.
+
+With $b_i$ denoting inverse-arrow labels the final pins are
+$$
+            1=a_i b_{rq^{-1}i}^{-1} b_{r^2 q^{-1} i}^{-1}.
+$$
+On the $r$ cycle of $f$ the three pins with $i\ne f$ and
+$q^{-1}i$ on this cycle imply the missing length-two window by
+alternation. Since $b_f=1$, they kill all four $b$ values there.
+Thus $a_f=1$ as well. The other cycles give the ordinary alternating
+labels. This yields exactly the required test with $x_i=b_{ri}^{-1}$.
+
+For the reverse bound replace $o$ in the construction by four new sites
+$z_0,z_1,z_2,z_3$ in that $r$ order, set $f=z_2$, and put $p=r^2$.
+In $t$ insert $z_0,z_2,z_1,z_3$ in that order after $j$. In $u$ insert
+just $z_0$ after $j$ and fix the other three. Thus $q$ uses just $z_1$
+on the augmented $B$ cycle, fixing the rest. We have $qf=f$ and
+$S z_1=q t^{-1} z_1=z_2=r z_1$. In the tree for $t,q$ the old bridge
+becomes $z_1$ and three leaves are added, so $S$ is full and $q\le S$.
+Compared with the one-site version, $c(tp)$ increases by two since
+$z_2,z_3$ split off as fixed points and the other two sites form a
+path in place of $o$. Likewise $c(up)$ increases by one from the
+separate pair $z_1,z_3$. Therefore $c(tp)+c(qp)=d+1$ again and
+$q'=qp\le S$.
+
+The $K$ cycle fixing $j$ still pins its original letter. The remaining
+cycles have the single occurrence of $o$ replaced by the path
+$z_3,z_1,z_2,z_0$ in that order. The added factors at the first three
+sites are identities and $z_0$ gives the old factor at $o$. The group
+is unchanged. For readback $f$ identifies the added quartet with its
+order. Delete the quartet from its $(t,p)$ orbit to recover $I$, and
+use $j=t^{-1} z_0$. The same counting argument applies.
+
+[Checks of the replaced probe and the four-site extension](verify_every_quartet.py)
