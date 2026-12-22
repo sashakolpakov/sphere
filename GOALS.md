@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** For three-site runs, form a graph whose edges pair $A_i,B_i$ and whose vertices are the gaps of $L^{-1}H$. The [binary flow map](worklogs/flows-on-the-gaps-of-three-site-runs-in-the-mother.md) gives $c(D)\le e-v+2$ on every connected component. The [assembly equations](worklogs/assembling-three-site-runs-from-gap-components.md) force equality on every component and a tree of identifications. Thus only the connected gap data require a growth estimate, with linear overhead for assembly. [Flow checks](worklogs/verify_gap_flow.py) · [Reconstruction checks](worklogs/verify_gap_assembly.py).
+
 **21 December 2026.** [Ternary returns in the ordinary mother](worklogs/ternary-returns-in-the-ordinary-and-involutive-mother-counts.md) improve the excess-run bound to $C^n\lfloor E/5\rfloor!$, including $L_n\le C^n\lfloor n/5\rfloor!$. At prescribed $Y,Z$ the count of involutive solutions with $k$ pairs is at most $C^n\lfloor k/5\rfloor!$. In the modular count $V_r$ at index $m=6r$ this gives $C^m\lfloor m/10\rfloor!$, and the same coefficient applies in the prescribed symmetric fibre, measured in fibre degree. [Checks](worklogs/verify_ordinary_turns.py).
 
 **21 December 2026.** Put $e=\sum_L(|L|-2)_+$ over runs moved by $H=tp$. The [paired forest on segments](worklogs/a-factorial-bound-in-the-excess-run-length-of-the-cubic-mother.md) gives at most $C^n\lfloor E/2\rfloor!$ ordinary lists with $e\le E$. This is exponential up to $E=O(n/\log n)$. One can also use both fixed-point tests for cutting the segments. [Checks](worklogs/verify_run_excess.py).
