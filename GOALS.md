@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [One repeated unknown on a shortest tour](worklogs/one-repeated-unknown-on-a-shortest-permutation-tour.md) gives a finite quotient transfer including $u^{d+1}=Hub$. For $d\ge2$ and $u^{d+2}=1$, [an alternating minor bound](worklogs/even-cycle-pairings-in-the-power-equation-of-the-mother.md) controls every pairing of cycles in the root $D=bu$. With $o,e$ its odd and even cycle counts, the abelianization order is at least $2^o(e+1)(d/2)^{c(u)-e}$. At minimum order $d$ the root is one cycle. [Tour](worklogs/verify_tour_lift.py) and [minor](worklogs/verify_even_power_pairings.py) checks.
+
 **21 December 2026.** [Projecting cycles onto earlier block pairs](worklogs/projecting-return-cycles-onto-pairs-of-earlier-blocks.md) strengthens the contracted $F_3$ bound below to $(2/9-1/16326)n\log n+O(n\log\log(3n))$ using only the four connected plane tests and binary rank. [Projection checks](worklogs/verify_cubic_projection.py).
 
 **21 December 2026.** [Arbitrary return lengths in the free mother](worklogs/reading-arbitrary-return-cycles-block-by-block-in-the-free-mother.md) give $\log(1+T_n)\le (2n/9)\log n+O(n\log\log(3n))$ for **all contracted** $F_3$ classes, using just the cycle equalities, connectivity and binary rank. On an opposite pair with $q$ cycles subtract the larger reciprocal length sum from $q$ in the coefficient of $\log n$. Approaching $2/9$ forces all six lists to consist of triples off $o(n)$ sites. [Checks](worklogs/verify_blocks_arbitrary_returns.py).
