@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** A second comparison uses only [five return words in the free mother of rank three](worklogs/five-first-returns-in-the-free-mother-with-three-generators.md), namely the three generators and $ate^{-1},ae^{-1}t^{-1}$ in traversal order. Require even cycles of $a,e$ and normal generation. The count satisfies $E_m\le 2P_m$ and $P_n\le576S_{36n}$. [Checks](worklogs/verify_prism_f3.py).
+
 **21 December 2026.** At the same index $2q$ and with the same hypotheses, [splitting repeated visits, then selecting a forest of circuits](worklogs/shortening-a-whole-forest-of-returns-in-the-one-involution-mother.md) improves the bound to $C^q\lfloor11q/60\rfloor!$. At least $q/12$ letters are forced simultaneously after the tree and the remaining letters have three visits apiece. [Checks](worklogs/verify_return_forest_shortening.py).
 
 **21 December 2026.** In $\Lambda=C_2*\mathbb Z$, [comparing the ranks of two return graphs on the same edge subsets](worklogs/a-rank-gap-between-the-three-return-graphs.md) gives at most $C^q\lfloor55q/166\rfloor!$ classes at index $2q$ when the three return lists span the binary abelianization of the stabilizer and the involution is fixed-point-free. This improves the $1/3$ from the shortest list in this family, including odd returns with no prescribed blocks. [Checks](worklogs/verify_return_rank_gap.py).
