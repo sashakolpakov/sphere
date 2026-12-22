@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Arbitrary noncrossing intervals on one path](worklogs/noncrossing-intervals-on-one-path-of-the-mother.md) permit every matching $G$ of $k$ pairs noncrossing on $m=2k+1$ sites. Take $B G B^{-1}=J$ with $J(i)=-i$, $H(i)=1-i$. Test $c(B)+c(BH)=k+2$ and $z_{B i}=\prod_{j\in[i,H G i)}z_j$ on signed letters. All passing choices together number at most $48 S_{8m}$. In particular all widths are allowed without coprimality. The rooted inverse also removes the coefficient count for arbitrary three-bank passes. [Checks](worklogs/verify_noncrossing_intervals.py).
+
 **22 December 2026.** [Signed products of arbitrarily many consecutive letters](worklogs/arbitrary-width-signed-windows-in-the-three-bank-mother.md) use a constant number of cosets per index for every unit $r$ modulo $m=2k+1$. For signed $T$, $B=T K^r$ and $H(i)=1-i$, require $c(B)+c(BH)=k+2$ and $z_{Ti}=z_{i-r}\cdots z_{i+r}$ forcing triviality. This includes the unrestricted signed list at $2r=1\bmod m$. [Checks](worklogs/verify_arbitrary_signed_windows.py).
 
 **22 December 2026.** [Dropping the full-cycle test by a two-block split](worklogs/dropping-the-full-cycle-by-splitting-the-action-over-two-blocks.md) gives $B_n\le D_n\le B_{2n}\le384n S_{16n}$. At fixed plane $P,Q$ count $E$ with $c(E)=c(P)+c(Q)-1$, the switched pair $P,E Q E^{-1}$ plane and the positive cycle words trivial. No full product is required. A tree argument splits every $E=S T^{-1}$ with $P S Q^{-1}T$ full. The two-block actions of $C_3*D_8$ with prescribed quotient still capture both growth questions. [Checks](worklogs/verify_split_over_two_blocks.py).
