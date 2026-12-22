@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** At each [fixed imprimitive projection](worklogs/aligning-primitive-actions-in-a-fixed-contact-lift.md) with fixed transitive contact coefficients on $md$ pairs, a reference solution has at most $C_s^{md}$ competitors whose differences, closed under the coefficient monodromy, have no $\operatorname{Alt}(s)$ section. This counts the union over unknown block systems and unknown difference groups. The proof charges factorial cost only on layers where the differences induce a natural alternating or symmetric action.
+
 **21 December 2026.** On cycles of $U$ direct edge $i$ from the cycle of $A_i$ to the cycle of $B_i$. [Every directed cut](worklogs/directed-cuts-of-a-paired-letter-action.md) leaves passing components on both sides. At fixed contact permutations, [two subsets](worklogs/decoding-all-edges-between-strong-components-of-a-paired-action.md) and the internal actions determine all edges between strong components. Thus bounded internal sizes give an exponential bound even with arbitrarily many edges between the components. [Cut checks](worklogs/verify_directed_contacts.py) · [Decoding checks](worklogs/verify_contact_sinks.py).
 
 **21 December 2026.** With [nontrivial prescribed transports](worklogs/rigidity-modulo-the-fitting-subgroup-for-contact-transports.md) in $H\le S_d$, passing lifts at a fixed projection inject into the tuples modulo $\operatorname{Fit}(H)$. For any two solutions, one passing, the normal closure $M$ of their transport differences in $H$ has the same orbits as $[M,M]$. [Checks](worklogs/verify_contact_transports.py).
