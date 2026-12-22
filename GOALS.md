@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Signed products of arbitrarily many consecutive letters](worklogs/arbitrary-width-signed-windows-in-the-three-bank-mother.md) use a constant number of cosets per index for every unit $r$ modulo $m=2k+1$. For signed $T$, $B=T K^r$ and $H(i)=1-i$, require $c(B)+c(BH)=k+2$ and $z_{Ti}=z_{i-r}\cdots z_{i+r}$ forcing triviality. This includes the unrestricted signed list at $2r=1\bmod m$. [Checks](worklogs/verify_arbitrary_signed_windows.py).
+
 **22 December 2026.** [Dropping the full-cycle test by a two-block split](worklogs/dropping-the-full-cycle-by-splitting-the-action-over-two-blocks.md) gives $B_n\le D_n\le B_{2n}\le384n S_{16n}$. At fixed plane $P,Q$ count $E$ with $c(E)=c(P)+c(Q)-1$, the switched pair $P,E Q E^{-1}$ plane and the positive cycle words trivial. No full product is required. A tree argument splits every $E=S T^{-1}$ with $P S Q^{-1}T$ full. The two-block actions of $C_3*D_8$ with prescribed quotient still capture both growth questions. [Checks](worklogs/verify_split_over_two_blocks.py).
 
 **22 December 2026.** [Changing the binary columns before decoding a cubic action](worklogs/copied-circuits-in-the-cubic-mother.md) permits arbitrary sums with repeated use of the same circuit. If the total number of copied links is $w$ and the reduced system needs $s$ initial pairs, there are at most $C^{g+w}s!$ matchings on $2g$ sites at fixed links and bounded arity. A spanning tree on the inverse columns and zero in weighted Hamming distance gives one sufficient bound for $w$. [Checks](worklogs/verify_copied_circuits.py).
