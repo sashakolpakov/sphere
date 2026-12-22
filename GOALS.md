@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** In the [twisted cube](worklogs/uniqueness-for-fourth-powers-in-the-twisted-cube.md), $h^4=1$ and abelianization of order two force $D=ZY^{-1}$ to be one odd cycle and $h=Z^{-1}D^{(m+1)/2}$. This uses no coefficient cycle hypothesis. For $b$ even and $o$ odd cycles of $Zh$, every nonzero determinant has magnitude at least $2^o(b+1)$ by retaining the alternating vectors of the even cycles. [Checks](worklogs/verify_twisted_cube_fourth_power.py).
+
 **22 December 2026.** A new lower-bound test in the flag mother fixes transitive $Y,Z$ with $cY+cZ+c(Y^{-1}Z)=m+2$. Count [solutions of $h^3=YhZ$ for which the three-letter presentation is $C_2$](worklogs/three-letter-square-root.md). The count is at most $48(32m)m\,2^{14m}S_{64m}$. The coefficients are fixed before varying the permutation $h$. The reduction requires odd $m$ and keeps the conjugate in the cycle test when passing to square roots. [Checks against the six original return words](worklogs/verify_three_letter_square_root.py).
 
 **22 December 2026.** At index $12N$ in $\Gamma=A_4*_{C_3}S_3$, choose a square basis $H$ of the binary return rows. [Pairings whose rows of $H^{-1}$ have nested or disjoint supports can be read together](worklogs/compatible-inverse-rows-at-the-original-flag-index.md) in linear bits. This is exactly the criterion for grouping basis circuits to leave a tree on those columns and zero on all others. If deleting $d$ rows leaves $q$ such families, the count is at most $C^{(q+1)(N+1)}d!$. The basis can also change between rounds. [Checks](worklogs/verify_compatible_inverse_rows.py).
