@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [The obstruction to pattern avoidance persists with all return lengths at most six](worklogs/forced-patterns-with-short-positive-returns.md). Two parallel edges force each selected entry. The cycle splitting preserves the two prescribed orders by first return, and the positive words still eliminate all generators. [Checks](worklogs/verify_short_patterns.py).
+
 **22 December 2026.** With unrestricted return lengths, [every fixed permutation pattern can be forced linearly often](worklogs/unavoidable-patterns-outside-both-return-forests.md) on both lists for every choice of return forest and representatives. The construction eliminates all generators in the positive presentation. The bounded-length version of the counting question is separate. [Checks](worklogs/verify_unavoidable_cotree_patterns.py).
 
 **22 December 2026.** The entire growth question reduces to [the mother $C_3*C_3$](worklogs/two-cubic-generators-with-one-fixed-site-each.md). Both generators can have exactly one fixed coset. Alternatively require three equal blocks, one fixed site of the second generator per block, and fix $A,B$ with $c(A)=c(B)=c(A^{-1}B)=k+1$ on $3k+1$ names. The only unknown is $Q$ with $Q,QA,QB$ all of type $3^k1$. Two simultaneously selected trees give the group calculation and an inverse without marks. Separately the [two-list comparison reduces to opposite pages on two blocks](worklogs/opposite-pages-on-two-blocks-of-the-full-positive-cycle.md) with inverse transports and a common tree that can be required to be a star. [Cubic inverse checks](worklogs/verify_cubic_generator_expansion.py) · [Two-block checks](worklogs/verify_positive_dipole.py).
