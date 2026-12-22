@@ -236,4 +236,61 @@ The order of the components in this sum matters. A bound exponential
 in \(s\) on the connected local data would therefore give the
 exponential bound for the ordinary list.
 
+## Replacing every marker by a private pair
+
+The bound above can count just **internal** components, at the cost of
+one extra edge per marker. This substitution preserves the full local
+group. For this assertion write the local equations multiplicatively
+as \(x_i=z(rA_i)\) and \(y_i x_i=z(rB_i)\) with \(z(C_i)=1\).
+At a marked gap, a step to its end means a step to a symbol of value
+one, so these equations can use \(U\) in place of \(r\).
+
+For each marker \(C_i\) introduce a distinct new edge \(d_i\), and
+make the substitution inside its cyclic word
+\[
+                          C_i\longmapsto B_{d_i}\,A_{d_i}.
+\]
+Call the new all-internal rotation \(W\). Write \(J_*\) for the
+involution swapping the two letters of every edge, including the new
+edges. At the new pair the equations are
+\[
+ y_{d_i}x_{d_i}=x_{d_i},\qquad
+ x_{d_i}=z(W A_{d_i}).
+\]
+The first gives \(y_{d_i}=1\), and the second determines \(x_{d_i}\).
+All old occurrences stepping to the marker now step to \(B_{d_i}\),
+so no old equation changes after these eliminations. For an empty
+marked gap, \(W A_{d_i}=B_{d_i}\), and both new variables are one.
+The argument is reversible and works over arbitrary groups.
+
+Here are the circuit details. Identify each old \(C_i\) with the new
+\(A_{d_i}\), keeping the old \(A\)'s. On this enlarged set of
+\(A\)'s let \(\alpha,\beta\) be first returns of \(W\) to each
+letter type, identifying the \(B\)-indices with the \(A\)-indices.
+Let \(a\) be the first return of \(J_* W\) to the \(A\)'s. Then
+\[
+ \alpha\beta=U_A J U_B J\big|_{A,C},\qquad
+ a=[J U],\qquad a^{-1}\alpha\beta=Q'.                             \tag{6}
+\]
+Indeed deleting all \(B\)'s leaves the old \(U_A\) order, and
+deleting all \(A\)'s leaves the old \(U_B\) order. For the return of
+\(J_*W\), the old arrows of \(JU\) on the identified sites and the
+old \(B\)'s are unchanged. An arrival at \(B_{d_i}\) under \(W\)
+goes to \(A_{d_i}\) under \(J_*W\), and each \(B_{d_i}\) is itself
+a fixed point of \(J_*W\). This proves the second identity and adds
+one hidden cycle per marker. Finally \(Q''=(J U)^{-1}U_A J U_B J\)
+and its right factor fixes the old \(B\)'s, proving the third identity.
+
+For a connected component with \(e\) edges, \(v\) gaps and \(b\)
+markers, the new counts are \(e+b\) edges, \(v\) gaps, and \(b\)
+additional hidden circuits. The total circuit count therefore equals
+\(e+b-v+2\) precisely when it formerly equaled \(e-v+2\).
+Connectivity is unchanged, since the new edges are loops at their
+respective gaps. In particular an isolated empty marked gap gives the
+single cyclic word \((B_d\,A_d)\), with one visible circuit and one
+hidden circuit. Mark the private edges by one bit per edge. Replacing
+each marked consecutive pair by a marker recovers the original component
+up to renaming. Thus passing to all-internal components costs only an
+exponential factor in the counts and a linear increase in size.
+
 [Checks of the returns, the incidence tree and reconstruction](verify_gap_assembly.py)

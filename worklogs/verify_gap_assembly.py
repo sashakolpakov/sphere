@@ -26,6 +26,44 @@ def on(x, names):
     return tuple(z)
 
 
+def check_markers(m, U, J, Q, k, stats):
+    # New A,B pairs are interspersed as B_d,A_d in the cyclic words.
+    A = tuple(range(2 * m))
+    B = tuple(j + 2 * m for j in A)
+    Jstar = cyc(4 * m, *zip(A, B))
+    old = tuple(range(m)) + B[:m] + A[m:]
+    W = cyc(
+        4 * m,
+        *(
+            tuple(
+                t
+                for i in orb
+                for t in ((Jstar[old[i]], old[i]) if i >= 2 * m else (old[i],))
+            )
+            for orb in orbs(U)
+        ),
+    )
+    assert c(W) == c(U)
+    assert o(W, Jstar) == o(U, J)
+    assert all(W[j] == Jstar[j] for j in B[m:])
+    assert restrict(W, old) == U
+    alpha, beta = restrict(W, A), restrict(W, B)
+    act = mul(Jstar, W)
+    a = restrict(act, A)
+    assert a == restrict(mul(J, U), tuple(range(m)) + tuple(range(2 * m, 3 * m)))
+    assert mul(inv(a), alpha, beta) == Q
+    assert c(act) - c(a) == k + m
+    assert (
+        rank(
+            (1 << i) ^ (1 << W[i]) ^ ((1 << (i - 2 * m)) if i >= 2 * m else 0)
+            for i in range(4 * m)
+        )
+        == 4 * m
+    )
+    if any(U[i] == i for i in range(2 * m, 3 * m)):
+        stats["empty markers"] += 1
+
+
 def verify(m, r, h, stats):
     ids = tuple(range(m))
     A, B, C, S = [tuple(i + j * m for i in ids) for j in range(4)]
@@ -61,6 +99,7 @@ def verify(m, r, h, stats):
     F = restrict(mul(J, RZ, J), A + C)
     assert c(F) == m + c(R)
     assert c(Q2) == c(Q) + k
+    check_markers(m, U, J, Q, k, stats)
     assert mul(P, Q, F) == restrict(mul(J, G, J), A + C)
     assert c(mul(P, Q, F)) == c(G)
 
@@ -137,6 +176,7 @@ def main():
         for key in (
             "internal gaps",
             "hidden cycles",
+            "empty markers",
             "several components",
             "several triple orbits",
         )
