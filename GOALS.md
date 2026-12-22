@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** In $M=C_2*C_3$ let $t=bz$ and $w=t^3z$. The [one-return subgroup count with $t$ a single cycle](worklogs/one-full-cycle-and-only-triples-in-the-modular-mother.md) still has the unrestricted growth question. At index $6r$ require torsion-free stabilizer, $r+2$ cycles of $w$ and normal generation by their first returns. Only the cyclic origin is lost. The forward conversion uses $7740N-48v-102$ cosets for $v$ rank-zero residues. [Checks](worklogs/verify_ternary_clock.py).
+
 **21 December 2026.** The unrestricted question reduces to [one full cycle in the cubic mother with $Y^2=Z^4=1$](worklogs/order-four-coefficients-on-the-full-clock-of-the-cubic-mother.md). Counting perfect $X$ with $Q=XZ$ full, $Y=QXQ^{-1}$ and the cycle and stabilizer tests, one needs at most $1082N+38$ names. With $Z$ cycles of length at most four the size falls to $552N+8v-10$ for $v$ rank-zero residues. [Free-word and permutation checks](worklogs/verify_dyadic_clock.py).
 
 **21 December 2026.** [Three layers of involutions](worklogs/bounded-dihedral-pieces-at-linear-excess-in-the-mother.md) carry all universal matching extensions with pieces of size at most 42. The minimum factorial argument under both switches is exactly $2+j-c(XZ)-q_*$, at least $134N+2$ on the direct inputs. Two substitutions also make both matchings perfect, one preserving $c(XZ)$. [Checks](worklogs/verify_universal_switch_obstruction.py).
