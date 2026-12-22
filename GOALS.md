@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Counting square roots through joint orbits](worklogs/four_block_defect.md). Put $V=\sigma H^{-1}$ and $Z=H^2 V H^{-2}$. If $\delta$ mergers take the cycles of $V$ to the orbits of $\langle V,Z\rangle$, then $H^2$ commutes with $\sigma$ outside a set of at most $4\delta$ sites. At fixed coefficients the count is at most $C^d d^{13\delta}$, even when $H^2$ moves every site. [Checks](worklogs/verify_four_block_defect.py).
+
 **22 December 2026.** [Two wheel rotations in the six-cycle comparison](worklogs/wheel_six.md). If each graph away from its distinguished vertex is a cycle, binary rank forces every pair to contain one spoke and one rim edge. The remaining hub order obeys a braid relation, giving an exponential upper bound. [Checks](worklogs/verify_wheel_six.py).
 
 **22 December 2026.** [Counting by simultaneous letter elimination](worklogs/counting-by-simultaneous-letter-elimination.md). In the tree test, any sequence of nonsingular systems on successive groups of $m_i$ new letters, with $k$ exceptions, gives at most $C^n n^k\prod_i m_i^{4m_i}$ passes with the corresponding cost budget. The sequence itself is never recorded. This gives an exponential bound for arbitrary triangular substitutions. [Comparison identity and a collision between actual passes](worklogs/tree_collision.md) · [Comparison checks](worklogs/verify_tree_collision.py) · [Elimination checks](worklogs/verify_simultaneous_elimination.py).
