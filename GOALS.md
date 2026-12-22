@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Four substitutions on labelled permutations](worklogs/open-chains-of-matchings-and-four-permutation-substitutions.md) give a lower-bound comparison by matching chains. For powers of the first substitution there is an [exact test on a switched tree](worklogs/cycle-powers-and-a-switched-tree-in-the-free-mother.md). The exponents must be signed divisors, and the resulting component groups can be tested independently. When the endpoint permutations agree, a single cycle count and the exponents suffice. [Word checks](worklogs/verify_packet_shears.py) · [Group checks](worklogs/verify_switched_power_tree.py).
+
 **21 December 2026.** The [two orbit tests with simultaneous cycle contacts](worklogs/virtual-chords-in-both-orbit-tests-of-the-free-mother.md) can recover whole batches in $F_3$. After $k$ initial pairs the cost is $C^m k!\prod u_j!$, where $u_j$ counts pairs touching cycles of length at least three in a batch satisfying the stated incidence conditions. On all other slots commutation propagates the matching. [Checks](worklogs/verify_virtual_orbit.py).
 
 **21 December 2026.** In $F_3$ supply the two projected actions up to conjugacy. One bijection intertwining their involutions remains. The [two orbit tests](worklogs/two-orbit-tests-for-one-bijection-in-the-free-mother.md) give a $C^m k!$ bound whenever $k$ initial correspondences generate all others. A family with trivial quotient needs at least $t$ initial pairs on either graph alone, yet just one when both are allowed, for $m=6t$. [Checks](worklogs/verify_two_orbit_closure.py).
