@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** Under binary spanning, the [three cut spaces of the return graphs](worklogs/three-cut-spaces-for-the-one-involution-mother.md) determine the entire optimized tree switch bound. Each cycle space is the sum of the other two cut spaces. The nullities of two restricted forms give the exact savings beyond graphic rank. [Circuit checks](worklogs/verify_three_return_cut_spaces.py).
+
 **21 December 2026.** For the three return families in $\Lambda$, a [choice of two switches along a spanning tree](worklogs/two-switch-choices-on-a-tree-of-the-one-involution-mother.md) gives the bound $C^q k!$ on classes at index $2q$ admitting $\operatorname{rank}_2(L^2+L)\le k$. For each tree the optimization uses two diagonal masks in a fixed order. The rank is bounded by the sum of the graphic ranks of the two parts in the opposite families, less the return surplus. [Permutation checks](worklogs/verify_one_involution_tree_switches.py).
 
 **21 December 2026.** Every balanced rooted action of $\Lambda$ [lifts to the positive quotient](worklogs/lifting-balanced-commutator-actions-to-the-positive-quotient.md) with at most three additional $B$ pairs. A [forced crossing of two cuts](worklogs/a-forced-crossing-of-cuts-in-the-commutator-mother.md) shows why normal generation alone does not imply the binary rotation test. Three fixed insertions into any such pass rule out the test for every normally generating choice of returns. [Lift checks](worklogs/verify_balanced_commutator_lift.py) · [Crossing checks](worklogs/verify_forced_commutator_crossing.py).
