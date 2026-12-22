@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Block counts in the cubic involution mother](worklogs/block-masses-in-the-cubic-involution-mother.md). Every system of $3p+1$ blocks of size $3a+1$ gives a smaller pass with $p$ exchanged pairs. The selected counts in each block are at most $a$ or at least $2a+1$, and the majorities identify the quotient transversal. An odd denominator computed on the quotient restricts the possible lift degrees. A passing quotient forces degree $1\bmod 9$ and a passing four-block action has no further lift with this condition. [Checks](worklogs/verify_cubic_block_masses.py).
+
 **22 December 2026.** [One bijection in the mother $C_3*C_3*C_2$](worklogs/one-bijection-in-the-cubic-involution-mother.md). Fix the transitive action of the cubic factors. At a rooted tree with $n$ directed edges each of $n!$ bijections $f$ specifies the remaining involution. Test one commutator cycle count and $h_{[f(e)]}h_u h_v=1$ with the root letter pinned. The maximum $D_n$ satisfies $D_n\le96 S_{4(3n+1)}$ and $S_{N,w}\le C^N D_{2(6N+1-w)}$. The fixed subgroup has trivial centralizer. [Checks](worklogs/verify_cubic_involution_tree.py).
 
 **22 December 2026.** [Short coefficient cycles across the two-edge cut](worklogs/short-cut-cycles.md). In the two-copy action the fixed generator may have type $1\,2^n\,3\,4^{n-1}$, so order dividing twelve suffices. A binary determinant chooses a tree and alternating the residual endpoints prevents successive omissions. With a fixed coset inserted at the join the same separation works without any padding. [Checks](worklogs/verify_short_cut_cycles.py).
