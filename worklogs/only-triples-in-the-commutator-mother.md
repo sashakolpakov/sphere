@@ -476,3 +476,148 @@ range of degrees cost at most exponentially many choices.
 This proves the second comparison.
 
 [Permutation, pivot and word checks](verify_only_triples.py).
+
+## The image can be the full symmetric group
+
+One can further require $\langle A,B\rangle=\mathfrak S_m$ in the comparison,
+with the same two bounds on cycle length and still with all commutator
+orbits triples. Here is the modification for $n\ge1800$. This suffices
+for the asymptotic comparison, and the constants can absorb the
+finitely many smaller inputs.
+
+Number the 200-column blocks from zero. Keep the same construction
+except for the row-four singleton columns $A_4$. Keep the singleton
+$e'$ at offset 88 in block 1. Omit the ones in blocks 2 through 6.
+Put the singleton $e$ of block 7 at offset 184.
+All special bypasses end by offset 78 and the connector lies only
+in block zero. Thus the routing, insertion and pivot rules still
+apply. The segment ending at $e$ now has $1296=6\cdot200+96$
+columns. There are no vertical insertions entering row four
+on this segment, since only the connector uses links between
+rows three and four. This $P$ cycle has length $1297$, and all
+others still have length at most $1261$.
+
+For the directed path bound we may keep cuts at offset 88 in
+blocks 2 through 7. These positions in row four are now $F$
+fixed sites. No horizontal run or directed arrow between
+horizontal pairs crosses them. Each vertex formed by pairing
+consecutive sites uses two columns, so a path uses at most 210
+such vertices per row. The earlier argument yields
+$$
+                \max\ell(D)\le 6\cdot210+7+2+1=1270 .
+$$
+
+Write the singleton triples as $(e,v,w)$ and $(e',v',w')$,
+where $eP=v'$. Put $u=e'P^{-1}$ and $h=wP$. These two sites
+are fixed by $F$. Indeed $u$ is in row four at offset 87 of
+block 1 and $h$ in row three at offset 185 of block 7, both
+away from every insertion. We have $X$ transposing $e,w$,
+and $Y$ transposing $e',v'$. In the partial injection for
+$D$ the pivot $e$ gives $w\mapsto u$ since $v'Y=e'$.
+This is a whole path because $u$ is fixed by $X$ and $w$ by
+$J=PYP^{-1}$. Hence $D$ fixes $e$ and transposes $w,u$.
+
+In (2) we therefore find the cycles
+$$
+ \begin{array}{c|cc}
+       A &(e,\ x_e)&(y_{e'},\ y_{v'})\\
+       B &(x_e,\ y_{v'})&(x_w,\ y_{e'},\ x_u,\ y_h).
+ \end{array}
+$$
+Replace $B$ by
+$$
+         B'=B L,\qquad L=(x_e,\ y_{v'})(e,\ y_{e'}).
+$$
+The permutation $L$ commutes with $A$ and so the commutator is
+unchanged. The first displayed $B$ cycle splits into two fixed
+points. The second cycle merges with the old cycle containing
+$e$ to form one cycle of length $1297+4=1301$. In particular
+the cycle count is unchanged. All sites are still connected.
+On the old sites first returns still give $\rho,\tau$, and $A$
+reaches all the $x$ sites. The only $y$ site that loses its
+incoming edge from an $x$ site and is not on the merged cycle
+is $y_{v'}$, reached by $A$ from $y_{e'}$.
+
+The two new singleton words kill the $A$ letters containing
+$x_e$ and $y_{v'}$. In the old-site presentation the letter at
+$e$ occurred only once because $T$ fixed $e$. Deleting the
+old word containing that private letter already leaves the
+trivial group on the other old letters, by eliminating that
+letter in the original presentation. Thus all old letters are
+trivial, including the letter at $e$ by the new singleton word.
+The merged word now gives exactly the old four-site word after
+this elimination. All original $B$ words follow, including the
+split doublet, proving $W(B';A)=1$. To undo the modification
+it suffices to name the four sites of $L$ in order, costing at
+most $m^4$ choices.
+
+To see the image, let $C$ be the support of the merged cycle.
+The integer 1301 is prime by trial division up to 36. No other
+cycle of $B'$ has length divisible by 1301, since the remaining
+old lengths are at most 1261 and the others are twice lengths
+at most 1270 or are singletons. Thus a power of $B'$ gives an
+isolated cycle $Z$ on $C$.
+
+Exactly one site of $C$ has its $A$ image in $C$, namely $y_h$,
+which is fixed. Indeed $C$ consists of the old segment ending
+at $e$ and the four sites of the displayed $B$ quadruple. Of
+its two $x$ indices $w,u$, the first lies in a different row
+and the second in the preceding segment. No old site of this segment
+can be sent by $A$ to $x_w$ or $x_u$. Their old preimages are
+$wT=v$ and $uT$, respectively. The first belongs to the next
+segment starting at $v$ and the second lies in row five.
+Also $A$ exchanges $y_{e'}$ with $y_{v'}$ outside $C$.
+
+Consequently the supports of $Z$ and $A^{-1} Z A$ have just
+one common point. Their commutator is a 3-cycle, using that
+point, a neighboring site along $Z$ and one further site.
+For completeness, a family of 3-cycles generates the full
+alternating group on each connected component of its supports.
+One can add intersecting triples successively. With two sites
+in common the conjugates and inverses give all triples using
+the new site and two old ones. With just one common site,
+move that site by the old alternating group and use the two
+resulting triples, which have two sites in common. This reduces
+to the previous case.
+
+Use all conjugates of the commutator 3-cycle under the generated
+group. The component containing the common site contains all of
+$C$ by conjugating by powers of $Z$. It is preserved by $B'$
+since $B'$ preserves $C$, and by $A$ since $A$ fixes $y_h$.
+Transitivity makes it the whole set. The image therefore contains
+$\mathfrak A_m$, and in fact equals $\mathfrak S_m$ since $A$ has transposition
+length $3d-(d+1)=2d-1$.
+
+## Counting symmetric quotients
+
+Write $\mathfrak S_m$ for the symmetric group to distinguish it from
+the sphere count $S_m$. For $m=3d\ge 9$ one can equivalently count
+**distinct normal kernels** of the qualifying epimorphisms
+$\Gamma\to\mathfrak S_m$. The test applies to the inverse image of
+a point stabilizer. For the same kernel two epimorphisms differ by
+an automorphism of $\mathfrak S_m$. It is inner in this range.
+Indeed, among involutions the transpositions have the smallest
+class. The class size for $j\ge2$ disjoint pairs divided by that
+for one pair is
+$$
+ \frac{(m-2)!}{(m-2j)!\,2^{j-1}j!}>1.
+$$
+For $j=2,3$ use $m\ge9$. For $j\ge4$ use $m\ge2j$, checking $j=4$
+and then increasing $j$ at $m=2j$. The $m$ stars of transpositions
+are recovered as families of $m-1$ pairwise noncommuting transpositions.
+In fact pairwise intersecting edges with no common end use only the
+three edges of a triangle. Permuting the stars specifies the action
+on each transposition, as claimed.
+
+Consequently the normal kernels, the conjugacy classes of the
+corresponding maximal subgroups, and the qualifying epimorphisms
+divided by $m!$ give the same number $E_m$. The last division is
+exact since the image has trivial centralizer. For all sufficiently
+large $N$,
+$$
+     E_m\le 96 S_{4m},\qquad S_N\le C^N\max_{9\le m\le KN} E_m ,
+$$
+with $E_m=0$ off multiples of three. Even counting **all** kernels
+of epimorphisms onto $\mathfrak S_m$ with torsion-generated point
+preimage, dropping both cycle conditions, gives these inequalities
+by the [unrestricted subgroup comparison](all-torsion-generated-subgroups-of-the-cubic-commutator-mother.md).

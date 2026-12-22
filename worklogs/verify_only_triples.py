@@ -125,6 +125,10 @@ def build(p0, t0, b0, s0):
             wl = pick(125, False) + 3
             wh = pick(150, True) + 6
 
+    if n >= 1800:
+        A[4][7] = 7 * 200 + 184
+        del A[4][2:7]
+
     P = list(p) + [rownum * n + z[i] for rownum in range(1, 8) for i in range(n)]
     T = list(range(n, n * 8)) + list(t)
     anchor = []
@@ -268,7 +272,12 @@ def finish(n, P, T, HH, VV, anchor, U, V, p, t, expected):
     assert len(cycles(P)) == len(cycles(T)) == 1 + length(f) // 2
     connected(P, T)
     assert len(P) <= 25 * n
-    assert max(map(len, cycles(P))) <= 1261
+    special = None
+    if n >= 1800:
+        special = [i for i, v, _ in anchor if v // n == 4][2]
+        assert [len(r) for r in cycles(P) if len(r) > 1261] == [1297]
+    else:
+        assert max(map(len, cycles(P))) <= 1261
     assert max(map(len, cycles(T))) <= 252
     # Eliminate extra letters. Each is pinned or private in a doublet.
     labp = labels(P)
@@ -392,7 +401,7 @@ def finish(n, P, T, HH, VV, anchor, U, V, p, t, expected):
             if not indeg[b]:
                 queue.append(b)
     assert len(queue) == len(piv)
-    assert max(dist.values()) <= 6 * 420 + 9
+    assert max(dist.values()) <= 6 * 210 + 9
     del st, ed, adj, queue, indeg, dist
     seen = set()
     for i in domain - rangeD:
@@ -414,11 +423,11 @@ def finish(n, P, T, HH, VV, anchor, U, V, p, t, expected):
             assert m == 1 or h[0] in setpiv
         else:
             assert m == 1
-    assert max(map(len, cycles(D))) <= 2600
-    return triple(P, T, f, D, X, Y)
+    assert max(map(len, cycles(D))) <= 1270
+    return triple(P, T, f, D, X, Y, special)
 
 
-def triple(P, T, f, D, X, Y):
+def triple(P, T, f, D, X, Y, special):
     p = inv(T)
     t = inv(P)
     assert face(p, t) == inv(f)
@@ -452,6 +461,75 @@ def triple(P, T, f, D, X, Y):
             i = D[i]
         assert n + i == h[0]
     print("TRIPLES", 3 * n, max(map(len, cycles(a))), max(map(len, cycles(b))))
+
+    if special is not None:
+        symmetric(a, b, P, T, f, D, special, ff)
+
+
+def symmetric(a, b, P, T, f, D, e, old_f):
+    d = len(P)
+    v = f[e]
+    w = f[v]
+    vp = P[e]
+    ep = f[f[vp]]
+    u = inv(P)[ep]
+    h = P[w]
+    assert f[ep] == vp and f[w] == e
+    assert f[u] == u and f[h] == h
+    assert D[u] == w and D[w] == u and D[e] == e
+    assert T[e] == e
+    xe, ye, yv = d + e, 2 * d + ep, 2 * d + vp
+    assert a[e] == xe and a[xe] == e and a[ye] == yv and a[yv] == ye
+    assert b[xe] == yv and b[yv] == xe
+    tail = (d + w, ye, d + u, 2 * d + h)
+    assert tuple(b[i] for i in tail) == tail[1:] + tail[:1]
+    assert a[2 * d + h] == 2 * d + h
+
+    def switched(g):
+        z = list(g)
+        gi = inv(g)
+        for i, j in ((e, ye), (xe, yv)):
+            z[gi[i]], z[gi[j]] = j, i
+        return tuple(z)
+
+    b1 = switched(b)
+    assert switched(b1) == b
+    assert b1[xe] == xe and b1[yv] == yv
+    assert face(a, b1) == old_f
+    assert len(cycles(b1)) == d + 1
+    connected(a, b1)
+    assert first(b1, d) == inv(P)
+    # After the split kills the two letters, removing the old private
+    # letter recovers all old-site rows. On eliminating those letters
+    # the merged row recovers precisely the four-site auxiliary word.
+    sites = labels(a)
+    assert [i for i in range(d) if sites[i] == sites[e]] == [e]
+    assert sites[e] == sites[xe] and sites[yv] == sites[ye]
+    moves = next(r for r in cycles(b1) if e in r)
+    assert tuple(moves[moves.index(ye) : moves.index(ye) + 4]) == tail[1:] + tail[:1]
+    assert len(moves) == 1301
+    assert all(1301 % j for j in range(2, 37))
+    assert all(len(r) % 1301 or r == moves for r in cycles(b1))
+    assert 1301 not in (len(r) for r in cycles(b))
+    assert length(a) % 2 == 1
+    # Isolate the 1301-cycle as a power, then check its commutator
+    # with the A conjugate on the union of their supports.
+    c = set(moves)
+    assert c & {a[i] for i in moves} == {2 * d + h}
+    step = {a[i]: a[b1[i]] for i in c}
+    invstep = {j: i for i, j in step.items()}
+    pred = {b1[i]: i for i in c}
+    moved = {}
+    for i in c | step.keys():
+        j = pred.get(i, i)
+        j = step.get(j, j)
+        j = b1[j] if j in c else j
+        j = invstep.get(j, j)
+        if i != j:
+            moved[i] = j
+    assert len(moved) == 3 and set(moved.values()) == set(moved)
+    assert len(c & moved.keys()) == 2 and 2 * d + h in moved
+    print("symmetric", 3 * d, "prime cycle", len(moves))
 
 
 if __name__ == "__main__":
