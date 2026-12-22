@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Large cuts in the matching of cubic stars](worklogs/cubic-matching-cuts.md). Even in the pinned action every matched pair can cross a two-edge cut of the fixed cubic graph. The total distance can be quadratic. The two-cycles recover the entire matching in this family with at most two bits. [Checks](worklogs/verify_cut_failure.py).
+
 **22 December 2026.** [One doubled matching at two fixed cubic actions](worklogs/a-doubled-matching-between-two-fixed-cubic-actions.md). In $\mathbb Z*C_3$ now fix the action of $\langle b,aba^{-1}\rangle$. One perfect matching $\pi$ on $2q$ indices determines the extension. For fixed $F$ on $4q$ slots require $c(F(\pi\oplus\pi))=q+1$ and one fixed list of product comparisons on these cycles. A single exchange between the two copies in $F$ suffices for the unrestricted upper bound. Arbitrary mixing with the fixed tests works for the lower bound. [Checks](worklogs/verify_doubled_cubic_matching.py).
 
 **22 December 2026.** [Merging earlier components in the Klein list](worklogs/synchronizing-chronological-klein-quartets.md#removing-all-costs-for-mergers-of-separate-packet-components). If $b$ is the sum of strong component counts in excess of the number of earlier packet components touched, the upper bound is $C^n n^{2b}$. Thus mergers of distinct components alone cost only exponentially many choices. [Checks](worklogs/verify_v4_heavy.py).
