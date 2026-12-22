@@ -2,6 +2,10 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [A solvable restriction and alternating kernels on twelve blocks](worklogs/solvable-restriction-and-alternating-kernels-on-twelve-blocks.md). In $\mathcal M=\mathbb Z*\mathbb Z*C_2$ after the flag joins, fix the first two generators with solvable image $C_m^{12}\rtimes H$, $|H|=1152$. Every counted extension maps onto $A_m^{12}\rtimes A_{12}$. The same words in the mother give the twelve alternating factors pointwise, so the count $P_m$ is exactly a count of normal cores. Both growth bounds transfer with $P_m\le48S_{24m}$. [GAP checks](worklogs/verify_wreath_six.g).
+
+**22 December 2026.** [One word for all six matching transports](worklogs/one_word_six_lift.md). Allow all six permutations independently in the twelve-block quotient. Five coefficients in a minimal product with six factors leave one unknown permutation. The group test requires that every lift to group-labelled arrows be bare. Two explicit conditions characterize which minimal products occur. [Checks](worklogs/verify_one_word_six_lift.py).
+
 **22 December 2026.** [One fixed pair of rotations at every size](worklogs/universal_six_equation_lift.md). In the flag mother, use $12m$ sites with identical copies of six pairing types and two joined cycles. Varying a single transport $U$ with $T,F$ prescribed still carries the unrestricted growth problem. The letter graph is connected but product cancellation cannot make the first identification. [Checks](worklogs/verify_universal_six_equation_lift.py).
 
 **22 December 2026.** The same fixed pair with [two identical matching transports](worklogs/six_equation_lift.md) gives $T=qT^{-3}\ell T^3 e$ with one three-letter product per sheet. [The free coefficient subgroup](worklogs/regular_quotients_of_the_six_equation_lift.md) forces the action on every subnormal tower. The remaining two noncrossing tests are exactly $|q|+|\ell|=|q^{-1}\ell|$ and $q^{-1}\ell,e\preceq\tau$. [Lift checks](worklogs/verify_six_equation_lift.py) · [Quotient checks](worklogs/verify_six_equation_quotients.py).
