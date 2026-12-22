@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [Projecting cycles onto earlier block pairs](worklogs/projecting-return-cycles-onto-pairs-of-earlier-blocks.md) strengthens the contracted $F_3$ bound below to $(2/9-1/16326)n\log n+O(n\log\log(3n))$ using only the four connected plane tests and binary rank. [Projection checks](worklogs/verify_cubic_projection.py).
+
 **21 December 2026.** [Arbitrary return lengths in the free mother](worklogs/reading-arbitrary-return-cycles-block-by-block-in-the-free-mother.md) give $\log(1+T_n)\le (2n/9)\log n+O(n\log\log(3n))$ for **all contracted** $F_3$ classes, using just the cycle equalities, connectivity and binary rank. On an opposite pair with $q$ cycles subtract the larger reciprocal length sum from $q$ in the coefficient of $\log n$. Approaching $2/9$ forces all six lists to consist of triples off $o(n)$ sites. [Checks](worklogs/verify_blocks_arbitrary_returns.py).
 
 **21 December 2026.** In $F_3$ on $2m$ names, for a simple incident pair $U,V$ and a perfect matching $W$, [projection of binary cycles on groups of links](worklogs/counting-matched-links-in-blocks-of-the-free-mother.md) reduces the coefficient in the upper bound on the log count from $1/2$ to $9/19$ in units of $m\log m$, with error $O(m\log\log(3m))$. This counts simultaneous classes and also bounds named extensions of a fixed pair. [Checks](worklogs/verify_registration_blocks.py).
