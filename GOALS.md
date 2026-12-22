@@ -2,6 +2,10 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** Put $e=\sum_L(|L|-2)_+$ over runs moved by $H=tp$. The [paired forest on segments](worklogs/a-factorial-bound-in-the-excess-run-length-of-the-cubic-mother.md) gives at most $C^n\lfloor E/2\rfloor!$ ordinary lists with $e\le E$. This is exponential up to $E=O(n/\log n)$. One can also use both fixed-point tests for cutting the segments. [Checks](worklogs/verify_run_excess.py).
+
+**21 December 2026.** For $q^3=r^2=1$ with $rq,rqrq^{-1}$ full, arbitrary [permutations $\tau$ on one side of the doubled action](worklogs/one-sided-switches-in-the-signed-modular-action.md) give at most exponentially many signed lists passing the cycle and binary tests. Necessarily $|\tau^2|=c(r)-c(q)$ in transposition length, with equality in two orbitwise Euler inequalities. [Checks](worklogs/verify_signed_modular_switches.py).
+
 **21 December 2026.** For the [ordinary permutation criterion](worklogs/erasing-the-order-of-runs-in-the-ordinary-cubic-list.md), use $H=tp$ and runs of consecutive sites moved by $H$ in successor order. Maximum run length two gives an exponential bound. Requiring **every run to have length three** still carries the entire growth question, even for $H$ an involution and $p$ having only two- and six-cycles. [Checks](worklogs/verify_ordinary_runs.py).
 
 **21 December 2026.** Reveal arbitrary entries of $H=tp$ leaving $r>0$ unknown rows. If their revealed Schreier arrows have $b$ components, [the paired forest bound](worklogs/paired-forests-for-arbitrary-deletions-in-the-ordinary-mother.md) gives $b\le r$ and at most $C^r\lfloor(b-1)/2\rfloor!$ completions. The incidence difference matrix has all cofactors of absolute value one on an actual pass. [Checks](worklogs/verify_paired_forest_mother.py).
