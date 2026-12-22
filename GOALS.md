@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [Ternary returns in the ordinary mother](worklogs/ternary-returns-in-the-ordinary-and-involutive-mother-counts.md) improve the excess-run bound to $C^n\lfloor E/5\rfloor!$, including $L_n\le C^n\lfloor n/5\rfloor!$. At prescribed $Y,Z$ the count of involutive solutions with $k$ pairs is at most $C^n\lfloor k/5\rfloor!$. In the modular count $V_r$ at index $m=6r$ this gives $C^m\lfloor m/10\rfloor!$, and the same coefficient applies in the prescribed symmetric fibre, measured in fibre degree. [Checks](worklogs/verify_ordinary_turns.py).
+
 **21 December 2026.** Put $e=\sum_L(|L|-2)_+$ over runs moved by $H=tp$. The [paired forest on segments](worklogs/a-factorial-bound-in-the-excess-run-length-of-the-cubic-mother.md) gives at most $C^n\lfloor E/2\rfloor!$ ordinary lists with $e\le E$. This is exponential up to $E=O(n/\log n)$. One can also use both fixed-point tests for cutting the segments. [Checks](worklogs/verify_run_excess.py).
 
 **21 December 2026.** For $q^3=r^2=1$ with $rq,rqrq^{-1}$ full, arbitrary [permutations $\tau$ on one side of the doubled action](worklogs/one-sided-switches-in-the-signed-modular-action.md) give at most exponentially many signed lists passing the cycle and binary tests. Necessarily $|\tau^2|=c(r)-c(q)$ in transposition length, with equality in two orbitwise Euler inequalities. [Checks](worklogs/verify_signed_modular_switches.py).
