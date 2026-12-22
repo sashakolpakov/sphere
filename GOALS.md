@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [A universal line of six pairs](worklogs/a-universal-line-of-six-pairs-in-the-masked-square.md) reduces both growth questions to one permutation fixing a prescribed transversal. With fixed transitive plane $A,F$ of common type $2^{3n}3^{4n}$, one requires $B=\pi A^{-1}\pi^{-1}$, $BAB^{-1}=F$, and the trivial positive group of $B$ cycles on $A$ letters. Every mark meets a letter and a relator of equal degree. All deleted targets in the associated square are fixed by the involutive coefficient and meet the prefix test. [Checks](worklogs/verify_universal_six_pair_line.py).
+
 **21 December 2026.** [Four positive lists in the free mother](worklogs/four-positive-lists-and-the-extra-period-on-each-alternating-polygon.md) give a free group of rank $o(VU^{-1},W)-1$ for contracted passes. In general the remaining factor is the triangle group modulo the ordered products on closed walks in the opposite incidence graph. [Checks over $S_3$](worklogs/verify_four_cycle_words.py).
 
 **21 December 2026.** [Deleting the first letter of a square word](worklogs/first-letter-deletions-and-reconnecting-coefficient-cycles.md) costs two new names. For fixed coefficients the possible restrictions $t|_P$ at the deletions number at most $K^n k!$, where $k$ counts the components after removing $t(P)$ from one coefficient and fixing those sites individually. This bounds the entire nine-block family with arbitrary first-letter deletions exponentially. [Checks](worklogs/verify_first_letter_deletions.py).
