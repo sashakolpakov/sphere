@@ -68,6 +68,11 @@ def verify(p, l, k, rng, stats):
         return
     stats["systems"] += 1
     data = transfer(p, l, k)
+    S = mul(p, inv(n))
+    E = mul(l, S)
+    assert mul(E, E, inv(S), E) == mul(n, E, n, S)
+    assert mul(S, l, l) == mul(k, p)
+    assert c(mul(n, S)) + c(S) + c(n) == m + 2
     perms = list(permutations(range(3)))
     for _ in range(5):
         group_check(p, l, k, data, rng.choices(perms, k=m))
@@ -90,6 +95,13 @@ def verify(p, l, k, rng, stats):
             val ^= 1 << names[i]
         rows.append(val)
     assert rank(rows) == c(k)
+    M = mul(l, l, inv(n))
+    assert mul(S, M, inv(S)) == k
+    assert o(k, M) == o(k, S)
+    R = mul(inv(k), M)
+    delta = 2 * (m - c(S)) - (m - c(R))
+    assert 0 <= delta <= 2 * (o(k, M) - 1)
+    assert m - c(mul(R, inv(S))) == m - c(S)
     partial = {i: w[i] for i in range(m) if i != j[i]}
     starts = set(p) - set(partial.values())
     for a in starts:

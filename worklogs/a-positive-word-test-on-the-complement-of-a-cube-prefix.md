@@ -12,12 +12,39 @@ Here $\le$ is the prefix order in transposition length. Test
 $$
    G=\langle a_i\mid a_i a_{Li}=a_{Pi} a_{KPi}^{-1}\rangle=C_2.    \tag{2}
 $$
-The number of passes is at most $C_0^m S_{1728m}$ for an absolute
+The number of passes is at most $C_0^m S_{576m}$ for an absolute
 constant $C_0$. In particular superexponential growth here suffices
 for the lower bound. An additional **necessary** group test uses
 just the cycles of $J$ and $C=N^{-1}P$.
 
-## Transfer to three lists
+## Direct transfer
+
+Put $S=P N^{-1}$, $E=L S$. The identities $L^2=NJ$ and
+$J=P^{-1} K P$ give
+$$
+            L S L^2=L K P=N L S N,
+      \qquad E^2 S^{-1} E=N E N S .
+$$
+Use the middle coefficient triple $(N S,S^{-1},N^{-1})$.
+Its product is identity and $N S$ is conjugate to the full
+cycle $P$. Also $cN+cS=m+1$ by the prefix condition. This
+gives precisely the required transitivity and cycle sum $2m+2$.
+On putting $a_j=x_{S^{-1}j}$ in the middle coefficient rows,
+they become
+$$
+             a_j a_{Lj} a_{S L^2 j}=a_{S N j},
+$$
+which is (2) since $S L^2=K P$. For fixed $P$ the prefix $N$
+costs at most $4^m$ choices and determines the coefficient
+triple. Then $E$ recovers $L=E S^{-1}$ and $K=L^{-1} N L$.
+The [middle coefficient bound](cube-middle-coefficient.md)
+gives the asserted estimate.
+
+The direct substitution also works when $P$ has several cycles,
+provided $N,S$ are transitive together and
+$cN+cS+cP=m+2$. The arguments below use a full $P$.
+
+## Alternative transfer to three lists
 
 Put $s=K P L^{-1}$, $\lambda=L^{-1}$ and $H=L^{-1}s$.
 The equation in (1) gives $s=P L K^{-1}$ and $s K\lambda=P$.
@@ -57,7 +84,7 @@ For each use the middle coefficient bound at $3m$. Recover
 the first list from $\operatorname{supp}(P_0)$, the second by
 $E$ and the third by $Q$ from the second. This identifies
 $\lambda,s$ and hence $L,K$ up to the $m$ possible origins
-of the prescribed $P$. The bound follows. In particular the
+of the prescribed $P$. This gives the weaker cost $1728m$. In particular the
 cycle structure of $s$ was unrestricted.
 
 ## A necessary positive presentation
@@ -148,3 +175,44 @@ These bounds are conditional on the fixed pair. Counting all
 possible pairs $L,K$ requires a separate argument.
 
 [Checks of the middle coefficient transfer, integration and completion](verify_positive_cube_complement.py)
+
+## Charging only the excess inside the joint orbits
+
+Keep $L,K$ fixed, hence $M=L^2N^{-1}$ fixed. For a pass we have
+$$
+     \operatorname{Orb}(K,M)=\operatorname{Orb}(K,S).
+$$
+Indeed $M=S^{-1}KS$. A binary function $v$ constant on $K,M$
+orbits has $v_{Si}+v_i$ constant on $K$ cycles. These values
+sum to zero on each $S$ cycle. By (3) in its conjugated form
+all are zero. Thus $v$ is constant on $K,S$ orbits, and the
+other direction follows from the formula for $M$.
+
+In an orbit $I$ of $K,M$ put $n_I=|I|$, $k_I=c(K|_I)$,
+$D_I=(K^{-1}M)|_I$. With transposition lengths restricted to
+the orbit, set
+$$
+  \delta_I=|S|_I-\tfrac12 |D_I|\ge0 .
+$$
+These are integers since $D_I$ is a product of a conjugate
+of $S^{-1}|_I$ with $S|_I$. The permutation inequality gives
+$|D_I|\ge2(k_I-1)$. Since $|S|=cK-1$, the sum of the
+$\delta_I$ is at most $o(K,M)-1$.
+
+For prescribed $\delta_I$ the count of $P$ is at most
+$$
+                C_1^m\prod_I n_I^{2\delta_I}.                   \tag{4}
+$$
+Indeed $D_I=(K^{-1}S^{-1}K)S$ on this orbit. Thus
+$|S|_I+|D_I S^{-1}|_I-|D_I|=2\delta_I$.
+Apply the [two-list count](two-orbit-counts-for-the-unrestricted-twisted-cube.md#counting-a-pair-of-permutations-and-their-roots)
+to the pair $S,D_I$ on $I$, with $b_I=o(S,D_I)$ there.
+Its exponent is $2\delta_I-2(cD_I-b_I)$.
+Restoring the names from the fixed permutation $D_I$ uses at
+most $cD_I-b_I$ extra powers of $n_I$ as in the
+[component labelling argument](two-paired-edge-tests-for-the-middle-coefficient.md#the-relevant-factorial).
+This proves (4). The tuples of nonnegative excesses cost at
+most exponentially many choices. In particular, $o(K,M)$ of
+order at most $m/\log(2m)$ gives an exponential bound at the
+fixed pair, as does $\sum_I\delta_I\log(2n_I)=O(m)$ even with
+many small orbits.

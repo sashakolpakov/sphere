@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** The [direct substitution](worklogs/a-positive-word-test-on-the-complement-of-a-cube-prefix.md#direct-transfer) $S=PN^{-1}, E=LS$ cuts the cost of the previous test from $1728m$ to $576m$. For fixed $L,K$, put $M=L^2N^{-1}$. The positive words force $S$ to preserve each joint orbit of $K,M$. The [remaining count](worklogs/a-positive-word-test-on-the-complement-of-a-cube-prefix.md#charging-only-the-excess-inside-the-joint-orbits) is exponential if $o(K,M)=O(m/\log(2m))$. [Checks](worklogs/verify_positive_cube_complement.py).
+
 **22 December 2026.** A [three-list lower-bound criterion](worklogs/a-positive-word-test-on-the-complement-of-a-cube-prefix.md) uses a full $P$, $J=L K^{-1}L=P^{-1}K P$ and $N=L K L^{-1}\le P$. The $C_2$ test forces triviality of a second presentation with a letter per $J$ cycle and a positive word per $N^{-1}P$ cycle. Consequently for fixed $L,K$ the arrows of $P$ at the moved sites of $J$ determine all the others, even where the destination disappears from the equations. [Checks](worklogs/verify_positive_cube_complement.py).
 
 **22 December 2026.** In the [middle-coefficient test](worklogs/two-paired-edge-tests-for-the-middle-coefficient.md) put $F=QE$, $\pi=FPF^{-1}$, $V=(QR)^{-1}\pi$. The conjugate $\pi$ and one image reconstruct $E$ through a transitive Schreier action. The count is at most $C^n g!$ at incidence cycle rank $g=n+o(V,\pi)-cV-cP$. The binary test reduces to a square matrix of size $s=n+1-cP-cE$. The full group admits $s$ increments and one letter per cycle of $E$. Signed identifications suffice when the indicated elimination closes. [Checks including exact $S_3$ assignments](worklogs/verify_middle_coefficient_edges.py).
