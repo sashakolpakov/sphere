@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** The [switched return rank forces two more permutation equalities](worklogs/a-third-plane-pair-from-the-switched-return-rank.md). For $u=r^{-1}qr$ both $t,u$ and $tp^{-1},up^{-1}$ are plane on their orbits. The proof bounds both Euler deficits by the missing binary rank, and reduces the noncommuting equations to vertex potentials. [Checks](worklogs/verify_switched_plane_pairs.py).
+
 **22 December 2026.** With unequal endpoints in the cycle-power system the [permutation on fixed sites is a noncrossing prefix](worklogs/removing-the-singleton-cycles-from-the-switched-tree-count.md) once its complement is given. At fixed $q,q'$ the count is at most $4^{m_1}\prod_{j\ge2} j^{m_j}m_j!$, where $m_j$ counts $j$-cycles of $q'^{-1}q$. [Rank checks at every reversed switch](worklogs/verify_singleton_unswitching.py).
 
 **22 December 2026.** [Four substitutions on labelled permutations](worklogs/open-chains-of-matchings-and-four-permutation-substitutions.md) give a lower-bound comparison by matching chains. For powers of the first substitution there is an [exact test on a switched tree](worklogs/cycle-powers-and-a-switched-tree-in-the-free-mother.md). The exponents must be signed divisors, and the resulting component groups can be tested independently. When the endpoint permutations agree, a single cycle count and the exponents suffice. [Word checks](worklogs/verify_packet_shears.py) · [Group checks](worklogs/verify_switched_power_tree.py).
