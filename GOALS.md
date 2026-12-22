@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Two maps and at most one exception per cycle](worklogs/two-maps-and-one-site-per-cycle.md). In the fully contracted free mother one can omit a comparison at each of $c(P_f)-1$ sites and charge label collisions only there. Two different passing partners at a natural $S_{12}$ anchor move four exceptional arrows while giving the same two marked maps. [Checks](worklogs/verify_two_map_roots.py). With all three maps, a [transversal of gradient comparisons](worklogs/partial_cayley.md) uses one pair per unpinned site. [Checks](worklogs/verify_partial_cayley.py).
+
 **22 December 2026.** [Weighted comparison squares in the flag mother](worklogs/weighted-squares-at-the-flag-index.md). At the original index one can omit every square of an input-dependent spanning tree, even for noncommuting labels. For a numbering of the rotation cycles the optimal retained cost is the sum of the cycle ranks of the subgraphs of squares of range at least $2^j$, plus a term for the marked links. [Verification](worklogs/verify_weighted_flag_squares.py).
 
 **22 December 2026.** [Simultaneous degree thresholds](worklogs/simultaneous-folds-at-all-degree-thresholds.md) reduce the complete fold log count to $O(n\log\log(4+n))$. Given the dyadic frequencies on the anonymous edges it is $O(n)$. [Reconstruction checks](worklogs/verify_simultaneous_fold_levels.py).
