@@ -75,7 +75,7 @@ def small():
     print(f"Checked {checks} candidate equations. Passing numerical tests = {solutions}.")
 
 
-def read(b, z, rng):
+def read(b, z, rng, check=None):
     D = mul(b, z)
     y = mul(D, b, inv(D))
     sign = signs(b, z)
@@ -106,6 +106,8 @@ def read(b, z, rng):
     bb, dd = inspect(a, c, marks, v, yy, zz)
     for old, new in ((b, bb), (D, dd), (y, yy), (z, zz)):
         assert mul(names, old, inv(names)) == new
+    if check is not None:
+        check(a, c, marks, v)
     return q, len(fixed)
 
 
