@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** In the [mother on four involutions](worklogs/a-tree-of-crossing-chords-and-one-matching-in-the-involution-mother.md) fix the alternating boundary matchings $A,B$ and any matching $C$ whose crossing graph is a tree. Only $M$ varies. Reversal of one prescribed bit and normal generation force reversal of three bits, reducing the count to four bijections. The maximum over a single $C$, even requiring $m+3$ alternating circuits, has unbounded logarithmic rate exactly when the unmarked sphere count does. [Recursion and word checks](worklogs/verify_tree_chord_mother.py).
+
 **21 December 2026.** A second comparison uses only [five return words in the free mother of rank three](worklogs/five-first-returns-in-the-free-mother-with-three-generators.md), namely the three generators and $ate^{-1},ae^{-1}t^{-1}$ in traversal order. Require even cycles of $a,e$ and normal generation. The count satisfies $E_m\le 2P_m$ and $P_n\le576S_{36n}$. [Checks](worklogs/verify_prism_f3.py).
 
 **21 December 2026.** At the same index $2q$ and with the same hypotheses, [splitting repeated visits, then selecting a forest of circuits](worklogs/shortening-a-whole-forest-of-returns-in-the-one-involution-mother.md) improves the bound to $C^q\lfloor11q/60\rfloor!$. At least $q/12$ letters are forced simultaneously after the tree and the remaining letters have three visits apiece. [Checks](worklogs/verify_return_forest_shortening.py).
