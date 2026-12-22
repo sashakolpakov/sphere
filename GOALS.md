@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Two plane pairs joined along a tree](worklogs/four_block_joint_tree.md) give at most $C^d$ simultaneous types of $U=\rho^{-1}H^{-1},V=\sigma H^{-1},Z=H^2 V H^{-2}$ in the four-block test. If $\sigma$ is full and $H$ permutes the cycles of $\rho$, [the entire count is exponential](worklogs/four_block_runs.md) even for unbounded unequal cycle lengths. [Joint checks](worklogs/verify_four_block_joint_tree.py) · [Recovery checks](worklogs/verify_four_block_runs.py).
+
 **22 December 2026.** [Arbitrary orders between four blocks](worklogs/arbitrary-orders-in-the-four-block-mother.md). The free mother permits all permutations $H$, with $V=\sigma H^{-1}$ and the products $h_{Hi}h_i$ constant on $V$ cycles. There are at most $C^d d^k$ passes with $|H^2|\le k$. In the forest case the extra equations are positive products on a two-step translate. [Joining disjoint pairs of triples](worklogs/four_block_joiners.md) retains both growth questions with every cycle of $H$ of length six. [Lift checks](worklogs/verify_arbitrary_four_block.py) · [Triple checks](worklogs/verify_four_block_joiners.py).
 
 **22 December 2026.** [Binary kernels on a hierarchy of flag poles](worklogs/flag_hierarchy.md) keep the contribution from inherited rows with its sign and give an explicit decoding order for the involution in $A_4*_{C_3}S_3$. The [remaining cycle term](worklogs/plane_flag_holes.md) splits into two counts of complementary components and a binary rank of squares. These give sufficient conditions for an exponential upper bound. [Replay checks](worklogs/verify_flag_hierarchy.py) · [Rank checks](worklogs/verify_plane_flag_holes.py).
