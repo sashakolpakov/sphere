@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [One bijection in the mother $C_3*C_3*C_2$](worklogs/one-bijection-in-the-cubic-involution-mother.md). Fix the transitive action of the cubic factors. At a rooted tree with $n$ directed edges each of $n!$ bijections $f$ specifies the remaining involution. Test one commutator cycle count and $h_{[f(e)]}h_u h_v=1$ with the root letter pinned. The maximum $D_n$ satisfies $D_n\le96 S_{4(3n+1)}$ and $S_{N,w}\le C^N D_{2(6N+1-w)}$. The fixed subgroup has trivial centralizer. [Checks](worklogs/verify_cubic_involution_tree.py).
+
 **22 December 2026.** [Short coefficient cycles across the two-edge cut](worklogs/short-cut-cycles.md). In the two-copy action the fixed generator may have type $1\,2^n\,3\,4^{n-1}$, so order dividing twelve suffices. A binary determinant chooses a tree and alternating the residual endpoints prevents successive omissions. With a fixed coset inserted at the join the same separation works without any padding. [Checks](worklogs/verify_short_cut_cycles.py).
 
 **22 December 2026.** [Every cubic star match can cross one two-edge cut](worklogs/two-cut-doubling.md). This restriction still suffices for both growth bounds. A transversal tree supplies the second copy, and switching two images creates exactly two exceptional arrows. Tree cancellation preserves the entire group and the extension can be read back with either subgroup fixed. [Checks](worklogs/verify_two_cut_doubling.py).
