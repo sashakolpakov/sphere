@@ -42,7 +42,8 @@ def cap(t, r):
     return 16 * max((1 + t) ** 2, 4**r)
 
 
-def encode(tree, matching):
+def encode(tree, matching, extra=None, full=False):
+    extra = extra or {}
     n = Counter()
     for i, j in matching:
         route = path(tree, ~i, ~j)
@@ -74,7 +75,12 @@ def encode(tree, matching):
         p = tuple(n[v, i] - x for i in big)
         assert min(x, *p) >= 0 and sum(p) == t
         r = (j & -j).bit_length() - 1
-        marks[v] = (light, p, r, x if x <= cap(t, r) else None)
+        marks[v] = (
+            light,
+            p,
+            r,
+            x if full or x <= cap(t + extra.get(v, 0), r) else None,
+        )
         for i, w in enumerate(tree[v]):
             if w != parent:
                 visit(w, v, 1 if i == light else j + 1)
@@ -84,7 +90,9 @@ def encode(tree, matching):
     return marks
 
 
-def local_query(data, counts):
+def local_query(data, counts, terminals=None, bonus=None):
+    bonus = bonus or {}
+    first, final = terminals or ((0, False), (0, False))
     # Only port numbers and labels along the path.
     light, p, x, threshold = {}, {}, {}, {}
     enter, leave = {}, {}
@@ -94,7 +102,7 @@ def local_query(data, counts):
         light[v] = slot
         p[v] = dict(zip([i for i in range(3) if i != slot], small))
         p[v][slot] = sum(small)
-        x[v], threshold[v] = h, cap(sum(small), r)
+        x[v], threshold[v] = h, cap(sum(small) + bonus.get(v, 0), r)
     starts = (
         [0]
         + [
@@ -110,10 +118,10 @@ def local_query(data, counts):
             diff[i] = diff[i - 1] + p[i - 1][leave[i - 1]] - p[i][enter[i]]
         anchors = {x[i] - diff[i] for i in diff if x[i] is not None}
         last = end - 1
-        if enter[start] != light[start]:
+        if enter[start] != light[start] and (start or not terminals):
             total = 1 if start == 0 else p[start - 1][light[start - 1]]
             anchors.add(total - p[start][enter[start]])
-        if leave[last] != light[last]:
+        if leave[last] != light[last] and (end < m or not terminals):
             total = 1 if end == m else p[end][light[end]]
             anchors.add(total - p[last][leave[last]] - diff[last])
         assert len(anchors) <= 1
@@ -121,16 +129,18 @@ def local_query(data, counts):
             val = anchors.pop()
         else:
             counts["overflow"] += 1
-            W = sum(1 + p[i][light[i]] for i in diff)
+            W = sum(1 + p[i][light[i]] + bonus.get(i, 0) for i in diff)
             assert max(threshold[i] for i in diff) >= 8 * W
             val = 6 * W - min(diff.values())
         for i, value in diff.items():
             x[i] = val + value
-    rank = 0
+    rank = first[0]
     for i in range(m):
         a, b, slot = enter[i], leave[i], light[i]
         ha = p[i][a] + (a != slot) * x[i]
         hb = p[i][b] + (b != slot) * x[i]
+        if not i and first[1]:
+            rank = ha - 1 - rank
         assert 0 <= rank < ha
         turn = x[i] if slot not in (a, b) else p[i][b if a == slot else a]
         if (a + 1) % 3 == b:
@@ -142,8 +152,7 @@ def local_query(data, counts):
                 return False
             arrival = hb - 1 - rank
         rank = hb - 1 - arrival
-    assert rank == 0
-    return True
+    return arrival == (hb - 1 - final[0] if final[1] else final[0])
 
 
 def query(tree, marks, i, j, counts):
