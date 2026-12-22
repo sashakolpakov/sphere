@@ -78,7 +78,7 @@ def close(b, z, s, m):
     return bb, zz
 
 
-def read(b, z, positive, size, f, m):
+def read(b, z, positive, size, f, m, inspect=None):
     y, d = visible(b, z)
     col = signs(b, z)
     left = [i for i in range(len(b)) if col[i] == col[positive]]
@@ -112,10 +112,12 @@ def read(b, z, positive, size, f, m):
         group.addRelation(w)
     group.simplify()
     assert group.countGenerators() == 0
+    if inspect is not None:
+        inspect(p, r)
     return q
 
 
-def check(sph):
+def check(sph, inspect=None):
     rows = flag_matchings(sph)
     n = len(rows[0])
     rows = (tuple(range(n)), *rows)
@@ -129,7 +131,7 @@ def check(sph):
         bb, zz = b, z
         for s in fixed:
             bb, zz = close(bb, zz, s, m)
-        q = read(bb, zz, bb[fixed[0]], sph.size(), len(fixed), m)
+        q = read(bb, zz, bb[fixed[0]], sph.size(), len(fixed), m, inspect)
         print(
             "N, old fixed sites, local size, square degree",
             sph.size(),
