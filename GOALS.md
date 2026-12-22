@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** In the free mother the [unique tree case has exponential count](worklogs/acyclic-bijections-between-a-tree-and-its-complement.md), even allowing all coefficient pairs up to simultaneous conjugacy. With full binary rank this case is equivalent to ordering the squares with $r_S(J)=|J|+1$ on each nonempty prefix in the bipartite graph of $P,R$ cycles. [Layer reconstruction](worklogs/verify_acyclic_tree_bijections.py).
+
 **21 December 2026.** In the matching problem for $F_3$ one can [fix a tree, two exceptional names and the entire list of free words](worklogs/one-bijection-between-a-tree-and-its-complement-in-the-free-mother.md). Only a bijection $f$ varies. A cycle inequality and the group with equations $z_t=w_{f(t)}^{-1}$ give an equivalent growth test. For any exceptional pair there are an odd number of trees meeting each other pair once. Uniqueness is equivalent to acyclic substitutions, in which case only the permutation inequality remains. [Checks](worklogs/verify_tree_return_bijection.py).
 
 **21 December 2026.** On the [signed crossing tree](worklogs/integral-index-from-the-signed-crossing-tree.md) a unit flow determined by the parity of chord ends gives the order of the whole abelianization. At total $m+3$ only one reduced determinant of the signed quotient is needed when the two sides are equal. Unequal sides force infinite order. [Smith form checks including an order-three witness](worklogs/verify_integral_crossing_tree.py).
