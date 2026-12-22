@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** For the $C_3*C_3$ test [a greedy selection gives distinct parent incidences at every nonpin word](worklogs/two-rooted-trees-with-disjoint-parent-incidences.md), with any perfect matching reserved in advance. In the [full numerical cycle test the second permutation can be a perfect involution](worklogs/a-perfect-involution-on-the-second-bank-of-the-full-cycle.md) and the first has only cycles of lengths one through four. The paired matchings force a tree, and binary rank gives a second tree with a unique choice of one forest link per pair. [Greedy checks](worklogs/verify_greedy_blue.py) · [Involution checks](worklogs/verify_positive_full_involution.py).
+
 **22 December 2026.** [The obstruction to pattern avoidance persists with all return lengths at most six](worklogs/forced-patterns-with-short-positive-returns.md). Two parallel edges force each selected entry. The cycle splitting preserves the two prescribed orders by first return, and the positive words still eliminate all generators. [Checks](worklogs/verify_short_patterns.py).
 
 **22 December 2026.** With unrestricted return lengths, [every fixed permutation pattern can be forced linearly often](worklogs/unavoidable-patterns-outside-both-return-forests.md) on both lists for every choice of return forest and representatives. The construction eliminates all generators in the positive presentation. The bounded-length version of the counting question is separate. [Checks](worklogs/verify_unavoidable_cotree_patterns.py).
