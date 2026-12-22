@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [One signed list with one relator per position](worklogs/a-signed-permutation-and-one-relator-per-position-in-the-mother.md) suffices. For a signed permutation $s$ of $[k]$ use the image array $P=[s_1,\ldots,s_k,0,-s_k,\ldots,-s_1]$ on residues mod $2k+1$, $X(j)=-j$, $T(j)=j+1$. Count $R_k$ with $c(PX)+c(PT)=k+2$ and trivial group on $a_1,\ldots,a_k$ with rows $a_{i-1}a_{s_i}a_i=1$, where $a_0=1$ and $a_{-i}=a_i^{-1}$. Then $R_k\le48 S_{12k+6}$ and $S_N\le C^N R_{k_N}$ for $k_N=O(N)$. [Checks](worklogs/verify_signed_mother_path.py).
+
 **21 December 2026.** With [two incomparable block systems](worklogs/intersections-of-coprime-block-systems-in-the-modular-mother.md) of relative degrees $a,d$ over $m$ blocks, if all first returns on side $a$ fix a point, at most four returns move on side $d$. Their orders divide $a-1$. This gives $O((m+2)^4(d+1)^4)$ possibilities for the coefficient action over the common parent. [Checks](worklogs/verify_modular_diamond.py).
 
 **21 December 2026.** [Eighteen fixed blocks in the modular mother](worklogs/eighteen-fixed-blocks-and-one-symmetric-fibre-in-the-modular-mother.md) suffice for the entire growth question. In prime fibre degree $d\equiv3\bmod4$ the action of $P=\langle tbt^{-1},z\rangle$ can be prescribed. Its image is the full image of $M$ of order $66060288(d!/2)^{18}$. Different lifts have different normal cores. The number $E_d$ of choices at one coefficient pair satisfies $E_d\le48 S_{6d}$ and $S_N\le C^N E_{d_N}$ for $d_N=O(N)$. [Checks](worklogs/verify_eighteen_clock.py).
