@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [Deleting the first letter of a square word](worklogs/first-letter-deletions-and-reconnecting-coefficient-cycles.md) costs two new names. For fixed coefficients the possible restrictions $t|_P$ at the deletions number at most $K^n k!$, where $k$ counts the components after removing $t(P)$ from one coefficient and fixing those sites individually. This bounds the entire nine-block family with arbitrary first-letter deletions exponentially. [Checks](worklogs/verify_first_letter_deletions.py).
+
 **21 December 2026.** [A nine-block action](worklogs/repairing-a-free-group-of-linear-rank-on-nine-blocks.md) has exactly $m!$ lifts at fixed coefficients, each with free quotient of rank $m$. Deleting a fixed set of $m$ right sides kills the whole group. Exactly $\mathrm{Cat}_m$ lifts admit any deletions satisfying both the word and prefix tests. [Two new names per deletion](worklogs/two-new-names-per-deleted-target.md) suffice to restore ordinary return words for arbitrary $t$, giving $11m$ names here. [Group and prefix checks](worklogs/verify_nine_block_repair.py) and [substitution checks](worklogs/verify_two_name_targets.py).
 
 **21 December 2026.** [Restoring deleted targets in the mother group](worklogs/restoring-deleted-targets-by-a-prefix-in-the-mother.md) works for arbitrary $t$ in $t^2=YtZ$. Close the $Zt$ arrows out of the deleted targets to obtain $J$. On transitive plane coefficients the substitution restores the ordinary words at three new names per deletion exactly when $J\le ZY^{-1}$. The excess cycle deficit on the factorial family is $2m$. [Checks](worklogs/verify_restored_targets.py).
