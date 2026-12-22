@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [A nine-block action](worklogs/repairing-a-free-group-of-linear-rank-on-nine-blocks.md) has exactly $m!$ lifts at fixed coefficients, each with free quotient of rank $m$. Deleting a fixed set of $m$ right sides kills the whole group. Exactly $\mathrm{Cat}_m$ lifts admit any deletions satisfying both the word and prefix tests. [Two new names per deletion](worklogs/two-new-names-per-deleted-target.md) suffice to restore ordinary return words for arbitrary $t$, giving $11m$ names here. [Group and prefix checks](worklogs/verify_nine_block_repair.py) and [substitution checks](worklogs/verify_two_name_targets.py).
+
 **21 December 2026.** [Restoring deleted targets in the mother group](worklogs/restoring-deleted-targets-by-a-prefix-in-the-mother.md) works for arbitrary $t$ in $t^2=YtZ$. Close the $Zt$ arrows out of the deleted targets to obtain $J$. On transitive plane coefficients the substitution restores the ordinary words at three new names per deletion exactly when $J\le ZY^{-1}$. The excess cycle deficit on the factorial family is $2m$. [Checks](worklogs/verify_restored_targets.py).
 
 **21 December 2026.** [A common kernel of four cycle lists](worklogs/a-common-kernel-of-four-cycle-lists-in-the-free-mother.md) on $I,U,V,W$ has dimension $o(VU^{-1},W)-1$ over every field. On any common $U,V$ packet the restricted kernel counts the remaining orbits minus one after splitting that packet. Four common cycles give a product of independent passes. [Checks](worklogs/verify_four_cycle_kernel.py).
