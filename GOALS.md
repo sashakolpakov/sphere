@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** On cycles of $U$ direct edge $i$ from the cycle of $A_i$ to the cycle of $B_i$. [Every directed cut](worklogs/directed-cuts-of-a-paired-letter-action.md) leaves passing components on both sides. At fixed contact permutations, [two subsets](worklogs/decoding-all-edges-between-strong-components-of-a-paired-action.md) and the internal actions determine all edges between strong components. Thus bounded internal sizes give an exponential bound even with arbitrarily many edges between the components. [Cut checks](worklogs/verify_directed_contacts.py) · [Decoding checks](worklogs/verify_contact_sinks.py).
+
 **21 December 2026.** With [nontrivial prescribed transports](worklogs/rigidity-modulo-the-fitting-subgroup-for-contact-transports.md) in $H\le S_d$, passing lifts at a fixed projection inject into the tuples modulo $\operatorname{Fit}(H)$. For any two solutions, one passing, the normal closure $M$ of their transport differences in $H$ has the same orbits as $[M,M]$. [Checks](worklogs/verify_contact_transports.py).
 
 **21 December 2026.** In the free mother $\langle k,z\rangle$, the involution $k\mapsto k^{-1},\ z\mapsto kz^{-1}k^{-1}$ gives a [nonabelian transpose calculation](worklogs/group-labels-on-the-contact-equation-in-the-mother.md). The group of transports on the unknown arrows of the contact equation, with the prescribed arrows bare, is isomorphic to $G(U)$ itself. Thus at a passing solution no nonidentity block permutations are possible with those coefficients, even in a nonsolvable fibre group. [Checks](worklogs/verify_contact_labels.py).
