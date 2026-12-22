@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Synchronizing the chronological Klein quartets](worklogs/synchronizing-chronological-klein-quartets.md). In any witness order, take the graph on old names in each packet using the three current cycle tests. If the sum of components beyond the first is $b$, there are at most $C^n n^b$ classes. The code recovers a permissible execution order with a stack of historical permutations. [Checks](worklogs/verify_v4_sync.py).
+
 **22 December 2026.** [Simultaneous cuts of the chronological Klein action](worklogs/simultaneous-cuts-of-chronological-klein-quartets.md). For a list of paired double transpositions passing the binary test, any number of consecutive pieces gives a tree on the joint product orbits and the piece components. All three product lists have minimal total transposition length on their orbits. [Counting comparison](worklogs/chronological-klein-quartets.md) · [Checks](worklogs/verify_v4_mergers.py).
 
 **22 December 2026.** [Joint orbits of two cubic extensions](worklogs/cubic-joint-arrows.md). For a pair $X,X'$ at fixed coefficients use $\langle X,X'\rangle$ directly on the original cosets. The upper bound uses only moving steps of $T=X^{-1}X'$, counting transitions of $K$ between the joint orbits. At full ternary rank the three $X$ translates of a complement to constants in $\operatorname{Fix}K$ form a direct sum. [Checks](worklogs/verify_cubic_joint_arrows.py).
