@@ -2,6 +2,10 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Simultaneous degree thresholds](worklogs/simultaneous-folds-at-all-degree-thresholds.md) reduce the complete fold log count to $O(n\log\log(4+n))$. Given the dyadic frequencies on the anonymous edges it is $O(n)$. [Reconstruction checks](worklogs/verify_simultaneous_fold_levels.py).
+
+**22 December 2026.** [Increments in arbitrary groups at the original flag index](worklogs/cayley_rows.md). Normal generation forces competing alignments of the two coset tables to preserve paired-row labels pointwise if they preserve the local increments and one pin. This can be iterated with the entire current rotation sequence as context. [Checks](worklogs/verify_cayley_rows.py).
+
 **22 December 2026.** [Erasing generator names in complete folds](worklogs/erasing-generator-names-in-a-complete-fold.md). Removing all visits to $h$ generator names requires at most $h$ extra identifications. Relative addresses recover the remaining comparisons in arbitrary order. For the complete two-vertex fold with $k+1$ words this gives an exponential bound for every fixed maximum degree, and $\exp(O(n\sqrt{\log(2+n)}))$ with no degree bound. [Checks](worklogs/verify_erasing_generator_names.py).
 
 **22 December 2026.** [Two layers](worklogs/grid_one_layer.md) leave just $e_i e_{Pi}=e_{P^2Ui}e_{PUi}$ and one primitive word on each $PU$ cycle. The [slope polynomial](worklogs/slope_polynomial.md) computes the abelianization order for arbitrary cycle lengths and exponents. When either $U$ or $P^2U$ is full, a pair admits some passing slopes precisely when $c(PU)$ exceeds the number of even $P$ cycles by one and $P$ has at most one odd cycle. The full nonabelian test for specified slopes is (3). [Rotation checks](worklogs/verify_grid_one_layer.py) and [determinant and group checks](worklogs/verify_slope_polynomial.py).
