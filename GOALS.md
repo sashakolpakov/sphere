@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** In the imprimitive $C_4*C_6$ mother it suffices to let [the block-exchanging generator consist entirely of four-cycles](worklogs/uniform-four-cycles-in-the-positive-return-mother.md), with cycles of lengths one to three on the block-preserving generator. The replacement preserves the full stabilizer quotient, has degree at most four times the original and is recoverable with bounded marks per site. [Word and inverse checks](worklogs/verify_uniform_four_return.py).
+
 **22 December 2026.** The [switched return rank forces two more permutation equalities](worklogs/a-third-plane-pair-from-the-switched-return-rank.md). For $u=r^{-1}qr$ both $t,u$ and $tp^{-1},up^{-1}$ are plane on their orbits. The proof bounds both Euler deficits by the missing binary rank, and reduces the noncommuting equations to vertex potentials. [Checks](worklogs/verify_switched_plane_pairs.py).
 
 **22 December 2026.** With unequal endpoints in the cycle-power system the [permutation on fixed sites is a noncrossing prefix](worklogs/removing-the-singleton-cycles-from-the-switched-tree-count.md) once its complement is given. At fixed $q,q'$ the count is at most $4^{m_1}\prod_{j\ge2} j^{m_j}m_j!$, where $m_j$ counts $j$-cycles of $q'^{-1}q$. [Rank checks at every reversed switch](worklogs/verify_singleton_unswitching.py).
