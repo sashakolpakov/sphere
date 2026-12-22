@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** For either return list one can [choose any spanning forest and keep just one strand per edge outside it](worklogs/one-strand-per-edge-outside-a-return-forest.md). A partial permutation avoiding any fixed pattern after $k$ deletions costs $C^d k!$ including all forest completions. Thus unbounded logarithmic rate would require $\omega(d/\log d)$ entry-disjoint copies of every fixed pattern even after minimizing over both lists, all forests and all representative choices. [Checks](worklogs/verify_return_cotree.py).
+
 **22 December 2026.** The [two banks of return words](worklogs/comparing-the-two-banks-of-returns-in-the-full-cycle.md) give the bound $C^d(r-\max(r_P,r_H))!$ with $r$ the cycle rank of the directed graph. This is exponential if one fixed page crosses the other exactly once per chord on the first page, with unbounded degrees on the second. A single involution then reverses all local rotations. The proof also handles $O(d/\log d)$ errors in reversal. [Checks](worklogs/verify_positive_cycle_reflection.py).
 
 **22 December 2026.** [Crossing components](worklogs/crossing-components-of-the-full-positive-cycle.md) of the fixed matchings give a directed graph whose closed walks must normally generate. At $b$ components the count is at most $C^d(d/2-b)!$. The connected directed graph version is equivalent for the growth question. Independently, in $F_3$ the [three generator images can be required to rotate by conjugation](worklogs/a-three-cycle-on-the-generators-of-the-free-mother.md) by a permutation of order three with one fixed site. [Graph checks](worklogs/verify_positive_cycle_blocks.py) · [Group checks](worklogs/verify_three_rotated.py).
