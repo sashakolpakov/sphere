@@ -109,26 +109,16 @@ Then we exclude a quotient $\mathbb F_q^2$ for each prime $q\ne 3$.
 This suffices by the decomposition of finite abelian groups. Use
 the images of the coordinates and transports in each quotient.
 
-In fact a quotient of order three alone is impossible. If it
-exists, project the regular coordinate onto $\mathbb F_3$.
-By (6) this gives a quotient action on $3b$ names $(i,s)$, still
-satisfying the group condition in (1). Its exponent matrix $E$
-has determinant of absolute value three.
-
-To see the contradiction, decompose the columns of functions on
-these names into the three spaces $v(i,s)=t_i\lambda^s$ where
-$\lambda^3=1$. Each is preserved by $E$ with matrix
-$$
-        (M_\lambda t)_i=t_i+
-          \lambda^{u_i+\gamma_a}t_j+
-          \lambda^{u_i+\gamma_a+u_j}t_k .
-$$
-Here the transports are read additively after projection.
-At $\lambda=1$ this is $M$. For a primitive cube root $\omega$,
-$\det M_\omega$ vanishes modulo $1-\omega$, since $M_\omega$
-reduces to $M$ over $\mathbb F_3$. Its norm is divisible by
-three, as the norm of $1-\omega$ is three. Thus
-$|\det E|=|\det M|\,|\det M_\omega|^2$ is divisible by nine.
+In fact $3\nmid n$ even without (2). The full exponent matrix
+has determinant $\pm3$ and column sums three. It acts
+unimodularly on the integral sum-zero lattice, since its action on
+the rank-one quotient is multiplication by three. If $3\mid n$,
+the all-ones vector belongs to this lattice modulo three and is
+killed by the matrix, by the row sums. This is impossible. Thus
+no order-three quotient in (2) is possible, since transitivity
+makes the coordinate fibres within each block equally large.
+Indeed any block loop carrying one coordinate to another acts by
+a left multiplication and pairs the entire corresponding fibres.
 
 If $q\ne3$, take the $q$ by $q$ unitary matrices
 $$
@@ -213,6 +203,22 @@ each orbit with the centralizer by naming $s^{-1}$ applied to a
 chosen representative by $s$. The maps $C,D$ commute with the
 action, so their transports in these coordinates are left
 multiplications. Apply the regular-coordinate assertion.
+
+Even one overlap of a relabelling with its conjugate forces it to
+be an automorphism. Set $Z=\operatorname{Cent}(C,D)$. Then
+$$
+              Z\cap W^{-1} Z W=\operatorname{Cent}(C,D,W).
+$$
+For $z_0$ on the left put $z_i=W^i z_0 W^{-i}$. Both $z_0,z_1$
+commute with $C,D$. Since $D=W^2 C W$, commutation of $z_1$
+with $C$ gives $D z_0 D^{-1}=z_3$, so $z_3=z_0$. Now
+$D z_1 D^{-1}=z_1$ gives $C z_2 C^{-1}=z_2$. Commutation of $z_0$
+with $C$ in turn gives $D z_2 D^{-1}=z_2$. Thus
+$\langle z_0,z_1,z_2\rangle$ acts freely inside $Z$ and is
+normalized by $W$. Use its orbits as blocks and the same
+coordinates as above. Formula (6) makes $W$ commute with this
+group since the group acts by right translations. Hence
+$z_1=z_0$, as claimed.
 
 ## The stabilizer hypothesis matters
 
