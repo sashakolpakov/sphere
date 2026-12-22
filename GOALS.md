@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Three banks in the twisted square](worklogs/three-banks-of-the-twisted-square-from-one-positive-conjugator.md) retain the unrestricted problem. Fix two prefixes $P,Q$ of a common full cycle. Count $E$ with $cE=cP+cQ-1$, $K=P E Q^{-1}$ full, $E\le K$ and trivial positive $P,Q$ words in one letter per $E$ cycle. The forward transfer costs $18n$ tetrahedra. Two simultaneous trees split every passing positive conjugator into such a choice with exponential ambiguity. [Checks](worklogs/verify_three_bank_positive_conjugator.py).
+
 **22 December 2026.** For the [Klein mother with arbitrarily many loop contractions](worklogs/loop-contractions-in-the-klein-mother.md) the count is at most $C^d s!$ with $s$ the sum of the remaining simple cycle ranks, minimizing between the two known rotations on each orbit. One may also supply any initial squares, adding only their cycle rank on the other orbit partition to $s$. The result applies to case 7 of the twelve-slot action and to the unrestricted balanced Klein comparison. A chain on $2m+1$ squares has both initial ranks $m$ and remaining rank zero. [Transcript and rank checks](worklogs/verify_klein_loop_contractions.py).
 
 **22 December 2026.** [Three additional lists in the six-level action](worklogs/six-prism-switched.md) reduce to signed returns on $sr$ and $\pi sr$ for a prefix $\pi\le m$. For switches between the two banks the exact criterion is a positive word test with two common prefixes. This contains the unrestricted positive mother. Requiring the switches to match up as conjugates permits only $f=1$. [Checks](worklogs/verify_six_prism_switched.py).
