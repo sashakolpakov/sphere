@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Common colourings of Schreier extensions](worklogs/shared-partition-records.md). For the positive cube, partition the names into joint orbits of the two differences of $(W,WCW)$, then give all small orbits one colour. A triangular rank calculation bounds the family by the number of resulting records at an exponential cost for any fixed cutoff. At fixed triple histogram there are at most $n\exp(6n\delta)$ records, where $\delta$ is the conditional entropy of a triple given one coordinate. [Checks](worklogs/verify_shared_partition_records.py).
+
 **22 December 2026.** [Disjoint supports in the seven-letter test](worklogs/separating-supports-in-the-seven-letter-cube.md). Replacing each $X$ step by four steps separates the supports of $A$ and $V$ at one fixed numerical coefficient triple. The inverse eliminates the three intermediate letters. Variable step lengths also work with explicit costs. [Checks](worklogs/verify_separating_supports.py).
 
 **22 December 2026.** [Arbitrary permutations in the seven-letter lower test](worklogs/arbitrary-permutations-in-the-seven-letter-cube.md). Remove the full-cycle requirement on $X$ in the preceding comparison. Eight local cancellations and two active equations reduce the group to one letter per original name, and $W^{11}$ on the first block recovers $X$ for every cycle structure. [Checks](worklogs/verify_arbitrary_seven_cube.py).
