@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** The [two orbit tests with simultaneous cycle contacts](worklogs/virtual-chords-in-both-orbit-tests-of-the-free-mother.md) can recover whole batches in $F_3$. After $k$ initial pairs the cost is $C^m k!\prod u_j!$, where $u_j$ counts pairs touching cycles of length at least three in a batch satisfying the stated incidence conditions. On all other slots commutation propagates the matching. [Checks](worklogs/verify_virtual_orbit.py).
+
 **21 December 2026.** In $F_3$ supply the two projected actions up to conjugacy. One bijection intertwining their involutions remains. The [two orbit tests](worklogs/two-orbit-tests-for-one-bijection-in-the-free-mother.md) give a $C^m k!$ bound whenever $k$ initial correspondences generate all others. A family with trivial quotient needs at least $t$ initial pairs on either graph alone, yet just one when both are allowed, for $m=6t$. [Checks](worklogs/verify_two_orbit_closure.py).
 
 **21 December 2026.** In the free mother the [unique tree case has exponential count](worklogs/acyclic-bijections-between-a-tree-and-its-complement.md), even allowing all coefficient pairs up to simultaneous conjugacy. With full binary rank this case is equivalent to ordering the squares with $r_S(J)=|J|+1$ on each nonempty prefix in the bipartite graph of $P,R$ cycles. [Layer reconstruction](worklogs/verify_acyclic_tree_bijections.py).
