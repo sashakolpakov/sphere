@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [Two types of ternary crossings](worklogs/ternary-returns-in-the-folded-commutator-action.md) improve the bound for all pinned matchings to $C^m\lfloor(m+1)/10\rfloor!$. The commutator reversal and the conjugator between the two rotations together require exactly $(m+1)/2$ pairs. Their three-visit rows have full binary rank by the pin. [Checks](worklogs/verify_folded_ternaries.py).
+
 **21 December 2026.** In the flag mother at the original index $12N$, choose any nonsingular basis of the binary return rows after the tree. Match rows to columns by a determinant term and direct the dependencies using actual occurrences. If $r_D$ counts rows with three visits internal to a strong component $D$, [localizing the ternary bound](worklogs/localizing-the-ternary-bound-in-the-flag-mother.md) gives $C^N\prod_D\lfloor r_D/5\rfloor!$, minimizing the product separately per action before taking the maximum. The same estimate applies to the universal $C_4*C_6$ family. [Decoder checks](worklogs/verify_localized_returns.py).
 
 **21 December 2026.** [Folding the two commutator actions](worklogs/folding-the-two-commutator-actions-at-a-pin.md) extends the plane-pair conclusion to all pinned matchings on $m+1$ sites. The involution $SP$ reverses the commutator. This bounds the full pinned family by $C^m\lfloor(m+2)/4\rfloor!$. The two sets of generators must still be identified for the exact group test. [Checks](worklogs/verify_folded_commutators.py).
