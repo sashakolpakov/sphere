@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Three additional lists in the six-level action](worklogs/six-prism-switched.md) reduce to signed returns on $sr$ and $\pi sr$ for a prefix $\pi\le m$. For switches between the two banks the exact criterion is a positive word test with two common prefixes. This contains the unrestricted positive mother. Requiring the switches to match up as conjugates permits only $f=1$. [Checks](worklogs/verify_six_prism_switched.py).
+
 **22 December 2026.** In a [six-layer action of the positive mother](worklogs/six-prism-q.md) every permutation $f$ on $t$ names is recoverable. Before extra rows the based quotient is free of rank $t-c(f)$, even after splitting the level-two orbit. The explicit substitutions give a sufficient condition for adding rows, including all changes of coordinates. Disjoint adjacent swaps admit singleton completions. [Free words, relabelling and rank checks](worklogs/verify_six_prism_q.py).
 
 **22 December 2026.** In the [twelve-slot families](worklogs/four-occurrences-in-the-three-block-square.md) every $\pi\in S_d$ solves one square on $12d$ sheets with connected coefficients, and its square quotient is free of rank $d$. The additional word test reduces to four occurrences per free generator at a cost of $72d$ tetrahedra. In case 0 two noncrossing orders recover every passing $\pi$ at exponential cost. Case 7 uses two long coefficient cycles. Separately a [positive triple on $E,U,W$](worklogs/a-positive-triple-from-the-extra-square-words.md) captures all the square gradients even when $k>h$. [Four-occurrence checks](worklogs/verify_four_occurrence_square.py) · [Triple checks](worklogs/verify_positive_triple_extra_square.py).
