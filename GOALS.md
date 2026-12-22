@@ -2,6 +2,10 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** For all $U$ in the fixed three-copy comparison, including those mixing the banks, binary rank forces a [forest on the cycles of $U$](worklogs/the-half-turn-forest-and-its-integral-alternating-matrix.md) after deleting one prescribed loop of the half-turn. For $d=2q$ put $r=c(U)-q$. The Pfaffian of the signed transitions between consecutive components in $A$ order gives the absolute determinant of the positive quotient. At fixed $r$ there are at most $C^q\min(r!,(q-1-r)!)$ possibilities. [Checks](worklogs/verify_half_turn_forest.py).
+
+**21 December 2026.** [Two-column elimination](worklogs/paying-nine-visits-in-a-binary-return-basis.md) improves the positive-return and cycle-length-power estimates to $C^n\lfloor n/9\rfloor!$ at index $n$, with arbitrary return lengths. [Checks](worklogs/verify_nine_visit_returns.py).
+
 **21 December 2026.** [One variable permutation at fixed coefficients](worklogs/three-shifted-copies-with-fixed-coefficients-in-the-free-mother.md) suffices for both directions of the growth question. Fix the full cycle $A$ on $d=2m+2$ names for even $m$, its half-turn $B$, and a name $o$. Seek $Uo=Bo$ with $c(U)+c(AU)+c(BAU)=d+2$. On three copies the generators of the free mother act by $P=(AU,U,BAU)$ and the fixed vertical triples $K$ away from $o$. The quotient test uses [independent exponents](worklogs/independent-exponents-in-the-free-mother-return-test.md) equal to zero, half or all of each cycle length. Its integral test reduces to the kernel of the incidence matrix. On the inputs from the four-return construction the positive quotient alone is equivalent. [Transport checks](worklogs/verify_independent_return_exponents.py) · [Three-copy checks](worklogs/verify_positive_puncture.py).
 
 **21 December 2026.** For the bipartite pin, [a two-name extension](worklogs/the-positive-quotient-and-the-abelian-test-at-bipartite-pins.md) supplies the required bridge. The full abelianization has reduced matrix $L(S)+L(R)-L(S^{-1}R)$, whose cokernel maps onto that at every block quotient. [Checks](worklogs/verify_pinned_origami.py).
