@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** In the [singleton extension](worklogs/singletons-in-the-odd-window-test.md), the odd window group sees only $J$ and the partial injection of $D$ on $X=\operatorname{supp}J$. [Reading open paths](worklogs/reading-the-open-paths-in-the-odd-window-mother.md) gives at most $C^d t!$ reconnections for each partial action with $t$ components, and independently a log bound $|X|\log\log(3d)/6+O(d)$ under the integral test. Even if the partial action varies, only closed even cycles of $D$ disjoint from the singleton sites need pairing. [Singleton checks](worklogs/verify_odd_window_singletons.py) · [Inverse checks](worklogs/verify_odd_window_path_decoder.py).
+
 **22 December 2026.** [Odd cycles in the positive mother](worklogs/odd-positive-windows-and-a-square-root-in-the-mother.md) give a lower-bound test with $J=DL$, $D^2=ML^{-1}$, $cL+cM+c(D^2)=d+2$. Triviality forces an integral orthogonal map to permute the $J$ cycles. Its cycle count equals $cD$, and its even cycles count exactly the paired cycles of $D^2$, in pairs. The cost is $30\sum_i(|[i]_J|+2)$. [Checks](worklogs/verify_odd_positive_windows.py).
 
 **22 December 2026.** [Two directed trees on commutator orbits](worklogs/stabilizing-positive-cycle-words-in-the-middle-coefficient.md) remove the common clock hypothesis. Take $cp=cq=g$, $d=pq^{-1}p^{-1}q$, $cd=m+2-2g$ and $\langle p,d\rangle$ transitive. When the positive group is trivial, simultaneous conjugacy classes at fixed $m,g$ number at most $C^m S_{576(2M+1)}$ with $M=m+4(cd-1)$. A cut rank inequality characterizes when $M=m$ already works without adding sites. [Checks](worklogs/verify_stabilized_positive_cycle_words.py).
