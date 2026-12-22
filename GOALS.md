@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** In the order-three conjugator test [any basis of positive word columns over $\mathbb F_3$ preserves the full group](worklogs/an-exact-basis-of-pinned-triples-in-the-flag-mother.md). The universal chart reduces to $q$ letters, $q-1$ triples and one singleton. The incidence graph of words against distinct directed turns is a forest. The number with at most $2q-1+t$ distinct turns is at most $C^q t!$. [Checks](worklogs/verify_basis_pinned.py).
+
 **22 December 2026.** Two moves of the same substitution are universal. One may fix [a single initial pair in each degree and one central cycle with four-site leaves](worklogs/two-packet-moves-on-a-tree-with-one-central-edge.md). Alternatively at degree $24N+1$ it suffices to count [square roots with one fixed site and four-cycles everywhere else](worklogs/one-fixed-site-and-four-cycles-in-the-switched-tree.md) of one fixed involution. The roots may exchange two prescribed equal sets away from the fixed site. [Central-cycle checks](worklogs/verify_two_packet_central_edge.py) · [Root checks](worklogs/verify_switched_four_cycles.py).
 
 **22 December 2026.** In the imprimitive $C_4*C_6$ mother it suffices to let [the block-exchanging generator consist entirely of four-cycles](worklogs/uniform-four-cycles-in-the-positive-return-mother.md), with cycles of lengths one to three on the block-preserving generator. The replacement preserves the full stabilizer quotient, has degree at most four times the original and is recoverable with bounded marks per site. [Word and inverse checks](worklogs/verify_uniform_four_return.py).
