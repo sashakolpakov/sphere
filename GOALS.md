@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** For the [Klein mother with arbitrarily many loop contractions](worklogs/loop-contractions-in-the-klein-mother.md) the count is at most $C^d s!$ with $s$ the sum of the remaining simple cycle ranks, minimizing between the two known rotations on each orbit. One may also supply any initial squares, adding only their cycle rank on the other orbit partition to $s$. The result applies to case 7 of the twelve-slot action and to the unrestricted balanced Klein comparison. A chain on $2m+1$ squares has both initial ranks $m$ and remaining rank zero. [Transcript and rank checks](worklogs/verify_klein_loop_contractions.py).
+
 **22 December 2026.** [Three additional lists in the six-level action](worklogs/six-prism-switched.md) reduce to signed returns on $sr$ and $\pi sr$ for a prefix $\pi\le m$. For switches between the two banks the exact criterion is a positive word test with two common prefixes. This contains the unrestricted positive mother. Requiring the switches to match up as conjugates permits only $f=1$. [Checks](worklogs/verify_six_prism_switched.py).
 
 **22 December 2026.** In a [six-layer action of the positive mother](worklogs/six-prism-q.md) every permutation $f$ on $t$ names is recoverable. Before extra rows the based quotient is free of rank $t-c(f)$, even after splitting the level-two orbit. The explicit substitutions give a sufficient condition for adding rows, including all changes of coordinates. Disjoint adjacent swaps admit singleton completions. [Free words, relabelling and rank checks](worklogs/verify_six_prism_q.py).
