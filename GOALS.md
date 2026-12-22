@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** The opposite range of the arbitrary-order pinned comparison is controlled by [the common cycles and directed paths of $u^3,w^3$](worklogs/counting-the-common-cycles-and-paths-of-two-cubes.md). For $q=k-1-r$ and $d$ sites of disagreement the count is at most $K^k\min\{(k-1-p-q)!,(d+\min(p,q))!\}$. This gives an exponential estimate also when $p+q=O(k/\log(2k))$. [Checks](worklogs/verify_common_cube_paths.py).
+
 **22 December 2026.** [Three permutations recover the conjugator](worklogs/the-three-permutations-determining-the-cubic-conjugator.md). For the pinned construction the maximum-length case has at most $k^2 4^{3k}$ solutions. The proof also gives a lower-bound comparison for arbitrary generator orders and an upper bound $K^k(r-p)!$ for its two prefix lengths $p,r$. In the cubic case the count at length $p$ is at most $K^k\min\{p!,(k-1-2p)!\}$. [Checks](worklogs/verify_three_permutation_recovery.py).
 
 **22 December 2026.** A [pinned construction from two permutations of order dividing three](worklogs/two-prefixes-one-cubic-pin.md) has $w^{-1}u=T$ a fixed full cycle and $P\le T$, $u^{-1}Pu\le T^{-1}$. At maximum prefix length $(k-1)/2$ [the stabilizer quotient is free and the whole group test becomes $c(P^{-1}wPu^{-1})=1$](worklogs/one-full-cycle-in-place-of-the-cubic-group-test.md). The named count satisfying the test, with one distinguished fixed site of $u$, is at most $288k\,S_{12k}$. Commuting with either cubic permutation gives the last cycle automatically and an exponential count. [Substitution checks](worklogs/verify_two_prefixes_one_cubic_pin.py) · [Group checks](worklogs/verify_cubic_half_prefix.py).
