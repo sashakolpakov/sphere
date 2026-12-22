@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** In the three-block comparison [both copies of the transposition forest are known before finding the multiplier](worklogs/two-known-forests-for-the-three-block-action.md) from the fixed coefficients and bounded masks. Matching the two copies determines $Q$. Binary independence recovers all components with one or two external occurrences per list for free. The remaining bound is $C^d\prod_T n_T!$ over repeated coloured tree types of larger degree, or the corresponding factorials for a generating subset. [Recovery checks](worklogs/verify_two_known_forests.py).
+
 **22 December 2026.** In the imprimitive mother $C_3*C_6$ the [unrestricted comparison reduces to one variable $Q$ at fixed $A,B$](worklogs/three-equal-cycle-types-in-the-imprimitive-mother.md). On $7k+1$ names all three permutations $Q,QA,QB$ have exactly one fixed point, $2k$ transpositions and $k$ triples apiece. Their transpositions together can be required to form a forest with $k+1$ components. Its elimination leaves three copies of the same square presentation. The inverse takes no marks. [Checks](worklogs/verify_three_equal_cycle_types.py).
 
 **22 December 2026.** In the order-three conjugator test [any basis of positive word columns over $\mathbb F_3$ preserves the full group](worklogs/an-exact-basis-of-pinned-triples-in-the-flag-mother.md). The universal chart reduces to $q$ letters, $q-1$ triples and one singleton. The incidence graph of words against distinct directed turns is a forest. The number with at most $2q-1+t$ distinct turns is at most $C^q t!$. [Checks](worklogs/verify_basis_pinned.py).
