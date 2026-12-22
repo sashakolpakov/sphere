@@ -1,0 +1,239 @@
+# Arbitrarily long lists of independent switches in the square
+
+Use the [square comparison](universal_six_equation_lift.md) or its
+[normal cores on twelve blocks](solvable-restriction-and-alternating-kernels-on-twelve-blocks.md).
+On $n$ sheets fix $Y,Z$ and one solution $D^2=YDZ$. A passing
+solution $V$ satisfies $V^2=YVZ$ and the group with equations
+$x_i x_{Vi}=x_{Zi}$ is trivial. For the result below just the
+absence of nonzero binary solutions of those equations suffices.
+
+Choose **any number** of consecutive stages. At stage $i$ offer
+a set $\mathcal P_i$ of permutations, including the identity,
+each moving at most $b$ sheets. Assume that all independent choices
+$$
+                     D p_1 p_2\cdots p_s,\qquad p_i\in\mathcal P_i
+$$
+pass. The order of stages is fixed. The permutations may overlap,
+repeat and fail to commute. They need not generate a subgroup of
+permitted changes. Then for fixed $b$ there are at most
+$$
+                              \exp(C_b n)                        \tag{1}
+$$
+distinct results, uniformly in $s$. In fact the exponent can be
+taken to be $n\exp(O(b^2))$ for $b\ge2$.
+
+This addresses a possible amplification of the
+[independent eight-site choices](independent-solutions-of-one-connected-twisted-square.md).
+Iterating bounded switches through arbitrarily many layers,
+even allowing a different menu at each stage, cannot alone give
+a superexponential count. The independence assumption matters.
+The result does not price sequences in which a later menu depends
+on the earlier choices.
+
+## The triangular commutation rule
+
+Put $\alpha(p)=D^{-1}pD$ and $\beta(p)=Z^{-1}pZ$.
+The numerical equation for $Dp$ is precisely
+$$
+                        \beta(p)=\alpha(p)p .                    \tag{2}
+$$
+For two solutions $p,r$ of (2) their product satisfies (2)
+if and only if $p$ commutes with $\alpha(r)$, by multiplying
+the identities and cancelling. Consequently
+$$
+               [p,\alpha(r)]=1
+        \quad(p\in\mathcal P_i,\ r\in\mathcal P_j,\ i<j).         \tag{3}
+$$
+This rule does not assert the reverse commutation for $i<j$.
+
+## Splitting a switch into nearby parts
+
+Let $J$ join the members of each triple $i,Di,Zi$ pairwise.
+Its maximum degree is at most six. For an individual choice $p$
+let $X$ be its support. It preserves each component of $J[X]$
+by the [support-component test](exponential-order-of-subgroups-preserving-support-components.md#all-subgroup-cosets-in-a-universal-equation).
+Here is the short binary proof. Give the components arbitrary
+bits. Let $u_i$ be the common bit of the moving positions in
+the triple at $i$, zero if none move. For $j\in X$ set $x_j$
+to the difference of its bit and that of $pj$, and set all
+other $x$ to zero. Then
+$$
+ \begin{aligned}
+   x_i&=u_i-u_{pi},\\
+   x_{Dp i}&=u_{pi}-u_{\beta(p)i},\\
+   x_{Zi}&=u_i-u_{\beta(p)i}.
+ \end{aligned}
+$$
+The middle line uses $pDp=D\beta(p)$ and the last uses
+$pZ=Z\beta(p)$. When the respective letter is fixed, the two
+row indices on the right coincide. These are a solution of the
+binary equations at $Dp$. Thus every $x_j=0$, for every assignment
+of bits. In particular a step of $p$ has distance at most $b-1$
+in $J$, and a step of $\alpha(p)$ at most $b+1$.
+
+On $X$ now join sites at distance at most $b+2$ in $J$, using
+the full graph for distances. Split $p$ into restrictions to
+the resulting clusters, fixing their complements. Each part
+still satisfies (2). Indeed for a cluster $L$ the three supports
+are $L,D^{-1}L,Z^{-1}L$, and the unions of these three sets
+are disjoint across clusters. Restrict (2) to these unions.
+Parts of a single switch also satisfy (3) in either order.
+No group test is needed for the parts.
+
+Rule (3) survives across different stages as well. Since
+$\alpha(r)$ commutes with $p$, it preserves the support of $p$.
+Its step length makes it preserve each cluster of $p$. Similarly
+$D p D^{-1}$ commutes with $r$ and has step length at most $b+1$,
+so $p$ preserves the $D^{-1}$ images of all clusters of $r$.
+We can therefore restrict the two commuting permutations to
+their respective parts and they still commute. To see this,
+partition by membership in the two supports being retained.
+Both permutations preserve every part of that partition.
+
+Let $d$ be the number of **distinct nonidentity parts** across
+all stages. We have
+$$
+                          d\le n\exp(O(b^2)).                    \tag{4}
+$$
+In the graph joining sites within distance $b+2$, a cluster
+can be given by a starting site and a walk of at most $2b$
+steps around a spanning tree. There are at most $7^{b+2}$
+choices at each step. The permutation within it costs at
+most $b!$. A menu choice is a product of disjoint parts.
+Different choices **at the same stage** need no commutation
+rule with one another.
+
+## A group of parts present on both sides of a cut
+
+For the gap after stage $i$ take the group $K_i$ generated by
+all types of parts occurring both at or before $i$ and strictly
+after $i$. In particular $K_0=K_s=1$. For any two such generators,
+including the same one twice, use the left occurrence of the first
+and the right occurrence of the second in (3). Thus
+$$
+                       [K_i,\alpha(K_i)]=1 .
+$$
+Every element of $K_i$ satisfies (2) because both sides of
+(2) are now homomorphisms on this group.
+
+Write $K=K_i$. Every $K$ orbit has size at most $b$.
+Indeed the support of the $\alpha$ image of each generator is
+$K$-invariant and has at most $b$ sites. Thus $\alpha(K)$ fixes
+every $K$ orbit larger than $b$ pointwise. Equally, $K$ fixes
+every $\alpha(K)$ orbit larger than $b$ pointwise. These two
+lists of large orbits are therefore disjoint and both occur
+as whole orbits of $\beta(K)$, since $\beta(g)=\alpha(g)g$.
+But $K,\alpha(K),\beta(K)$ are conjugate. If there were any
+large orbits, the third group would have at least twice as
+many as the first. This is impossible.
+
+In particular the normal closure of a generator in $K$ has
+size at most $M=(b!)^b$. Even its conjugates can act only on
+the at most $b$ orbits that its support meets. Write $B=b$ for
+the orbit bound.
+
+## Paying only at first and last occurrences
+
+Let $H_i$ be generated by types occurring both strictly before
+and strictly after stage $i$. It is contained in both $K_{i-1}$
+and $K_i$. Write $d_i$ for the number of types having first or
+last occurrence at this stage. Then
+$$
+             [K_{i-1}:H_i]\le M^{d_i},\qquad \sum_i d_i\le2d .
+$$
+Indeed adjoining the generators ending here to $H_i$ generates
+$K_{i-1}$. Their normal closures in $K_{i-1}$ have product
+of size at most $M^{d_i}$, and multiplication of $H_i$ by
+that normal product covers the group.
+
+At stage $i$ every offered switch is a product of a subset
+of boundary types, meaning those counted by $d_i$, and a
+member of $H_i$, since its parts are disjoint. Every boundary
+type has at most $B^b$ conjugates under $H_i$. To specify the
+conjugate it suffices to give the images of the at most $b$
+moved sites, each inside a $K_{i-1}$ orbit of size at most $B$.
+Thus $K_{i-1}\mathcal P_i$ is covered by at most
+$(2 M B^b)^{d_i}$ left cosets of $K_i$. Indeed write an element
+of $K_{i-1}$ as a coset representative times an element of $H_i$,
+and commute the latter to the right through the boundary product
+by conjugating its individual factors. Use a fixed order for
+the mutually disjoint factors of any offered switch.
+
+Iterating the covers from $K_0=1$ to $K_s=1$ gives at most
+$(2 M B^b)^{2d}$ outputs. Together with (4) this proves (1).
+
+## A uniform bound even when the order varies
+
+Fix only $Y,Z,D$ and $b$. The **union over every possible list
+of menus**, including lists of different lengths and orders
+satisfying the hypotheses, still has at most $\exp(O_b(n))$
+outputs. Its log is at most $n\exp(O(b^2))$.
+
+For one output keep the chosen parts as individual optional
+switches, splitting a chosen permutation into its disjoint
+parts in any order. Remove identities. Rule (3) holds for all
+earlier and later entries. It is enough to bound the union over
+these words. The individual parts satisfy (2), have size at most
+$b$ in support and are drawn from the fixed universe of (4),
+using the one graph $J$ of the original $D$. At most $\exp(O(b^2))$
+of these types touch a specified site by starting the spanning
+walk there.
+
+For each type record absence, a single occurrence, or a first
+and last occurrence. Call the latter two occurrences an opening
+and a closing. These recorded occurrences are called events.
+Use a total order of the events respecting openings before
+closings. In a gap allow **any element** of the group generated
+by currently open types. At a single event allow the corresponding
+permutation or identity. An opening or closing needs no further
+factor, since the permutation itself is available in the adjoining
+open gap. This enlarged set of products contains the original word.
+For an actual order every gap group is one of the groups $K_i$
+above applied to the split list.
+
+Put $R=(b+2)^2$. Keep the relative order of two events only
+when the distance between their supports in $J$ is at most $R$.
+This costs $n\exp(O(b^2))$ bits over the fixed universe because
+$J$ has bounded degree. Take the transitive closure of the recorded
+comparisons. In every linear extension each gap group still
+commutes with its $\alpha$ image. Indeed for two open types their
+cross commutations are automatic if their supports are farther
+than $R$, since $\alpha$ moves a support to its $D^{-1}$ image.
+For nearer types both intervals had the same relative endpoint
+order in the original word and overlapped there too. Each repeated
+type commutes with its own image by (3). Thus every gap group
+has orbits of size at most $b$ in every linear extension.
+
+The enlarged set of products is unchanged by exchanging adjacent
+incomparable events. For the proof take the group $H$ of the
+other types open throughout the exchange. Each $H$ orbit has
+diameter at most $(b-1)(b+2)$ in $J$, since it has at most $b$
+sites and each generator moves a site by at most $b+2$.
+Thus no such orbit meets both supports.
+
+For each of the two events, of type $p$, let $E_p$ be the
+group generated by the $H$-conjugates of $p$ if it opens or
+closes. For a single occurrence let $E_p$ be the set of those
+conjugates and the identity. Each $E_p$ is invariant under
+conjugation by $H$, and acts only on the $H$ orbits meeting
+the support of $p$. So the sets for the two events commute
+elementwise, even if $H$ couples actions on different orbits.
+A gap group around the events is $H$ times the $E_p$ for
+those of the two types open there. A single occurrence between
+two such gaps contributes its $E_p$, since
+$H\{1,p\}H=E_p H$. Moving the $H$ factors to the right and
+removing repeated subgroup factors shows that the three gaps
+and two events together give exactly $E_p E_r H$ in either
+order, writing $p,r$ for the types.
+
+Every linear extension can be reached by such exchanges by
+moving each next required event to the front. Consequently
+one linear extension suffices to bound the entire union for
+this record. In that extension crossing a closing costs at
+most $M$ cosets by the normal closure estimate. An opening
+only enlarges the gap group, and a single occurrence costs
+at most $1+b^b$ cosets by the conjugate count. The first and
+last groups are trivial. There are at most $2d$ events, so
+including the records gives the stated uniform bound.
+
+[Checks of the support, gap groups and event exchanges](verify_ordered_switches.py).
