@@ -109,4 +109,45 @@ act transitively on a component. The product of these component
 sizes is at most exponential. The remaining paths must reverse
 in place. Multiplying the two bounds proves the second assertion.
 
-[Checks of the component tree, colour exchanges and fixed-point bounds](verify_four_block_fifth.py)
+## Excluding the perfect case at every value of $d$
+
+If $R$ and $K$ are fixed-point-free, **no solution passes the
+group test**, without any restriction on $F$. There is also a
+partial extension when only $R,H$ are fixed-point-free. Then a
+pass requires an alternating $H,K$ cycle of length twice an odd
+number.
+
+Here is a common proof. Write $k=1$ in the first case and
+$k=0$ in the second. In the first case $H$ is fixed-point-free
+as well, since $R,D$ have no paths. In the second case suppose
+every $H,K$ cycle has length divisible by four. There is a
+two-colouring $\kappa$ of the sites such that $H,R$ both reverse
+the colour and $K$ adds $k$ to it modulo two. Indeed use the
+component tree above with $K$ in place of $D$. On each component
+the prescribed changes sum to zero around every cycle. Proceed
+down the tree, flipping the colours in a new component if needed
+to agree on the common $H$ pair.
+
+The involution $V$ is fixed-point-free by conjugacy to $R$.
+Equation (1), including its labels, is equivalent to
+$$
+                   R=V H V K V K V K V K V H V .
+$$
+Over the binary field put constant labels $1,1,k,1$ on
+$R,H,K,V$ respectively. The displayed word has equal sums on the
+two sides. Add the endpoint difference of $\kappa$ to every
+arrow, preserving that equality. The coefficients are now bare
+and each $V$ pair has label $1+\kappa(i)+\kappa(Vi)$. Consequently
+either there is a nonzero binary quotient or $V$ reverses
+$\kappa$ as well.
+
+In the latter case keep the coefficients bare and label the
+$V$ arrow out of $i$ by $(-1)^{\kappa(i)}$. These labels are
+opposite on each pair. Starting with colour zero the seven
+values on the right are all positive for $k=1$, and for $k=0$
+they are $+,+,-,+,-,+,+$. Starting with colour one reverses the
+signs. Reduction modulo seven or three respectively gives a
+surjection to a nontrivial cyclic group. This proves the claims.
+
+[Checks of the component tree, colour exchanges, fixed-point bounds
+and cyclic quotients](verify_four_block_fifth.py)
