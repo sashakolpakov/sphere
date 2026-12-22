@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Merging earlier components in the Klein list](worklogs/synchronizing-chronological-klein-quartets.md#removing-all-costs-for-mergers-of-separate-packet-components). If $b$ is the sum of strong component counts in excess of the number of earlier packet components touched, the upper bound is $C^n n^{2b}$. Thus mergers of distinct components alone cost only exponentially many choices. [Checks](worklogs/verify_v4_heavy.py).
+
 **22 December 2026.** [Synchronizing the chronological Klein quartets](worklogs/synchronizing-chronological-klein-quartets.md). In any witness order, take the graph on old names in each packet using the three current cycle tests. If the sum of components beyond the first is $b$, there are at most $C^n n^b$ classes. The code recovers a permissible execution order with a stack of historical permutations. [Checks](worklogs/verify_v4_sync.py).
 
 **22 December 2026.** [Simultaneous cuts of the chronological Klein action](worklogs/simultaneous-cuts-of-chronological-klein-quartets.md). For a list of paired double transpositions passing the binary test, any number of consecutive pieces gives a tree on the joint product orbits and the piece components. All three product lists have minimal total transposition length on their orbits. [Counting comparison](worklogs/chronological-klein-quartets.md) · [Checks](worklogs/verify_v4_mergers.py).
