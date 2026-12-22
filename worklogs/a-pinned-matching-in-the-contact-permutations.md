@@ -150,4 +150,53 @@ In the resulting coordinates $F$ and $D$ are complementary
 subspaces on the $k-1$ pairs other than the one through $0$.
 
 
+
+## Equivalent tests in the two cyclic orders
+
+Take just the $k-1$ matching chords other than the pair through $0$.
+Let $C,C'$ be their binary interlacement matrices in the two orders
+$P,P^2$ on the nonzero sites. Thus the diagonal is zero and two
+different chords give a one when their four ends alternate.
+There are exact identities
+$$
+  \ker C=F,\qquad \ker(I+C')=D,\qquad
+  \dim\operatorname{Hom}(G,\mathbb F_2)=\operatorname{nullity}(I+C+C').
+                                                               \tag{3}
+$$
+For this test use $G$ from (1) before requiring it trivial.
+The cycle equality says $\dim F+\dim D=k-1$.
+With that equality the binary pass is equivalent to
+$F\oplus D=\mathbb F_2^{k-1}$. Indeed necessity was shown above.
+Conversely $C$ and $I+C'$ then have disjoint images by symmetry,
+so their sum has zero kernel.
+
+Regard a vector $f$ on chords as a site vector, equal at the two
+ends and zero on $0,1$. Its sum on the nonzero sites vanishes.
+The $ab$ entry of $Cf$ is the sum of $f$ strictly between $a,b$
+in the $P$ order, since whole chords cancel. Integrate
+$f_i=u_i+u_{P^{-1}i}$ around that order, putting $u_0=u_1$.
+Then this entry is $u_a+u_{P^{-1}b}$ and likewise with $a,b$
+exchanged. This proves $\ker C=F$ in the convention above.
+Next integrate $f_i=v_i+v_{P^2i}$ and put $v_0=v_1$.
+The $ab$ entry of $(I+C')f$ is $v_a+v_b$.
+This vanishes for every chord exactly when $v$ and therefore also
+$v\circ P^2$ are $A$-invariant. This gives $\ker(I+C')=D$.
+
+Finally in a binary solution $z$ of (1) the omitted equation at
+$0$ is automatic, so $z_0=z_1=0$. Put $f_i=z_i+z_{Ai}$.
+The equations become
+$$
+                         z_{P^2i}=z_i+f_{Pi}.
+$$
+For every chord vector $f$ this last recurrence gives a unique
+candidate $z$, by the zero sum and the two prescribed zeros.
+If $b=P^{2r}a$ along the nonzero sites, $z_a+z_b$ is the sum
+at the odd steps $1,3,\ldots,2r-1$ from $a$ under $P$.
+The sum over all steps $1,\ldots,2r-1$ is $(Cf)_{ab}$, even
+if a full lap must be removed by the zero sum.
+The even steps contribute $(C'f)_{ab}$.
+Thus $z_i+z_{Ai}=f_i$ holds exactly when $(I+C+C')f=0$,
+proving (3).
+
+
 [Checks of the pin, free words, cycle counts and complementary spaces](verify_pinned_contacts.py)

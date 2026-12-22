@@ -85,6 +85,29 @@ def check(A, P, stats):
     assert rr == mul(r, cyc(m, (e, j)))
     assert c(rr) + c(mul(J, V)) - c(aa) + c(V) == n + c(mu) + 2 * c(h) + 1
     if all(A[i] != i for i in range(n)) and c(P) == 2:
+        if A[0] == 1:
+            chords = [(i, a) for i, a in enumerate(A) if 0 < i < a]
+
+            def interlace(order):
+                pos = {a: i for i, a in enumerate(order)}
+                arcs = [sorted((pos[a], pos[b])) for a, b in chords]
+                return [
+                    xor(
+                        i for i, (u, v) in enumerate(arcs) if (a < u < b) != (a < v < b)
+                    )
+                    for a, b in arcs
+                ]
+
+            ordinary = interlace(next(w for w in orbs(P) if 1 in w))
+            double = interlace(next(w for w in orbs(mul(P, P)) if 1 in w))
+            twisted = [v ^ (1 << i) for i, v in enumerate(double)]
+            both = [a ^ b for a, b in zip(ordinary, twisted, strict=True)]
+            assert len(chords) - rank(ordinary) == c(mul(A, P)) - 1
+            assert len(chords) - rank(twisted) == o(A, mul(P, P, A, Q, Q)) - 1
+            assert len(chords) - rank(both) == n - rank(pin)
+            if rank(ordinary) + rank(twisted) == len(chords):
+                assert (rank([*ordinary, *twisted]) == len(chords)) == full
+            stats["interlacement"] += 1
         assert o(J, V) == 1
         assert c(mu) == 2 * o(A, mul(P, P, A, Q, Q))
 
@@ -124,7 +147,7 @@ def main():
     rng = Random(3199)
     for n in range(2, 31, 2):
         for _ in range(80):
-            slots = rng.sample(range(1, n), n - 1)
+            slots = [1, *rng.sample(range(2, n), n - 2)]
             A = cyc(n, (0, slots[0]), *[slots[i : i + 2] for i in range(1, n - 1, 2)])
             P = cyc(n, tuple(range(1, n)))
             check(A, P, stats)
