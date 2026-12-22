@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Changing the binary columns before decoding a cubic action](worklogs/copied-circuits-in-the-cubic-mother.md) permits arbitrary sums with repeated use of the same circuit. If the total number of copied links is $w$ and the reduced system needs $s$ initial pairs, there are at most $C^{g+w}s!$ matchings on $2g$ sites at fixed links and bounded arity. A spanning tree on the inverse columns and zero in weighted Hamming distance gives one sufficient bound for $w$. [Checks](worklogs/verify_copied_circuits.py).
+
 **22 December 2026.** [One full cycle in the mother $C_3*D_8$](worklogs/one-hamiltonian-cycle-in-the-dihedral-and-cubic-mother.md) suffices. At fixed $f,g$ count full $\pi$ with $f\pi g^{-1}\le\pi$ for which $h_i^{-1}h_{g i}=h_{\pi i}^{-1}h_{f\pi i}$ at every index except one forces $h$ constant. The missing equation follows by tree cancellation. Without order restrictions on $f,g$ this gives the exact three-bank maximum $B_n$. With the prescribed cycle types at $10d-2$ cosets it still captures both growth questions. The transversal tree can always be a Hamiltonian path, giving $B_n\le 192 n S_{8n}$. [Checks](worklogs/verify_hamiltonian_mother.py).
 
 **22 December 2026.** [Two reversing matchings on an alternating path](worklogs/reversing-two-perfect-matchings-on-the-three-bank-path.md) lift every three-bank pass to a product of two perfect matchings, with a free product of two copies of the original group. Folding the path leaves one conjugator $V E V^{-1}=F$ of fixed prefixes of a full order $C$. The positive words use $C V,V E$. For the prescribed transversal input the two matchings commute. [Checks](worklogs/verify_reversing_three_bank_path.py).
