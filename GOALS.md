@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** A [positive presentation on two permutations](worklogs/positive-cycle-words-by-padding-the-middle-coefficient.md) has one generator per $\pi$ cycle and one positive word per $Q$ cycle. Require $c\pi=cQ$, both $\pi,Q^{-1}\pi Q$ prefixes of the same fixed full cycle $V$, and $V\pi^{-1}Q$ full. Adding $m+1$ fixed sites gives a middle-coefficient presentation exactly $C_2*G$ for the positive group $G$. Thus the count of labelled passes with $G=1$ is at most $C^m S_{576(2m+1)}$. [Checks](worklogs/verify_padded_positive_cycle_words.py).
+
 **22 December 2026.** The [direct substitution](worklogs/a-positive-word-test-on-the-complement-of-a-cube-prefix.md#direct-transfer) $S=PN^{-1}, E=LS$ cuts the cost of the previous test from $1728m$ to $576m$. For fixed $L,K$, put $M=L^2N^{-1}$. The positive words force $S$ to preserve each joint orbit of $K,M$. The [remaining count](worklogs/a-positive-word-test-on-the-complement-of-a-cube-prefix.md#charging-only-the-excess-inside-the-joint-orbits) is exponential if $o(K,M)=O(m/\log(2m))$. [Checks](worklogs/verify_positive_cube_complement.py).
 
 **22 December 2026.** A [three-list lower-bound criterion](worklogs/a-positive-word-test-on-the-complement-of-a-cube-prefix.md) uses a full $P$, $J=L K^{-1}L=P^{-1}K P$ and $N=L K L^{-1}\le P$. The $C_2$ test forces triviality of a second presentation with a letter per $J$ cycle and a positive word per $N^{-1}P$ cycle. Consequently for fixed $L,K$ the arrows of $P$ at the moved sites of $J$ determine all the others, even where the destination disappears from the equations. [Checks](worklogs/verify_positive_cube_complement.py).
