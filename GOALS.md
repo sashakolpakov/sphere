@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Binary kernels on a hierarchy of flag poles](worklogs/flag_hierarchy.md) keep the contribution from inherited rows with its sign and give an explicit decoding order for the involution in $A_4*_{C_3}S_3$. The [remaining cycle term](worklogs/plane_flag_holes.md) splits into two counts of complementary components and a binary rank of squares. These give sufficient conditions for an exponential upper bound. [Replay checks](worklogs/verify_flag_hierarchy.py) · [Rank checks](worklogs/verify_plane_flag_holes.py).
+
 **22 December 2026.** [Fixed images in the mother $C_3*C_3*C_2$](worklogs/the-fixed-images-of-the-cubic-involution-mother.md). For all sufficiently large $d=3n+1$ the two tree generators generate $A_d$, by the primitive classification and a cycle count. In the four-block comparison at even $n$, the fixed image is $A_d^4\rtimes A_4$ and every extension at the fixed transport has image $A_d^4\rtimes S_4$. Distinct passes have distinct normal cores. A seven-point tree has order 168. [GAP checks](worklogs/verify_cubic_involution_images.g).
 
 **22 December 2026.** [The fixed tree action is primitive, and the full count also occurs on four blocks](worklogs/primitive-tree-actions-and-a-four-block-lift.md). The two fixed cubic generators alone act primitively for every tree and nonaffinely for $n>1$. For the imprimitive comparison use the same mother over $((0\,3\,2),(0\,1\,2),(0\,3))$. One unknown involution inside block 1 suffices. Freeing the transport between 0 and 3 multiplies each inner count by an exact product of Catalan numbers. This comparison imposes no transversal on the lift. [Checks](worklogs/verify_primitive_tree_lift.py).
