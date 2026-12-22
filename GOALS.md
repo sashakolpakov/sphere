@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** In $\Lambda=C_2*\mathbb Z$, [comparing the ranks of two return graphs on the same edge subsets](worklogs/a-rank-gap-between-the-three-return-graphs.md) gives at most $C^q\lfloor55q/166\rfloor!$ classes at index $2q$ when the three return lists span the binary abelianization of the stabilizer and the involution is fixed-point-free. This improves the $1/3$ from the shortest list in this family, including odd returns with no prescribed blocks. [Checks](worklogs/verify_return_rank_gap.py).
+
 **21 December 2026.** At a bipartite pin a [determinant identity on the commutator cycles](worklogs/a-determinant-polynomial-on-the-commutator-returns-of-a-pin.md) computes both abelian tests. The symmetric part gives the full abelianization, and the alternating part has absolute Pfaffian equal to the absolute determinant of positive incidence. [Checks](worklogs/verify_pinned_dual_pencil.py).
 
 **21 December 2026.** Under binary spanning, the [three cut spaces of the return graphs](worklogs/three-cut-spaces-for-the-one-involution-mother.md) determine the entire optimized tree switch bound. Each cycle space is the sum of the other two cut spaces. The nullities of two restricted forms give the exact savings beyond graphic rank. [Circuit checks](worklogs/verify_three_return_cut_spaces.py).
