@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** [A common kernel of four cycle lists](worklogs/a-common-kernel-of-four-cycle-lists-in-the-free-mother.md) on $I,U,V,W$ has dimension $o(VU^{-1},W)-1$ over every field. On any common $U,V$ packet the restricted kernel counts the remaining orbits minus one after splitting that packet. Four common cycles give a product of independent passes. [Checks](worklogs/verify_four_cycle_kernel.py).
+
 **21 December 2026.** [Alternating visits in the masked equation](worklogs/alternating-visits-to-paths-in-the-order-three-square.md) force every triple to have two positions of opposite parity on the same path when all cycles of $Zt$ are cut. With intact cycles, the parity matrix on them reduces to an invertible matrix indexed by internal cycles of the signed permutation. [Checks](worklogs/verify_alternating_path_visits.py).
 
 **21 December 2026.** [A fixed mask with factorially many registrations](worklogs/factorial-registrations-with-fixed-pins-in-the-order-three-square.md) gives $m!$ order-three roots on $12m$ cosets, with one transitive plane coefficient pair, one common prefix order and $m$ erased targets. All masked groups are trivial. The original group is exactly free of rank $m$ for every registration, so the ordinary transfer does not apply. [Checks](worklogs/verify_factorial_order_three_pins.py).
