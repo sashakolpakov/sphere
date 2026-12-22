@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** The [full positive quotient of the half-turn family](worklogs/commutator-returns-after-deleting-the-half-turn-forest.md) is a stabilizer quotient in $\Lambda=C_2*\mathbb Z$. Its relators are first returns of $v,bv,bv^{-1}bv$ with two omissions. Eliminating the trees leaves $r$ generators and $r$ relations. With all returns imposed, even $V,BV$ cycles and the stated count, the same mother gives a two-sided comparison at index $2m$ by forcing the four blocks of the regular $C_2^2$ quotient. [Checks](worklogs/verify_half_turn_group.py).
+
 **21 December 2026.** For all $U$ in the fixed three-copy comparison, including those mixing the banks, binary rank forces a [forest on the cycles of $U$](worklogs/the-half-turn-forest-and-its-integral-alternating-matrix.md) after deleting one prescribed loop of the half-turn. For $d=2q$ put $r=c(U)-q$. The Pfaffian of the signed transitions between consecutive components in $A$ order gives the absolute determinant of the positive quotient. At fixed $r$ there are at most $C^q\min(r!,(q-1-r)!)$ possibilities. [Checks](worklogs/verify_half_turn_forest.py).
 
 **21 December 2026.** [Two-column elimination](worklogs/paying-nine-visits-in-a-binary-return-basis.md) improves the positive-return and cycle-length-power estimates to $C^n\lfloor n/9\rfloor!$ at index $n$, with arbitrary return lengths. [Checks](worklogs/verify_nine_visit_returns.py).
