@@ -25,7 +25,28 @@ def construct(rows):
     ordinary = assignment(names)
     # Move each black witness across a and exchange the tree edge at its face.
     ac = {names["AC"][k] for role, k in ordinary if role == 7}
-    out = [({4: 5, 13: 23}[role], k) for role, k in ordinary if role in (4, 13)]
+    out = [(5, k) for role, k in ordinary if role == 4]
+    # Place the AB requests at distinct ad circuits, which also carry 26.
+    circuit = {v: j for j, row in enumerate(cycles(d)) for v in row}
+    slots = {}
+    for k in range(m):
+        slots.setdefault(names["AB"][k], []).append((circuit[address(23, k, m)], k))
+    assert all(len(choices) == 3 for choices in slots.values())
+    selected = {}
+
+    def place(label, visited):
+        for j, k in slots[label]:
+            if j in visited:
+                continue
+            visited.add(j)
+            if j not in selected or place(selected[j][0], visited):
+                selected[j] = label, k
+                return True
+        return False
+
+    for label in slots:
+        assert place(label, set())
+    out.extend((23, k) for _, k in selected.values())
     for role, k in ordinary:
         if role == 24:
             t = m + rows[0][k]
@@ -51,6 +72,14 @@ def construct(rows):
     for label in sorted(set(names["CD"]) | ac):
         assert choose(label, set())
     out.extend((11 if s[0] == "CD" else 8, k) for k, s in assigned.items())
+    witnesses = [k for role, k in out if role == 26]
+    assert len({names["C"][k] for k in witnesses}) == len(witnesses)
+    assert len({circuit[address(26, k, m)] for k in witnesses}) == len(witnesses)
+    by_ad = {}
+    for k in range(m):
+        by_ad.setdefault(circuit[address(26, k, m)], []).append(names["C"][m + k])
+    assert all(len(pair) == 2 and pair[0] == pair[1] for pair in by_ad.values())
+    assert selected.keys() <= by_ad.keys()
     assert len(out) == len(set(out)) == o - 1
     a0, a1 = Forest(), Forest()
     pins = []
@@ -64,7 +93,7 @@ def construct(rows):
     yy = product(dd, inverse(cc))
     assert q == 1 and product(bb, bb) == tuple(range(len(bb)))
     assert all(len(t) in (2, 3) for t in cycles(zz))
-    assert all(len(t) in (12, 13, 14, 15, 16, 18, 19, 20, 21) for t in cycles(dd))
+    assert all(len(t) in (12, 13, 14, 15, 16, 18, 19, 20) for t in cycles(dd))
     assert dd == product(bb, zz)
     assert product(product(bb, yy), bb) == product(product(zz, bb), inverse(zz))
     group = word_group(len(dd), dd, zz)

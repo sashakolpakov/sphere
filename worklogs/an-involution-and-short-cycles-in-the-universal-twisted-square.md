@@ -100,13 +100,27 @@ the same node are 10 and 9 on a single $b$ path. This proves
 the restrictions on $Z$, conjugate to the new $C$. The reversal
 $B$ only acquires fixed names.
 
-The four old $D$ circuits in the pure square proof project to
-$ad,ab,bc,cd$ with return lengths on a shore $2,2,2,3$.
-A traversal of their nine, six, nine, six roles respectively
-acquires at most one, two, one, one extra names. The potential
-insertions are 26 in the first, 8 and 5 in the second, 11 in
-the third and 23 in the fourth. This gives the stated restriction
-on the cycle lengths of $D$.
+The [four old $D$ circuits](universality-of-the-pure-twisted-square-in-the-flag-mother.md#a-fixed-list-of-permitted-cycle-lengths)
+project to $ad,ab,bc,cd$ with return lengths on a shore
+$2,2,2,3$. Both 23 and 26 occur in the first circuit.
+Its two white chambers carrying 26 have the same $\mathsf C$
+label, since $a,d$ preserve that label. At the corresponding
+face the final AC tree uses at least one of the two incident
+edges. Distinct 26 witnesses use distinct non-tree AC edges.
+Thus there is at most one insertion of type 26 on the whole
+circuit. Even allowing both 23 slots gives length at most 21.
+
+One may in fact choose at most one 23 per $ad$ circuit. Each
+$\mathsf{AB}$ label occurs on three black $d$ paths by the
+$cd$ return, each offering one 23 slot. Any $h$ requested
+labels therefore meet at least $3h/2$ different $ad$ circuits,
+since each circuit contains just two such slots. Hall's theorem
+gives the choice. It does not interfere with the earlier choices
+since 22 has its own subdivision node. The $ad$ length is then
+18 to 20. The $ab$ circuit can receive 8 and 5 on each of its
+two traversals, giving length 12 to 16. The $bc$ circuit receives
+at most one 11 per traversal, giving length 18 to 20. The $cd$
+circuit has no insertion and length 18.
 
 The same $o-1$ new indices are used. The inverse still marks
 only a bounded number of types on $O(N)$ names, so the upper
