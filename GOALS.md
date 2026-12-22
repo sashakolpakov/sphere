@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** [Disjoint supports in the seven-letter test](worklogs/separating-supports-in-the-seven-letter-cube.md). Replacing each $X$ step by four steps separates the supports of $A$ and $V$ at one fixed numerical coefficient triple. The inverse eliminates the three intermediate letters. Variable step lengths also work with explicit costs. [Checks](worklogs/verify_separating_supports.py).
+
 **22 December 2026.** [Arbitrary permutations in the seven-letter lower test](worklogs/arbitrary-permutations-in-the-seven-letter-cube.md). Remove the full-cycle requirement on $X$ in the preceding comparison. Eight local cancellations and two active equations reduce the group to one letter per original name, and $W^{11}$ on the first block recovers $X$ for every cycle structure. [Checks](worklogs/verify_arbitrary_seven_cube.py).
 
 **22 December 2026.** [A full-cycle test for the lower bound](worklogs/full-seven-cube.md). A single full $X$ solves $X^2 V X^{-2} A=A X^3 H$ for fixed $H,A,V$ whose two pairs meet along a tree of $H$ cycles. Each solution passing the seven-letter group test gives a different permutation in the positive cube at one fixed pair on $11m$ names, with the cycle equality. [Checks](worklogs/verify_full_seven_cube.py).
