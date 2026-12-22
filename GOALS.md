@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** The unrestricted question reduces to [one full cycle in the cubic mother with $Y^2=Z^4=1$](worklogs/order-four-coefficients-on-the-full-clock-of-the-cubic-mother.md). Counting perfect $X$ with $Q=XZ$ full, $Y=QXQ^{-1}$ and the cycle and stabilizer tests, one needs at most $1082N+38$ names. With $Z$ cycles of length at most four the size falls to $552N+8v-10$ for $v$ rank-zero residues. [Free-word and permutation checks](worklogs/verify_dyadic_clock.py).
+
 **21 December 2026.** [Three layers of involutions](worklogs/bounded-dihedral-pieces-at-linear-excess-in-the-mother.md) carry all universal matching extensions with pieces of size at most 42. The minimum factorial argument under both switches is exactly $2+j-c(XZ)-q_*$, at least $134N+2$ on the direct inputs. Two substitutions also make both matchings perfect, one preserving $c(XZ)$. [Checks](worklogs/verify_universal_switch_obstruction.py).
 
 **21 December 2026.** [One repeated unknown on a shortest tour](worklogs/one-repeated-unknown-on-a-shortest-permutation-tour.md) gives a finite quotient transfer including $u^{d+1}=Hub$. For $d\ge2$ and $u^{d+2}=1$, [an alternating minor bound](worklogs/even-cycle-pairings-in-the-power-equation-of-the-mother.md) controls every pairing of cycles in the root $D=bu$. With $o,e$ its odd and even cycle counts, the abelianization order is at least $2^o(e+1)(d/2)^{c(u)-e}$. At minimum order $d$ the root is one cycle. [Tour](worklogs/verify_tour_lift.py) and [minor](worklogs/verify_even_power_pairings.py) checks.
