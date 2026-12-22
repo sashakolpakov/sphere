@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**22 December 2026.** With unequal endpoints in the cycle-power system the [permutation on fixed sites is a noncrossing prefix](worklogs/removing-the-singleton-cycles-from-the-switched-tree-count.md) once its complement is given. At fixed $q,q'$ the count is at most $4^{m_1}\prod_{j\ge2} j^{m_j}m_j!$, where $m_j$ counts $j$-cycles of $q'^{-1}q$. [Rank checks at every reversed switch](worklogs/verify_singleton_unswitching.py).
+
 **22 December 2026.** [Four substitutions on labelled permutations](worklogs/open-chains-of-matchings-and-four-permutation-substitutions.md) give a lower-bound comparison by matching chains. For powers of the first substitution there is an [exact test on a switched tree](worklogs/cycle-powers-and-a-switched-tree-in-the-free-mother.md). The exponents must be signed divisors, and the resulting component groups can be tested independently. When the endpoint permutations agree, a single cycle count and the exponents suffice. [Word checks](worklogs/verify_packet_shears.py) · [Group checks](worklogs/verify_switched_power_tree.py).
 
 **21 December 2026.** The [two orbit tests with simultaneous cycle contacts](worklogs/virtual-chords-in-both-orbit-tests-of-the-free-mother.md) can recover whole batches in $F_3$. After $k$ initial pairs the cost is $C^m k!\prod u_j!$, where $u_j$ counts pairs touching cycles of length at least three in a batch satisfying the stated incidence conditions. On all other slots commutation propagates the matching. [Checks](worklogs/verify_virtual_orbit.py).
