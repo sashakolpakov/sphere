@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** The four-involution comparison still suffices when [the unknown matching commutes with the tree matching](worklogs/commuting-with-the-tree-matching-suffices.md) and they agree precisely off the leaves. For a general tree the [binary Laplacian of its quotient by $CM$ circuits](worklogs/counting-by-the-quotient-of-the-crossing-tree.md) tests full binary rank. At a fixed partition at most $2^{m-1}\operatorname{Cat}_m$ matchings pass, and at a fixed coarsening with rank loss $k$ at most $K^m k!$ pass. [Word checks](worklogs/verify_commuting_tree_chart.py) · [Rank checks](worklogs/verify_crossing_tree_quotient.py).
+
 **21 December 2026.** In the [mother on four involutions](worklogs/a-tree-of-crossing-chords-and-one-matching-in-the-involution-mother.md) fix the alternating boundary matchings $A,B$ and any matching $C$ whose crossing graph is a tree. Only $M$ varies. Reversal of one prescribed bit and normal generation force reversal of three bits, reducing the count to four bijections. The maximum over a single $C$, even requiring $m+3$ alternating circuits, has unbounded logarithmic rate exactly when the unmarked sphere count does. [Recursion and word checks](worklogs/verify_tree_chord_mother.py).
 
 **21 December 2026.** A second comparison uses only [five return words in the free mother of rank three](worklogs/five-first-returns-in-the-free-mother-with-three-generators.md), namely the three generators and $ate^{-1},ae^{-1}t^{-1}$ in traversal order. Require even cycles of $a,e$ and normal generation. The count satisfies $E_m\le 2P_m$ and $P_n\le576S_{36n}$. [Checks](worklogs/verify_prism_f3.py).
