@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** The [binary rotation test for $\Lambda=C_2*\mathbb Z$](worklogs/binary-rotation-test-for-commutator-returns-with-omissions.md) permits arbitrary omissions from the three return families. It suffices that the retained returns normally generate the stabilizer and the edges occurring three times form a bipartite graph. A more general test allows splitting repeated visits and deleting uniquely occurring edges. This count and the sphere count have unbounded logarithmic rate together. [Checks](worklogs/verify_binary_commutator_rotations.py).
+
 **21 December 2026.** The [full positive quotient of the half-turn family](worklogs/commutator-returns-after-deleting-the-half-turn-forest.md) is a stabilizer quotient in $\Lambda=C_2*\mathbb Z$. Its relators are first returns of $v,bv,bv^{-1}bv$ with two omissions. Eliminating the trees leaves $r$ generators and $r$ relations. With all returns imposed, even $V,BV$ cycles and the stated count, the same mother gives a two-sided comparison at index $2m$ by forcing the four blocks of the regular $C_2^2$ quotient. [Checks](worklogs/verify_half_turn_group.py).
 
 **21 December 2026.** For all $U$ in the fixed three-copy comparison, including those mixing the banks, binary rank forces a [forest on the cycles of $U$](worklogs/the-half-turn-forest-and-its-integral-alternating-matrix.md) after deleting one prescribed loop of the half-turn. For $d=2q$ put $r=c(U)-q$. The Pfaffian of the signed transitions between consecutive components in $A$ order gives the absolute determinant of the positive quotient. At fixed $r$ there are at most $C^q\min(r!,(q-1-r)!)$ possibilities. [Checks](worklogs/verify_half_turn_forest.py).
