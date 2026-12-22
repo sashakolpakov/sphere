@@ -2,6 +2,8 @@
 
 Research goals and literature assessment, 7 December 2026
 
+**21 December 2026.** With [nontrivial prescribed transports](worklogs/rigidity-modulo-the-fitting-subgroup-for-contact-transports.md) in $H\le S_d$, passing lifts at a fixed projection inject into the tuples modulo $\operatorname{Fit}(H)$. For any two solutions, one passing, the normal closure $M$ of their transport differences in $H$ has the same orbits as $[M,M]$. [Checks](worklogs/verify_contact_transports.py).
+
 **21 December 2026.** In the free mother $\langle k,z\rangle$, the involution $k\mapsto k^{-1},\ z\mapsto kz^{-1}k^{-1}$ gives a [nonabelian transpose calculation](worklogs/group-labels-on-the-contact-equation-in-the-mother.md). The group of transports on the unknown arrows of the contact equation, with the prescribed arrows bare, is isomorphic to $G(U)$ itself. Thus at a passing solution no nonidentity block permutations are possible with those coefficients, even in a nonsolvable fibre group. [Checks](worklogs/verify_contact_labels.py).
 
 **21 December 2026.** For the modular mother $M=C_2*C_3$ the subgroup count at index $m=6r$ satisfies $V_r\le C^m m^{14m/155}$. At fixed $Y,Z$ and $X$ an involution of $k$ pairs and $f$ fixed points satisfying $Y=XZXZ^{-1}X$ and full binary rank, [extra relations at the short cycles](worklogs/additional-ternary-returns-at-each-triple-in-the-modular-mother.md) give $C^m m^{(28k+3L+20f)/155}$ choices where $L$ counts sites in $Z$ cycles of length above three. The coefficient $14/155$ also applies in the prescribed symmetric fibre at fibre degree. [Checks](worklogs/verify_modular_paths.py).
