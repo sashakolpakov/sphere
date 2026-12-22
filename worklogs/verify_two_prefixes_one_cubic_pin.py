@@ -21,20 +21,22 @@ def returns(P, start):
     return tuple(ans)
 
 
-def check(u, T, P, pin, stats):
+def check(u, T, P, pin, stats, *, cubic=True):
     k = len(u)
     n = 6 * k
     I = tuple(range(k))
     w = mul(u, inv(T))
-    Q = mul(inv(u), P, u)
-    assert mul(u, u, u) == mul(w, w, w) == I and u[pin] == pin
-    assert prefix(P, T) and prefix(Q, inv(T))
+    assert u[pin] == pin and prefix(P, T)
     shift = mul(inv(T), P)
     H = mul(inv(T), u, shift, inv(u))
     rho = mul(u, H, inv(u))
     assert mul(u, shift) == mul(w, P)
     assert mul(u, H, u) == mul(w, w, P)
-    assert rho == mul(T, Q)
+    Q = mul(inv(T), rho)
+    assert prefix(Q, inv(T))
+    if cubic:
+        assert mul(u, u, u) == mul(w, w, w) == I
+        assert Q == mul(inv(u), P, u)
     ap, am, bp, bm, cp, cm = [
         tuple(range(2 * k * j + s, 2 * k * (j + 1), 2))
         for j in range(3)
